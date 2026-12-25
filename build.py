@@ -48,7 +48,7 @@ def main():
 <title>Three quiet mysteries</title>
 <meta name="claude:search" content="A family escape game of detective stories, in English and French: a gentleman thief in a snowed-in manor, a sapphire on a night train, a sealed office in foggy London. Players share one screen, search an illustrated deck of numbered cards, flip them, work out hidden numbers, look through coloured glasses, work small machines and ask for hints. Inked, hand-coloured scenes. Also: escape room card game, puzzle game, jeu d'évasion.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@110..125,900&family=Bitter:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Caveat:wght@700&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@110..125,900&family=Bitter:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Caveat:wght@700&family=Playfair+Display:wght@400..900&family=Special+Elite&display=swap">
 <style>
 {css}</style>
 </head>

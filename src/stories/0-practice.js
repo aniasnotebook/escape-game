@@ -3,14 +3,14 @@
 STORIES.p={
  name:['The attic trunk','La malle du grenier'],when:['Practice case, 5 minutes','Enquête d’essai, 5 minutes'],
  pitch:['An old detective left you a trunk. Open it, and learn how to play on the way.','Un vieux détective vous a légué une malle. Ouvrez-la, et apprenez à jouer en chemin.'],
- theme:{e:'#8a4fa8',d:'#2f2456',d2:'#46367a'},back:'bp',table:'zp',cover:'p1',ink:'#e0a63a',glass:['Red glass','Verre rouge'],lens:'red',bagName:['The detective’s bag','Le sac du détective'],
+ theme:{e:'#b9792c',d:'#3b2619',d2:'#573a26'},back:'bp',table:'zp',cover:'p1',ink:'#e0a63a',glass:['Red glass','Verre rouge'],lens:'red',bagName:['The detective’s bag','Le sac du détective'],
  bag:{img:()=>'pbag',items:[{lens:1,tag:'lens',name:['Red glass','Verre rouge']}]},
  found:{11:[3,8]},
  cards:{
  1:{t:'start',img:'p1',n:['The attic trunk','La malle du grenier'],x:['“To whoever climbs up here with a lamp and a good pair of eyes: this trunk is yours, if you can open it.” Press Start.','« À qui montera ici avec une lampe et de bons yeux : cette malle est à vous, si vous savez l’ouvrir. » Appuyez sur Départ.']},
  10:{t:'place',img:'p10',n:['The attic','Le grenier'],out:[1],x:['Dust, an armchair, a great many books, and the famous trunk. Somebody has dropped something on the rug.','De la poussière, un fauteuil, beaucoup de livres, et la fameuse malle. Quelqu’un a laissé tomber quelque chose sur le tapis.'],tags:[8],hid:[3],
   h:[['Look at the rug.','A small pale number is hidden beside the key.','Take card 8, the trunk, and card 3, the key.'],['Regardez le tapis.','Un petit numéro pâle est caché près de la clé.','Prenez la carte 8, la malle, et la carte 3, la clé.']]},
- 8:{t:'use',img:'p8',need:[10],n:['The trunk','La malle'],x:['Eleven countries, one lock. It needs a key.','Onze pays, une serrure. Il lui faut une clé.'],
+ 8:{t:'use',img:'p8',need:[10],n:['The trunk','La malle'],x:['Eleven cities, one lock. It needs a key.','Onze villes, une serrure. Il lui faut une clé.'],
   h:[['A blue diamond is a place where an object can be used.','You need a key, in the attic.','3 + 8 = 11. Take card 11.'],['Un losange bleu est un endroit où utiliser un objet.','Il vous faut une clé, dans le grenier.','3 + 8 = 11. Prenez la carte 11.']]},
  3:{t:'obj',img:'p3',need:[10],n:['A golden key','Une clé dorée'],x:['Still warm? No. But very well polished.','Encore tiède ? Non. Mais bien astiquée.'],
   h:[['A gold circle is an object. Where could it be used?','Add its number to the number of the trunk.','3 + 8 = 11. Take card 11.'],['Un rond doré est un objet. Où l’utiliser ?','Ajoutez son numéro à celui de la malle.','3 + 8 = 11. Prenez la carte 11.']]},
