@@ -20,3 +20,5 @@ def floor(n,A,B,C,g):  # plain tiled floor: squares with a small square in the m
         k=i*q;I[max(k-4,0):k+4]=g;I[:,max(k-4,0):k+4]=g
     cv2.imwrite(f't/{n}/diff.jpg',I.astype('u1'),[1,95])
 floor('tilesL',(168,206,222),(92,104,62),(52,84,176),(36,36,30))
+# pale card for single objects: the object stands out at once
+I=np.ones((S,S,3))*np.array((214,214,204.))*(1+.012*r.standard_normal((S,S)))[...,None];os.makedirs('t/pale',exist_ok=True);cv2.imwrite('t/pale/diff.jpg',I.clip(0,255).astype('u1'),[1,95])

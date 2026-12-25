@@ -70,10 +70,10 @@ def m1():
     S('tabletop',1.7);bowler((-.03,.12,.0),1.25);paper(.20,.12,(.08,-.15,.003),(0,0,-10),lines=0,col=(1,.96,.86));text("Minuit",.052,(.08,-.15,.0045),pbr((.03,.02,.05)),(0,0,-10),.0002)
     load('Lantern_01',(-.27,.14,0),s=1.35);flame((-.27,.14,.145),1.4,2.5);window(.05,1.2,.62,.95,1.2,frame=wal());C((0,-.95,.52),(0,.12,.17),42);out('m1')
 def m7():S('tabletop',1.7);velvet((.30,.03,.06));key((0,0,.03),(0,0,28),1.9,brass(.18));C((0,-.36,.40),(0,.0,.0),50);out('m7')
-def m5():S('clothblue',.34);key((.0,-.0,.02),(0,0,-24),1.55,steel(.2));ring(.012,.0025,(-.115,.05,.02),brass());load('vintage_pocket_watch',(.13,.13,.02),(-90,0,10),1.0,ground=False);C((0,-.36,.40),(0,.0,.0),50);out('m5')
+def m5():S('pale',1.2);key((.0,-.0,.02),(0,0,-24),1.9,steel(.2));C((0,-.36,.40),(0,.0,.0),50);out('m5')
 def m11():S('tabletop',1.3);paper(.24,.15,(0,-.02,.002),(0,0,-7),col=(1,.96,.86));C((0,-.3,.46),(0,.0,0),50);candle((-.16,.17,0),.95,.05,1.2);out('m11')
 def m15(op=0):
-    reset(800,1000,64,hs=.06);room(4,2,3.2,tex('herringbone_parquet',1.6),tex('wpM',.7,rough=.75),wal(),wh=1.05);e=load('GothicCommode_01',(0,.6,0),s=1);load('brass_candleholders',(-.35,.6,1.212),s=.75,only=['01']);load('brass_vase_03',(.3,.6,1.212),s=.9)
+    reset(800,1000,64,hs=.06);room(4,2,3.2,tex('herringbone_parquet',1.6),tex('wpM',.7,rough=.75),wal(),wh=1.05);e=load('GothicCommode_01',(0,.6,0),s=1);load('Lantern_01',(-.33,.6,1.212),(0,0,15),1.05);load('brass_vase_03',(.3,.6,1.212),s=.9)
     if op:
         bpy.context.view_layer.update();o=[bpy.data.objects[n] for n in e['parts'] if 'door01' in n][0];o.matrix_world=Matrix.Translation((0,-.30,0))@o.matrix_world
         box((.82,.32,.02),(0,.14,1.02),tex('velour_velvet',.25,tint=(.35,.04,.07),rough=.9),bev=.005);mag((-.22,.10,1.05),(0,0,-20),1.2);load('vintage_lighter',(.04,.10,1.05),(-90,0,15),1.4,ground=False);specs((.26,.08,1.04),(0,0,10),(.95,.55,.05));light((0,-.3,1.7),(0,.1,1),.2,6,(1,.85,.6))
@@ -121,7 +121,7 @@ def m54():
 # ---------- the train
 def t1():
     S('deco',.62);load('vintage_suitcase',(.0,.32,0),(0,0,8),1.0,only=['02_']);e=empty((-.12,.02,.0),(0,0,12),1.4);case(e,True);load('Lantern_01',(.27,-.02,0),s=1.3);flame((.27,-.02,.14),1.4,2.5);window(0,1.2,.75,1.1,1.0,frame=brass(.3));light((-.12,-.1,.6),(-.12,0,.1),.06,2,(.8,.9,1));C((0,-1.25,.55),(0,.15,.24),42);out('t1')
-def t5():S('deco',.62);e=empty((-.05,0,.0),(0,0,22),5);screw(e);C((0,-.36,.36),(0,0,0),50);out('t5')
+def t5():S('pale',1.2);e=empty((-.05,0,.0),(0,0,22),5);screw(e);C((0,-.36,.36),(0,0,0),50);out('t5')
 def t12(full=0):
     S('rosewood_veneer1',.8,tint=(1,.8,.7));e=empty((0,0,0),(0,0,10),1.5);case(e,True)
     if full:sapph(.034,(-.004,-.015,.112),(18,6,0));light((.05,-.2,.45),(0,0,.10),.04,1.1,(.85,.92,1))
@@ -171,7 +171,7 @@ def t28():S('rosewood_veneer1',.8,tint=(1,.8,.7));C((0,-.3,.52),(0,0,0),50);out(
 # ---------- the office
 def l1():
     S('baize',1.5);load('round_spectacles',(.15,-.03,0),(0,0,20),1.2);mag((-.16,-.06,.02),(0,0,-35),1.3);plane(.3,.38,(0,.05,.005),pic(f'{R}/blue.png'),(0,0,84));load('vintage_pocket_watch',(.13,.14,.02),(-90,0,20),1.4,ground=False);load('vintage_oil_lamp' if 0 else 'Lantern_01',(-.24,.22,0),s=1.5);flame((-.24,.22,.16),1.4,2.6);window(.05,1.2,.72,1.0,1.1,frame=wal(),img='fog',strength=1.4);C((0,-.85,.60),(0,.14,.17),42);out('l1')
-def l4():S('velour_velvet',.3,tint=(.34,.13,.07));key((.015,0,.02),(0,0,20),1.9,steel(.3));C((0,-.36,.40),(0,.0,.0),50);out('l4')
+def l4():S('pale',1.2);key((.015,0,.02),(0,0,20),1.9,steel(.3));C((0,-.36,.40),(0,.0,.0),50);out('l4')
 def l13():
     S('planks',.9);cyl(.17,.12,(0,0,.06),pbr((.12,.09,.08),.8,.4),r2=.2,v=64);ring(.2,.007,(0,0,.12),brass());cyl(.19,.01,(0,0,.112),pbr((.03,.03,.03),rough=1));random.seed(3)
     for i in range(44):box((random.uniform(.03,.09),random.uniform(.02,.06),.0015),(random.uniform(-.11,.11),random.uniform(-.11,.11),.125+random.uniform(0,.025)),tex('rough_linen',.1,tint=random.choice([(.04,.035,.035),(.10,.07,.05),(.32,.2,.1)])),(random.uniform(-35,35),random.uniform(-35,35),random.uniform(0,180)),bev=0)
@@ -209,7 +209,7 @@ def l47(on=0):
         light((-.8,-1,2.2),(0,0,1.6),.4,4,(1,.72,.42));light((.9,-.8,1.4),(0,0,1.6),.5,7,(.4,.62,.85));C((.10,-1.45,1.50),(.10,0,1.50),44);return out('lZ')
     light((-.8,-1,2.2),(0,0,1.6),.4,16,(1,.72,.42));light((.9,-.8,1.4),(0,0,1.6),.5,10,(.4,.62,.85));C((0,-1.15,1.62),(0,0,1.60),44);out('l47')
 def lZ():l47(1)
-def l6():S('tilesL',.55);box((.12,.08,.025),(-.03,.01,.0125),pbr((.45,.07,.05),rough=.7),(0,0,14),bev=.003);box((.09,.05,.001),(-.03,.01,.0256),pbr((.85,.7,.4)),(0,0,14),bev=0);[(cyl(.0022,.075,(x,-.07+i*.013,.004),pbr((.75,.55,.32),rough=.8),(0,90,20+i*17)),) for i,x in enumerate((.05,.09,.0))];[ball(.0055,(x+s*.0375*math.cos(D(20+i*17)),-.07+i*.013+s*.0375*math.sin(D(20+i*17)),.0055),pbr((.5,.03,.02),rough=.7),(1.3,1,1)) for i,(x,s) in enumerate(((.05,1),(.09,1),(.0,-1)))];text('SAFETY\nMATCHES',.017,(-.03,.01,.0264),pbr((.25,.03,.02)),(0,0,14),.0001);C((0,-.33,.36),(0,-.01,0),50);out('l6')
+def l6():S('pale',1.2);box((.12,.08,.025),(-.03,.01,.0125),pbr((.80,.13,.08),rough=.7),(0,0,14),bev=.003);box((.09,.05,.001),(-.03,.01,.0256),pbr((.85,.7,.4)),(0,0,14),bev=0);[(cyl(.0022,.075,(x,-.07+i*.013,.004),pbr((.75,.55,.32),rough=.8),(0,90,20+i*17)),) for i,x in enumerate((.04,.07,.0))];[ball(.0055,(x+s*.0375*math.cos(D(20+i*17)),-.07+i*.013+s*.0375*math.sin(D(20+i*17)),.0055),pbr((.85,.07,.04),rough=.7),(1.3,1,1)) for i,(x,s) in enumerate(((.04,1),(.07,1),(.0,-1)))];text('SAFETY\nMATCHES',.017,(-.03,.01,.0264),pbr((.25,.03,.02)),(0,0,14),.0001);C((0,-.33,.36),(0,-.01,0),50);out('l6')
 def l53a():l53((.34,.10,-.12),'l53a')
 def l53(off=None,name='l53'):
     # a real shadow: rods scattered in depth between lamp and wall, lined up only from the lamp

@@ -57,7 +57,7 @@ const DRESS={
  seal:'<svg viewBox="0 0 100 167"><path d="M4 19h92v143H4zM6 21h88v139H6z" fill="none" stroke="#5a2018" stroke-width=".5"/><path d="M69 139l-7 22 7-3 4 6 5-22zM79 139l8 21-7-2-4 6-5-22z" fill="#8c1f22"/><path d="M75 122c6-2 9 2 11 6 4 4 3 9 0 12-2 5-7 6-11 5-5 2-10-1-12-6-3-5-1-10 3-12 2-4 5-6 9-5z" fill="#a5232a"/><circle cx="75" cy="133" r="7.500" fill="none" stroke="#6d1016" stroke-width="1"/><text x="75" y="136.500" text-anchor="middle" font-family="Archivo" font-size="9" fill="#6d1016">P</text></svg>',
  cast:'<svg viewBox="0 0 100 167"><path d="M4 21h92v141H4z" fill="none" stroke="#7a5a30" stroke-width=".5"/></svg>'};
 function face(n,o={}){const c=C(n),s=S(),done=s.done.includes(n),lens=o.lens;
- const paper=c.t=='doc'||c.paper,img=paper?'paper':done&&c.img2||c.img;
+ const paper=c.t=='doc'||c.paper,img=paper?'sheet':done&&c.img2||c.img;
  let inner=`<img src="img/${img}.jpg" alt="${o.lens||o.thumb?'':L(c.n)}" draggable="false">`;
  if(c.t=='no')inner+='<div class="nope"><svg viewBox="0 0 100 100"><path d="M22 18 80 84M79 17 20 83"/></svg></div>';if(c.pic)inner+=`<div class="pic"><img src="img/${c.pic}.jpg" alt="" draggable="false"></div>`;if(c.cls)inner+=`<div class="dress ${c.cls}">${DRESS[c.cls]||''}</div>`;
  if(c.dark&&!done)inner+='<div class="black"></div>';
@@ -166,7 +166,7 @@ const MA={
  fold:{html:(d,m)=>{d.v=d.v||[];return`<p>${T('foldX')}</p>${letter(m,d.v,1)}`}},
  seats:{html:(d,m)=>{d.v=S().m[d.n]=S().m[d.n]||m.names.map(()=>null);return`<p>${d.err||T('seats')}</p>${seating(m,d.v,1)}<div class="names">${m.names.map((x,i)=>`<button data-nm="${i}" aria-pressed="${d.sel==i}" class="${d.v.includes(i)?'in':''}">${L(x)}</button>`).join('')}</div><span class="acts"><button class="main" data-act="tryM" ${d.v.includes(null)?'disabled':''}>${T('check1')}</button></span>`},ok:(d,m)=>d.v.join()==m.a.join()}};
 /* a round table: chair i, clockwise from the top, with what stands behind it */
-const seating=(m,v,btn)=>{const N=m.behind.length,p=(i,r)=>{const a=i*2*Math.PI/N;return[150+r*1.12*Math.sin(a),140-r*Math.cos(a)]};return`<svg class="plan" viewBox="0 0 300 290"><circle class="tb" cx="150" cy="140" r="52"/><circle class="tc" cx="150" cy="140" r="43"/>${m.behind.map((b,i)=>{const[x,y]=p(i,88),[u,w]=p(i,38),n=v[i];return`<circle class="pl" cx="${u}" cy="${w}" r="9"/><g ${btn?`data-seat="${i}" tabindex="0" role="button" aria-label="${L(b)}"`:''} class="ch${n!=null?' on':''}"><rect x="${x-34}" y="${y-13}" width="68" height="26" rx="7"/><text x="${x}" y="${y+4.5}">${n!=null?L(m.names[n]):'?'}</text></g><text class="bh" x="${x}" y="${y<150?y-20:y+29}">${L(b)}</text>`}).join('')}</svg>`};
+const seating=(m,v,btn)=>{const N=m.behind.length,p=(i,r)=>{const a=i*2*Math.PI/N;return[150+r*1.12*Math.sin(a),140-r*Math.cos(a)]};return`<svg class="plan" viewBox="0 0 300 290"><rect class="tb" x="86" y="94" width="128" height="92" rx="9"/><rect class="tc" x="95" y="103" width="110" height="74" rx="4"/>${m.behind.map((b,i)=>{const[x,y]=p(i,88),[u,w]=[Math.max(107,Math.min(193,x)),Math.max(115,Math.min(165,y))],n=v[i];return`<rect class="pl" x="${u-9}" y="${w-7}" width="18" height="14" rx="3"/><g ${btn?`data-seat="${i}" tabindex="0" role="button" aria-label="${L(b)}"`:''} class="ch${n!=null?' on':''}"><rect x="${x-34}" y="${y-13}" width="68" height="26" rx="7"/><text x="${x}" y="${y+4.5}">${n!=null?L(m.names[n]):'?'}</text></g><text class="bh" x="${x}" y="${y<150?y-20:y+29}">${L(b)}</text>`}).join('')}</svg>`};
 
 /* play */
 const note=(t,o={})=>{D={k:'msg',t,...o};overlay()};

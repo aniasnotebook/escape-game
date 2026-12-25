@@ -30,7 +30,7 @@ def script():
 
 def used(js, css):
     """every picture the stories and the style ask for"""
-    n = set(re.findall(r'img/([\w-]+)\.jpg', js + css)) | set(re.findall(r"\b(?:img2?|endpic|pic|cover|back|table):'(\w+)'", js)) | {'paper'}
+    n = set(re.findall(r'img/([\w-]+)\.jpg', js + css)) | set(re.findall(r"\b(?:img2?|endpic|pic|cover|back|table):'(\w+)'", js)) | {'paper', 'sheet'}
     n |= set(re.findall(r"cast:\['(\w+)'", js))
     for b in re.findall(r'bag:\{img:(.*?),items', js): n |= set(re.findall(r"'([a-z]\w*bag\d*)'", b))
     return n
