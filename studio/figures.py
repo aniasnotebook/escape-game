@@ -82,7 +82,7 @@ def person(loc,rot=0,s=1,coat=(.05,.05,.08),w=1,d=1,hair=(.05,.03,.02),cut='shor
     if hat=='cap':loft([(z-.02,.104,.112,0),(z+.045,.106,.114,0),(z+.06,.13,.135,0),(z+.085,.125,.13,0),(z+.092,.09,.1,0)],hc,e,2);o=cyl(.095,.008,(0,-.085,z-.012),pbr((.01,.01,.01),rough=.2),(12,0,0),bev=.003,par=e);ring(.107,.004,(0,0,z+.042),brass(),par=e)
     if hat=='kepi':loft([(z-.02,.104,.112,0),(z+.1,.096,.104,-.01),(z+.106,.09,.097,-.01)],hc,e,2);cyl(.095,.008,(0,-.085,z-.012),pbr((.01,.01,.01),rough=.2),(12,0,0),bev=.003,par=e);ring(.104,.005,(0,0,z+.0),brass(),par=e)
     if hat=='flat':o=ball(.125,(0,-.012,z+.012),hc,(1.02,1.2,.42),e)
-    if hat=='cloche':loft([(z-.095,.122,.125,.0),(z-.06,.108,.115,0),(z+.02,.106,.113,0),(z+.07,.085,.092,0),(z+.095,.045,.05,0)],hc,e,2);loft([(z-.062,.113,.12,0),(z-.025,.111,.118,0)],cloth(band),e,2)
+    if hat=='bell':loft([(z-.095,.122,.125,.0),(z-.06,.108,.115,0),(z+.02,.106,.113,0),(z+.07,.085,.092,0),(z+.095,.045,.05,0)],hc,e,2);loft([(z-.062,.113,.12,0),(z-.025,.111,.118,0)],cloth(band),e,2)
     if hat=='turban':
         for i in range(4):o=ring(.088-i*.012,.034,(0,.0,z-.015+i*.032),hc,(8*(-1)**i,6*(-1)**i,0),e)
         ball(.05,(0,0,z+.1),hc,par=e);limb([(.03,-.08,z+.03),(.06,-.07,z+.17),(.13,-.02,z+.26),(.2,.02,z+.25)],[.008,.03,.034,.006],cloth(band,.04),e);ball(.016,(.02,-.115,z+.02),pbr((.03,.1,.6),.2,.1),par=e)
@@ -109,8 +109,8 @@ CAST={
 'notary':dict(coat=(.05,.05,.06),cut='bald',w=1.2,d=1.35,collar=(.75,.7,.6)),
 'major':dict(coat=(.32,.05,.05),cut='short',hair=(.2,.12,.06),hat='kepi',hatc=(.05,.06,.14),extra=['epaul'],w=1.06),
 'count':dict(coat=(.03,.03,.05),hat='fedora',extra=['cape'],w=1.0),
-'abbott':dict(coat=(.10,.22,.16),dress=1,cut='bob',hair=(.28,.10,.04),hat='cloche',hatc=(.45,.24,.08),w=.8,band=(.10,.22,.16)),
-'volkonsky':dict(coat=(.28,.04,.10),dress=1,hat='turban',hatc=(.05,.10,.35),extra=['fur'],w=.95,band=(.75,.7,.6)),
+'abbott':dict(coat=(.10,.22,.16),dress=1,cut='bob',hair=(.28,.10,.04),hat='bell',hatc=(.45,.24,.08),w=.8,band=(.10,.22,.16)),
+'volkonsky':dict(coat=(.28,.04,.10),dress=1,hat='bell',hatc=(.05,.10,.35),extra=['fur'],w=.95,band=(.75,.7,.6)),
 'keller':dict(coat=(.16,.11,.06),hat='bowler',hatc=(.05,.035,.025),w=1.14,d=1.25),
 'professor':dict(coat=(.11,.13,.10),cut='wild',hair=(.42,.4,.37),extra=['specs'],w=.95),
 'bastien':dict(coat=(.04,.07,.18),hat='cap',hatc=(.04,.07,.18),w=1.03),
