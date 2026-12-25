@@ -72,7 +72,7 @@ def main():
 <meta name="theme-color" content="#143440">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="style.css">
@@ -86,8 +86,8 @@ def main():
 </body>
 </html>
 ''')
-    write(f'{D}/manifest.webmanifest', json.dumps({"name": "Three quiet mysteries", "short_name": "Mysteries", "description": DESC, "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#143440", "theme_color": "#143440",
-        "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}, indent=1) + '\n')
+    write(f'{D}/manifest.webmanifest', json.dumps({"name": "Three quiet mysteries", "short_name": "Mysteries", "description": DESC, "id": "./", "lang": "en", "categories": ["games", "entertainment"], "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#143440", "theme_color": "#143440",
+        "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1) + '\n')
     need = used(js, css); have = {os.path.basename(f)[:-4] for f in glob.glob(f'{D}/img/*.jpg')}
     files = [f'img/{n}.jpg' for n in sorted(need & have)] + sorted(os.path.relpath(f, D) for g in ('fonts/*.woff2', 'icons/*.png') for f in glob.glob(f'{D}/{g}')) + ['index.html', 'style.css', 'game.js', 'manifest.webmanifest']
     h = hashlib.sha1()

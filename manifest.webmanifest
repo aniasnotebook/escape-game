@@ -2,6 +2,12 @@
  "name": "Three quiet mysteries",
  "short_name": "Mysteries",
  "description": "Unlock-style detective stories for the family, in English and French, played around one screen.",
+ "id": "./",
+ "lang": "en",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
@@ -17,7 +23,13 @@
    "src": "icons/icon-512.png",
    "sizes": "512x512",
    "type": "image/png",
-   "purpose": "any maskable"
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
   }
  ]
 }
