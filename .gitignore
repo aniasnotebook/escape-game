@@ -1,0 +1,10 @@
+tests/shots/
+node_modules/
+__pycache__/
+studio/x/
+studio/m/
+studio/t/
+studio/h/
+studio/i/
+studio/r/
+*.log
