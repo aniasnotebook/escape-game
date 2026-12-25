@@ -49,4 +49,4 @@ A story needs: home picture, 2 rooms, about 12 objects, 3 traps, the bag in each
 
 ## Look again before you ship
 
-Make contact sheets of every picture and go through them asking only one thing: could this look like magic or a ritual to somebody who does not know the story? If the answer is "perhaps", change the object. A square display case instead of a glass dome, a lantern instead of a candle, a bowler hat instead of a top hat, plain wood instead of an inlaid star.
+Make contact sheets of every picture and go through them asking only one thing: could this look like magic or a ritual to somebody who does not know the story? If the answer is "perhaps", change the object. A square display case instead of a glass dome, a lantern instead of a candle, a bowler hat instead of a top hat, plain wood instead of an inlaid star, striped wallpaper instead of rings, squares instead of stars on floor tiles, stripes instead of sun rays on card backs. Never mirror a texture: mirrored blots look like faces.
