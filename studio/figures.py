@@ -105,7 +105,7 @@ def person(loc,rot=0,s=1,coat=(.05,.05,.08),w=1,d=1,hair=(.05,.03,.02),cut='shor
 CAST={
 'baroness':dict(coat=(.30,.05,.16),dress=1,cut='up',hair=(.45,.43,.4),hat='tiara',w=.92,collar=(.7,.6,.45)),
 'doctor':dict(coat=(.10,.08,.06),cut='short',hair=(.12,.07,.04),extra=['specs'],w=1.0,collar=(.75,.7,.6)),
-'pianist':dict(coat=(.04,.16,.22),dress=1,cut='low',hair=(.02,.015,.015),w=.8,neck=.85),
+'painter':dict(coat=(.04,.16,.22),dress=1,cut='low',hair=(.02,.015,.015),w=.8,neck=.85),
 'notary':dict(coat=(.05,.05,.06),cut='bald',w=1.2,d=1.35,collar=(.75,.7,.6)),
 'major':dict(coat=(.32,.05,.05),cut='short',hair=(.2,.12,.06),hat='kepi',hatc=(.05,.06,.14),extra=['epaul'],w=1.06),
 'count':dict(coat=(.03,.03,.05),hat='fedora',extra=['cape'],w=1.0),
@@ -120,7 +120,7 @@ CAST={
 'pike':dict(coat=(.24,.13,.05),cut='wild',hair=(.35,.33,.3),extra=['specs'],w=.97),
 'abel':dict(coat=(.05,.10,.10),hat='flat',hatc=(.16,.13,.08),w=1.15,d=1.1)}
 def who(n,loc,rot=0,s=1,**k):return person(loc,rot,s,**{**CAST[n],**k})
-ROWS={'x':['pike','abbott','professor'],'m':['baroness','doctor','pianist','notary','major'],'t':['count','abbott','volkonsky','keller','professor','bastien'],'l':['croft','baron','vane','abel','pike']}
+ROWS={'x':['pike','abbott','professor'],'m':['baroness','doctor','painter','notary','major'],'t':['count','abbott','volkonsky','keller','professor','bastien'],'l':['croft','baron','vane','abel','pike']}
 def cast(k,pv=60,sm=20):
     ns=ROWS[k];n=len(ns);reset(hs=.05);plane(30,8,(0,1.6,1),pbr({'m':(.10,.22,.24),'t':(.30,.13,.06),'l':(.34,.22,.08),'x':(.34,.22,.08)}[k],rough=.9),(90,0,0))
     for i,q in enumerate(ns):
@@ -148,7 +148,7 @@ def cane(x,y,z=.92):cyl(.010,z,(x,y,z/2),wal());ball(.022,(x,y,z),brass(.2))
 def rim(x,y,z=2.3,p=16,at=None):light((x,y,z),at or (0,-.6,1.5),.3,p,(1,.66,.34))
 def mE():
     build(rooms.salon)
-    who('baroness',(-.52,-.70,0),-118,.98,arms={1:HOLD,-1:HIP});who('doctor',(-.98,.10,0),-62,.98,arms={-1:CHIN});who('pianist',(-.16,.62,0),-20,.94,arms={1:HOLD,-1:HOLD});who('notary',(.98,.18,0),72,.98,arms={1:BACK,-1:BACK});who('major',(.50,-.74,0),128,1.0,arms={-1:POINT,1:HIP})
+    who('baroness',(-.52,-.70,0),-118,.98,arms={1:HOLD,-1:HIP});who('doctor',(-.98,.10,0),-62,.98,arms={-1:CHIN});who('painter',(-.16,.62,0),-20,.94,arms={1:HOLD,-1:HOLD});who('notary',(.98,.18,0),72,.98,arms={1:BACK,-1:BACK});who('major',(.50,-.74,0),128,1.0,arms={-1:POINT,1:HIP})
     rim(-1.2,.9);rim(1.1,.9);cam((0,-3.05,1.62),(0,1,1.30),35);shades();out('mE')
 def lE():
     build(rooms.office)

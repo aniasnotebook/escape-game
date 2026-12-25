@@ -18,7 +18,7 @@ These come from the family. They are not up for debate inside a story.
 - **No drawings of living things**: no animals, no plants as the subject, no faces. People are allowed when needed, always faceless: seen from behind, or in silhouette.
 - Pictures must **not look AI-made**. The style is ink outline, flat colour, clear objects, true perspective. See `references/pictures.md`.
 - The deck is visible in the app. **Nothing to print.**
-- Sound effects yes, **music no**.
+- Sound effects yes, **music no**: no tune, and no music, song or instrument anywhere in the story, clues, characters or pictures.
 - English and French, both written as if they were the original.
 - Never copy a published game's story or the way one of its puzzles works. Learn how good games are built, then invent.
 - **Do not spoil.** The person asking will probably play. In chat, talk about setting, mood and look; keep solutions in the files. Say so when you hand over a file that contains them.

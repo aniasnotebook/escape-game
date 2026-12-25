@@ -4,4 +4,4 @@
 
 - `real.py`: materials with grain, wear and dirt; `floors.py`: parquet laid block by block, woven rug.
 - `ink2.py`: outlines by importance, grain as pen lines, hatching that follows each surface. Objects marked `hero()` (the clues) stay bright, with no hatching.
-- `pawns.py`: the guests as painted wooden pieces, never human, never with a face.
+- `things.py`: each character as their belongings only (`EXR=1 python3 things.py major`), never a figure and never a face; `pawns.py` holds its helpers.

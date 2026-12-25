@@ -45,7 +45,7 @@ Use as a spark, then twist it with the setting. The cases already in the reposit
 - **Impossible detail**: a shadow on the wrong side★, a dry umbrella in a rainy scene, a calendar with a page too many, a mirror that shows a different hour.
 - **Count and place**: shelf and book★, seat plan★ and menu, keys missing from a board, stairs that creak.
 - **Order**: by age, by weight, by who arrived first, by how far a candle has burnt.
-- **Code**: a wheel★, a page and a word, knots on a rope, flags, a stitched border, piano keys (as pictures, no music needed).
+- **Code**: a wheel★, a page and a word, knots on a rope, flags, a stitched border.
 - **Fold, slide, join**: folded letter★, two halves★, torn strips★, a map laid on another, a stencil on a page.
 - **Testimony**: one of five statements is impossible★, two people describe the same room differently, who could see whom.
 - **Time**: hands of a stopped clock★, a timetable and a delay★, a parking ticket, the 5 o'clock paper★.
