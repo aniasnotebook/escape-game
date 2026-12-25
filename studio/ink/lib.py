@@ -231,12 +231,12 @@ def crop(img,a):
     if not os.path.exists(f):
         i=Image.open(f'{R}/{img}.png');W,H=i.size;h=min(H,int(W/a));w=int(h*a);x=max(0,min(W-w,580-int(w*.7)));i.crop((x,max(0,250-int(h*.3)),x+w,max(0,250-int(h*.3))+h)).save(f+f'.{os.getpid()}.png');os.replace(f+f'.{os.getpid()}.png',f)
     return f
-def window(cx,y,z,w,h,rot=0,frame=None,img='night',strength=1,par=None):
+def window(cx,y,z,w,h,rot=0,frame=None,img='night',strength=1,par=None,cols=2):
     e=empty((cx,y,z),(0,0,rot));sky=pic(crop(img,w/h),1);b=sky.node_tree.nodes['Principled BSDF'];b.inputs['Emission Strength'].default_value=.55*strength;sky.node_tree.links.new(sky.node_tree.nodes['Image Texture'].outputs[0],b.inputs['Emission Color']);b.inputs['Specular IOR Level'].default_value=0;b.inputs['Base Color'].default_value=(0,0,0,1)
     for l in list(b.inputs['Base Color'].links):sky.node_tree.links.remove(l)
     plane(w,h,(0,-.005,0),sky,(90,0,0),par=e)
     f=frame or tex('walnut_veneer',.6)
-    for d_,l_ in(((w+.14,.07,.08),(0,-.03,h/2)),((w+.2,.13,.07),(0,-.05,-h/2)),((.08,.07,h),(-w/2,-.03,0)),((.08,.07,h),(w/2,-.03,0)),((.035,.05,h),(0,-.03,0)),((w,.05,.035),(0,-.03,h/6)),((w,.05,.035),(0,-.03,-h/6))):box(d_,l_,f,bev=.008,par=e)
+    for d_,l_ in(((w+.14,.07,.08),(0,-.03,h/2)),((w+.2,.13,.07),(0,-.05,-h/2)),((.08,.07,h),(-w/2,-.03,0)),((.08,.07,h),(w/2,-.03,0)),*[((.035,.05,h),(w*(k/cols-.5),-.03,0)) for k in range(1,cols)],((w,.05,.035),(0,-.03,h/6)),((w,.05,.035),(0,-.03,-h/6))):box(d_,l_,f,bev=.008,par=e)
     if img!='fog':ball(1,(0,-.045,-h/2+.045),tex('snow_02',.4,tint=(.6,.75,1)),(w*.47,.04,.055),par=e)
     return e
 ROM=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI']

@@ -158,7 +158,6 @@ def office():
     load('Lantern_01',(-1.55,1.42,.785),s=1.1);flame((-1.55,1.42,.92),1.4,6);load('book_encyclopedia_set_01',(-1.05,1.45,.785),s=.85)
     load('small_wooden_table_01',(.1,.55,0),s=1.5);z=.80;shade(.62,.68,z,13)
     paper(.21,.29,(-.02,.4,z+.002),(0,0,8),lines=10);tag('45',(-.02,.3,.74));load('vintage_pocket_watch',(-.38,.36,z+.008),(90,0,20),1.5,ground=False);tag('26',(-.43,.28,.72))
-    load('seadogs_compass',(.33,.42,z),(0,0,20),1.1)
     load('ArmChair_01',(.98,.2,0),(0,0,-42),.92,mat=tex('brown_leather',.5,tint=(.8,.5,.4)))
     bin_=pbr((.10,.08,.07),.8,.45);cyl(.17,.34,(-.85,.1,.17),bin_,r2=.21);cyl(.19,.02,(-.85,.1,.325),tex('snow_02',.12,tint=(.05,.05,.05)));random.seed(2)
     for i in range(16):box((.07,.05,.002),(-.85+random.uniform(-.1,.1),.1+random.uniform(-.1,.1),.34+random.uniform(0,.03)),tex('rough_linen',.1,tint=random.choice([(.05,.04,.04),(.3,.2,.12),(.12,.09,.07)])),(random.uniform(-40,40),random.uniform(-40,40),random.uniform(0,180)),bev=0)

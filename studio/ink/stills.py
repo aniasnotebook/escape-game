@@ -6,10 +6,10 @@ def S(surf='dark_wood',lay=.6,s=1,hs=.12,tint=None,back=None):
     back=back or {'m':(.05,.17,.21),'t':(.05,.10,.24),'l':(.07,.18,.13),'p':(.14,.09,.24)}.get(sys._getframe(1).f_code.co_name[0],(.08,.10,.14))
     reset(800,1000,72,hs=hs);still(surf,lay,back,tint)
 def C(loc,at,lens=50,fs=0):cam(loc,at,lens,fs)
-def velvet(col,w=.5,d=.4,z=.008,rot=6):
+def velvet(col,w=.5,d=.4,z=.008,rot=6,cloth='velour_velvet',trim=None):
     """a real cloth: soft creases that the pen can follow, a stitched border, a hem that is not ruler-straight"""
     from mathutils import noise
-    e=empty((0,0,0),(0,0,rot));m=tex('velour_velvet',.25,tint=col,rough=.9,sheen=.7);U,V=150,120;q=(w*13.7+d*7.1)%9
+    e=empty((0,0,0),(0,0,rot));m=tex(cloth,.25,tint=col,rough=.9,sheen=.7) if cloth!='plain' else pbr(col,rough=.95);U,V=150,120;q=(w*13.7+d*7.1)%9
     F=[(-.42*w,-.30*d,.9,.0052),(.40*w,-.34*d,2.25,.0056),(.44*w,.22*d,.55,.0046),(-.40*w,.36*d,2.6,.0048)]
     def hgt(x,y):
         h=0
@@ -27,7 +27,7 @@ def velvet(col,w=.5,d=.4,z=.008,rot=6):
         for a,b in zip(g,g[1:]):
             for i in range(U):bm.faces.new((a[i],a[i+1],b[i+1],b[i]))
     o=mk(f,m,(0,0,0),(0,0,0),e);k=o.modifiers.new('s','SOLIDIFY');k.thickness=.004;k.offset=-1
-    t=pbr(tuple(min(1,c*1.5+.10) for c in (.62,.42,.12)),rough=.7)
+    t=pbr(trim or tuple(min(1,c*1.5+.10) for c in (.62,.42,.12)),rough=.7)
     for i0,wd in((.018,.0045),(.027,.0015)):
         def b_(bm):
             for ax in(0,1):
@@ -41,8 +41,8 @@ def velvet(col,w=.5,d=.4,z=.008,rot=6):
             bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
         mk(b_,t,(0,0,0),(0,0,0),e)
     return e
-def bowler(loc,s=1,band=(.5,.03,.05)):
-    e=empty(loc,(0,0,0),s);m=pbr((.09,.055,.04),rough=.6);cyl(.150,.012,(0,0,.010),m,bev=.005,par=e);o=ball(.094,(0,0,.030),m,(1,1.08,1.06),e);cyl(.0965,.026,(0,0,.028),pbr(band,rough=.6),par=e).scale=(1,1.08,1);return e
+def bowler(loc,s=1,band=(.36,.012,.02)):
+    e=empty(loc,(0,0,0),s);m=pbr((.016,.015,.024),rough=.55);cyl(.150,.012,(0,0,.010),m,bev=.005,par=e);o=ball(.094,(0,0,.030),m,(1,1.08,1.06),e);cyl(.0965,.026,(0,0,.028),pbr(band,rough=.6),par=e).scale=(1,1.08,1);return e
 def candle(loc,s=1,h=.16,lit=2,rot=(0,0,0)):
     e=empty(loc,rot,s);b=brass(.25);cyl(.062,.008,(0,0,.006),b,r2=.07,bev=.002,par=e);cyl(.02,.03,(0,0,.022),b,r2=.024,bev=.002,par=e);ring(.022,.005,(.082,0,.016),b,(90,0,0),par=e);cyl(.014,h,(0,0,.03+h/2),pbr((.92,.84,.66),rough=.5),bev=.003,par=e);cyl(.0015,.014,(0,0,.036+h),pbr((.02,.02,.02)),par=e)
     for a,l in((0,.05),(2.2,.03),(4,.04)):cyl(.004,l,(.0125*math.cos(a),.0125*math.sin(a),.03+h-l/2),pbr((.92,.84,.66),rough=.5),par=e)
@@ -87,7 +87,7 @@ def mbag():
     bag('mbag',(.30,.04,.06),[lambda:mag((-.17,.2,.02),(0,0,-28),1.35),T_('9',-.1,.19),lambda:candle((.16,.17,.0),1.2,.12,0),T_('24',.17,.17),lambda:specs((0,-.10,.012),(0,0,8),(.95,.50,.04)),T_('lens',0,-.13)])
 @star
 def specs(loc,rot,col):
-    e=empty(loc,rot,1.5);b=brass();g=thin(col)
+    e=empty(loc,rot,1.5);b=brass();g=pbr((1.0,.36,.02),rough=.25)
     for x in(-.036,.036):ring(.028,.0025,(x,0,.03),b,(62,0,0),par=e);cyl(.027,.002,(x,0,.03),g,(62,0,0),par=e);cyl(.0018,.11,(x*1.8,.055,.022),b,(83,0,0),par=e)
     cyl(.002,.02,(0,.004,.036),b,(0,90,0),par=e)
 def sqkey(x,y):return lambda:key((x,y,.016),(0,0,25),1.7,steel(.25),'square')
