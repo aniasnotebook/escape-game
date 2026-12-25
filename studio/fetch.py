@@ -26,7 +26,7 @@ def hdri(a):
     try:
         if not os.path.exists(f'h/{a}.hdr'):open(f'h/{a}.hdr','wb').write(get(json.loads(get('https://api.polyhaven.com/files/'+a))['hdri']['1k']['hdr']['url']))
     except Exception as e:print('FAIL',a,e)
-M="""ArmChair_01 Chandelier_02 GothicCommode_01 Ottoman_01 Lantern_01 book_encyclopedia_set_01 vintage_binocular brass_goblets chemistry_set cigarette_case fancy_picture_frame_02 ornate_mirror_01 vintage_pocket_watch round_spectacles seadogs_compass side_table_01 side_table_tall_01 treasure_chest vintage_grandfather_clock_01 vintage_lighter vintage_microscope vintage_oil_lamp vintage_suitcase vintage_wooden_drawer_01 wooden_crate_01 flathead_screwdriver wooden_lantern_01 GreenChair_01 metal_toolbox wine_bottles_01 small_wooden_table_01 WoodenTable_01 barrel_stove brass_vase_03 fishermans_hat""".split()
+M="""ArmChair_01 Chandelier_02 GothicCommode_01 Ottoman_01 Lantern_01 book_encyclopedia_set_01 vintage_binocular chemistry_set fancy_picture_frame_02 ornate_mirror_01 vintage_pocket_watch round_spectacles seadogs_compass side_table_01 side_table_tall_01 treasure_chest vintage_grandfather_clock_01 vintage_microscope vintage_oil_lamp vintage_suitcase vintage_wooden_drawer_01 wooden_crate_01 flathead_screwdriver wooden_lantern_01 GreenChair_01 metal_toolbox small_wooden_table_01 WoodenTable_01 barrel_stove brass_vase_03 fishermans_hat""".split()
 X="dark_wood herringbone_parquet velour_velvet brown_leather walnut_veneer rosewood_veneer1 snow_02 metal_plate old_wood_floor plastered_wall_02 lacquered_cherry_wood rough_linen".split()
 with T(12) as p:
     list(p.map(model,M));list(p.map(tex,X));list(p.map(hdri,"brown_photostudio_02".split()))

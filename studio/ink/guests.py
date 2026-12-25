@@ -136,7 +136,7 @@ def card(e,x,y,r,z,s,red):
     else:[cyl(.0155,.0008,(a,b,.0006),c,par=g) for a,b in((0,.018),(-.017,-.006),(.017,-.006))];flat([(-.012,-.036),(.012,-.036),(.003,.0),(-.003,.0)],.0008,c,g,0,bev=0)
 def chips(e,c,n):
     for i in range(n):a=empty((.004*math.sin(i*2.1),.003*math.cos(i*1.7),.007+i*.0135),(0,0,i*23));a.parent=e;cyl(.044,.012,(0,0,0),paint(c),bev=.002,par=a);[box((.014,.012,.0126),(.040*math.cos(t),.040*math.sin(t),0),paint((.90,.84,.70)),(0,0,math.degrees(t)),bev=.001,par=a) for t in [k*math.pi/3 for k in range(6)]]
-def cloche(e):
+def felthat(e):
     k=paint((.62,.32,.08));lathe([(.0005,.004),(.150,.004),(.196,.0),(.200,.010),(.172,.034),(.150,.060),(.146,.10),(.132,.150),(.098,.188),(.05,.204),(.006,.207)],k,e);lathe([(.1525,.050),(.1535,.066),(.1495,.092)],paint((.06,.26,.18)),e);b=empty((.09,-.128,.078),(74,0,34),.72);b.parent=e;bigbow(b);[o.data.materials.clear() or o.data.materials.append(paint((.06,.26,.18))) for o in b.children]
 def cbrush(e):
     w=paint((.40,.18,.06));P=[(.16*math.cos(t),.040*math.sin(t)) for t in [i*2*math.pi/40 for i in range(40)]];flat([(x if x<0 else x*1.0,y) for x,y in P],.022,w,e,.050,bev=.006);random.seed(4)
@@ -229,7 +229,7 @@ def bulb(e):
     for v in(o,p):v.rotation_euler=(D(-80),0,24*math.pi/180);v.location=(0,0,.060)
 # whole people, as the things they put down: each laid out on a square about .9 wide
 def L_count():felt(E_(-.07,.13,-14,1.05),(.045,.040,.055),(.42,.03,.04));[card(E_(0,0),.03+.085*i,-.20+.012*i-.010*i*i,14-14*i,.004+.003*i,s,r) for i,(s,r) in enumerate((('10',1),('K',0),('A',1)))];chips(E_(-.22,-.18),(.42,.03,.04),5);chips(E_(-.13,-.27),(.04,.12,.34),3)
-def L_abbott():cloche(E_(-.05,.11,-12,1.15));cbrush(E_(.10,-.25,14,1.15));spool(E_(-.23,-.17,0,1.15),(.55,.05,.08));spool(E_(-.16,-.27,0,1.0),(.05,.30,.36))
+def L_abbott():felthat(E_(-.05,.11,-12,1.15));cbrush(E_(.10,-.25,14,1.15));spool(E_(-.23,-.17,0,1.15),(.55,.05,.08));spool(E_(-.16,-.27,0,1.0),(.05,.30,.36))
 def L_volkonsky():hatbox(E_(-.07,.13,8,1.12));perfume(E_(.21,-.09,-20,1.25));script(E_(-.07,-.235,10,.92))
 def L_keller():ringbox(E_(-.10,.10,-14,1.65));loupe(E_(.18,.10,0,1.45));tin(E_(-.12,-.20,-10,1.30));[gem(r,(x,y,r*.75),(18,a,0),m) for x,y,r,a,m in((.17,-.14,.034,8,dia()),(.235,-.21,.024,-10,pbr((.16,.38,1),0,0,.88,2.2)))]
 def L_professor():books(E_(-.07,.10,8,1.25));spec_(E_(-.07,.09,14,z=.150*1.25),.27);lantern(E_(.235,.06,-12),1.45);notebook(E_(-.03,-.21,-20,.85));pencil(E_(.18,-.20,28,1.1),(.45,.05,.04))

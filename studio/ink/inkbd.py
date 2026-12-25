@@ -60,4 +60,4 @@ def go(n,out,ex=1.0,ink=(.055,.045,.075)):
 if __name__=='__main__':
     import os;R=os.path.dirname(os.path.abspath(__file__));os.makedirs(R+'/i2',exist_ok=True)
     for a in sys.argv[1:]:
-        n,_,e=a.partition('=');go(f'{R}/x/{n}',f'{R}/i2/{n}.jpg',float(e or 0))
+        n,_,e=(a.split('=',1)+[''])[0],0,(a.split('=',1)+[''])[1];go(f'{R}/x/{n}',f'{R}/i2/{n}.jpg',float(e or 0))
