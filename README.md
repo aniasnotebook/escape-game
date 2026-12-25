@@ -26,6 +26,23 @@ python3 -m http.server 8000
 
 then open `http://localhost:8000`.
 
+## How the game is played
+
+New players start with **Learn by playing** on the first screen: a five-minute practice case in which the game points at what to touch.
+
+| To do this | Touch |
+|---|---|
+| Choose a game | its picture on the first screen, after choosing 60 minutes or no time limit |
+| Open a card | the card on the table. The cross closes it |
+| Go from card to card | the two arrows under an open card |
+| Find a new card | a number in the picture, or **Deck** and then the number you worked out |
+| Use an object | add its number (gold circle) to the number of a place (blue diamond), then take that card from the deck |
+| Look closer | the small magnifier on the picture, then drag |
+| See the back | **Turn over** |
+| Use coloured glass | its button under the card, then drag the round glass over the picture |
+| Open a code or a mechanism | **Machine**, on cards with a green cog |
+| Get help | **Hint**: 1, then 2, then the solution |
+
 ## Make more stories
 
 Open this repository in Claude Code and ask for a new case, for example "a new story in a theatre". The skill in `.claude/skills/escape-game-story/` holds the method: house rules, story format, puzzle ideas, how the pictures are drawn, and how each case is tested by players who do not know the answers.

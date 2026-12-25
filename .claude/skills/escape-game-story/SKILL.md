@@ -14,6 +14,7 @@ The bar: strangers would pay for it. A story that merely works is a draft.
 These come from the family. They are not up for debate inside a story.
 
 - Investigations in the spirit of Agatha Christie, Arsène Lupin, Poirot or Sherlock. **Never a murder.** Thefts, vanishings, forgeries, sealed rooms, wagers, secret kindnesses.
+- **No magic, no sorcery, nothing occult, ever**, not in the plot, not in a word on a label, not in a picture. This is the family's firmest rule. Every surprise has an everyday cause, and the card says which one (lemon juice, a spring, a lens). Run `node tests/family.js` for the words. Then look at every picture one by one and ask what it looks like to somebody who does not know the story: no glass balls or round glass domes, no stars or circles under candles, no star cloths, no top hat with a stick, no candles where a lamp will do, no old words with a second meaning (an old name for matches got through once and frightened the family).
 - **No drawings of living things**: no animals, no plants as the subject, no faces. People are allowed when needed, always faceless: seen from behind, or in silhouette.
 - Pictures must **not look AI-made**. The style is ink outline, flat colour, clear objects, true perspective. See `references/pictures.md`.
 - The deck is visible in the app. **Nothing to print.**
@@ -50,3 +51,7 @@ Do not start drawing before the paper version holds. Pictures take hours, senten
 Short sentences. Concrete nouns. One idea per card, 330 characters at most, because the text sits on a small card and is read aloud. A card text sets a scene, or makes players look at the picture; it never explains how a puzzle works. Dry humour is welcome, above all on the trap cards.
 
 French is not a translation. Rewrite the sentence, use French typography (`«  »`, `l’`, a space before `? ! : ;`), and check that every puzzle still works: letters, clock habits (15:20), east and west (E and O), words that carry a double meaning.
+
+## The practice case
+
+`src/stories/0-practice.js` teaches the app to new players. Its `guide(s,V,D,g)` function returns what to touch next and one short sentence. When you add a new kind of button or machine to the app, add a step there too, and run `node tests/play.js en 390 844 p`, which simply touches whatever the guide points at.

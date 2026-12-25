@@ -12,6 +12,7 @@ Before a new story, look at real escape games: covers, card fronts, the way a ro
 cd studio && pip install bpy numpy opencv-python-headless OpenEXR
 python3 fetch.py          # free CC0 models and textures from Poly Haven, about 1 GB, once
 python3 crisp.py          # our own flat textures: wallpapers, carpets, parquet, table tops
+python3 plain.py          # run it after crisp.py: plain cloths and table tops, wallpapers without medallions
 ./draw.sh preview "stills.py m7" "rooms.py salon"    # 20 seconds each
 ./draw.sh full "stills.py m7"                        # 2 to 4 minutes each
 node backs.js             # card backs, vector art
@@ -24,7 +25,8 @@ cd .. && python3 build.py --pictures studio
 | `rooms.py` | the rooms |
 | `stills.py` | objects and close views, traps, bags |
 | `figures.py` | faceless people, portraits, the final gathering |
-| `crisp.py` | textures drawn by code |
+| `crisp.py`, `plain.py` | textures drawn by code |
+| `lesson.py` | the pictures of the practice case |
 | `ink.py` | the drawing step. Shared by all cards: a change here changes every picture, so redraw and look at all of them |
 
 For a new story, add the functions to these files with the story's key as first letter (`xA`, `x7`, `cast_x`). The first letter picks the colours in `ink.py`: add an entry for the new key.
@@ -44,3 +46,7 @@ For a new story, add the functions to these files with the story's key as first 
 - **Look at every picture yourself, at the size of the card.** Ask: would I know what this is without the title?
 
 A story needs: home picture, 2 rooms, about 12 objects, 3 traps, the bag in each state, the portraits, the gathering, a card back, a table top. The renders run on the processor, two at a time: plan about two hours and do the writing meanwhile.
+
+## Look again before you ship
+
+Make contact sheets of every picture and go through them asking only one thing: could this look like magic or a ritual to somebody who does not know the story? If the answer is "perhaps", change the object. A square display case instead of a glass dome, a lantern instead of a candle, a bowler hat instead of a top hat, plain wood instead of an inlaid star.

@@ -1,0 +1,9 @@
+// House rule: no magic, no sorcery, nothing occult, in either language, in texts, labels or the scripts that draw the pictures.
+// node tests/family.js    (pictures themselves still have to be looked at, one by one: see the skill)
+const fs=require('fs'),path=require('path'),root=path.join(__dirname,'..');
+const W='lucifer|satan|devil|demon|démon|diable|diabol|hell(?:ish)?|enfer|magic\\w*|magi(?:e|que|ques|cien\\w*)|sorc\\w+|witch\\w*|wizard\\w*|spells?|sortil\\w*|ensorcel\\w*|envo[uû]t\\w*|enchant\\w*|haunt\\w*|hant[eé]\\w*|ghosts?|fant[oô]mes?|phantoms?|spect(?:re|er)s?|spirits?|esprits?|s[eé]ances?|occult\\w*|tarot|ouija|crystal ball|boules? de (?:cristal|verre)|glass ball|cloches?|top.?hat|haut-de-forme|fortune.?tell\\w*|voyante?s?|omens?|curse\\w*|maudit\\w*|mal[eé]dic\\w*|ritual\\w*|rituel\\w*|zodia\\w*|astrolog\\w*|horoscop\\w*|pentag\\w*|runes?|potions?|supernat\\w*|surnatur\\w*|vamp\\w*|zombi\\w*|skulls?|cr[aâ]nes?|halloween|conjur\\w*|illusionni\\w*|sunburst';
+const re=new RegExp('(?<![\\p{L}])(?:'+W+')(?![\\p{L}])','giu'),files=[];
+(function walk(d){for(const f of fs.readdirSync(d)){const q=path.join(d,f);if(fs.statSync(q).isDirectory())walk(q);else if(/\.(js|py|css|html)$/.test(f))files.push(q)}})(path.join(root,'src'));
+for(const f of fs.existsSync(root+'/studio')?fs.readdirSync(root+'/studio'):[])if(/\.(py|js)$/.test(f))files.push(root+'/studio/'+f);
+let bad=0;for(const f of files)fs.readFileSync(f,'utf8').split('\n').forEach((l,i)=>{for(const m of l.matchAll(re)){if(/'s?>?qu’est-ce qui $/.test(l.slice(0,m.index))||/qu’est-ce qui $/.test(l.slice(0,m.index)))continue;bad++;console.log(`${path.relative(root,f)}:${i+1}  "${m[0]}"  …${l.slice(Math.max(0,m.index-30),m.index+30)}…`)}});
+console.log(bad?bad+' to change':'nothing magical or occult in any text');process.exitCode=bad?1:0;

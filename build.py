@@ -30,7 +30,7 @@ def script():
 
 def used(js, css):
     """every picture the stories and the style ask for"""
-    n = set(re.findall(r'img/([\w-]+)\.jpg', js + css)) | set(re.findall(r"\b(?:img2?|pic|cover|back|table):'(\w+)'", js)) | {'paper'}
+    n = set(re.findall(r'img/([\w-]+)\.jpg', js + css)) | set(re.findall(r"\b(?:img2?|endpic|pic|cover|back|table):'(\w+)'", js)) | {'paper'}
     n |= set(re.findall(r"cast:\['(\w+)'", js))
     for b in re.findall(r'bag:\{img:(.*?),items', js): n |= set(re.findall(r"'([a-z]\w*bag\d*)'", b))
     return n
@@ -55,6 +55,7 @@ def main():
 <body>
 <div id="app"></div>
 <div id="ov" hidden></div>
+<div id="coach" role="status" hidden></div>
 <script>
 {js}</script>
 </body>
@@ -79,6 +80,7 @@ def main():
 <body>
 <div id="app"></div>
 <div id="ov" hidden></div>
+<div id="coach" role="status" hidden></div>
 <script src="game.js"></script>
 <script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{{}});</script>
 </body>
