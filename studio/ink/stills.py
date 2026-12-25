@@ -64,8 +64,26 @@ def cog(r,loc,n):
     for i in range(n):a=i*2*math.pi/n;box((r*.16,r*.11,.007),(math.cos(a)*r*.98,math.sin(a)*r*.98,0),b,(0,0,math.degrees(a)),bev=0,par=e)
     for i in range(5):a=i*2*math.pi/5;box((r*.75,r*.1,.005),(math.cos(a)*r*.45,math.sin(a)*r*.45,0),b,(0,0,math.degrees(a)),bev=0,par=e)
 def sapph(r,loc,rot=(12,8,0)):return gem(r,loc,rot,pbr((.16,.38,1),0,0,.88,2.2,coat=1))
+def oakfloor(z):
+    """the living room's herringbone floor, one plank at a time"""
+    def parquet(w,d,m,L,B):
+        c=math.cos(D(45))
+        for a in range(-80,81):
+            for b in range(-14,15):
+                for r,cx,cy in((0,L/2,B/2),(90,2*L-B/2,L/2)):
+                    X=a*B+b*L+cx;Y=a*B-b*L+cy;x,y=X*c-Y*c,X*c+Y*c
+                    if abs(x)<w/2 and abs(y)<d/2:box((L*.994,B*.975,.012),(x,y,random.uniform(-.0006,.0006)),m,(0,0,45+r),bev=.0014)
+    old=set(bpy.data.objects);parquet(5.2,6.4,aged('dark_wood',.62,(2.3,1.85,1.3),.40,.3,.8,.34,(.8,.55,.3),coat=.18,sat=.62,rot=90),L=.42,B=.084)
+    for o in set(bpy.data.objects)-old:
+        if o.parent is None:o.location.z+=z
+def boards(z):
+    """the attic floor: long boards, staggered joints"""
+    m=aged('dark_wood',.62,(2.0,1.5,1.0),.22,.3,.8,.34,(.8,.55,.3),coat=.18,sat=.75);B=.19
+    plane(6,7,(0,0,z-.02),pbr((.01,.006,.004)))
+    for i in range(-14,15):
+        for k in range(-3,4):box((B*.965,1.29,.02),(i*B+.05,k*1.3+(i*37%11)*.118,z-.01+random.uniform(-.0008,.0008)),m,bev=.003)
 def bag(name,lin,items,c=None):
-    reset(800,1000,72,hs=.16);l=tex('brown_leather',.35,tint=(.55,.32,.2));v=pbr(lin,rough=.95);plane(4,4,(0,0,-.13),tex({'m':'par2','t':'deco','l':'tilesL','p':'planks'}[name[0]],.9))
+    reset(800,1000,72,hs=.16);l=tex('brown_leather',.35,tint=(.55,.32,.2));v=pbr(lin,rough=.95);plane(4,4,(0,0,-.13),tex({'m':'dark_wood','t':'deco','l':'tilesL','p':'planks'}[name[0]],.9)) if name[0] not in 'mp' else oakfloor(-.13) if name[0]=='m' else boards(-.13)
     w,d=.60,.74;box((w,d,.012),(0,0,-.006),v,bev=.003)
     for x,y,a,b in((0,d/2,w+.06,.03),(0,-d/2,w+.06,.03),(-w/2,0,.03,d),(w/2,0,.03,d)):box((a,b,.13),(x,y,0),l,bev=.012);box((a*.97 if a>.1 else .006,b*.97 if b>.1 else .006,.004),(x,y,.0665),brass(),bev=.001)
     box((w+.06,.05,.56),(0,d/2+.12,.3),l,(-14,0,0),bev=.014);box((w-.02,.02,.5),(0,d/2+.093,.3),v,(-14,0,0),bev=.01)
