@@ -30,7 +30,7 @@ def script():
 
 def used(js, css):
     """every picture the stories and the style ask for"""
-    n = set(re.findall(r'img/([\w-]+)\.jpg', js + css)) | set(re.findall(r"\b(?:img2?|endpic|pic|cover|back|table):'(\w+)'", js)) | {'paper', 'sheet'}
+    n = set(re.findall(r'img/([\w-]+)\.jpg', js + css)) | set(re.findall(r"\b(?:img2?|endpic|pic|cover|back|table):'(\w+)'", js)) | {'paper'}
     n |= set(re.findall(r"cast:\['(\w+)'", js))
     for b in re.findall(r'bag:\{img:(.*?),items', js): n |= set(re.findall(r"'([a-z]\w*bag\d*)'", b))
     return n
@@ -41,6 +41,7 @@ def main():
     if '--page' in sys.argv:
         out = sys.argv[sys.argv.index('--page') + 1]; os.makedirs(f'{out}/img', exist_ok=True)
         for n in used(js, css): shutil.copy(f'{D}/img/{n}.jpg', f'{out}/img/')
+        for f in glob.glob(f'{D}/img/*.png'): shutil.copy(f, f'{out}/img/')
         write(f'{out}/index.html', f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -89,7 +90,7 @@ def main():
     write(f'{D}/manifest.webmanifest', json.dumps({"name": "Three quiet mysteries", "short_name": "Mysteries", "description": DESC, "id": "./", "lang": "en", "categories": ["games", "entertainment"], "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#143440", "theme_color": "#143440",
         "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1) + '\n')
     need = used(js, css); have = {os.path.basename(f)[:-4] for f in glob.glob(f'{D}/img/*.jpg')}
-    files = [f'img/{n}.jpg' for n in sorted(need & have)] + sorted(os.path.relpath(f, D) for g in ('fonts/*.woff2', 'icons/*.png') for f in glob.glob(f'{D}/{g}')) + ['index.html', 'style.css', 'game.js', 'manifest.webmanifest']
+    files = [f'img/{n}.jpg' for n in sorted(need & have)] + sorted(os.path.relpath(f, D) for g in ('fonts/*.woff2', 'icons/*.png', 'img/*.png') for f in glob.glob(f'{D}/{g}')) + ['index.html', 'style.css', 'game.js', 'manifest.webmanifest']
     h = hashlib.sha1()
     for f in files: h.update(f.encode() + open(f'{D}/{f}', 'rb').read())
     write(f'{D}/sw.js', f'''// keeps the whole game on the device, so it plays without a connection
