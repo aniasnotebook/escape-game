@@ -3,8 +3,8 @@
 STORIES.p={
  name:['The attic trunk','La malle du grenier'],when:['Practice case, 5 minutes','Enquête d’essai, 5 minutes'],
  pitch:['An old detective left you a trunk. Open it, and learn how to play on the way.','Un vieux détective vous a légué une malle. Ouvrez-la, et apprenez à jouer en chemin.'],
- theme:{e:'#b9792c',d:'#3b2619',d2:'#573a26'},back:'bp',table:'zp',cover:'p1',ink:'#e0a63a',glass:['Red glass','Verre rouge'],lens:'red',bagName:['The detective’s bag','Le sac du détective'],
- bag:{img:()=>'pbag',items:[{lens:1,tag:'lens',name:['Red glass','Verre rouge']}]},
+ theme:{e:'#b9792c',d:'#3b2619',d2:'#573a26'},back:'bp',table:'zp',cover:'p1',ink:'#e0a63a',glass:['Red filter','Filtre rouge'],lens:'red',bagName:['The detective’s bag','Le sac du détective'],
+ bag:{img:()=>'pbag',items:[{lens:1,tag:'lens',name:['Red filter','Filtre rouge']}]},
  found:{11:[3,8]},
  cards:{
  1:{t:'start',img:'p1',n:['The attic trunk','La malle du grenier'],x:['“To whoever climbs up here with a lamp and a good pair of eyes: this trunk is yours, if you can open it.” Press Start.','« À qui montera ici avec une lampe et de bons yeux : cette malle est à vous, si vous savez l’ouvrir. » Appuyez sur Départ.']},
@@ -12,13 +12,13 @@ STORIES.p={
   h:[['Look at the rug.','A small pale number is hidden beside the key.','Take card 8, the trunk, and card 3, the key.'],['Regardez le tapis.','Un petit numéro pâle est caché près de la clé.','Prenez la carte 8, la malle, et la carte 3, la clé.']]},
  8:{t:'use',img:'p8',need:[10],n:['The trunk','La malle'],x:['Eleven cities, one lock. It needs a key.','Onze villes, une serrure. Il lui faut une clé.'],
   h:[['A blue diamond is a place where an object can be used.','You need a key, in the attic.','3 + 8 = 11. Take card 11.'],['Un losange bleu est un endroit où utiliser un objet.','Il vous faut une clé, dans le grenier.','3 + 8 = 11. Prenez la carte 11.']]},
- 3:{t:'obj',img:'p3',need:[10],n:['A golden key','Une clé dorée'],x:['Still warm? No. But very well polished.','Encore tiède ? Non. Mais bien astiquée.'],
+ 3:{t:'obj',img:'p3',need:[10],n:['A golden key','Une clé dorée'],x:['Cold, rather heavy, and very well polished.','Froide, un peu lourde, et très bien astiquée.'],
   h:[['A gold circle is an object. Where could it be used?','Add its number to the number of the trunk.','3 + 8 = 11. Take card 11.'],['Un rond doré est un objet. Où l’utiliser ?','Ajoutez son numéro à celui de la malle.','3 + 8 = 11. Prenez la carte 11.']]},
- 11:{t:'place',img:'p11',need:[3,8],out:[3,8],bag:1,n:['Inside the trunk','Dans la malle'],x:['A letter, a small chest, and a red glass. The glass goes straight into your bag.','Une lettre, un petit coffre, et un verre rouge. Le verre file droit dans votre sac.'],tags:[15,20],
+ 11:{t:'place',img:'p11',need:[3,8],out:[3,8],bag:1,n:['Inside the trunk','Dans la malle'],x:['A letter, a small chest, and a red filter. The filter goes straight into your bag.','Une lettre, un petit coffre, et un filtre rouge. Le filtre file droit dans votre sac.'],tags:[15,20],
   h:[['Two numbers are waiting in the picture.','The letter and the small chest go together.','Take cards 15 and 20.'],['Deux numéros attendent dans l’image.','La lettre et le petit coffre vont ensemble.','Prenez les cartes 15 et 20.']]},
- 15:{t:'doc',img:'dp15',cls:'bill',need:[11],n:['The letter','La lettre'],doc:['<h3>My dear successor</h3><p>I spilt my red ink, but a detective is never stopped by a stain.</p><div class="ed">The number of my chest<b>4 1 7 2</b><i class="redx"></i></div><p class="cta">Or is it? Look behind you.</p>','<h3>Cher successeur</h3><p>J’ai renversé mon encre rouge, mais une tache n’arrête pas un détective.</p><div class="ed">Le numéro de mon coffre<b>4 1 7 2</b><i class="redx"></i></div><p class="cta">Vraiment ? Regardez derrière.</p>'],
-  h:[['Red ink hides something.','Slide the red glass over the stain.','Under the ink: 4 1 7 2.'],['L’encre rouge cache quelque chose.','Promenez le verre rouge sur la tache.','Sous l’encre : 4 1 7 2.']]},
- 20:{t:'gear',img:'p20',need:[11],n:['The small chest','Le petit coffre'],x:['Four wheels, and not a scratch on them. He must have opened it often.','Quatre molettes, sans une rayure. Il a dû l’ouvrir souvent.'],back:['I always read from right to left.','Je lis toujours de droite à gauche.'],mach:{k:'code',a:'2714',win:['Click! A spring lifts the lid.','Clic ! Un ressort soulève le couvercle.'],go:70},
+ 15:{t:'doc',img:'dp15',cls:'bill',need:[11],n:['The letter','La lettre'],doc:['<h3>My dear successor</h3><p>I spilt my red ink, but a detective is never stopped by a stain.</p><div class="ed">The number of my chest<b>4 1 7 2</b><i class="redx"></i></div><p class="cta">Or is it? The back of the chest has the last word.</p>','<h3>Cher successeur</h3><p>J’ai renversé mon encre rouge, mais une tache n’arrête pas un détective.</p><div class="ed">Le numéro de mon coffre<b>4 1 7 2</b><i class="redx"></i></div><p class="cta">Vraiment ? Le dos du coffre a le dernier mot.</p>'],
+  h:[['Red ink hides something.','Slide the red filter over the stain.','Under the ink: 4 1 7 2.'],['L’encre rouge cache quelque chose.','Promenez le filtre rouge sur la tache.','Sous l’encre : 4 1 7 2.']]},
+ 20:{t:'gear',img:'p20',need:[11],n:['The small chest','Le petit coffre'],x:['Four wheels, and not a scratch on them. Somebody took good care of it.','Quatre molettes, sans une rayure. Quelqu’un en a pris grand soin.'],back:['I always read from right to left.','Je lis toujours de droite à gauche.'],mach:{k:'code',a:'2714',win:['Click! A spring lifts the lid.','Clic ! Un ressort soulève le couvercle.'],go:70},
   h:[['The letter gives four figures. The back of this card tells you how to read them.','4 1 7 2, read from right to left.','The code is 2714.'],['La lettre donne quatre chiffres. Le dos de cette carte dit comment les lire.','4 1 7 2, lu de droite à gauche.','Le code est 2714.']]},
  30:{t:'no',img:'p30',n:['A broken key','Une clé cassée'],x:['Crack. That was not the right idea. In a real case, a card like this one costs you two minutes.','Crac. Mauvaise idée. Dans une vraie enquête, une carte comme celle-ci coûte deux minutes.']},
  70:{t:'end',img:'p70',need:['done20'],out:[],n:['The badge','L’insigne'],x:['His badge. It is yours now. There is just one question left, as at the end of every case.','Son insigne. Il est à vous. Il ne reste qu’une question, comme à la fin de chaque enquête.'],
@@ -30,6 +30,7 @@ STORIES.p={
    if(D.k=='end')return;
    if(D.k=='quiz')return['.quiz fieldset',['Choose your answer, then press Accuse. In a real case you also show two cards as proof.','Choisissez votre réponse, puis Accuser. Dans une vraie enquête, vous montrez aussi deux cartes comme preuves.']];
    if(D.k=='bag'){g.bag=1;return['.dlg .x',['Here is what you own. Objects with a number are added to a blue diamond. Close the bag with the cross.','Voici ce que vous possédez. Un objet avec un numéro s’ajoute à un losange bleu. Fermez le sac avec la croix.']]}
+   if(D.k=='notes'){g.notes=1;return['.dlg .x',['Handy when you stop and come back another day. Close it.','Pratique quand on reprend un autre jour. Fermez.']]}
    if(D.k=='hint'&&D.n==20){if(!D.l)return['[data-lv="1"]',['1 is a nudge, 2 helps more, 3 is the solution. Touch 1.','1 vous met sur la voie, 2 aide davantage, 3 donne la solution. Touchez 1.']];g.hint=1;return['.dlg .x',['Every card has its hints. The Hint button below the table opens them by card number. Close.','Chaque carte a ses indices. Le bouton Indice, sous la table, les ouvre par numéro de carte. Fermez.']]}
    if(D.k=='mach')return['.wheels',['Your turn! Set the four wheels with the arrows, then press Open. The letter gives the figures, the back of the card tells how to read them.','À vous ! Réglez les quatre molettes avec les flèches, puis Ouvrir. La lettre donne les chiffres, le dos de la carte dit comment les lire.']];
    if(D.k=='deck')return has(11)?null:['[data-peek="11"]',['All the cards still to be found, face down. Take number 11.','Toutes les cartes à découvrir, face cachée. Prenez le numéro 11.']];
@@ -47,8 +48,9 @@ STORIES.p={
    if(n==8&&g.tab&&!g.nav2&&!has(3)){g.nav=1;return[act('prev'),['And back to card 10.','Et retour à la carte 10.']]}
    if(n==3&&!has(11))return[x,['A gold circle is an object. A blue diamond, like the trunk, is a place to use one. Add them: 3 + 8. Close this card.','Un rond doré est un objet. Un losange bleu, comme la malle, est un endroit où l’utiliser. Additionnez : 3 + 8. Fermez la carte.']];
    if(n==11){if(!has(15))return['#big [data-tag="15"]',['The crossed-out cards 3 and 8 are finished with: they go to the discard. Now take the letter, 15.','Les cartes barrées, 3 et 8, ne servent plus : elles vont à la défausse. Prenez la lettre, 15.']];if(!has(20))return['#big [data-tag="20"]',['Now the small chest: 20.','Maintenant le petit coffre : 20.']]}
-   if(n==15&&!g.slid){if(!V.lens)return[act('lens'),['A new button: your red glass. Touch it.','Un nouveau bouton : votre verre rouge. Touchez-le.']];
-    if(Math.hypot(V.lens.x-50,(V.lens.y-62)*1.6)<16){g.slid=1;return[x,['4 1 7 2! Remember it, and close the card.','4 1 7 2 ! Retenez-le, et fermez la carte.']]}return['#rim',['Drag the glass over the red ink.','Faites glisser le verre sur l’encre rouge.']]}
+   if(n==15&&V.flip)return[act('flip'),['Nothing here. Turn the card again.','Rien ici. Retournez la carte.']];
+   if(n==15&&!g.slid){if(!V.lens)return[act('lens'),['A new button: your red filter. Touch it.','Un nouveau bouton : votre filtre rouge. Touchez-le.']];
+    if(Math.hypot(V.lens.x-50,(V.lens.y-42)*1.6)<14){g.slid=1;return[x,['4 1 7 2! Remember it, and close the card.','4 1 7 2 ! Retenez-le, et fermez la carte.']]}return['#rim',['Drag the filter over the red ink.','Faites glisser le filtre sur l’encre rouge.']]}
    if(n==15)return[x,['Remember the four figures, and close the card.','Retenez les quatre chiffres, et fermez la carte.']];
    if(n==20&&!s.done.includes(20)){if(V.flip){g.flip=1;return[act('flip'),['Read it, then turn the card again.','Lisez, puis retournez la carte.']]}
     if(!g.flip)return[act('flip'),['The green cog means a machine. But first look at the back: some cards have a word there.','L’engrenage vert signale une machine. Mais regardez d’abord le dos : certaines cartes y cachent un mot.']];
@@ -62,6 +64,7 @@ STORIES.p={
   if(!has(15))return[slot(11),['Open card 11 again.','Rouvrez la carte 11.']];
   if(!g.slid)return[slot(15),['Open the letter again.','Rouvrez la lettre.']];
   if(!g.bag)return[dock('bag'),['A dot on a button means something new. Open your bag.','Un point sur un bouton annonce une nouveauté. Ouvrez votre sac.']];
+  if(!g.notes&&s.btn.includes('notes'))return[dock('notes'),['The notebook remembers every card and every find, in order. Have a look.','Le carnet retient chaque carte et chaque trouvaille, dans l’ordre. Jetez un œil.']];
   if(!has(20))return[slot(11),['Something else was waiting in the trunk. Open card 11.','Autre chose attendait dans la malle. Ouvrez la carte 11.']];
   if(!s.done.includes(20))return[slot(20),['Back to the chest, card 20.','Retour au coffre, carte 20.']];
   if(!has(70))return;return s.end?null:[slot(70),['Open card 70 to finish.','Ouvrez la carte 70 pour finir.']]}

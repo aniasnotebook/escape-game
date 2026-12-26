@@ -35,7 +35,7 @@ def caisse(x,y,rot,s=1):
         for qy in(-1,1):box((.060,.016,h),(qx*(w/2-.03),qy*(d/2+.006),h/2),b,bev=.004,par=e);box((.016,.060,h),(qx*(w/2+.006),qy*(d/2-.03),h/2),b,bev=.004,par=e);[ball(.006,(qx*(w/2-.03),qy*(d/2+.016),.075+k*.135),steel(),par=e) for k in range(3)]
     return e
 def pane(x,y,r=0,s=1,z=.012):
-    """the red glass: a square pane in a brass frame with a small handle"""
+    """the red filter: a square pane in a brass frame with a small handle"""
     e=empty((x,y,z),(0,0,r),s);b=BR();plane(.098,.098,(0,0,.006),pic(f'{WK}/gl_red.png',.9),par=e)
     for q in(-1,1):box((.118,.013,.013),(0,q*.053,.005),b,bev=.002,par=e);box((.013,.118,.013),(q*.053,0,.005),b,bev=.002,par=e)
     box((.014,.030,.012),(0,-.073,.005),b,bev=.002,par=e);cyl(.0075,.075,(0,-.122,.006),dark(),(90,0,0),r2=.0095,bev=.002,par=e);return e

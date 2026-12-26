@@ -1,6 +1,6 @@
 # Three quiet mysteries
 
-Three detective stories for the family, played around one screen in the manner of a boxed escape game: a deck of numbered cards, objects to combine, coloured glasses, small machines, hints and a clock. In English and French. Nothing to print, no account, no adverts, works without a connection.
+Three detective stories for the family, played around one screen in the manner of a boxed escape game: a deck of numbered cards, objects to combine, coloured filteres, small machines, hints and a clock. In English and French. Nothing to print, no account, no adverts, works without a connection.
 
 | Case | Where |
 |---|---|
@@ -39,7 +39,7 @@ New players start with **Learn by playing** on the first screen: a five-minute p
 | Use an object | add its number (gold circle) to the number of a place (blue diamond), then take that card from the deck |
 | Look closer | the small magnifier on the picture, then drag |
 | See the back | **Turn over** |
-| Use coloured glass | its button under the card, then drag the round glass over the picture |
+| Use coloured filter | its button under the card, then drag the round glass over the picture |
 | Open a code or a mechanism | **Machine**, on cards with a green cog |
 | Get help | **Hint**: 1, then 2, then the solution |
 
