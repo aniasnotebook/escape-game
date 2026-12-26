@@ -305,3 +305,5 @@ svg.plan{width:100%;max-width:440px;max-height:46dvh;margin:auto;display:block}.
 .btl{font-size:14px;margin:8px 0 2px;text-align:center}
 .shb button:not(:disabled){background:var(--p);color:var(--k);border:2.5px solid var(--k);box-shadow:0 3px 0 var(--k)}
 .struck s{box-shadow:0 0 0 2px var(--p)}
+.dtxt.duty:not(.book) p{text-align:left}
+.dtxt.duty.book td:first-child{padding-left:2.5cqw}
