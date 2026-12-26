@@ -23,7 +23,7 @@ hill(400,54,210,.4,(118,140,150),26);hill(470,34,170,2,(96,128,96),34);Y=hill(56
 for k_ in range(-7,16):d.line((k_*95+330,585,k_*190-160,H),fill=(74,100,46),width=5)      # ploughed field
 d.polygon([(560,H),(660,770),(610,690),(700,600),(742,598),(690,690),(790,775),(930,H)],fill=(206,176,120));d.line([(560,H),(660,770),(610,690),(700,600)],fill=K_,width=6);d.line([(930,H),(790,775),(690,690),(742,598)],fill=K_,width=6)
 def house(x,y,w,h,roof,win):                                                    # the manor, seen from afar
-    d.rectangle((x,y,x+w,y+h),fill=(224,200,160),outline=K_,width=5);d.polygon([(x-14,y),(x+w+14,y),(x+w-22,y-roof),(x+22,y-roof)],fill=(74,72,100),outline=K_);d.line([(x-14,y),(x+w+14,y),(x+w-22,y-roof),(x+22,y-roof),(x-14,y)],fill=K_,width=5)
+    d.rectangle((x,y,x+w,y+h),fill=(186,92,70),outline=K_,width=5);d.polygon([(x-14,y),(x+w+14,y),(x+w-22,y-roof),(x+22,y-roof)],fill=(74,72,100),outline=K_);d.line([(x-14,y),(x+w+14,y),(x+w-22,y-roof),(x+22,y-roof),(x-14,y)],fill=K_,width=5)
     for q in range(1,4):d.line((x+4,y-roof*q/4,x+w-4,y-roof*q/4),fill=K_,width=2)
     for r_ in range(2):
         for q in range(win):a=x+w*(q+.5)/win;b=y+h*(.16+.46*r_);d.rectangle((a-9,b,a+9,b+h*.27),fill=(58,56,74),outline=K_,width=2)

@@ -80,7 +80,7 @@ def news_(x,y,z,r=0,s=1,t='THE LANTERN'):news((x,y,z),r,None,t)
 # ------------------------------------------------------------------ rooms
 def parlour(w=3.7,d=3.6,rg=1):
     reset(800,1000,64,hs=.07);wd,dk=wood('oak'),wood('dark');rooms.wal=lambda:dk;room(w,d,3.0,pbr((.01,.006,.004)),aged('wpO',.7,(1,1,1),0,0,.6,.85,shift=False),wd,wh=1.0,trim=dk,ceil=(.55,.50,.42));LO.parquet(w,d,wood('oak'),L=.42,B=.084)
-    if rg:BX((2.5,2.0,.010),(0,-.02,.005),pbr((.05,.01,.008),rough=1),bev=.003);LO.carpet('rugO.png',2.496,1.996,0,-.02,.0107)
+    if rg:BX((2.5,2.0,.010),(0,-.02,.005),pbr((.05,.01,.008),rough=1),bev=.003);LO.carpet('rugLon.png',2.496,1.996,0,-.02,.0107)
 def fogwin(x,y,z=1.7,w=1.0,h=1.3,c=GR,cols=3):
     window(x,y,z,w,h,frame=wood('dark'),img='fog2',strength=1.15,cols=cols)
     if c:
@@ -290,7 +290,7 @@ def k70():
     light((.55,.45,1.2),(.2,-1.2,.2),.1,26,(1,.74,.34));LO.glamp(-1.0,.58,1.35,1.2,1,1);CY(.022,1.35,(-1.0,.66,.68),pbr((.62,.24,.09),.8,.35));L3(30,(0,.5,1.1));cm((.12,-2.15,1.42),(.0,.5,1.02),40);out('k70')
 def step(col,num,w=.92,h=2.05,fan_=1):
     """a front door on the street: brick, stone frame, two steps"""
-    reset(800,1000,64,hs=.12);brickw(5,4,.62,1.7);st=pbr((.78,.72,.58),rough=.9);m=enamel(col);b=brass(.25);[BX((.16,.14,h+.24),(q*(w/2+.09),.56,h/2+.24),st,bev=.012) for q in(-1,1)];BX((w+.44,.18,.20),(0,.55,h+.40),st,bev=.014);BX((w,.05,h),(0,.60,h/2+.24),m,bev=.004);[panel(.34,hh,(x,.572,zz),m=m,t=m) for x in(-.21,.21) for zz,hh in((.72,.62),(1.62,.92))]
+    reset(800,1000,64,hs=.12);brickw(5,4,.62,1.7);st=pbr((.78,.72,.58),rough=.9);m=pbr(col,rough=.6);b=brass(.25);[BX((.16,.14,h+.24),(q*(w/2+.09),.56,h/2+.24),st,bev=.012) for q in(-1,1)];BX((w+.44,.18,.20),(0,.55,h+.40),st,bev=.014);BX((w,.05,h),(0,.60,h/2+.24),m,bev=.004);[panel(.34,hh,(x,.572,zz),m=m,t=m) for x in(-.21,.21) for zz,hh in((.72,.62),(1.62,.92))]
     knob((.0,.565,1.16),(90,0,0));BX((.24,.012,.055),(0,.568,1.28) if 0 else (0,.568,1.02),b,bev=.004);text(str(num),.10,(0,.560,1.98) if 0 else (0,.545,2.28),pbr((.95,.90,.72),rough=.6),(90,0,0),.002) if 0 else sign((0,.545,2.12),(0,0,0),.20,.12,str(num),.085,(.012,.085,.050))
     [BX((w+.55+.30*i,.36+.32*i,.12),(0,.42-.16*i,.18-.12*i),st,bev=.012) for i in range(2)];n=9
     for i in range(-12,13):
