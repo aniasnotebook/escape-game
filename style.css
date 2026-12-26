@@ -469,6 +469,8 @@ svg.plan{width:100%;max-width:440px;max-height:46dvh;margin:auto;display:block}.
 @media (max-height:720px){.ptr{width:min(100%,40dvh)}}
 .dtxt.rail.lamps h3{color:var(--k)}
 
+.tl em,.names em{display:block;font-style:normal;font-size:12px;font-weight:700;opacity:.72;line-height:1.2}.dlg.plan .names{display:grid;grid-template-columns:1fr 1fr}.dlg.plan .names button:disabled{opacity:.28}
+
 /* Escapade, the app around the adventures. The look and its reasons: docs/app-look.md */
 .home{--k:#0b0b0b;--p:#fff;--v:#8b6cf6;--bg:#fff;color-scheme:light;background:#fff;color:#0b0b0b;font:500 17px/1.45 Manrope,system-ui,sans-serif}
 .home button,.home p{font-family:Manrope,system-ui,sans-serif}
