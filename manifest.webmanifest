@@ -1,7 +1,7 @@
 {
- "name": "Three quiet mysteries",
- "short_name": "Mysteries",
- "description": "Unlock-style detective stories for the family, in English and French, played around one screen.",
+ "name": "Escapade",
+ "short_name": "Escapade",
+ "description": "Escape games for the family, in English and French: a deck of cards, small machines and hints, all on one screen.",
  "id": "./",
  "lang": "en",
  "categories": [
@@ -11,8 +11,8 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#143440",
- "theme_color": "#143440",
+ "background_color": "#8b6cf6",
+ "theme_color": "#8b6cf6",
  "icons": [
   {
    "src": "icons/icon-192.png",
@@ -26,7 +26,7 @@
    "purpose": "any"
   },
   {
-   "src": "icons/icon-512.png",
+   "src": "icons/icon-mask.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
