@@ -68,10 +68,10 @@ function face(n,o={}){const c=C(n),s=S(),done=s.done.includes(n),lens=o.lens;
  if(OV[c.overlay])inner+=OV[c.overlay](c,done,s.m[n]);
  if(c.labs)inner+=Object.entries(c.labs).map(([k,v])=>`<span class="lab" style="${at(pos(c.img,k))}">${v}</span>`).join('');
  if(c.doc)inner+=`<div class="dtxt ${c.cls||''}">${L(c.doc)}</div>`;
- if(o.zoom)return inner+(c.hid||[]).map(k=>`<span class="hid${s.seen.includes(k)?' got':''}" style="${at(c.pos?.[k]||pos(c.img,k))}">${k}</span>`).join('');
+ if(o.zoom)return inner+shown(c).map(k=>`<span class="hid${s.seen.includes(k)?' got':''}" style="${at(c.pos?.[k]||pos(c.img,k))}">${k}</span>`).join('');
  if(lens)return`${inner}<div class="tint"></div>${c.overlay=='ticket'?ticket(c.tick,1):''}${lensArt(c)}`;
  const tag=(k,cls)=>{const p=c.pos?.[k]||pos(c.img,k),got=s.seen.includes(k);return`<${o.thumb?'span':`button data-tag="${k}"`} class="${cls}${got?' got':''}" style="${at(p)}">${k}</${o.thumb?'span':'button'}>`};
- inner+=(c.tags||[]).map(k=>tag(k,'tag')).join('')+(c.hid||[]).map(k=>tag(k,'hid')).join('');
+ inner+=(c.tags||[]).map(k=>tag(k,'tag')).join('')+shown(c).map(k=>tag(k,'hid')).join('');
  const out=(c.out||[]).filter(k=>k!=1);
  inner+=`<div class="top">${medal(c.t=='start'?1:n,c.t)}${out.length?`<span class="struck">${out.map(k=>`<s>${k}</s>`).join('')}</span>`:''}${icon[c.t]||''}</div>`;
  if(c.x)inner+=`<div class="txt"><p>${L(done&&c.x2||c.x)}</p></div>`;
@@ -109,6 +109,8 @@ const draw=()=>G.at?game():home();
 /* overlay: card viewer (V) and dialogs (D) */
 const ov=$('#ov');
 function overlay(){const k0=D?D.k+D.n:'',y0=ov.dataset.k==k0?$('.sheet',ov)?.scrollTop:0;ov.dataset.k=k0;document.documentElement.classList.toggle('lock',!!(V||D));ov.innerHTML=(V?viewer():'')+(D?dialog():'')||'';ov.hidden=!(V||D);if(V)bindLens();coach();if(y0&&$('.sheet',ov))$('.sheet',ov).scrollTop=y0;const m=D&&D.k=='mach'&&MA[C(D.n).mach.k];if(m&&m.bind)m.bind(D);const f=$('[data-focus]',ov)||$('.x',ov);if(f&&!ov.contains(document.activeElement))f.focus({preventScroll:true})}
+/* a hidden number may stay out of sight until another card has been found: late:{number:card} */
+const shown=c=>(c.hid||[]).filter(k=>!c.late?.[k]||S().seen.includes(c.late[k]));
 const hasLens=()=>st().glass&&S().bag.length>0;
 function viewer(){const {n,flip,fresh:fr,peek}=V,c=C(n),s=S(),onT=s.table.includes(n),i=s.table.indexOf(n);
  const b=[],m=[];if(c.t=='start')m.push(`<button class="main" data-act="begin" data-focus>${T('start')}</button>`);
