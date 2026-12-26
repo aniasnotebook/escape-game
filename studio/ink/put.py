@@ -1,6 +1,6 @@
 """finals into the game: python3 put.py NAME ...   (graded picture -> img, number positions -> positions.json)"""
 import sys,json,os,shutil
-G='/home/user/escape-game';P=json.load(open(G+'/src/positions.json'));AS={'n1':'tEn'}
+G='/home/user/escape-game';P=json.load(open(G+'/src/positions.json'));AS={}
 for n in sys.argv[1:]:
     s=AS.get(n,n)
     if not os.path.exists(f'i2/{s}_g.jpg'):print('no picture',n);continue
