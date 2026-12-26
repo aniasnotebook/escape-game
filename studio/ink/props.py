@@ -294,8 +294,6 @@ def hatbox(x,y,z,r,h,c,lid=1,par=None):
     if lid:
         lathe([(0,h+.010),(r*.96,h+.010),(r+.007,h+.004),(r+.010,h-.002),(r+.010,h-.046),(r+.006,h-.048)],g,par=e,n=64);stitches([(math.cos(t)*(r+.0115),math.sin(t)*(r+.0115),h-.040) for t in[i*math.pi/24 for i in range(49)]],rd,e,L=.009,w=.0012)
         sheetm(lambda u,v:((v-.5)*.030,(u-.5)*2*(r+.012) if .06<u<.94 else math.copysign(r+.013,u-.5),h+.013 if .06<u<.94 else h+.010-(.94-0)*0-(.06-min(u,1-u))/.06*.056),40,2,rd,par=e,th=.003)
-        for q in(-1,1):tube([(0,0,h+.016),(q*.030,.016,h+.040),(q*.062,.012,h+.036),(q*.064,-.010,h+.022),(q*.030,-.012,h+.018),(0,0,h+.016)],.0075,rd,e);tube([(0,0,h+.018),(q*.035,-.040,h+.018),(q*.045,-.085,h+.016)],.0065,rd,e)
-        lathe([(.012,0),(.013,.008),(.008,.016),(0,.018)],rd,(0,0,h+.012),par=e,n=16)
     return e
 def cap_(loc,rot,s=1,col=(.05,.11,.30)):
     """a railwayman's cap: wool crown with its piping and seams, braided band, leather peak and strap, brass badge and buttons"""

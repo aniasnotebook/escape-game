@@ -1,57 +1,71 @@
 ---
 name: escape-game-story
-description: Build a new Unlock-style detective story (deck of numbered cards, puzzles, inked pictures, English and French) for the family escape game in this repository, from the first idea to a tested, playable case. Use when someone asks for a new story, case, episode or chapter, wants more puzzles or pictures for the game, or wants an existing story changed.
+description: Build a new Unlock-style detective adventure (deck of numbered cards, puzzles, inked pictures, English and French) for the family escape game app in this repository, from the first idea to a tested, playable game. Use when someone asks for a new story, case, episode, chapter or adventure, wants more puzzles or pictures, or wants an existing story changed.
 ---
 
-# Build a new story
+# Build a new adventure
 
-The family plays around one screen: they search a deck of numbered cards, add numbers, look through coloured glasses, work small machines and name the culprit. A new story is one file in `src/stories/`, about 24 pictures in `img/`, and one list of moves in `tests/play.js`. The app in `src/app.js` already knows how to play it.
+The family plays around one screen: they search a deck of numbered cards, put clues together, work small machines and reach an ending. An adventure is one file in `src/stories/`, about 35 to 45 pictures in `img/`, one file of its own machines in `src/`, and one list of moves in `tests/play.js`. The app in `src/app.js` already knows how to play it.
 
 The bar: strangers would pay for it. A story that merely works is a draft.
 
 ## House rules
 
-These come from the family. They are not up for debate inside a story.
+They come from the family. They are never up for debate inside a story, in any language, word, label, sound or picture.
 
-- Investigations in the spirit of Agatha Christie, Arsène Lupin, Poirot or Sherlock. **Never a murder.** Thefts, vanishings, forgeries, sealed rooms, wagers, secret kindnesses.
-- **No magic, no sorcery, nothing occult, ever**, not in the plot, not in a word on a label, not in a picture. This is the family's firmest rule. Every surprise has an everyday cause, and the card says which one (lemon juice, a spring, a lens). Run `node tests/family.js` for the words. Then look at every picture one by one and ask what it looks like to somebody who does not know the story: no glass balls or round glass domes, no stars or circles under candles, no star cloths, no top hat with a stick, no candles where a lamp will do, no old words with a second meaning (an old name for matches got through once and frightened the family).
-- **No drawings of living things**: no animals, no plants as the subject, no faces. People are allowed when needed, always faceless: seen from behind, or in silhouette.
-- Pictures must **not look AI-made**. The style is ink outline, flat colour, clear objects, true perspective. See `references/pictures.md`.
+- Investigations in the spirit of Agatha Christie, Arsène Lupin, Poirot or Sherlock. **Never a murder.**
+- **No magic, sorcery or occult, and nothing that looks like it.** Every surprise has an everyday cause. In pictures: no eyes, crosses (two ribbons on a box lid are a cross), faces, stars, circles of signs, glass balls, flasks, cauldrons, candles in a ring, keys with a clover head.
+- **No music**, instrument, tune or bell, not even a shape that looks like one (a pan can look like a banjo).
+- **No alcohol, tobacco, gambling or pork**, and nothing like them: no bottles that could be read as wine, no cards for play.
+- **No romance.** Friendship, a best friend, family nobody knew of.
+- **No drawings of living things**: no faces, no human-looking figures, no animals, no plants. A person is shown by their belongings only.
+- **Halal does not mean childish.** The intrigue and the difficulty are for adults.
+- Pictures look **drawn by hand**, never AI-made, never darkened, never cracked or worn. See `references/pictures.md`.
 - The deck is visible in the app. **Nothing to print.**
-- Sound effects yes, **music no**: no tune, and no music, song or instrument anywhere in the story, clues, characters or pictures.
 - English and French, both written as if they were the original.
-- Never copy a published game's story or the way one of its puzzles works. Learn how good games are built, then invent.
-- **Do not spoil.** The person asking will probably play. In chat, talk about setting, mood and look; keep solutions in the files. Say so when you hand over a file that contains them.
+- Never copy a published game's story or the way one of its puzzles works.
+- **Do not spoil, and be brief.** The person asking will play. In chat, talk about setting and look only; keep messages short; never show a picture that gives a clue.
+
+## Every adventure is a different game
+
+The family once said of three finished games: "I couldn't tell you which card is from which game." So:
+
+- Choose **one way to play** that no other adventure has, before the story. Taken so far (`docs/three-games.md`): the manor is *words and logic* (question guests, catch two sentences that cannot both be true); the train is *movement and timing* (routes, disguises as keys, a clock that moves); London is *hands and eyes* (take things apart, gears, shadow, coloured light, a map).
+- A tool, a lock, a kind of riddle or a kind of ending belongs to **one** adventure. `docs/riddles.md` lists every riddle in one line each. A new riddle that reads like one of those lines is not new.
+- Its own look: wallpaper, floor, three colours, card back, table. Test: cover the number and ask which game the card is from.
+- Its own feeling: defend someone, outwit everyone, find someone. Next ones could be: protect, repair, race, understand a place, keep a promise.
+- No picture is used twice, unless the riddle is the difference between the two.
 
 ## The order of work
 
-Do not start drawing before the paper version holds. Pictures take hours, sentences take minutes.
+Write the plan in `docs/<name>-plan.md`, then follow it step by step. Do not jump between story, pictures and app.
 
-1. **Agree on the concept.** Offer three pitches of two or three sentences: place, period, what vanished, why it is impossible, what makes the look different from the earlier cases. No solution. Let the family choose.
-2. **Write the truth first.** Who, how, when, why, in ten lines, before any puzzle. Then the lie the culprit tells, and the single detail that breaks it. The players must be able to prove it with two cards they hold.
-3. **Draw the puzzle graph.** See `references/puzzles.md`. 20 to 26 cards, 3 or 4 machines, 3 traps, one reveal in the middle that changes what players believe.
-4. **Write the story file** in both languages. See `references/story-format.md`.
-5. **Run `node tests/logic.js <key>`.** It finds dead ends, unreachable cards, accidental sums and missing hints. Fix until it is clean.
-6. **Show the style.** Draw one room and two objects, show them, and wait for a yes before drawing the rest.
-7. **Draw everything.** Quick previews of all cards first, look at every one, then full quality. See `references/pictures.md`.
-8. **Test.** Machine playthrough in both languages on a phone and a desktop size, then the rounds of blind players. See `references/testing.md`. This is the step that makes the game good. Do not skip it, and do not stop after one round.
-9. **Hand over.** `python3 build.py`, commit, push. GitHub Pages serves the root of the repository.
+1. **Concept.** Three pitches of two or three sentences: place, period, what is wrong, the way to play. No solution. Let the family choose.
+2. **The truth first**, in ten lines: who, how, when, why, before any puzzle. Then a table of hour, weather, light and place for every person.
+3. **The puzzle graph.** `references/puzzles.md`.
+4. **The story file** in both languages, in `src/drafts/`, with placeholder pictures. `references/story-format.md`. Drafts replace the story with the same first number only when `DRAFT=1` is set, so the app stays playable meanwhile.
+5. **`node tests/logic.js <key>` and `node tests/play.js`** until clean, in both languages. Riddles first, pictures second.
+6. **Show the look**: one room and two objects beside approved cards, and wait for a yes.
+7. **Draw everything**, quick drafts first, each one looked at beside the approved chest (`img/p20.jpg`) and the cards of the other games.
+8. **The eight checks** in `docs/checks.md`, results in `docs/checks-<name>.md`.
+9. **New players**, at least two rounds. `references/testing.md`. This is the step that makes the game good.
+10. **Hand over**: move the draft to `src/stories/`, `python3 build.py`, commit, push. The home page finds the new story by itself.
 
 ## What makes a case good
 
-- **The puzzles tell the story.** A lock is there because someone in the story needed it. A clue is where that person would have left it. If a puzzle could move to another story unchanged, it is filler.
-- **One impossible thing, one simple explanation.** The room was sealed; the witness is certain; the diamond never left. The answer should make people say "of course".
-- **Everyone has a motive, one person has the opportunity.** Each suspect gets one line that looks bad and one line that clears them.
-- **The best clue is seen early and understood late.** Something on the first card should mean something else at the end.
-- **Vary the gesture.** Never the same action twice in a row: look, count, turn over, combine, slide, decode, listen, compare, tilt the head.
-- **Be kind at the end.** The culprit had a reason. The last text is warm, short, and ties up the smallest loose thread.
+- **The puzzles tell the story.** A lock is there because someone needed it. If a puzzle could move to another story unchanged, it is filler.
+- **Ask why the theft matters.** Nobody cares about a diamond; they care about the maid who is blamed for it.
+- **The best clue is seen early and understood late.** The first card should mean something else at the end.
+- **Everybody hides something, and only one of them hides this.** Innocent secrets come from pride, loyalty, shame, friendship.
+- **Vary the gesture.** Never the same action twice in a row.
+- **Be kind at the end.** The last text is warm, short, and ties up the smallest loose thread.
 
 ## Writing
 
-Short sentences. Concrete nouns. One idea per card, 330 characters at most, because the text sits on a small card and is read aloud. A card text sets a scene, or makes players look at the picture; it never explains how a puzzle works. Dry humour is welcome, above all on the trap cards.
+Short sentences. Concrete nouns. One idea per card, about 330 characters at most: the text sits on a small card and is read aloud. A card sets a scene or makes players look at the picture; it never explains the puzzle. Dry humour is welcome, above all on trap cards.
 
-French is not a translation. Rewrite the sentence, use French typography (`«  »`, `l’`, a space before `? ! : ;`), and check that every puzzle still works: letters, clock habits (15:20), east and west (E and O), words that carry a double meaning.
+French is not a translation. Rewrite the sentence, use French typography (`« »`, `l’`, a space before `? ! : ;`), and check that every puzzle still works in it: letters, clock habits, east and west, double meanings.
 
 ## The practice case
 
-`src/stories/0-practice.js` teaches the app to new players. Its `guide(s,V,D,g)` function returns what to touch next and one short sentence. When you add a new kind of button or machine to the app, add a step there too, and run `node tests/play.js en 390 844 p`, which simply touches whatever the guide points at.
+`src/stories/0-practice.js` teaches the app. Its `guide(s,V,D,g)` returns what to touch next and one short sentence. Something new in the app gets a step there too; `node tests/play.js en 390 844 p` touches whatever the guide points at.

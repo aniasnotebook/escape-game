@@ -14,9 +14,11 @@ node tests/play.js en 1200 800 x         # computer
 
 Add the story's moves to `R` in `tests/play.js`. Then look at the pictures in `tests/shots/`: every card, both languages.
 
+With a draft, build a copy first: `DRAFT=1 python3 build.py` in a copy of the folder, then the tests there with `DRAFT=1`. A plain build and a draft build in the same folder overwrite each other.
+
 ## By players who do not know the answers
 
-The author cannot judge a puzzle. Send agents that have **not** seen the files. Give each one:
+The author cannot judge a puzzle. The brief that worked best is in `player-brief.md`; give each player a scratch folder of their own. Send agents that have **not** seen the files. Give each one:
 
 - its own play station: `node tests/station.js 8801 en` opens the game and lets the player act with `tests/hand.sh 8801 tap X Y`, `drag X1 Y1 X2 Y2`, `scroll X Y DY`, `shot`. They only see screenshots, like a real player;
 - a strict rule: do not open the repository, the page source or the saved game;

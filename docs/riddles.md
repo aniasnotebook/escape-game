@@ -14,7 +14,7 @@ If you want to play, stop reading here.
 | 46, 62 | follow one case through a night of swaps | tracking one thing |
 | 35 | bring a wagon to the front with few moves | shunting |
 | 55 | where is the conductor at 23:05 | a round, with a halt |
-| 90, 49 | what moved in his own room since the start | memory of a place |
+| 82, 49 | what moved in his own room since the start | memory of a place |
 | 88, 94 | out of the last door with the tin before the border | plan of all he learnt |
 
 ## Manor (words and logic)
@@ -32,4 +32,17 @@ If you want to play, stop reading here.
 | | name, sentence, proof | accusation |
 
 ## London (hands and eyes)
-To be filled when it is written: lamps taken apart, gears, pipes, shadow, coloured light, streets.
+| Cards | What the player does | Kind |
+|---|---|---|
+| 21, 5 | unscrew the bars in the order in which they overlap | undo a knot |
+| 17, 6 | rub a pencil over a strip: the letters come up in relief | rubbing |
+| 28, 9 | choose gears so that the sign turns the right way | gears |
+| 35, 8, 3 | two coloured panes: what each hides, what only both leave | coloured light |
+| 14, 48 | lines of sight on a map: each witness saw a light behind a landmark | crossing lines |
+| 52 | a lamp blinks: how many, how long, which window | light signals |
+| 64 | turn bent rods until their shadow is a drawing of the pipes | shadow |
+| 61, 50 | eight valves, one drawing: none fits | compare shapes, a trap |
+| 34, 5 | the seven bars of lamp number 1 | undo a knot, harder |
+| 19 | fold a dull letter until the words that touch make sense | folding |
+| 56, 67 | seven turns, left or right, as the first lamp was undone | remember your own hands |
+| 70 | which two things pass through the gap | objects as proof |
