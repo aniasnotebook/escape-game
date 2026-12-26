@@ -1,11 +1,11 @@
 # Plan: from 6 to 8 out of 10
-No spoilers here. The card-by-card work list is in `plan-scores-spoilers.md`: do not open it if you want to play.
+No spoilers here. Second version, rebuilt on `research-design.md` (how the professionals work). The card-by-card work list is in `plan-scores-spoilers.md`: do not open it if you want to play.
 
 ## Who it is for
 Brothers, sisters and cousins, young adults, three to five around one screen for an evening. They have done escape rooms or know somebody who has. They get jokes, spot a lazy clue, and are bored by anything explained twice. Not children, not grandparents.
 
 ## Where we are, and where we must get
-Scores from the last players. They played before the latest changes, so step 1 measures again.
+Scores from the last players. They played before the latest changes; the tests in step 3 measure again.
 
 | | Manor | Train | London | Goal, each game |
 |---|---|---|---|---|
@@ -27,8 +27,9 @@ Scores from the last players. They played before the latest changes, so step 1 m
 | 3. Nothing is happening | Tidy rooms, objects lying still. The real game shows action. We draw no people, so the objects must tell what just happened | Pictures, story |
 | 4. Puzzles solved in one look | Players marked 5 in the manor, 4 on the train and 2 in London as the easiest level | Puzzles, would pay |
 | 5. Texts that give the answer | The sentence says what to think, so nobody has the pleasure of finding it | Puzzles, writing |
-| 6. One person plays, the others watch | Too often there is only one thing to solve at a time | Fun, would pay |
-| 7. The machines look like another game | Flat icons beside inked cards | Pictures, app |
+| 6. One person plays, the others watch | Measured: two or more things to solve at once in 81% of the manor, 15% of London and **never on the train** | Fun, would pay |
+| 7. We drew before the puzzles were proven | Professionals test an ugly paper version first and draw last. Unlock! tested one adventure 27 times and even changed the culprit | Everything |
+| 8. The machines look like another game | Flat icons beside inked cards | Pictures, app |
 
 ## The work
 
@@ -45,10 +46,15 @@ Scores from the last players. They played before the latest changes, so step 1 m
 1. **At most two warm-ups in each game**, at the start. Everything else needs two steps: find something, then use it with something else.
 2. **At least three "aha" moments in each game**: a card you have had for twenty minutes suddenly means something else. Reviewers praise this most in the real games.
 3. **Hard, never unfair.** Everything needed is on the table. The usual complaint about the real games is a jump that no clue prepares. So each puzzle has a clue that proves the answer, and one tempting wrong answer that a careful player can rule out.
-4. **At least two things to solve at once**, for most of the game, so that everyone has something in hand. A small program counts this from start to finish.
+4. **Three acts, and two or three trails at once in each.** Each trail is a short chain of puzzles; the trails meet in a bigger puzzle that opens the next act. So three people can each follow one. `tests/open.js` counts it: at least two things to solve in 60% of the steps.
 5. **No kind of puzzle twice**, in one game or between games.
 6. **A true finale**: it uses what you learnt all along, and cannot be passed by guessing.
-7. **Length**: 45 to 60 minutes for a group playing for the first time.
+7. **Length**: 45 to 60 minutes for a group playing for the first time. No puzzle takes over five minutes once it is understood.
+8. **Ask why.** Each puzzle is there because somebody in the story made it or caused it. If it could sit in another game, it goes.
+9. **You know you are right before you try.** The answer proves itself.
+10. **Three clues for each conclusion that matters**, in three different places.
+11. **Endings that cannot be guessed**: no short list of answers to try one by one. What is right is confirmed all together, never piece by piece.
+12. **Kinder with mistakes**: a reasonable try costs nothing, only trying at random costs time. Each false trail ends with a reason or a laugh, never with just "no".
 
 ### C. Story and writing: keep 8, lift the rest
 1. Cut every sentence that explains a clue or announces a feeling.
@@ -83,6 +89,7 @@ They play in French and in English, on phone, tablet and computer.
 ### Rules for a fair test
 - New players every time. They never see the plan, the answers, the notes or earlier scores.
 - They write what they think **before** they try it, so a lucky guess is seen as one.
+- Afterwards they tell the story in two sentences. If they cannot, the story is not clear.
 - For each puzzle: fun, difficulty, tries, hints, and "did I find it or was I told?"
 - **At one table**: once in each round, three of them share one game. Each gives their idea, and we note who had nothing to do.
 - **A common scale**: each player also scores cards from the real game mixed with ours, without being told which is which. If the real ones get 8, then 8 means something.
@@ -92,16 +99,19 @@ They play in French and in English, on phone, tablet and computer.
 These players are AI. They find mistakes, holes, easy puzzles and repeated pictures well. They read faster than people and cannot truly say whether an evening was fun. The last word belongs to your family. One cousin who agrees to play first and say nothing to the others would teach us more than ten of these rounds.
 
 ## In order
+The change: **the pictures now come last**, once the game is good without them.
+
 | Step | What | Done when |
 |---|---|---|
-| 1 | Measure today's version with the six players | A new score for each game |
-| 2 | Samples: three cards for each game, in the new way | **You say yes** |
-| 3 | Manor, all of it: puzzles, then text, then pictures (it has the lowest puzzle score) | Every check in `checks.md`, then two rounds at the goal |
-| 4 | Train, the same way | The same |
-| 5 | London, the same way | The same |
-| 6 | All three in one go, by one group of players: do they feel like three different games? | They sort the puzzles by game without help |
-| 7 | What we learnt goes into the guide for new adventures. Then GitHub, and installing the app | You can play on your phone |
+| 1 | **The blueprint** of each game on one page: the truth, what players must work out, three clues for each, the trails and where they meet, one "aha" in each act | The program finds two trails or more in 60% of the steps, and no two games share a kind of puzzle |
+| 2 | **Paper version of the manor**: the new puzzles and texts in the app, with today's pictures as placeholders and plain cards for the new ones | It can be played from start to finish |
+| 3 | **Tests, as many as it takes.** Two or three players each time, fix, new players, again. Small and often, instead of one big round | Puzzles, story and "would pay" at the goal, before any new picture |
+| 4 | **Picture samples**: a storyboard of the whole game in rough sketches, then three finished cards | **You say yes** |
+| 5 | All the manor's pictures, each checked beside the approved ones, then two full rounds | Two rounds in a row at the goal |
+| 6 | Train, then London: steps 2 to 5 again. The train needs the most rebuilding, because it is one single line | The same |
+| 7 | All three in one go, by one group of players: do they feel like three different games? | They sort the puzzles by game without help |
+| 8 | What we learnt goes into the guide for new adventures. Then GitHub, and installing the app | You can play on your phone |
 
 One game is finished before the next one starts. If a game misses the goal after a round, I fix what the players named and bring in new ones. If a score stops moving after three rounds, I tell you, with the reason, instead of going round in circles.
 
-**The hardest goal is 8 for pictures.** The real game leans on people in action, and we draw none. I believe variety, light and objects that tell a story can get us there, but the samples in step 2 are the real test of that.
+**The hardest goal is 8 for pictures.** The real game leans on people in action, and we draw none. I believe variety, light and objects that tell a story can get us there, but the samples in step 4 are the real test of that.

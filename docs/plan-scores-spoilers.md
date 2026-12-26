@@ -1,6 +1,14 @@
 # SPOILERS. Work list for plan-scores.md
 Older points still open: players-to-fix.md (tick them there). Changed since the last scores, to be scored again: manor lies spread out, 68 locked, 77 hidden until 89; train 88 with a real plan, 62; London 52, 39 new lock.
 
+## Blueprints to write first (research-design.md, 4 5 7 8)
+Measured now: manor 81%, London 15%, train 0% of steps with two or more riddles open.
+- **Train**: after 20, open three trails at once: A the box and the key (66 19), B the luggage (46 58 62), C who is on duty (14 55 40). They meet at Haute-Combe (35). Act 3: tin (82 49), slip and coat, driver, all needed by 88. The night's hours stay, but the order of the visits is the players' choice.
+- **London**: act 1, four things on the table: strip, cutting and lamps list, lamp 38, lamp 1, two of them workable at once. Act 2: shop and map in parallel. Act 3: tray, drawing, first lamp in parallel, all needed by 67. Eleven machines: cut to seven or eight, each one something he built or repaired.
+- **Manor**: shape is good. Give each lie three facts; the accusation asks for name, moment, motive and proof together, and says only "it holds" or "it does not hold yet". Last quarter (77, 70) is a single line: open one more trail there.
+- For each game: list the conclusions, three clues under each. Anything with one clue gets two more, anything a single sentence gives away loses it.
+- Trap cards (10, 19, 6): each closes a lead with a reason, or goes. Cost only from the third random try.
+
 ## Pictures: new place, view and light for each repeated setting
 View: C close, A from above, L low, T through something, W wide. No setting more than 3 times.
 ### Manor (15 on the same table: 5 20 24 25 35 40 45 50 57 60 64 74 82 85 87)
