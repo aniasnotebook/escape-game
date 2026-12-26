@@ -17,3 +17,10 @@ What they share: the game fills the screen; buttons are few, solid, with filled 
 
 Rules for every direction: an adventure is chosen by its poster or cover; one settings button on the home page; sound and language live behind it; light or dark follows the device.
 Three directions in `studio/looks/round2`: A film posters, B printed posters, C books. Waiting for the choice.
+
+## Chosen (26 December 2026)
+
+- Base: the printed posters, with their pop-up windows, large condensed titles and flat colours.
+- Buttons: from the film posters. Round, soft shadow, in this order: Machine, Hint, Deck (in the middle, bigger), Notebook, Pause.
+- Books: out.
+- Clickable version: `studio/looks/proto/`; picture: `studio/looks/chosen.png`. The three versions compared are in `studio/looks/proto/three/`.

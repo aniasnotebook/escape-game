@@ -15,8 +15,7 @@ type L='en'|'fr';type C=typeof S[0];
 const Mark=({h}:{h:number})=><h1 className="wm" style={{fontSize:h}} aria-label="Escapade">escapa<svg viewBox="0 0 104 150"><path d="M70 8q0-6 6-6h16q6 0 6 6v134q0 6-6 6H44a40 40 0 0 1-38-40V88a40 40 0 0 1 38-40h26z" fill="var(--foreground)"/><path d="M76 60H46A29 29 0 0 0 18 88v20a29 29 0 0 0 28 28h30z" fill="var(--background)"/><path d="M82 55q0-4-4-3L43 62q-5 1.500-5 7v58q0 5 5 6l35 11q4 1 4-3z" fill="#8b6cf6" stroke="#0b0b0b" strokeWidth="6" strokeLinejoin="round"/><circle cx="49" cy="99" r="5.500" fill="#0b0b0b"/><path d="M72 76v-9l-10 3" fill="none" stroke="#fffbea" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/></svg>e</h1>;
 
 const Ctx=React.createContext<any>(null),use=()=>React.useContext(Ctx);
-const looks:[string,string][]=[['film-posters','Film posters'],['printed-posters','Printed posters'],['books','Books']];
-const fromHash=()=>{const i=looks.findIndex(l=>'#'+l[0]==location.hash);return i<0?'1':String(i+1)};
+const fromHash=()=>'2';
 const Poster=({s,...p}:any)=>{const{l,t}=use();return<button {...p} className={`po ${s.id}`} aria-label={s.n[l].join(' ')}><span className="art" style={{backgroundImage:`url(img/${s.id}1.jpg)`}}/><span className="hd">{s.w[l]}</span><span className="tt">{s.n[l][0]}<br/>{s.n[l][1]}</span><span className="cr"><b>{s.k[l]}</b><b>{s.c} {t('cards')}</b></span></button>};
 const Seg=()=>{const{l,set}=use();return<ToggleGroup type="single" value={l} onValueChange={x=>x&&set({l:x})} className="seg">{[['en','English'],['fr','Français']].map(([k,x])=><ToggleGroupItem key={k} value={k}>{x}</ToggleGroupItem>)}</ToggleGroup>};
 const Panel=({title,children,close,cls=''}:any)=>{const{d,t}=use();const x=<Button size="icon" variant="ghost" aria-label={t('Close')} className="rb x" onClick={close}><Close weight="bold"/></Button>;const o=(v:boolean)=>!v&&close();
@@ -36,9 +35,9 @@ function Pad({n,done}:{n:number,done:(x:string)=>void}){const[x,sx]=React.useSta
 
 function Game(){const g=use(),{d,l,t,p,set,s:si,left,cards,open,lim,snd}=g,s=S[si],[msg,sm]=React.useState(''),[z,sz]=React.useState(0),[back,sb]=React.useState(false),[hc,shc]=React.useState(0),[hn,shn]=React.useState(1);
  const close=()=>{sm('');set({p:''})},time=lim?`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`:'';
- const tools:[string,any][]=d=='1'?[['Machine',Mach],['Hint',Hint],['Deck',Deck],['Notebook',Note],['Pause',Pause]]:[['Deck',Deck],['Machine',Mach],['Hint',Hint],['Notebook',Note]];
+ const tools:[string,any][]=[['Machine',Mach],['Hint',Hint],['Deck',Deck],['Notebook',Note],['Pause',Pause]];
  const leave=()=>set({p:'',v:'home'});
- return<div className={'game '+s.id}><i className="wood"/><div className="hud">{d!='1'&&<Button size="icon" variant="ghost" aria-label={t('Pause')} className="rb" onClick={()=>set({p:'Pause'})}><Pause weight="fill"/></Button>}{time&&<time>{time}</time>}{d!='1'&&<span className="w-[52px]"/>}</div>
+ return<div className={'game '+s.id}><i className="wood"/><div className="hud">{time&&<time>{time}</time>}</div>
  <main className="cards">{cards.map((c:number)=><button key={c} aria-label={t('Card')+' '+c} onClick={()=>{sz(c);sb(false)}}><img src={`card${c}.jpg`} alt=""/></button>)}</main>
  <nav className="dock">{tools.map(([n,I])=><Button key={n} variant="ghost" className={'tool '+n} onClick={()=>{sm('');shn(1);set({p:n})}}><span><I weight="fill"/></span>{t(n)}</Button>)}</nav>
  {z>0&&<div className="zoom" role="dialog" aria-label={t('Card')+' '+z} onClick={()=>sz(0)}><img src={back?`img/${s.b}.jpg`:`card${z}.jpg`} alt="" onClick={e=>e.stopPropagation()}/><div onClick={e=>e.stopPropagation()}><Button variant="secondary" onClick={()=>sb(!back)}><Turn weight="bold"/>{t('Turn over')}</Button><Button variant="secondary" onClick={()=>sz(0)}><Close weight="bold"/>{t('Close')}</Button></div></div>}
@@ -56,7 +55,7 @@ function App({init}:{init:any}){const[g,sg]=React.useState<any>({v:'home',s:0,p:
  React.useEffect(()=>{const h=()=>sd(fromHash());addEventListener('hashchange',h);(window as any).claude?.hot?.snapshot?.(()=>live.current);return()=>removeEventListener('hashchange',h)},[]);
  React.useEffect(()=>{document.body.className='d'+d;document.documentElement.lang=g.l},[d,g.l]);
  React.useEffect(()=>{if(g.v!='play'||g.p=='Pause'||g.p=='help'||!g.lim)return;const i=setInterval(()=>sg((x:any)=>({...x,left:Math.max(0,x.left-1)})),1000);return()=>clearInterval(i)},[g.v,g.p,g.lim]);
- return<Ctx.Provider value={{...g,d,t,set,go}}><nav className="proto" aria-label="Look">{looks.map(([h,n],i)=><a key={h} href={'#'+h} aria-current={d==String(i+1)?'true':undefined}>{n}</a>)}</nav><div className="scr" key={d+g.v}>{g.v=='home'?<Home/>:g.v=='case'?<Case/>:<Game/>}</div>
+ return<Ctx.Provider value={{...g,d,t,set,go}}><div className="scr" key={d+g.v}>{g.v=='home'?<Home/>:g.v=='case'?<Case/>:<Game/>}</div>
  {g.p=='settings'&&<Panel title={t('Settings')} close={()=>set({p:''})}><Rows/>{d=='2'?<Button variant="secondary" className="wide" onClick={()=>set({p:'help'})}>{t('How to play')}</Button>:<Button variant="ghost" className="ln" onClick={()=>set({p:'help'})}>{t('How to play')}<Go weight="bold"/></Button>}</Panel>}
  {g.p=='help'&&<Panel title={t('How to play')} close={()=>set({p:''})}><p className="say">{t(help)}</p><Button className={'main '+S[g.s].id} onClick={()=>set({p:''})}>{t('Okay')}</Button></Panel>}</Ctx.Provider>}
 const start=(x:any)=>createRoot(document.getElementById('root')!).render(<App init={x??{}}/>),hot=(window as any).claude?.hot;hot?.ready?hot.ready(start):start(hot?.data);
