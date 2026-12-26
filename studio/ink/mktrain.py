@@ -22,4 +22,4 @@ def carpet(f,w,d,cell,px):
 carpet('carpC.png',2.3,2.8,.165,640);carpet('carpH.png',1.5,8.4,.165,400)
 
 Image.fromarray((np.asarray(Image.open('carpC.png')).astype('f4')*.55).astype('u1')).save('carpD.png')
-Image.fromarray((np.asarray(Image.open('carpC.png')).astype('f4')*.34).astype('u1')).save('carpE.png')
+a=np.asarray(Image.open('carpC.png')).astype('f4');red=(a[...,1]<a[...,0]*.45)[...,None];Image.fromarray(np.where(red,a*np.array([.52,.17,.17]),a*.45).astype('u1')).save('carpE.png')
