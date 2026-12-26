@@ -180,7 +180,7 @@ def out(name,fog=0):
     if os.environ.get('NR'):return
     if os.environ.get('INK'):
         v=bpy.context.view_layer
-        for i,o in enumerate(x for x in sc.objects if x.type in('MESH','FONT')):o.pass_index=i+1
+        for i,o in enumerate(x for x in sc.objects if x.type in('MESH','FONT','CURVE')):o.pass_index=i+1+(2000 if o.get('shade') else 0)
         for i,m in enumerate(bpy.data.materials):
             b=m.node_tree.nodes.get('Principled BSDF') if m.use_nodes else None;m.pass_index=i+1+(1000 if (b and b.inputs['Transmission Weight'].default_value>.3) or 'glass' in m.name.lower() or any(x.type=='BSDF_GLASS' or x.type=='BSDF_TRANSPARENT' for x in (m.node_tree.nodes if m.use_nodes else [])) else 0)
         v.use_pass_z=v.use_pass_normal=v.use_pass_object_index=v.use_pass_material_index=v.use_pass_diffuse_color=v.use_pass_emit=True

@@ -39,7 +39,7 @@ def locks(o,c,n,amp,tw=0,axis=2):
     return o
 SKIN=(.42,.25,.17)
 def person(loc,rot=0,s=1,coat=(.05,.05,.08),w=1,d=1,hair=(.05,.03,.02),cut='short',hat=None,hatc=(.03,.03,.04),collar=None,puff=0,neck=1,dress=0,band=(.4,.05,.05),extra=(),arms=None,step=0):
-    e=empty(loc,(0,0,rot),s);c=cloth(coat);h=cloth(hair,.12);sk=pbr(SKIN,rough=.7);hc=cloth(hatc,.2)
+    e=empty(loc,(0,0,rot),s);e['person']=1;c=cloth(coat);h=cloth(hair,.12);sk=pbr(SKIN,rough=.7);hc=cloth(hatc,.2)
     b=.17 if dress else .2
     skirt=[(0,.36,.36,.05),(.3,.27,.28,.03),(.7,.195,.185,.01)] if dress else [(.50,.225,.158,.012),(.62,.212,.146,.008),(.85,.182,.122,0)]
     B=[loft([(z,x*w,y*d,o) for z,x,y,o in skirt+[(1.0,b*.84,.108,0),(1.2,b*.99,.132,-.006),(1.33,.208,.128,.002),(1.40,.186,.105,.01),(1.445,.12,.095,.012),(1.475,.07,.072,.012)]],c,e,2.4,.045 if dress else 0)]
@@ -82,7 +82,7 @@ def person(loc,rot=0,s=1,coat=(.05,.05,.08),w=1,d=1,hair=(.05,.03,.02),cut='shor
     if hat=='cap':loft([(z-.02,.104,.112,0),(z+.045,.106,.114,0),(z+.06,.13,.135,0),(z+.085,.125,.13,0),(z+.092,.09,.1,0)],hc,e,2);o=cyl(.095,.008,(0,-.085,z-.012),pbr((.01,.01,.01),rough=.2),(12,0,0),bev=.003,par=e);ring(.107,.004,(0,0,z+.042),brass(),par=e)
     if hat=='kepi':loft([(z-.02,.104,.112,0),(z+.1,.096,.104,-.01),(z+.106,.09,.097,-.01)],hc,e,2);cyl(.095,.008,(0,-.085,z-.012),pbr((.01,.01,.01),rough=.2),(12,0,0),bev=.003,par=e);ring(.104,.005,(0,0,z+.0),brass(),par=e)
     if hat=='flat':o=ball(.125,(0,-.012,z+.012),hc,(1.02,1.2,.42),e)
-    if hat=='cloche':loft([(z-.095,.122,.125,.0),(z-.06,.108,.115,0),(z+.02,.106,.113,0),(z+.07,.085,.092,0),(z+.095,.045,.05,0)],hc,e,2);loft([(z-.062,.113,.12,0),(z-.025,.111,.118,0)],cloth(band),e,2)
+    if hat=='bell':loft([(z-.095,.122,.125,.0),(z-.06,.108,.115,0),(z+.02,.106,.113,0),(z+.07,.085,.092,0),(z+.095,.045,.05,0)],hc,e,2);loft([(z-.062,.113,.12,0),(z-.025,.111,.118,0)],cloth(band),e,2)
     if hat=='turban':
         for i in range(4):o=ring(.088-i*.012,.034,(0,.0,z-.015+i*.032),hc,(8*(-1)**i,6*(-1)**i,0),e)
         ball(.05,(0,0,z+.1),hc,par=e);limb([(.03,-.08,z+.03),(.06,-.07,z+.17),(.13,-.02,z+.26),(.2,.02,z+.25)],[.008,.03,.034,.006],cloth(band,.04),e);ball(.016,(.02,-.115,z+.02),pbr((.03,.1,.6),.2,.1),par=e)
@@ -105,22 +105,22 @@ def person(loc,rot=0,s=1,coat=(.05,.05,.08),w=1,d=1,hair=(.05,.03,.02),cut='shor
 CAST={
 'baroness':dict(coat=(.30,.05,.16),dress=1,cut='up',hair=(.45,.43,.4),hat='tiara',w=.92,collar=(.7,.6,.45)),
 'doctor':dict(coat=(.10,.08,.06),cut='short',hair=(.12,.07,.04),extra=['specs'],w=1.0,collar=(.75,.7,.6)),
-'pianist':dict(coat=(.04,.16,.22),dress=1,cut='low',hair=(.02,.015,.015),w=.8,neck=.85),
+'painter':dict(coat=(.04,.16,.22),dress=1,cut='low',hair=(.02,.015,.015),w=.8,neck=.85),
 'notary':dict(coat=(.05,.05,.06),cut='bald',w=1.2,d=1.35,collar=(.75,.7,.6)),
 'major':dict(coat=(.32,.05,.05),cut='short',hair=(.2,.12,.06),hat='kepi',hatc=(.05,.06,.14),extra=['epaul'],w=1.06),
-'count':dict(coat=(.03,.03,.05),hat='top',extra=['cape'],w=1.0),
-'abbott':dict(coat=(.10,.22,.16),dress=1,cut='bob',hair=(.28,.10,.04),hat='cloche',hatc=(.45,.24,.08),w=.8,band=(.10,.22,.16)),
-'volkonsky':dict(coat=(.28,.04,.10),dress=1,hat='turban',hatc=(.05,.10,.35),extra=['fur'],w=.95,band=(.75,.7,.6)),
+'count':dict(coat=(.03,.03,.05),hat='fedora',extra=['cape'],w=1.0),
+'abbott':dict(coat=(.10,.22,.16),dress=1,cut='bob',hair=(.28,.10,.04),hat='bell',hatc=(.45,.24,.08),w=.8,band=(.10,.22,.16)),
+'volkonsky':dict(coat=(.28,.04,.10),dress=1,hat='bell',hatc=(.05,.10,.35),extra=['fur'],w=.95,band=(.75,.7,.6)),
 'keller':dict(coat=(.16,.11,.06),hat='bowler',hatc=(.05,.035,.025),w=1.14,d=1.25),
 'professor':dict(coat=(.11,.13,.10),cut='wild',hair=(.42,.4,.37),extra=['specs'],w=.95),
 'bastien':dict(coat=(.04,.07,.18),hat='cap',hatc=(.04,.07,.18),w=1.03),
 'croft':dict(coat=(.16,.10,.22),dress=1,cut='up',hair=(.24,.10,.04),puff=.7,w=.8,neck=.85,collar=(.75,.7,.6)),
-'baron':dict(coat=(.04,.04,.05),hat='top',extra=['fur'],w=1.18,d=1.25,band=(.05,.12,.4)),
+'baron':dict(coat=(.04,.04,.05),hat='fedora',extra=['fur'],w=1.18,d=1.25,band=(.05,.12,.4)),
 'vane':dict(coat=(.20,.18,.15),cut='short',hair=(.03,.02,.02),w=.92,collar=(.75,.7,.6)),
 'pike':dict(coat=(.24,.13,.05),cut='wild',hair=(.35,.33,.3),extra=['specs'],w=.97),
 'abel':dict(coat=(.05,.10,.10),hat='flat',hatc=(.16,.13,.08),w=1.15,d=1.1)}
 def who(n,loc,rot=0,s=1,**k):return person(loc,rot,s,**{**CAST[n],**k})
-ROWS={'x':['pike','abbott','professor'],'m':['baroness','doctor','pianist','notary','major'],'t':['count','abbott','volkonsky','keller','professor','bastien'],'l':['croft','baron','vane','abel','pike']}
+ROWS={'x':['pike','abbott','professor'],'m':['baroness','doctor','painter','notary','major'],'t':['count','abbott','volkonsky','keller','professor','bastien'],'l':['croft','baron','vane','abel','pike']}
 def cast(k,pv=60,sm=20):
     ns=ROWS[k];n=len(ns);reset(hs=.05);plane(30,8,(0,1.6,1),pbr({'m':(.10,.22,.24),'t':(.30,.13,.06),'l':(.34,.22,.08),'x':(.34,.22,.08)}[k],rough=.9),(90,0,0))
     for i,q in enumerate(ns):
@@ -134,6 +134,12 @@ def sheet():
     light((-3,-4,5),(0,0,1.3),2,500,(1,.8,.55));cam((0,-9,2.2),(0,0,1.55),75);sc_().render.resolution_x=1500;sc_().render.resolution_y=900
     sc_().cycles.samples=16;sc_().render.resolution_percentage=70;sc_().render.filepath=R+'/r/_sheet.png';bpy.ops.render.render(write_still=True)
 import rooms
+def shades():
+    """the people of a final scene are drawn as shadows against the light: their outline tells who they are"""
+    for o in sc_().objects:
+        p=o
+        while p.parent:p=p.parent
+        if p.get('person'):o['shade']=1
 def build(fn):
     a=rooms.out;b=rooms.cam;rooms.out=lambda *k:None;rooms.cam=lambda *k,**q:None;fn();rooms.out=a;rooms.cam=b
 # gestures: (elbow, hand) for the arm on side 1 or -1; the body looks along -y
@@ -142,12 +148,12 @@ def cane(x,y,z=.92):cyl(.010,z,(x,y,z/2),wal());ball(.022,(x,y,z),brass(.2))
 def rim(x,y,z=2.3,p=16,at=None):light((x,y,z),at or (0,-.6,1.5),.3,p,(1,.66,.34))
 def mE():
     build(rooms.salon)
-    who('baroness',(-.52,-.70,0),-118,.98,arms={1:HOLD,-1:HIP});who('doctor',(-.98,.10,0),-62,.98,arms={-1:CHIN});who('pianist',(-.16,.62,0),-20,.94,arms={1:HOLD,-1:HOLD});who('notary',(.98,.18,0),72,.98,arms={1:BACK,-1:BACK});who('major',(.50,-.74,0),128,1.0,arms={-1:POINT,1:HIP})
-    rim(-1.2,.9);rim(1.1,.9);cam((0,-3.05,1.62),(0,1,1.30),35);out('mE')
+    who('baroness',(-.52,-.70,0),-118,.98,arms={1:HOLD,-1:HIP});who('doctor',(-.98,.10,0),-62,.98,arms={-1:CHIN});who('painter',(-.16,.62,0),-20,.94,arms={1:HOLD,-1:HOLD});who('notary',(.98,.18,0),72,.98,arms={1:BACK,-1:BACK});who('major',(.50,-.74,0),128,1.0,arms={-1:POINT,1:HIP})
+    rim(-1.2,.9);rim(1.1,.9);cam((0,-3.05,1.62),(0,1,1.30),35);shades();out('mE')
 def lE():
     build(rooms.office)
     who('croft',(-.54,-.66,0),-122,.98,arms={1:HOLD,-1:HOLD});who('baron',(-1.0,.12,0),-60,.98,arms={1:HIP});who('vane',(.22,.70,0),18,.96,arms={1:OPEN});who('abel',(1.02,.22,0),74,.98,arms={1:HOLD,-1:HOLD});who('pike',(.48,-.72,0),124,.98,arms={-1:CHIN,1:BACK})
-    rim(-1.2,.9);rim(1.1,.9);cam((0,-3.0,1.62),(0,1,1.30),35);out('lE')
+    rim(-1.2,.9);rim(1.1,.9);cam((0,-3.0,1.62),(0,1,1.30),35);shades();out('lE')
 def tE():
     reset(800,1000,64,hs=.03);w=tex('rosewood_veneer1',.8,tint=(.95,.6,.5));t=tex('lacquered_cherry_wood',.5,tint=(.7,.42,.3))
     room(2.7,7.4,2.5,tex('deco',.62,rough=.95),w,w,ceil=(.6,.55,.45),wh=.95,trim=t);linen=pbr((.8,.74,.62),rough=.9)
@@ -159,7 +165,7 @@ def tE():
         cyl(.1,.09,(0,y,2.43),pbr((1,.75,.45),emit=4,ecol=(1,.55,.25)));light((0,y,2.25),None,.08,15,(1,.65,.35),'POINT')
     window(0,3.68,1.5,.8,.95,frame=brass(.35))
     who('count',(-.46,.30,0),-60,.98,arms={-1:CHIN});who('volkonsky',(-.42,-.95,0),-128,.98,arms={-1:OPEN,1:HIP});who('abbott',(.62,.62,0),58,.95,arms={1:HOLD,-1:HOLD});who('keller',(.0,.25,0),-14,.98,arms={1:HOLD,-1:HOLD});at_=lambda x,y,r,l,z:(x-l*math.sin(D(r)),y+l*math.cos(D(r)),z);tag('hk',at_(.0,.25,-14,-.27,1.12));tag('hp',at_(.44,-1.02,140,.20,.95));who('bastien',(.16,2.2,0),4,.98);who('professor',(.44,-1.02,0),140,.98,arms={-1:BACK,1:BACK})
-    rim(-.9,1.6,2.2,22);rim(.9,1.6,2.2,22);light((0,-3.2,2.2),(0,.5,1.0),1,26,(1,.72,.45));cam((0,-3.4,1.62),(0,1,1.36),36);out('tE')
+    rim(-.9,1.6,2.2,22);rim(.9,1.6,2.2,22);light((0,-3.2,2.2),(0,.5,1.0),1,26,(1,.72,.45));cam((0,-3.4,1.62),(0,1,1.36),36);shades();out('tE')
 def t36():
     build(rooms.corridor)
     for o in list(bpy.data.objects):

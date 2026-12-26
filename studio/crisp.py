@@ -58,7 +58,7 @@ for o,w in((90,12),(120,4)):cv2.rectangle(I,(o,o),(S-o,S-o),(.32,.64,.84),w)
 I[:50]=I[-50:]=I[:,:50]=I[:,-50:]=(.09,.13,.24);os.makedirs('t/baize',exist_ok=True);cv2.imwrite('t/baize/diff.jpg',(I*255).clip(0,255).astype('u1'))
 for n in('baize','inlay'):
     I=cv2.imread(f't/{n}/diff.jpg');cv2.imwrite(f't/{n}/diff.jpg',np.roll(I,(I.shape[0]//2,I.shape[1]//2),(0,1)),[1,95])
-# designed surfaces: star cloth, inlaid sunburst wood, Victorian tiles, clean bricks
+# designed surfaces, Victorian tiles, clean bricks
 from PIL import Image,ImageDraw,ImageFilter
 def save(im,n):os.makedirs(f't/{n}',exist_ok=True);im.save(f't/{n}/diff.jpg',quality=95)
 def star(d,x,y,R,r_,n,c,a0=0):d.polygon([(x+(R if i%2==0 else r_)*math.cos(a0+math.pi*i/n),y+(R if i%2==0 else r_)*math.sin(a0+math.pi*i/n)) for i in range(2*n)],fill=c)
@@ -68,11 +68,11 @@ def cloth_(n,bg,a,b):
         for j in range(-1,9):
             x=i*q+(q//2 if j%2 else 0)+q//4;y=j*q//2+q//4;star(d,x,y,30,11,4,a,math.pi/4*0);d.ellipse((x+q//2-5,y-5,x+q//2+5,y+5),fill=b)
     save(im,n)
-cloth_('starred',(142,34,44),(232,178,92),(200,120,80));cloth_('starblue',(30,72,92),(232,190,110),(110,160,160))
+cloth_('clothred',(142,34,44),(232,178,92),(200,120,80));cloth_('clothblue',(30,72,92),(232,190,110),(110,160,160))
 S=1024;im=Image.new('RGB',(S,S),(122,72,46));d=ImageDraw.Draw(im);c=S//2
 for i in range(24):d.polygon([(c,c),(c+900*math.cos(i*math.pi/12),c+900*math.sin(i*math.pi/12)),(c+900*math.cos((i+1)*math.pi/12),c+900*math.sin((i+1)*math.pi/12))],fill=((146,88,54) if i%2 else (112,62,42)))
 for R,w,cc in((330,10,(222,170,96)),(350,4,(222,170,96)),(120,8,(222,170,96))):d.ellipse((c-R,c-R,c+R,c+R),outline=cc,width=w)
-star(d,c,c,112,40,8,(222,170,96));d.rectangle((0,0,S-1,S-1),outline=(222,170,96),width=10);save(im,'sunburst')
+star(d,c,c,112,40,8,(222,170,96));d.rectangle((0,0,S-1,S-1),outline=(222,170,96),width=10);save(im,'tabletop')
 def tiles(n,A,B,Cc,D_,g):
     S=1024;q=S//4;im=Image.new('RGB',(S,S),A);d=ImageDraw.Draw(im)
     for i in range(4):
@@ -88,4 +88,4 @@ for j in range(14):
         x=i*S//6+(S//12 if j%2 else 0);k=float(rr.uniform(.86,1.1)) if i<6 and i>=0 else 1;c_=tuple(int(v*k) for v in(134,72,58));d.rounded_rectangle((x+5,j*h+5,x+S//6-5,j*h+h-5),7,fill=c_)
 save(im.rotate(90),'brick2')
 S=1024;im=Image.new('RGB',(S,S),(104,116,112));d=ImageDraw.Draw(im);d.rectangle((0,0,S,S),fill=(92,108,106));save(im,'iron')
-I=cv2.imread('t/sunburst/diff.jpg');cv2.imwrite('t/sunburst/diff.jpg',np.roll(I,(I.shape[0]//2,I.shape[1]//2),(0,1)),[1,95])
+I=cv2.imread('t/tabletop/diff.jpg');cv2.imwrite('t/tabletop/diff.jpg',np.roll(I,(I.shape[0]//2,I.shape[1]//2),(0,1)),[1,95])

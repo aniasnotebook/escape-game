@@ -11,7 +11,7 @@ start ─ first room (4 to 6 things to look at)
 ```
 
 - Two or three threads are always open, so that several people have something to do. Never one single line of locks.
-- 45 to 60 minutes for four people, about 12 real puzzles. Two easy ones first, to teach the gestures.
+- 45 to 60 minutes for four people, about 12 to 15 real puzzles. Two easy ones first, to teach the gestures.
 - New buttons (bag, machine, notebook) appear when the story needs them. The first use of each is easy.
 - Object numbers and place numbers add up. Keep a table of all sums. Make three wrong sums tempting, and give each a funny trap card.
 - Numbers come from the world: a shelf and a count, a clock's hands, a plate that swung round. Often the next number is not printed anywhere.
@@ -37,20 +37,23 @@ Ask of each one:
 - **A machine that solves itself**: snapping pieces, a single button. The player must be able to be wrong, and to see why.
 - **Things to count that overlap in the picture.** Leave air around each one.
 
-## Families of ideas
+- **"I passed it by luck."** Trying four doors one by one is not a puzzle. Give the wrong doors a cost and the right one a reason.
+- **A printed number that spoils the reasoning.** If the next number is written on the picture, nobody thinks. Let players compute it.
+- **The same trick in two adventures.** See `docs/riddles.md`: read it before inventing, add your lines when done.
 
-Use as a spark, then twist it with the setting. The cases already in the repository use the ones marked with a star; do not repeat them in the same form.
+## Where a new way to play can come from
 
-- **Look again**: reflection, upside down through a glass ball★, a shadow that draws a number★, something seen only from far away★, a detail missing between two pictures of the same room.
-- **Impossible detail**: a shadow on the wrong side★, a dry umbrella in a rainy scene, a calendar with a page too many, a mirror that shows a different hour.
-- **Count and place**: shelf and book★, seat plan★ and menu, keys missing from a board, stairs that creak.
-- **Order**: by age, by weight, by who arrived first, by how far a candle has burnt.
-- **Code**: a wheel★, a page and a word, knots on a rope, flags, a stitched border, piano keys (as pictures, no music needed).
-- **Fold, slide, join**: folded letter★, two halves★, torn strips★, a map laid on another, a stencil on a page.
-- **Testimony**: one of five statements is impossible★, two people describe the same room differently, who could see whom.
-- **Time**: hands of a stopped clock★, a timetable and a delay★, a parking ticket, the 5 o'clock paper★.
-- **The phone itself**: hold it at arm's length, turn it round, tilt it, several fingers at once, a sound to compare with another.
-- **The card**: its back★, two cards side by side that form one picture, the edge of a card.
+Take one, and build the whole adventure on it. Do not sprinkle a bit of each.
+
+- **A clock that moves** when players act: they must be in the right place at the right minute. (train)
+- **People who can be questioned** by showing them an object, and sentences that contradict each other. (manor)
+- **An object to dismantle**, layer after layer, that remembers how it was done. (London)
+- **A place that changes** between two visits: what moved, and who moved it.
+- **Two halves of a conversation**: each half is on another card, or in another player's hands.
+- **A building to understand**: which wall is thicker, which window has no room behind it.
+- **A shop, a workshop, a kitchen to run**: orders, weights, the one parcel that was never ordered.
+- **Repairing**: each mended thing opens the next room.
+- **The deck itself**: order of the cards, backs that join, a card that must be turned upside down.
 
 ## Difficulty
 

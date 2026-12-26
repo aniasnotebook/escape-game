@@ -11,9 +11,9 @@ for(const[k,s]of Object.entries(X)){if(process.argv[2]&&process.argv[2]!=k)conti
  for(const n of N)if(!seen.has(n)&&C[n].t!='no')say(k,n+' can never be reached (add it to "found" if players work the number out)');
  for(const n of order)for(const o of C[n].out||[])if(o!=1&&!C[o])say(k,`${n} discards ${o}, which does not exist`);
  const things=[...bag.map(i=>i.n),...N.filter(n=>C[n].t=='obj')],uses=N.filter(n=>C[n].t=='use');
- /* harmless when the card is in plain sight anyway, or when the two are never on the table at the same time */
+ /* harmless when the card is in plain sight anyway, or already taken when the object is found, or when the two are never on the table at the same time */
  const shown=new Set(N.flatMap(n=>[...C[n].tags||[],...C[n].hid||[]])),at=n=>C[n]?order.indexOf(n):0,gone=n=>{const i=order.findIndex(q=>(C[q].out||[]).includes(n));return i<0?1e9:i},got=o=>{const f=N.find(n=>C[n].mach?.bag==o);return f?order.indexOf(f):bag.some(i=>i.n==o)?order.findIndex(n=>C[n].bag):at(o)},together=(o,u)=>got(o)<gone(u)&&(bag.some(i=>i.n==o)||at(u)<gone(o));
- for(const o of things)for(const u of uses){const t=o+u;if(C[t]&&C[t].t!='no'&&!shown.has(t)&&together(o,u)&&!(why[t]||'').includes(`${o} + ${u}`)&&!((C[t].need||[]).includes(u)))say(k,`${o} + ${u} = ${t} by accident`)}
+ for(const o of things)for(const u of uses){const t=o+u;if(C[t]&&C[t].t!='no'&&!shown.has(t)&&!(order.indexOf(t)>=0&&order.indexOf(t)<=got(o))&&together(o,u)&&!(why[t]||'').includes(`${o} + ${u}`)&&!((C[t].need||[]).includes(u)))say(k,`${o} + ${u} = ${t} by accident`)}
  for(const n of N){const c=C[n],two=(a,w)=>{if(!a||a.length!=2||!a[0]||!a[1])say(k,`${n}: ${w} missing in one language`)};two(c.n,'name');if(!c.doc)two(c.x,'text');if(!['start','no'].includes(c.t)){two(c.h,'hints');(c.h||[]).forEach(h=>h.length!=3&&say(k,n+': needs three hints'))}
   (c.x||[]).forEach(t=>t.length>330&&say(k,`${n}: text of ${t.length} characters, keep it under 330`));(c.back||[]).forEach(t=>!/</.test(t)&&t.length>120&&say(k,n+': back note too long'));
   for(const q of[...c.tags||[],...c.hid||[]])if(!(c.pos||{})[q]&&!(pos[c.img]||{})[q])say(k,`${n}: no position for the number ${q} on ${c.img}`)}

@@ -1,46 +1,55 @@
 # Drawing the cards
 
-The look was chosen with the family after several rounds. Glowing, painterly pictures were refused as "too AI". Loose, scratchy strokes were refused as childish and unclear. What was approved: **a clean ink outline, flat colours in two or three tones, every object as clear as if it had the card to itself, and rooms seen at an angle with true perspective.** Card m7 (the brass key) is the measure for clarity, mA (the salon) for rooms.
-
-Before a new story, look at real escape games: covers, card fronts, the way a room is lit and framed. Take the level, not the picture.
+What the family approved: **a clean ink outline, flat colours in two or three tones, fine small details on every object, true perspective, bright rooms.** `img/p20.jpg`, the chest with the code, is the measure for objects and details. What was refused: glowing painterly pictures ("too AI"), loose scratchy strokes ("childish"), cracked or worn objects ("weird worn down stuff"), 3D-looking people, big heavy numbers.
 
 ## How it works
 
-`studio/` builds each scene in 3D with Blender, then draws it: `ink.py` reads the depth, normal, colour and object layers and makes outlines, flat tones and shadows. Perspective and shadows are therefore always right, the numbers know where they sit, and one room can be used again from another angle.
+Each scene is built in 3D with Blender and then inked: outlines, flat tones, hatching. Perspective and shadows are always right, and the numbers know where they sit.
 
 ```bash
-cd studio && pip install bpy numpy opencv-python-headless OpenEXR
-python3 fetch.py          # free CC0 models and textures from Poly Haven, about 1 GB, once
-python3 crisp.py          # our own flat textures: wallpapers, carpets, parquet, table tops
-./draw.sh preview "stills.py m7" "rooms.py salon"    # 20 seconds each
-./draw.sh full "stills.py m7"                        # 2 to 4 minutes each
-node backs.js             # card backs, vector art
-cd .. && python3 build.py --pictures studio
+cd studio/ink && pip install bpy numpy opencv-python-headless OpenEXR
+python3 ../fetch.py                               # free CC0 models and textures from Poly Haven, once
+PV=45 SM=4 ./fin.sh lampes.py k21 k45          # quick drafts, some 20 seconds each
+./fin.sh lampes.py k21 k45                     # full size, one to two minutes each
+python3 side.py out.png 760 p20 k21_g k45_g    # side by side, to look at
+python3 put.py k21 k45                         # into the game, with the places of the numbers
 ```
 
 | file | holds |
 |---|---|
-| `lib.py` | the building blocks: `room`, `window`, `load`, `box`, `cyl`, `paper`, `key`, `gem`, `flame`, `light`, `cam`, `tag`, `out` |
-| `rooms.py` | the rooms |
-| `stills.py` | objects and close views, traps, bags |
-| `figures.py` | faceless people, portraits, the final gathering |
-| `crisp.py` | textures drawn by code |
-| `ink.py` | the drawing step. Shared by all cards: a change here changes every picture, so redraw and look at all of them |
+| `props.py` | **the fixed set of objects**: suitcase, box, ladder, coat, letter, books, lamp, hatbox, saws, screws, stitches… `P.adopt(globals())` at the end of a scene file makes every scene use them |
+| `rail.py`, `lucie.py`, `lampes.py` | the scenes of the train, the manor and London: one function per card |
+| `setpapers.py`, `mpapers.py`, `lpapers.py` | papers, letters, tickets, notebooks |
+| `guests.py` | people shown by their belongings |
+| `inkbd.py`, `grade.py` | the inking and the colour of all cards. A change here changes every picture |
 
-For a new story, add the functions to these files with the story's key as first letter (`xA`, `x7`, `cast_x`). The first letter picks the colours in `ink.py`: add an entry for the new key.
+For a new adventure write one scene file and one paper file, with a new first letter for the card names.
+
+## Why small details drift, and how they stopped
+
+Pictures looked right from afar and wrong in the details, because each scene made its own keys, straps and screws. So:
+
+- **An object is made once**, finely, in `props.py`, and used everywhere. A strap has its buckle, holes and stitches; a box has its corners, screws and planks.
+- **An object that matters looks the same on every card**: same number of bars, same colour, same scale. Count them.
+- If an object is not worth a detail, leave it out. Never fill a corner with a vague shape.
+- **Never redraw a whole set at once.** One room and two objects, beside approved cards; look; ask; then the rest.
 
 ## Rules learnt the hard way
 
-- **Calm the big surfaces.** Walls, floors and table tops get soft light and low contrast (`ink.py` does it for anything larger than a twentieth of the picture); the small things keep their crisp tones. Blotchy wood is what players notice first.
+- **Angle the camera** 15 to 25 degrees; two walls and the floor. An object goes on a table that belongs to its story, with the wall behind.
+- **Leave the bottom third quiet**: the text box covers it. The object sits in the upper half, whole, with air on both sides.
+- **Never darken.** Night is blue and readable. The detail that matters is the clearest thing on the card.
+- **Rooms must differ**: another wall, floor, window and lamp for each. Players notice the same carpet at once.
+- Paper is cream, never grey. Small lettering smears: write it large, or let the app write it.
+- Tag numbers in the scene (`tag('32', point)`), never by eye. A hidden number is findable on a phone by someone who looks, and missed by someone who does not.
+- Never mirror a texture: mirrored blots look like faces.
 
-- **Angle the camera.** A room or an object seen straight on looks flat. Turn 15 to 25 degrees, show two walls and the floor.
-- **No bare tables, no black voids.** Every object sits somewhere that belongs to the story: its carpet, its blanket, its door with a wall lamp.
-- **One pattern, two wood tones, three strong colours per story.** Calm the large surfaces so that the objects speak.
-- **Leave the bottom third quiet.** The text box covers it.
-- **Real textures turn to dirt when flattened.** Draw them in `crisp.py` instead.
-- **Paper is cream, never grey or blue.** Check it under every light.
-- **People:** from behind, combed hair and hats, period clothes; they must be told apart as small portraits by outline alone.
-- Tag the places of the numbers in the 3D scene with `tag('32', point)`, never by eye. A hidden number must be findable on a phone at arm's length by someone who looks, and be missed by someone who does not.
-- **Look at every picture yourself, at the size of the card.** Ask: would I know what this is without the title?
+## Before a picture goes in
 
-A story needs: home picture, 2 rooms, about 12 objects, 3 traps, the bag in each state, the portraits, the gathering, a card back, a table top. The renders run on the processor, two at a time: plan about two hours and do the writing meanwhile.
+Look at each full-size picture alone and ask:
+
+1. Would I know what this is without the title?
+2. Beside the chest: same line, same fineness, same brightness?
+3. With the number covered: which adventure is it from?
+4. **Could any shape in it be taken for something on the forbidden list?** Real catches: a ribbon and its bow on a round lid (a cross), a flame seen through glass (an eye), a pan on a sign (a banjo), an oil lamp (a bell), two lanterns behind a window (bottles), a slit in paper (an eye), a hat on a shelf (a bird). If the answer is "perhaps", change the object.
+5. Does it say the same as the text: how many, what colour, what hour, what weather?
