@@ -8,3 +8,12 @@ Made with the refero-design method: real products studied first, then one direct
 - **Type**: Dela Gothic One for names and titles only. Manrope for everything else.
 - **Colour**: white page, black ink. Colour comes from the adventures: `poster:[stage, ink]` in each story, taken from its cover, different from the other stages.
 - **Never again**: thick outlines with hard shadows, violet buttons, pastel boxes, chips, dashed empty cards, a grid of identical rounded cards.
+
+## Round 2 (the user chose "between Posters and Night"; Index is out)
+
+Looked at for the buttons and menus: the Unlock! app, 80 Days, Monument Valley 2, Tiny Room Stories, Apple Games, Loóna, Drops.
+
+What they share: the game fills the screen; buttons are few, solid, with filled icons; one settings button in a corner and nothing stacked; a pause screen where Resume is by far the biggest; the tutorial is simply the first title on the list.
+
+Rules for every direction: an adventure is chosen by its poster or cover; one settings button on the home page; sound and language live behind it; light or dark follows the device.
+Three directions in `studio/looks/round2`: A film posters, B printed posters, C books. Waiting for the choice.
