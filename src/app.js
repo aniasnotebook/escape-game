@@ -105,7 +105,7 @@ const hasLens=()=>S().bag.length>0;
 function viewer(){const {n,flip,fresh:fr,peek}=V,c=C(n),s=S(),onT=s.table.includes(n),i=s.table.indexOf(n);
  const b=[],m=[];if(c.t=='start')m.push(`<button class="main" data-act="begin" data-focus>${T('start')}</button>`);
  else if(peek)m.push(`<button class="main" data-act="reveal" data-focus>${T('turn')}</button><button data-act="closeV">${T('back')}</button>`);
- else if(c.t=='no')m.push(`<button class="main bad" data-act="closeV" data-focus>${S().free?T('lose0'):`${T('lose')} 2 ${T('min')}`}</button>`);
+ else if(c.t=='no')m.push(`<button class="main bad" data-act="closeV" data-focus>${S().free?T('lose0'):`${T('resume')} (−2 min)`}</button>`);
  else{if(c.t=='end'&&!s.end)m.push(`<button class="main" data-act="quiz">${T('answer')}</button>`);if(c.mach&&onT&&!s.done.includes(n))m.push(`<button class="main" data-act="openM" data-n="${n}">${T('use')}</button>`);
  b.push(`<button data-act="flip">${T('turn')}</button><button data-act="hintN" data-n="${n}">${T('hint')}</button>`);if(hasLens())b.push(`<button data-act="lens" aria-pressed="${!!V.lens}" ${flip?'disabled':''}>${L(st().glass)}</button>`)}
  const ar=(a,g)=>onT&&s.table.length>1&&!peek&&c.t!='start'?`<button class="nav" data-act="${a}" aria-label="${T(a)}">${g}</button>`:'';
@@ -179,7 +179,7 @@ const grid=(m,over='')=>`<svg class="grid" viewBox="-6 -6 252 252" aria-hidden="
 MA.grille={html:(d,m)=>{d.r=d.r??2;d.w=d.w||[];return`<p>${d.err||T('grille')}</p>${grid(m,`<g class="pc" style="transform:rotate(${d.r*90}deg)"><path fill-rule="evenodd" d="M22-4H244V244H-4V22Z${HOLES.map(([r,c])=>`M${c*40+4} ${r*40+4}h32v32h-32z`).join('')}"/><path class="st" d="M27 4H236V236H4V27Z"/></g>`)}<p class="dec">${[0,1,2,3].map(i=>d.w[i]||'·········').join('<br>')}</p><span class="acts"><button data-act="gturn">${T('quarter')}</button><button class="main" data-act="gcopy">${T('copy')}</button><button data-act="gwipe" ${d.w.length?'':'disabled'}>${T('wipe')}</button></span>`}};
 acts2.gturn=()=>{if(D.fin)return;D.r++;D.err='';sfx.flip();const g=$('.pc',ov);if(g)g.style.transform=`rotate(${D.r*90}deg)`};
 acts2.gwipe=()=>{if(D.fin)return;D.w=[];D.err='';sfx.click();overlay()};
-acts2.gcopy=()=>{if(D.fin)return;const m=C(D.n).mach,g=letters(m);D.w.push(turned(D.r%4).map(p=>g[p]).join(''));D.err='';sfx.click();if(D.w.length<4)return overlay();if(D.w.join('')==L(m.msg)){D.fin=1;overlay();sfx.good();return fin(D.n,1500)}D.w=[];fail()};
+acts2.gcopy=()=>{if(D.fin)return;const m=C(D.n).mach,g=letters(m);D.w.push(turned(D.r%4).map(p=>g[p]).join(''));D.err='';sfx.click();if(D.w.length<4)return overlay();if([0,1,2,3].some(i=>[...D.w.slice(i),...D.w.slice(0,i)].join('')==L(m.msg))){D.fin=1;overlay();sfx.good();return fin(D.n,1500)}D.w=[];fail()};
 /* cases that slide in a luggage rack: the first one has to leave on the right */
 const RK=(m,v)=>{const g=Array(36).fill(-1);m.b.forEach(([o,l,f],i)=>{for(let k=0;k<l;k++)g[o=='h'?f*6+v[i]+k:(v[i]+k)*6+f]=i});return g};
 MA.rack={html:(d,m)=>{d.v=S().m[d.n]=S().m[d.n]||[...m.p];return`<p>${T('rack')}</p><div class="rkb" id="rk">${m.b.map(([o,l,f],i)=>`<button data-case="${i}" aria-label="${i?i:L(m.lab)}" style="${rkAt(m,d.v,i)}"><img src="img/case-${i}.png" alt="" draggable="false">${i?'':`<b>${L(m.lab)}</b>`}</button>`).join('')}<i></i></div>`},

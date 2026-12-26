@@ -397,3 +397,4 @@ svg.plates{background:var(--k)}.wheel circle{fill:#d98438;stroke:var(--k);stroke
 .ltr .f1 p,.ltr .f3 p{text-align:left}.ltr .f2 p{text-align:right}.ltr p{white-space:pre!important}.dlg.fold .ltr{font-size:clamp(11px,3.350vw,17px)}.dlg.fold .ltr p{padding:0}.dlg.fold .ltr .in~.cr.on,.dlg.fold .ltr .cr.on:has(+.in){width:4px;margin:-10px -1px;background:none!important}.front>.ltr,.lens>.ltr{font-size:3.900cqw}
 .dtxt.wire{font-size:4.500cqw}.dtxt.wire p{margin-bottom:2cqw}.dtxt.wire .sent{margin-bottom:4cqw}
 .front .cipher.clear:has(table) p{font-size:6cqw!important;padding:0 7cqw}
+.sheet>.x+p{padding-top:44px}
