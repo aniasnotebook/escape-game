@@ -56,7 +56,7 @@ STORIES.p={
     if(!g.flip)return[act('flip'),['The green cog means a machine. But first look at the back: some cards have a word there.','L’engrenage vert signale une machine. Mais regardez d’abord le dos : certaines cartes y cachent un mot.']];
     if(!g.hint)return[act('hintN'),['Stuck? The hints are here. Try them once.','Coincés ? Les indices sont ici. Essayez une fois.']];
     return[act('openM'),['Ready? Use the machine.','Prêts ? Utilisez la machine.']]}
-   if(n==70)return[act('quiz'),['Every case ends like this: give your answer.','Chaque enquête finit ainsi : donnez votre réponse.']];
+   if(n==70)return[act('quiz'),['This one ends with a question: give your answer.','Celle-ci finit par une question : donnez votre réponse.']];
    return[x,['Close the card with the cross to go back to the table.','Fermez la carte avec la croix pour revenir à la table.']]}
   g.tab=1;
   if(!has(3))return[slot(10),['This is your table. Your cards stay here. Touch one to open it: card 10.','Voici votre table. Vos cartes y restent. Touchez-en une pour l’ouvrir : la carte 10.']];

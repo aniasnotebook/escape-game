@@ -110,7 +110,14 @@ def strap(e,x,d,h,y0,c=(.42,.20,.10),z1=None,buck=.62):
     z=h*buck;[tube([(x-.024,F-.011,z-.020),(x+.024,F-.011,z-.020),(x+.024,F-.011,z+.020),(x-.024,F-.011,z+.020)],.0034,b,e,True)];tube([(x,F-.012,z+.020),(x,F-.016,z),(x,F-.012,z-.020)],.0026,b,e)
     _box((w*.9,.005,.075),(x+.002,F-.0105,z-.055),l,(2,2,0),bev=.003,par=e);_box((w*1.25,.008,.012),(x,F-.0125,z-.046),l,bev=.003,par=e);[_cyl(.0022,.002,(x+.002,F-.0140,z-.066-i*.013),ink_(),(90,0,0),par=e) for i in range(2)]
 def rope_(C,r,par=None,step=1,col=(.70,.52,.26)):
-    m=pbr(col,rough=.95);k=ink_();C=[Vector(p) for p in C];tube([tuple(p) for p in C],r,m,par)
+    m=pbr(col,rough=.95);k=ink_();C=[Vector(p) for p in C]
+    if len(C)>3:
+        Q=[C[0]*2-C[1]]+C+[C[-1]*2-C[-2]];S=[]
+        for i in range(1,len(Q)-2):
+            a,b,c,d=Q[i-1:i+3];n=max(2,int((c-b).length/(r*1.5)))
+            S+=[.5*((2*b)+(c-a)*u+(2*a-5*b+4*c-d)*u*u+(3*b-a-3*c+d)*u**3) for u in[j/n for j in range(n)]]
+        C=S+[C[-1]]
+    tube([tuple(p) for p in C],r,m,par)
     for i in range(1,len(C)-1,step):
         T=(C[i+1]-C[i-1]).normalized();A=T.orthogonal().normalized();B=T.cross(A);tube([tuple(C[i]+(A*math.cos(a)+B*math.sin(a))*r*1.02+T*(a/6.28-.5)*r*1.9) for a in[j*math.pi/6 for j in range(13)]],r*.13,k,par)
 def suitcase(p,dims,col,rot=0,straps=1,rope=0,labels=None,s=1):
