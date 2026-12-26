@@ -48,3 +48,16 @@ def daub(n,seed,W=1000,H=250):
     for i in range(34):x=r.uniform(40,W-260);y=r.uniform(24,H-24);L=r.uniform(60,240);d.line([(x+t*L+10,y+5*np.sin((x+t*L)/140)+10) for t in np.linspace(0,1,10)],fill=((146,28,28,255) if i%3 else (214,78,64,255)),width=int(r.choice([3,4,6])))
     m=Image.new('L',o.size,0);m.paste(A.filter(ImageFilter.MinFilter(7)),(10,10));o.paste(s,(0,0),Image.composite(s.getchannel('A'),Image.new('L',o.size,0),m));o.resize((o.width*7//10,o.height*7//10),3).save(f'fl/{n}.png',optimize=True)
 daub('daub',5)
+def scribble(n,seed,W=1000,H=330):
+    """a red pencil going back and forth over something, by hand"""
+    r=np.random.default_rng(seed);o=Image.new('RGBA',(W,H),(0,0,0,0));D=ImageDraw.Draw(o)
+    for pas,(c,w,st) in enumerate((((150,22,26,255),30,21),((196,42,40,255),17,17),((226,88,72,255),7,23))):
+        P=[];x=46+pas*7;k=0
+        while x<W-60:
+            y=(46 if k%2 else H-46)+r.uniform(-26,26);P.append((x+(26 if k%2 else -4)+r.uniform(-5,5),y));x+=st+r.uniform(-4,4);k+=1
+        Q=[]
+        for (a,b),(e,f) in zip(P,P[1:]):Q+=[(a+(e-a)*t+4*np.sin(t*3.14),b+(f-b)*t) for t in np.linspace(0,1,9)]
+        D.line(Q,fill=c,width=w,joint='curve')
+        for q in P:D.ellipse((q[0]-w/2,q[1]-w/2,q[0]+w/2,q[1]+w/2),fill=c)
+    o.resize((W*7//10,H*7//10),3).save(f'fl/{n}.png',optimize=True)
+scribble('scrib',7)
