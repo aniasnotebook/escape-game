@@ -16,7 +16,7 @@ def lathe(P,mat,par,seg=96):
         bm.faces.new(V[0][::-1]);bm.faces.new(V[-1])
     return mk(f,mat,(0,0,0),(0,0,0),par)
 def paint(c,k=1):
-    m=aged('dark_wood',.5,(1,1,1),.0,.55,.55,.38,(.72,.50,.28),coat=.5,edge=.01,rot=90);b=m.node_tree.nodes['Principled BSDF'];N=m.node_tree.nodes;L=m.node_tree.links.new
+    m=aged('dark_wood',.5,(1,1,1),.0,.55,.55,.38,(.72,.50,.28),coat=.5,edge=.01,rot=90).copy();b=m.node_tree.nodes['Principled BSDF'];N=m.node_tree.nodes;L=m.node_tree.links.new
     x=N.new('ShaderNodeMix');x.data_type='RGBA';x.inputs[0].default_value=.88;L(b.inputs['Base Color'].links[0].from_socket,x.inputs[6]);x.inputs[7].default_value=(*[v*k for v in c],1);L(x.outputs[2],b.inputs['Base Color']);return m
 gold=lambda:brass(.28)
 def curl(e,loc,r,m,n=4,rot=(90,0,0)):

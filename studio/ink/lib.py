@@ -163,7 +163,7 @@ def gem(r,loc,rot,mat):
     o=gem0(r,loc,rot,mat)
     if not os.environ.get('INK') or mat is None:return o
     c0=mat.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value;blue=c0[0]<.5;M=[]
-    for c in (((.62,.80,1),(.20,.45,.95),(.05,.16,.62),(.38,.62,1),(.10,.28,.80),(.03,.09,.42)) if blue else ((.80,.94,1),(.42,.70,.92),(.12,.38,.72),(.60,.85,.98),(.26,.55,.85),(.05,.20,.50))):
+    for c in ((.72,.95,.78),(.20,.68,.38),(.03,.30,.14),(.45,.85,.58),(.08,.48,.24),(.02,.20,.09)) if c0[1]>max(c0[0],c0[2])+.2 else (((.62,.80,1),(.20,.45,.95),(.05,.16,.62),(.38,.62,1),(.10,.28,.80),(.03,.09,.42)) if blue else ((.80,.94,1),(.42,.70,.92),(.12,.38,.72),(.60,.85,.98),(.26,.55,.85),(.05,.20,.50))):
         m=pbr(c,rough=.25);b=m.node_tree.nodes['Principled BSDF'];b.inputs['Emission Color'].default_value=(*c,1);b.inputs['Emission Strength'].default_value=.10;M.append(m)
     o.data.materials.clear();[o.data.materials.append(m) for m in M]
     bm=bmesh.new();bm.from_mesh(o.data);bmesh.ops.dissolve_limit(bm,angle_limit=.02,verts=bm.verts,edges=bm.edges)

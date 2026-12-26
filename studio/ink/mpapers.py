@@ -26,5 +26,10 @@ def dv8():
     P.rope_([(X(8),Y(6),.022),(X(26),Y(8),.022),(X(48),Y(5),.022),(X(70),Y(8),.022),(X(91),Y(6),.022)],.0030,col=(.62,.10,.09));shot('dv8')
 def dv96():
     PA.book('v96',(.20,.022,.034),1,0,ribbon=(.03,.16,.18));G.pen(E3(X(56),Y(4.6),.004,-91,.72));shot('dv96')
+def v93():
+    """the painter's page, seen from above; comp93.py lays the drawing on it"""
+    base();p=Pr(5,8,95,166,(240,228,200),4);sheet_(p,'v93p',edge=.2)
+    for i in range(3):box((.90*100*K,1.58*100*K,.0014),(X(50+.8*(i+1)),Y(87+.7*(i+1)),.0010-.0002*i),pbr((.86,.80,.66),rough=.95),(0,0,0),bev=0)
+    pencil(66,4.4,97,2.6,(.06,.20,.22),.006);P._box((.034,.017,.010),(X(16),Y(4.0),.006),pbr((.70,.42,.36),rough=.9),(0,0,9),bev=.003);shot('v93')
 P.adopt(globals())
 if __name__=='__main__':globals()[ARGS[0]]()

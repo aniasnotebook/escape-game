@@ -33,11 +33,11 @@ def script():
     stories = '\n'.join(open(f, encoding='utf8').read() for f in story_files())
     pos = json.dumps(json.loads(read('src/positions.json')), separators=(',', ':'))
     hi = json.dumps([os.path.basename(f)[:-6] for f in sorted(glob.glob(f'{D}/img/*_x.jpg'))])
-    return f"{{\nconst POS={pos},HI={hi};\n{read('src/helpers.js')}\n{stories}\n{read('src/patrol.js')}\n{read('src/app.js').replace('//MOVES',read('src/moves.js'))}}}\n"
+    return f"{{\nconst POS={pos},HI={hi};\n{read('src/helpers.js')}\n{stories}\n{read('src/patrol.js')}\n{read('src/app.js').replace('//MOVES',read('src/moves.js')+read('src/lamps.js'))}}}\n"
 
 def used(js, css):
     """every picture the stories and the style ask for"""
-    n = set(re.findall(r'img/([\w-]+)\.jpg', js + css)) | set(re.findall(r"\b(?:img2?|endpic|pic|cover|back|table):'(\w+)'", js)) | {'paper'}
+    n = set(re.findall(r'img/([\w-]+)\.jpg', js + css)) | set(re.findall(r"imgL:\['\w+','(\w+)'", js)) | set(re.findall(r"\b(?:img2?|endpic|pic|cover|back|table):'(\w+)'", js)) | {'paper'}
     n |= set(re.findall(r"cast:\['(\w+)'", js))
     n |= {os.path.basename(f)[:-4] for f in glob.glob(f'{D}/img/*_x.jpg')}  # double-size versions, for looking closely
     for b in re.findall(r'bag:\{img:(.*?),items', js): n |= set(re.findall(r"'([a-z]\w*bag\d*)'", b))

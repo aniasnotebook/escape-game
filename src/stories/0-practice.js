@@ -28,7 +28,7 @@ STORIES.p={
  guide(s,V,D,g){const has=n=>s.seen.includes(n),x='.view .x',act=a=>`#ov [data-act="${a}"]`,dock=a=>`.dock [data-act="${a}"]`,slot=n=>`.slot[data-card="${n}"]`;
   if(D){
    if(D.k=='end')return;
-   if(D.k=='quiz')return['.quiz fieldset',['Choose your answer, then press Accuse. In a real case you also show two cards as proof.','Choisissez votre réponse, puis Accuser. Dans une vraie enquête, vous montrez aussi deux cartes comme preuves.']];
+   if(D.k=='quiz')return['.quiz fieldset',['Choose your answer, then press Accuse. In some cases you also show two cards as proof.','Choisissez votre réponse, puis Accuser. Dans certaines enquêtes, vous montrez aussi deux cartes comme preuves.']];
    if(D.k=='bag'){g.bag=1;return['.dlg .x',['Here is what you own. Objects with a number are added to a blue diamond. Close the bag with the cross.','Voici ce que vous possédez. Un objet avec un numéro s’ajoute à un losange bleu. Fermez le sac avec la croix.']]}
    if(D.k=='notes'){g.notes=1;return['.dlg .x',['Handy when you stop and come back another day. Close it.','Pratique quand on reprend un autre jour. Fermez.']]}
    if(D.k=='hint'&&D.n==20){if(!D.l)return['[data-lv="1"]',['1 is a nudge, 2 helps more, 3 is the solution. Touch 1.','1 vous met sur la voie, 2 aide davantage, 3 donne la solution. Touchez 1.']];g.hint=1;return['.dlg .x',['Every card has its hints. The Hint button below the table opens them by card number. Close.','Chaque carte a ses indices. Le bouton Indice, sous la table, les ouvre par numéro de carte. Fermez.']]}
