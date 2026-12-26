@@ -7,4 +7,4 @@ A game is not shown before every line is ticked, for that game, in both language
 5. Story: times, places and who knows what agree from first card to last; the ending explains everything.
 6. The machines: tests/play.js start to finish, French and English, phone and tablet; rules.js; finish.js; family.js.
 7. Text fits on every card at 360 px (tests/lens.js, looked at).
-8. New players, who have never seen the game, start to finish: at least two rounds. No riddle under 7 for fun, average 8.
+8. New players, who have never seen the game, start to finish, each playing one of the six young adults of the player brief: two rounds in a row at the goal of docs/plan-scores.md. No riddle under 7 for fun, average 8.
