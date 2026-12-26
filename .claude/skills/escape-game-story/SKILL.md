@@ -68,4 +68,6 @@ French is not a translation. Rewrite the sentence, use French typography (`« »
 
 ## The practice case
 
+The app itself (posters, floor, pop-ups, buttons) is in `ui/src/`; `docs/app-spec.md` says how it must behave and `docs/app-look.md` how it looks. A new adventure changes nothing there. A new machine is checked on every kind of screen with `node tests/machs.js 360 640 fr`, `844 390` and `1366 768`: look at the picture it writes. Then `node tests/devices.js` and `node tests/touch.js`.
+
 `src/stories/0-practice.js` teaches the app. Its `guide(s,V,D,g)` returns what to touch next and one short sentence. Something new in the app gets a step there too; `node tests/play.js en 390 844 p` touches whatever the guide points at.

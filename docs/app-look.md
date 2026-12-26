@@ -24,3 +24,7 @@ Three directions in `studio/looks/round2`: A film posters, B printed posters, C 
 - Buttons: from the film posters. Round, soft shadow, in this order: Machine, Hint, Deck (in the middle, bigger), Notebook, Pause.
 - Books: out.
 - Clickable version: `studio/looks/proto/`; picture: `studio/looks/chosen.png`. The three versions compared are in `studio/looks/proto/three/`.
+
+## Built (26 December 2026)
+
+Each story gives its poster: `poster:{bg,ink,at}` (paper colour, letter colour, which part of the cover shows). The screens live in `ui/src/main.tsx` and `ui/src/index.css`; class names there end with a dash so that they never touch the inside of a card.

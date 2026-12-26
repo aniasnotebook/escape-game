@@ -4,7 +4,7 @@
 
 Escape games for the family, played together around one screen: a deck of numbered cards, objects to combine, small machines, hints and a clock. In English or French. Nothing to print, no account, no adverts, and it works without a connection.
 
-![The Escapade home page, with its shelf of adventures](docs/guide/home.jpg)
+![The Escapade home page, with one poster for each adventure](docs/guide/home.jpg)
 
 | Adventure | Where | How it plays |
 |---|---|---|
@@ -20,7 +20,7 @@ For 1 to 6 players, from about 12 years old, up to 60 minutes each. A tablet or 
 
 **1. Open it.** Once GitHub Pages is on (Settings → Pages → Deploy from a branch → `main`, `/ (root)`), the game is at `https://aniasnotebook.github.io/escape-game/`.
 
-**2. Keep it on your phone or tablet.** Touch **Install the app** on the first screen.
+**2. Keep it on your phone or tablet.** On the first screen, touch the settings button (top right), then **Install the app**.
 
 | Device | If nothing happens |
 |---|---|
@@ -34,7 +34,7 @@ After the first visit it also plays without a connection. It remembers where you
 
 ## How to play
 
-![An open card and the table, with what each button does](docs/guide/play.jpg)
+![An open card and the floor, with what each button does](docs/guide/play.jpg)
 
 You start from one card. Every card you find leads to others, until the end.
 
@@ -42,7 +42,8 @@ You start from one card. Every card you find leads to others, until the end.
 |---|---|
 | Take a card | its number in a picture. Or **Deck**, then the number you have worked out |
 | Use an object | **Deck**: add its number (gold circle) to the number of what you use it on (blue diamond), and take that card |
-| Look closer | the magnifier under the card, then drag |
+| Move a card | drag it. Onto **Discard** when you have finished with it; you can take it back |
+| Look closer | the card, then double tap or pinch. Swipe for the next card, swipe down to close |
 | See the back of a card | **Turn over** |
 | Open a lock or a mechanism | **Machine**, on cards with a green cog |
 | Change clothes, in the train | **Outfits** |
@@ -61,7 +62,8 @@ Open this repository in Claude Code and ask for a new adventure, for example "a 
 
 | Folder | What |
 |---|---|
-| `src/` | the app (`app.js`, `home.css`), the look of the cards (`style.css`), one file per story, the machines |
+| `src/` | the app (`app.js`), the look of the cards (`style.css`), one file per story, the machines |
+| `ui/` | the screens and pop-ups of the app (React and shadcn/ui); built into `src/ui.js` and `src/ui.css` |
 | `img/` | the pictures of the cards |
 | `studio/` | draws the pictures: scenes built in 3D, then inked and coloured |
 | `tests/` | checks each story on paper, plays it from start to finish, and opens it to testers |
@@ -74,6 +76,12 @@ After any change in `src/` or `img/`:
 python3 build.py
 ```
 
+After a change in `ui/` (needs Node), before that:
+
+```bash
+cd ui && npm install && npx vite build
+```
+
 To try it on a computer:
 
 ```bash
@@ -84,4 +92,4 @@ then open `http://localhost:8000`.
 
 ## Credits
 
-3D models and textures: [Poly Haven](https://polyhaven.com), CC0. Fonts: Archivo, Bitter, Caveat, Dela Gothic One, Manrope, Playfair Display and Special Elite (Open Font License / Apache). Stories, puzzles and pictures were made for this game.
+The pictures are drawn over 3D scenes; models and textures: [Poly Haven](https://polyhaven.com), CC0. Fonts: Anton, Archivo, Barlow Condensed, Bitter, Caveat, Dela Gothic One, Playfair Display and Special Elite (Open Font License / Apache). Screens: React, shadcn/ui and Phosphor icons (MIT). Stories, puzzles and pictures were made for this game.

@@ -1,7 +1,8 @@
 /* The practice case. "guide" watches what the players do and says what to touch next:
    it returns [what to point at (CSS), text], or nothing. g holds what has been tried already. */
 STORIES.p={
- name:['The attic trunk','La malle du grenier'],when:['Practice case, 5 minutes','Enquête d’essai, 5 minutes'],
+ poster:{bg:'#e9a23b',ink:'#1c130a',at:'35% 42%'},way:['Learn to play','Apprendre à jouer'],
+ name:['The attic trunk','La malle du grenier'],when:['First time? Start here','Première fois ? Par ici'],
  pitch:['An old detective left you a trunk. Open it, and learn how to play on the way.','Un vieux détective vous a légué une malle. Ouvrez-la, et apprenez à jouer en chemin.'],
  theme:{e:'#b9792c',d:'#3b2619',d2:'#573a26'},back:'bp',table:'zp',cover:'p1',ink:'#e0a63a',glass:['Red filter','Filtre rouge'],lens:'red',bagName:['The detective’s bag','Le sac du détective'],
  bag:{img:()=>'pbag',items:[{lens:1,tag:'lens',name:['Red filter','Filtre rouge']}]},
@@ -31,9 +32,9 @@ STORIES.p={
    if(D.k=='quiz')return['.quiz fieldset',['Choose your answer, then press Accuse. In some cases you also show two cards as proof.','Choisissez votre réponse, puis Accuser. Dans certaines enquêtes, vous montrez aussi deux cartes comme preuves.']];
    if(D.k=='bag'){g.bag=1;return['.dlg .x',['Here is what you own. Objects with a number are added to a blue diamond. Close the bag with the cross.','Voici ce que vous possédez. Un objet avec un numéro s’ajoute à un losange bleu. Fermez le sac avec la croix.']]}
    if(D.k=='notes'){g.notes=1;return['.dlg .x',['Handy when you stop and come back another day. Close it.','Pratique quand on reprend un autre jour. Fermez.']]}
-   if(D.k=='hint'&&D.n==20){if(!D.l)return['[data-lv="1"]',['1 is a nudge, 2 helps more, 3 is the solution. Touch 1.','1 vous met sur la voie, 2 aide davantage, 3 donne la solution. Touchez 1.']];g.hint=1;return['.dlg .x',['Every card has its hints. The Hint button below the table opens them by card number. Close.','Chaque carte a ses indices. Le bouton Indice, sous la table, les ouvre par numéro de carte. Fermez.']]}
+   if(D.k=='hint'&&D.n==20){if(!D.l)return['[data-lv="1"]',['Two hints, then the solution. They cost no time. Try the first one.','Deux indices, puis la solution. Ils ne coûtent pas de temps. Essayez le premier.']];g.hint=1;return['.dlg .x',['Every card has its hints. The Hint button opens them for any card. Close.','Chaque carte a ses indices. Le bouton Indice les ouvre pour n’importe quelle carte. Fermez.']]}
    if(D.k=='mach')return['.wheels',['Your turn! Set the four wheels with the arrows, then press Open. The letter gives the figures, the back of the card tells how to read them.','À vous ! Réglez les quatre molettes avec les flèches, puis Ouvrir. La lettre donne les chiffres, le dos de la carte dit comment les lire.']];
-   if(D.k=='deck')return has(11)?null:['[data-peek="11"]',['All the cards still to be found, face down. Take number 11.','Toutes les cartes à découvrir, face cachée. Prenez le numéro 11.']];
+   if(D.k=='deck')return has(11)?null:['.dlg [data-peek="11"]',['The cards still to be found, face down. Take number 11, or type it.','Les cartes encore à découvrir, face cachée. Prenez le numéro 11, ou tapez-le.']];
    if(D.go)return['[data-act=goto]',['A machine that is solved often gives you the next card.','Une machine résolue donne souvent la carte suivante.']];
    return}
   if(V){const n=V.n;
@@ -43,8 +44,8 @@ STORIES.p={
    if(n==10){
     if(!has(8))return['#big [data-tag="8"]',['A number in the picture is another card. Touch 8.','Un numéro dans l’image est une autre carte. Touchez 8.']];
     if(!g.nav)return[act('next'),['These arrows go from card to card without closing. Try one.','Ces flèches passent d’une carte à l’autre sans fermer. Essayez.']];
-    if(V.zoom){g.zoom=1;return['.zb',['Drag the picture to look around. Can you see something on the rug? Touch the magnifier again to step back.','Faites glisser l’image pour l’explorer. Voyez-vous quelque chose sur le tapis ? Retouchez la loupe pour reculer.']]}
-    if(!has(3))return g.zoom?['#big [data-tag="3"]',['A small pale number: a hidden card. Touch it.','Un petit numéro pâle : une carte cachée. Touchez-le.']]:['.zb',['The magnifier brings you closer to any picture. Touch it.','La loupe vous rapproche de l’image. Touchez-la.']]}
+    if(V.near)g.zoom=1;
+    if(!has(3))return g.zoom?['#big [data-tag="3"]',['A small pale number: a hidden card. Touch it.','Un petit numéro pâle : une carte cachée. Touchez-le.']]:['#big [data-tag="3"]',['Something is lying on the rug. Double tap it, or pinch, to go closer.','Quelque chose est posé sur le tapis. Touchez deux fois, ou pincez, pour vous approcher.'],1]}
    if(n==8&&g.tab&&!g.nav2&&!has(3)){g.nav=1;return[act('prev'),['And back to card 10.','Et retour à la carte 10.']]}
    if(n==3&&!has(11))return[x,['A gold circle is an object. A blue diamond, like the trunk, is a place to use one. Add them: 3 + 8. Close this card.','Un rond doré est un objet. Un losange bleu, comme la malle, est un endroit où l’utiliser. Additionnez : 3 + 8. Fermez la carte.']];
    if(n==11){if(!has(15))return['#big [data-tag="15"]',['The crossed-out cards 3 and 8 are finished with: they go to the discard. Now take the letter, 15.','Les cartes barrées, 3 et 8, ne servent plus : elles vont à la défausse. Prenez la lettre, 15.']];if(!has(20))return['#big [data-tag="20"]',['Now the small chest: 20.','Maintenant le petit coffre : 20.']]}
@@ -57,13 +58,14 @@ STORIES.p={
     if(!g.hint)return[act('hintN'),['Stuck? The hints are here. Try them once.','Coincés ? Les indices sont ici. Essayez une fois.']];
     return[act('openM'),['Ready? Use the machine.','Prêts ? Utilisez la machine.']]}
    if(n==70)return[act('quiz'),['This one ends with a question: give your answer.','Celle-ci finit par une question : donnez votre réponse.']];
-   return[x,['Close the card with the cross to go back to the table.','Fermez la carte avec la croix pour revenir à la table.']]}
+   return[x,['Close the card with the cross to go back to the floor.','Fermez la carte avec la croix pour revenir au sol.']]}
   g.tab=1;
-  if(!has(3))return[slot(10),['This is your table. Your cards stay here. Touch one to open it: card 10.','Voici votre table. Vos cartes y restent. Touchez-en une pour l’ouvrir : la carte 10.']];
-  if(!has(11))return[dock('deck'),['3 + 8 = 11. Look for card 11 in the deck.','3 + 8 = 11. Cherchez la carte 11 dans la pioche.']];
+  if(!has(3))return[slot(10),['This is your floor. Your cards stay here. Touch one to open it: card 10.','Voici votre sol. Vos cartes y restent. Touchez-en une pour l’ouvrir : la carte 10.']];
+  if(!Object.keys(s.pos||{}).length&&!g.drag)return[slot(8),['Drag this card somewhere else: the floor is yours.','Faites glisser cette carte ailleurs : le sol est à vous.']];g.drag=1;
+  if(!has(11))return[dock('deck'),['3 + 8 = 11. Ask for card 11.','3 + 8 = 11. Demandez la carte 11.']];
   if(!has(15))return[slot(11),['Open card 11 again.','Rouvrez la carte 11.']];
   if(!g.slid)return[slot(15),['Open the letter again.','Rouvrez la lettre.']];
-  if(!g.bag)return[dock('bag'),['A dot on a button means something new. Open your bag.','Un point sur un bouton annonce une nouveauté. Ouvrez votre sac.']];
+  if(!g.bag)return['.hud [data-act=bag]',['A dot on a button means something new. Open your bag.','Un point sur un bouton annonce une nouveauté. Ouvrez votre sac.']];
   if(!g.notes&&s.btn.includes('notes'))return[dock('notes'),['The notebook remembers every card and every find, in order. Have a look.','Le carnet retient chaque carte et chaque trouvaille, dans l’ordre. Jetez un œil.']];
   if(!has(20))return[slot(11),['Something else was waiting in the trunk. Open card 11.','Autre chose attendait dans la malle. Ouvrez la carte 11.']];
   if(!s.done.includes(20))return[slot(20),['Back to the chest, card 20.','Retour au coffre, carte 20.']];

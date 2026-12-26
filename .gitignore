@@ -8,3 +8,4 @@ studio/h/
 studio/i/
 studio/r/
 *.log
+ui/node_modules

@@ -6,3 +6,5 @@ exports.serve=async(port=0)=>{const s=require('http').createServer((q,r)=>{let f
 const files=()=>{const at={};for(const d of ['src/stories',...(process.env.DRAFT?['src/drafts']:[])])if(fs.existsSync(path.join(R,d)))for(const f of fs.readdirSync(path.join(R,d)))at[f[0]]=path.join(R,d,f);return Object.keys(at).sort().map(k=>at[k])}; // DRAFT=1: a story in src/drafts takes the place of the one with the same first number
 exports.stories=()=>[path.join(R,'src/helpers.js'),...files()].map(f=>fs.readFileSync(f,'utf8')).join('\n');
 exports.load=()=>{const v=require('vm'),x={};v.createContext(x);v.runInContext(exports.stories()+';this.X=STORIES',x);return x.X};
+/* a game that is opened again waits on the pause screen: go on */
+exports.resume=async p=>{await p.waitForTimeout(500);const b=p.locator('.pop [data-act=closeD]');if(await b.count())await b.first().click();await p.waitForTimeout(200)};

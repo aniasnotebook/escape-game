@@ -33,7 +33,7 @@ def script():
     stories = '\n'.join(open(f, encoding='utf8').read() for f in story_files())
     pos = json.dumps(json.loads(read('src/positions.json')), separators=(',', ':'))
     hi = json.dumps([os.path.basename(f)[:-6] for f in sorted(glob.glob(f'{D}/img/*_x.jpg'))])
-    return f"{{\nconst POS={pos},HI={hi};\n{read('src/helpers.js')}\n{stories}\n{read('src/patrol.js')}\n{read('src/app.js').replace('//MOVES',read('src/moves.js')+read('src/lamps.js'))}}}\n"
+    return read('src/ui.js') + f"\n{{\nconst POS={pos},HI={hi};\n{read('src/helpers.js')}\n{stories}\n{read('src/patrol.js')}\n{read('src/app.js').replace('//MOVES',read('src/moves.js')+read('src/lamps.js'))}}}\n"
 
 def used(js, css):
     """every picture the stories and the style ask for"""
@@ -45,7 +45,7 @@ def used(js, css):
 
 DESC = "Escape games for the family, in English and French: a deck of cards, small machines and hints, all on one screen."
 def main():
-    js, css = script(), read('src/style.css') + '\n' + read('src/home.css')
+    js, css = script(), '@layer theme,base,game,components,utilities;\n@layer game{\n' + read('src/style.css') + '}\n' + read('src/ui.css')
     if '--page' in sys.argv:
         out = sys.argv[sys.argv.index('--page') + 1]; os.makedirs(f'{out}/img', exist_ok=True)
         for n in used(js, css): shutil.copy(f'{D}/img/{n}.jpg', f'{out}/img/')
@@ -57,7 +57,7 @@ def main():
 <title>Escapade</title>
 <meta name="claude:search" content="Escapade: family escape games in English and French. A snowed-in manor where everyone lies, a night train and its retired gentleman thief, a lamp maker's secret in London. Players share one screen, search an illustrated deck of numbered cards, flip them, work out hidden numbers, look through coloured glasses, work small machines and ask for hints. Inked, hand-coloured scenes. Also: escape room card game, puzzle game, jeu d'évasion.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@110..125,900&family=Dela+Gothic+One&family=Manrope:wght@500;800&family=Bitter:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Caveat:wght@700&family=Playfair+Display:wght@400..900&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@110..125,900&family=Barlow+Condensed:wght@500;600;700&family=Dela+Gothic+One&family=Bitter:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Caveat:wght@700&family=Playfair+Display:wght@400..900&family=Special+Elite&display=swap">
 <style>
 {css}</style>
 </head>
@@ -78,7 +78,8 @@ def main():
 <title>Escapade</title>
 <meta name="description" content="{DESC}">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#8b6cf6">
+<meta name="theme-color" content="#f3f4f4" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0d1013" media="(prefers-color-scheme:dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -101,9 +102,9 @@ def main():
     files = [f'img/{n}.jpg' for n in sorted(need & have)] + sorted(os.path.relpath(f, D) for g in ('fonts/*.woff2', 'icons/*.png', 'img/*.png') for f in glob.glob(f'{D}/{g}')) + ['index.html', 'style.css', 'game.js', 'manifest.webmanifest']
     h = hashlib.sha1()
     for f in files: h.update(f.encode() + open(f'{D}/{f}', 'rb').read())
-    write(f'{D}/sw.js', f'''// keeps the whole game on the device, so it plays without a connection
+    write(f'{D}/sw.js', f'''// keeps the whole game on the device, so it plays without a connection; a new version waits until the app is next opened
 const V='escapade-{h.hexdigest()[:10]}',FILES={json.dumps(['./'] + files)};
-self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{{cache:'reload'}})))).then(()=>self.skipWaiting())));
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{{cache:'reload'}}))))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^(escapade|mysteries)-/.test(x)&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{{if(e.request.method==='GET'&&new URL(e.request.url).origin===location.origin)e.respondWith(caches.match(e.request,{{ignoreSearch:true}}).then(r=>r||fetch(e.request)))}});
 ''')

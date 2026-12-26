@@ -8,6 +8,8 @@ One file: `src/stories/<number>-<name>.js`, starting with `STORIES.<key>={`. The
 |---|---|
 | `name`, `when`, `pitch` | shown on the home page. The pitch ends on the question that makes people press Open |
 | `theme` | `{e: accent, d: dark background, d2: lighter dark}`. A new trio for every story |
+| `poster` | the poster on the home page: `{bg:'#c22f25',ink:'#fff',at:'50% 48%'}`: paper colour, letter colour, which part of the cover shows. A paper colour no other adventure has |
+| `when`, `way` | one short line each, both languages: place and year; the way to play in three words |
 | `back`, `table`, `cover` | picture names: card back, table top, home picture |
 | `cast` | `['cast_x', N]`, a strip of N squares showing the belongings of N people (never faces) |
 | `glass`, `lens` | name of the viewing glass, and its effect: `amber`, `blue` or `red` (red hides everything red). A new effect is a CSS rule `.lens.<name> .tint` |

@@ -115,5 +115,15 @@ Accounts, scores against strangers, notifications, advertising, purchases, chat.
 
 ## 12. Where we are (26 December 2026)
 
-- **In the clickable version** (`studio/looks/proto/`): sections 3 to 7, except the end of an adventure, the messages for cards that are not ready yet, and automatic discarding. Tested with `devices.cjs` (eight screens) and `touch.cjs` (fingers and speed: 60 pictures a second while dragging, with the processor slowed four times).
-- **To build in the real app**: all of the above, plus section 8 (installing, no connection, screen kept on, back button), and sounds.
+Built into the real app: sections 3 to 9. Screens in `ui/src/`, rules and machines in `src/`. The clickable version stays in `studio/looks/proto/` for reference.
+
+| Check | What it proves |
+|---|---|
+| `tests/play.js` | every adventure from start to finish, in both languages, on phones, tablets and computers |
+| `tests/devices.js` | eight kinds of screen, light and dark: nothing cut, nothing too small to touch |
+| `tests/machs.js` | every machine on one kind of screen, on one picture |
+| `tests/touch.js` | fingers on a slowed phone: dragging, pinching, swiping, the back button |
+| `tests/rules.js` | penalties, free answers, hints, moving, discarding, pausing, restarting |
+| `tests/install.js` | installing, and playing without a connection |
+
+Still to come: people who have never seen the app playing it on real phones and tablets.
