@@ -76,6 +76,8 @@ def oakfloor(z):
     old=set(bpy.data.objects);parquet(5.2,6.4,aged('dark_wood',.62,(2.3,1.85,1.3),.40,.3,.8,.34,(.8,.55,.3),coat=.18,sat=.62,rot=90),L=.42,B=.084)
     for o in set(bpy.data.objects)-old:
         if o.parent is None:o.location.z+=z
+def redcarpet(z):
+    m=pic('/home/user/enquetes/work/carpC.png',.95);m.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=.1;plane(2.3,2.8,(0,.1,z),m);plane(8,8,(0,0,z-.004),pbr((.05,.008,.012)))
 def boards(z):
     """the attic floor: long boards, staggered joints"""
     m=aged('dark_wood',.62,(2.0,1.5,1.0),.22,.3,.8,.34,(.8,.55,.3),coat=.18,sat=.75);B=.19
@@ -83,7 +85,7 @@ def boards(z):
     for i in range(-14,15):
         for k in range(-3,4):box((B*.965,1.29,.02),(i*B+.05,k*1.3+(i*37%11)*.118,z-.01+random.uniform(-.0008,.0008)),m,bev=.003)
 def bag(name,lin,items,c=None):
-    reset(800,1000,72,hs=.16);l=tex('brown_leather',.35,tint=(.55,.32,.2));v=pbr(lin,rough=.95);plane(4,4,(0,0,-.13),tex({'m':'dark_wood','t':'deco','l':'tilesL','p':'planks'}[name[0]],.9)) if name[0] not in 'mp' else oakfloor(-.13) if name[0]=='m' else boards(-.13)
+    reset(800,1000,72,hs=.16);l=tex('brown_leather',.35,tint=(.55,.32,.2));v=pbr(lin,rough=.95);plane(4,4,(0,0,-.13),tex({'m':'dark_wood','t':'deco','l':'tilesL','p':'planks'}[name[0]],.9)) if name[0] not in 'mpt' else redcarpet(-.13) if name[0]=='t' else oakfloor(-.13) if name[0]=='m' else boards(-.13)
     w,d=.60,.74;box((w,d,.012),(0,0,-.006),v,bev=.003)
     for x,y,a,b in((0,d/2,w+.06,.03),(0,-d/2,w+.06,.03),(-w/2,0,.03,d),(w/2,0,.03,d)):box((a,b,.13),(x,y,0),l,bev=.012);box((a*.97 if a>.1 else .006,b*.97 if b>.1 else .006,.004),(x,y,.0665),brass(),bev=.001)
     box((w+.06,.05,.56),(0,d/2+.12,.3),l,(-14,0,0),bev=.014);box((w-.02,.02,.5),(0,d/2+.093,.3),v,(-14,0,0),bev=.01)

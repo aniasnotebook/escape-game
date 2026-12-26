@@ -237,7 +237,7 @@ button.tag:after,button.hid:after{content:'';position:absolute;inset:-6px}
 .rear small{position:absolute;right:9cqw;bottom:9cqw;font:700 4.200cqw/1 Bitter,serif;color:#e8cf9c}
 .scrawl{position:absolute;left:12cqw;right:12cqw;bottom:15cqw;font:700 7.200cqw/1.050 Caveat,cursive;color:#fff3d6;text-align:center;transform:rotate(-3deg);text-shadow:0 .5cqw 1.500cqw #000}
 /* ticket */
-.ticket{position:absolute;left:14%;top:24.500%;width:67%;transform:rotate(4deg)}.ticket circle{fill:#201510}.ticket text{font:700 12px Bitter,serif;text-anchor:middle;fill:#5a2018}
+.ticket{position:absolute;left:17%;top:33.8%;width:67%;transform:rotate(4deg)}.ticket circle{fill:#201510}.ticket text{font:700 12px Bitter,serif;text-anchor:middle;fill:#5a2018}
 .ticket.lit circle{fill:#d9f4ff;filter:drop-shadow(0 0 3px #49b8ff)}
 /* cipher and letter */
 .cipher{position:absolute;inset:28cqw 9cqw auto;color:#2a1a18;font:400 6.400cqw/1.45 'Special Elite',monospace}.ckey{position:relative;margin:9cqw auto 0;width:60cqw;text-align:center;font:900 13cqw/1.6 Archivo,sans-serif;font-stretch:115%;color:#241a3a}.scrib{position:absolute;inset:-3cqw;width:calc(100% + 6cqw);height:calc(100% + 6cqw);fill:none;stroke:#e01f26;stroke-width:10;stroke-linejoin:round}
