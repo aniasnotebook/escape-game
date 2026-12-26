@@ -1,0 +1,1 @@
+Three directions for the app's look, built with shadcn components, waiting for a choice. To see them: copy ../../img and ../../fonts into public/, npm install, npx vite build, node shot.cjs, python3 sheet.py.

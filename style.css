@@ -469,28 +469,31 @@ svg.plan{width:100%;max-width:440px;max-height:46dvh;margin:auto;display:block}.
 @media (max-height:720px){.ptr{width:min(100%,40dvh)}}
 .dtxt.rail.lamps h3{color:var(--k)}
 
-/* Escapade, the app around the adventures: its own look (black ink, white, violet), kept apart from every adventure's design */
-.home{--k:#0b0b0b;--p:#fbfaf2;--d:#2b2150;--d2:#3a2d6b;--e:#8b6cf6;--y:#ffd45e;--bg:#fbfaf2;color-scheme:light;background:#fbfaf2;color:#0b0b0b;font-family:Manrope,system-ui,sans-serif;font-weight:500}
-.home button,.home p,.home small{font-family:Manrope,system-ui,sans-serif}
-.home h1,.home h2,.home h3{font-family:'Dela Gothic One',Manrope,sans-serif;font-weight:400;font-stretch:normal;letter-spacing:-.01em}
-.eh{max-width:1240px;margin:auto;padding:max(26px,env(safe-area-inset-top)) 20px 18px;display:grid;gap:6px;justify-items:start}
-.eh .wm{font-size:clamp(48px,12vw,92px);line-height:1.1;margin:0;color:#0b0b0b;display:flex;align-items:baseline;--kd:#8b6cf6}.wm svg{width:.66em;height:.95em;margin:0 .03em;transform:translateY(.04em);overflow:visible;flex:none}
-.eh>p{margin:.5em 0 0;font-size:18px;line-height:1.35;max-width:34em}
-.eh .opts{margin-top:12px;gap:10px 12px}
-.home .opts button,.home .cases .acts button,.home .learn .main{min-height:46px;border:3px solid #0b0b0b;border-radius:14px;box-shadow:0 3px 0 #0b0b0b;font-weight:800;font-size:16px;background:#fff;color:#0b0b0b!important}
-.home .opts .seg button{border-radius:0;padding:8px 14px}.home .opts .seg button:first-child{border-radius:14px 0 0 14px;border-right:0}.home .opts .seg button:last-child{border-radius:0 14px 14px 0}.home .opts .seg button[aria-pressed=true]{background:#8b6cf6;color:#fff!important}
-.home .cases .acts button.main,.home .learn .main{background:#8b6cf6;color:#fff!important}.home .opts button:active,.home .cases .acts button:active,.home .learn .main:active{transform:translateY(3px);box-shadow:none}
-.home button:focus-visible{outline:3px solid #8b6cf6;outline-offset:3px}
-.home .learn{max-width:1200px;margin:6px auto 22px;width:calc(100% - 40px);display:grid;grid-template-columns:104px 1fr auto;align-items:center;gap:16px;background:#ece6ff;border:3px solid #0b0b0b;border-radius:22px;overflow:hidden;padding-right:18px}
-.learn img{width:104px;height:116px;object-fit:cover;object-position:50% 25%;border-right:3px solid #0b0b0b}.learn small{color:#5b3fd0;font-weight:800;font-size:15px}.learn h2{font-size:21px;margin:0}.learn p{margin:2px 0 0;font-size:15.500px;line-height:1.35}.learn .main{padding:10px 18px}
-.eh2{max-width:1200px;margin:0 auto 12px;width:calc(100% - 40px);font-size:24px!important}
-.cases{max-width:1200px;margin:auto;width:calc(100% - 40px);display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
-.cases article{display:flex;flex-direction:column;background:#fff;border:3px solid #0b0b0b;border-radius:22px;overflow:hidden;box-shadow:0 5px 0 #0b0b0b}
-.cases .cov{position:relative;border-bottom:3px solid #0b0b0b;background:var(--d)}.cases .cov img{display:block;width:100%;height:clamp(230px,34vh,320px);object-fit:cover;object-position:50% 30%}
-.cases .bx{padding:14px 16px 18px;display:flex;flex-direction:column;gap:7px;flex:1;align-items:flex-start}.cases h2{font-size:23px;line-height:1.12;margin:0;color:#0b0b0b}.cases small{font-size:14.500px;font-weight:800;color:#5a5566}.cases p{margin:0;font-size:15.500px;line-height:1.42}
-.cases .way{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0}.cases .way span{font-size:13.500px;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--e);color:#fff}.cases .way span+span{background:#efece2;color:#0b0b0b}
-.cases .acts{margin-top:auto;padding-top:8px;justify-content:flex-start}.cases .stars{position:absolute;right:10px;bottom:10px;background:#fff;border:3px solid #0b0b0b;border-radius:99px;padding:3px 8px;color:#0b0b0b}
-.cases .next{background:none;border-style:dashed;box-shadow:none;display:grid;place-items:center;align-content:center;gap:12px;text-align:center;padding:26px 18px;min-height:200px;--kd:#d9cffd}.next svg{width:62px;height:90px;overflow:visible}
-.home footer{padding:28px 20px 24px;font-size:13.500px;color:#5a5566;text-align:center;max-width:60em;margin:auto}
+/* Escapade, the app around the adventures. The look and its reasons: docs/app-look.md */
+.home{--k:#0b0b0b;--p:#fff;--v:#8b6cf6;--bg:#fff;color-scheme:light;background:#fff;color:#0b0b0b;font:500 17px/1.45 Manrope,system-ui,sans-serif}
+.home button,.home p{font-family:Manrope,system-ui,sans-serif}
+.home h1,.home h2,.home h3{font-family:'Dela Gothic One',Manrope,sans-serif;font-weight:400;font-stretch:normal;letter-spacing:-.015em}
+.home button:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:0}
+.eh{padding:max(22px,env(safe-area-inset-top)) clamp(18px,3vw,44px) 26px;display:grid;grid-template-columns:1fr auto;gap:14px 40px;align-items:end}
+.wm{font-size:clamp(50px,9.500vw,128px);line-height:1.05;margin:0 0 0 -.04em;display:flex;align-items:baseline;--kd:var(--v)}.wm svg{width:.66em;height:.95em;margin:0 .03em;transform:translateY(.04em);overflow:visible;flex:none}
+.eh>p{padding-top:8px;max-width:30em;font-size:19px;line-height:1.35}
+.eh nav{display:grid;justify-items:end;grid-row:1/3;grid-column:2}
+.pick{display:flex;flex-wrap:wrap;gap:0 22px}.pick button{min-height:44px;font-weight:500;font-size:17px;color:#0b0b0b;text-underline-offset:7px}
+.pick button[aria-pressed]{color:#6a6a6a}.pick button[aria-pressed=true]{color:#0b0b0b;font-weight:800;text-decoration:underline 3px}
+.learn{display:grid;grid-template-columns:clamp(110px,14vw,190px) 1fr auto;gap:0 clamp(16px,2.500vw,36px);align-items:center;background:#0b0b0b;color:#fff;padding-right:clamp(18px,3vw,44px)}
+.learn img{width:100%;height:clamp(120px,13vw,160px);object-fit:cover;object-position:50% 62%}.learn h2{font-size:clamp(21px,2.400vw,30px)}.learn p{margin-top:5px;max-width:36em}
+.learn button{background:#fff;color:#0b0b0b;font-weight:800;font-size:17px;min-height:50px;padding:0 22px}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.doors article{display:grid;grid-row:span 2;grid-template-rows:subgrid;gap:0;background:var(--c);color:var(--i)}
+.say{padding:30px clamp(18px,2.200vw,34px) 26px;display:flex;flex-direction:column}
+.doors h2{font-size:clamp(34px,3.500vw,54px);line-height:1.02;text-wrap:balance;min-height:2.040em;display:flex;align-items:end}
+.doors .when{font-weight:800;margin:12px 0 10px}.doors .way{margin-top:10px;font-weight:800}
+.go{margin-top:auto;padding-top:22px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}.go button{min-height:50px;font-weight:800;font-size:17px;background:var(--i);color:var(--c);padding:0 24px}.go .re{background:none;color:inherit;padding:0;text-decoration:underline 2px;text-underline-offset:6px}
+.home .stars svg{width:22px;fill:none;stroke:var(--i);stroke-width:1.500}.home .stars .on{fill:var(--i)}
+.art{overflow:hidden;height:clamp(340px,48vw,600px)}.art img{width:100%;height:100%;object-fit:cover;object-position:50% 34%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.doors article:hover img{transform:scale(1.035)}.home button:hover{text-decoration-line:underline}.learn button:hover,.go button:hover{text-underline-offset:5px;text-decoration-thickness:2px}}
+.home footer{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:34px clamp(18px,3vw,44px) calc(34px + env(safe-area-inset-bottom));font-size:15px;--kd:var(--v)}.home footer svg{height:62px;width:43px;grid-row:1/3;overflow:visible}.home footer b{font:400 21px/1.2 'Dela Gothic One'}.home footer p:first-of-type{align-self:end}
+@media(max-width:760px){.eh{grid-template-columns:1fr;gap:10px}.eh nav{grid-row:auto;grid-column:auto;justify-items:start}.eh>p{grid-row:2}.pick{gap:0 20px}
+.learn{grid-template-columns:118px 1fr;padding-right:18px}.learn img{height:100%;min-height:190px;grid-row:1/3}.learn>div{padding-top:18px;align-self:end}.learn button{justify-self:start;margin:12px 0 18px}
+.doors h2{min-height:0;font-size:clamp(34px,10.500vw,52px)}.art{height:88vw}}
 .home .dlg h2,.home .dlg h3{color:#0b0b0b}.home .sheet{border-radius:22px}
-@media(max-width:600px){.home .learn{grid-template-columns:92px 1fr;gap:6px 12px;padding-right:12px}.learn img{width:92px;height:100%;min-height:168px;grid-row:1/3}.learn>div{padding-top:12px}.home .learn .main{justify-self:start;margin-bottom:14px}}

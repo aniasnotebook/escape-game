@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/hanken-grotesk";
+@import "@fontsource-variable/schibsted-grotesk";
+@font-face{font-family:Dela;src:url(/fonts/dela-latin.woff2)}
+@font-face{font-family:Manrope;font-weight:100 700;src:url(/fonts/manrope-latin-500.woff2)}
+@font-face{font-family:Manrope;font-weight:701 900;src:url(/fonts/manrope-latin-800.woff2)}
+@theme inline{--color-background:var(--background);--color-foreground:var(--foreground);--color-primary:var(--primary);--color-primary-foreground:var(--primary-foreground);--color-secondary:var(--secondary);--color-secondary-foreground:var(--foreground);--color-muted:var(--muted);--color-muted-foreground:var(--muted-foreground);--color-accent:var(--accent);--color-accent-foreground:var(--foreground);--color-border:var(--border);--color-input:var(--border);--color-ring:var(--foreground);--radius-sm:var(--r);--radius-md:var(--r);--radius-lg:var(--r);--radius-xl:var(--r);--font-sans:var(--sans)}
+:root{--background:#fff;--foreground:#0b0b0b;--primary:#0b0b0b;--primary-foreground:#fff;--secondary:#ececec;--muted:#ececec;--muted-foreground:#666;--accent:#e4e4e4;--border:#0b0b0b;--r:0px}
+.A{--sans:Manrope,sans-serif}
+.B{--sans:'Schibsted Grotesk Variable',sans-serif}
+.C{--sans:'Hanken Grotesk Variable',sans-serif;--background:#000;--foreground:#fff;--primary:#fff;--primary-foreground:#000;--secondary:#222;--muted:#222;--muted-foreground:#a5a5a5;--accent:#2c2c2c;--border:#fff;--r:999px}
+@layer base{*{border-color:var(--border)}body{margin:0;background:var(--background);color:var(--foreground);font-family:var(--sans);font-size:17px;line-height:1.45}h1,h2,h3{text-wrap:balance}button{cursor:pointer}}
+.wm{font-family:Dela;display:flex;align-items:baseline;line-height:1.05;letter-spacing:-.015em}.wm svg{width:.66em;height:.95em;margin:0 .03em;transform:translateY(.04em);overflow:visible}
+.dl{font-family:Dela;font-weight:400!important}
+[data-slot=dialog-content] button:focus-visible,[data-slot=drawer-content] button:focus-visible{box-shadow:none}

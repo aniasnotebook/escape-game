@@ -6,5 +6,5 @@ const s=await c.newCDPSession(p);const {installabilityErrors:e}=await s.send('Pa
 const m=await (await p.request.get(u+'manifest.webmanifest')).json();for(const i of m.icons)ok('icon '+i.sizes+' '+(i.purpose||'any'),(await p.request.get(u+i.src)).ok());ok('iPhone icon',(await p.request.get(u+'icons/apple-touch-icon.png')).ok());
 ok('install button shown',await p.locator('[data-act=install]').count()==1);await p.click('[data-act=install]');ok('explains how, when the browser cannot ask',await p.locator('.dlg').count()>0);
 await new Promise(r=>srv.close(r)&&srv.closeAllConnections());await c.setOffline(true);
-await p.reload();ok('opens without a connection',await p.locator('.cases article').count()>=3);await p.click('.cases [data-go]');await p.waitForTimeout(600);
+await p.reload();ok('opens without a connection',await p.locator('.doors article').count()>=3);await p.click('.doors [data-go]');await p.waitForTimeout(600);
 ok('pictures are there without a connection',await p.evaluate(()=>[...document.images].filter(i=>i.src).every(i=>i.complete&&i.naturalWidth>0)));ok('no errors '+er.join(),!er.length);await b.close();process.exit(bad?1:0)})();
