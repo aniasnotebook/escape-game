@@ -42,9 +42,9 @@ Write the plan in `docs/<name>-plan.md`, then follow it step by step. Do not jum
 
 1. **Concept.** Three pitches of two or three sentences: place, period, what is wrong, the way to play. No solution. Let the family choose.
 2. **The truth first**, in ten lines: who, how, when, why, before any puzzle. Then a table of hour, weather, light and place for every person.
-3. **The puzzle graph.** `references/puzzles.md`.
+3. **The puzzle graph**, and one page in `docs/blueprints-spoilers.md`: the truth, each conclusion the players must reach, and at least three supports for it on different cards. `references/puzzles.md`, and `docs/research-design.md` for where these rules come from.
 4. **The story file** in both languages, in `src/drafts/`, with placeholder pictures. `references/story-format.md`. Drafts replace the story with the same first number only when `DRAFT=1` is set, so the app stays playable meanwhile.
-5. **`node tests/logic.js <key>` and `node tests/play.js`** until clean, in both languages. Riddles first, pictures second.
+5. **`node tests/logic.js <key>`, `node tests/open.js` and `node tests/play.js`** until clean, in both languages. Then **two rounds of new players on these placeholder pictures**. Professional makers draw last, after the culprit, the clues and the locks have stopped moving; we once drew first, and paid for it by drawing three times.
 6. **Show the look**: one room and two objects beside approved cards, and wait for a yes.
 7. **Draw everything**, quick drafts first, each one looked at beside the approved chest (`img/p20.jpg`) and the cards of the other games.
 8. **The eight checks** in `docs/checks.md`, results in `docs/checks-<name>.md`.

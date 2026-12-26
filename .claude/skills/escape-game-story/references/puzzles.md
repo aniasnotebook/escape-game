@@ -16,6 +16,14 @@ start ─ first room (4 to 6 things to look at)
 - Object numbers and place numbers add up. Keep a table of all sums. Make three wrong sums tempting, and give each a funny trap card.
 - Numbers come from the world: a shelf and a count, a clock's hands, a plate that swung round. Often the next number is not printed anywhere.
 
+Measure it: `node tests/open.js` plays 300 random ways and says how often two or more things can be solved at once. Under 40 % means a queue, and a group with nothing to do.
+
+- **Three supports for every conclusion**, on different trails. If one sentence gives the whole thing away, lock it until the others are in hand.
+- **Being wrong for a good reason costs nothing.** Trying the right idea too early gets a line that says what is missing (`early`). Only blind guessing costs time, and only from the third try.
+- **A false trail stays inside a puzzle** and ends with a reason or a laugh. No trap card that merely says no.
+- **The ending cannot be guessed.** Ask for several things together, and proof by card numbers; say how many are wrong, never which.
+- **Few hidden numbers** (three at most). Reviewers dislike them more than anything else in this kind of game.
+
 ## A good puzzle
 
 Ask of each one:

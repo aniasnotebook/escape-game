@@ -44,6 +44,13 @@ Pictures looked right from afar and wrong in the details, because each scene mad
 - Tag numbers in the scene (`tag('32', point)`), never by eye. A hidden number is findable on a phone by someone who looks, and missed by someone who does not.
 - Never mirror a texture: mirrored blots look like faces.
 
+- **No setting more than three times.** Before drawing, write a table: card, place, camera (close, from above, from low down, through something, wide), light. An object is drawn where the story found it: a kitchen range, a stair, a hall chair, a window seat. Not always on the same table.
+- **Light flat things from almost straight above.** A raking light on a sheet of cloth inks long jagged shadows that look like claws.
+- **Glints on glass are two thin slanted strokes**, never a white rectangle.
+- Straps, strings and apron ties that stick out read as legs: tuck them in.
+- A crane on a map read as a gallows. A heap of keys read as a knot: hang them apart.
+- The background of a machine is drawn too. A flat box of colour looks cheap beside an inked card.
+
 ## Before a picture goes in
 
 Look at each full-size picture alone and ask:

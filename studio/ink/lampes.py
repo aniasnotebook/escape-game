@@ -28,8 +28,8 @@ def croft(x,y,z,s=1,no=38,bars=5,rot=0,lit=0,open_=0,first=0,tw=0):
     CY(.007,.050,(.080,0,.098),b,(0,90,0),par=e);BX((.009,.012,.040),(.106,0,.098),b,bev=.003,par=e)
     if not open_:
         lathe([(.050,.108),(.066,.122),(.082,.155),(.087,.200),(.084,.245),(.070,.290),(.052,.322),(.046,.336)],GLOW() if lit else GLS(),par=e,n=96)
-        if not lit:BX((.030,.006,.030),(0,-.082,.150),b,bev=.003,par=e);BX((.018,.006,.020),(0,-.0885,.172),pbr((.95,.92,.84),rough=.9),bev=.002,par=e)
-        if not lit:sheetm(lambda u,v:(lambda a,R_:(R_*math.sin(a),-R_*math.cos(a),.150+.12*v))(D(-24+7*(u-.5)*2),.0905-.012*(v-.4)**2*4),4,16,pbr((.95,.98,.97),rough=.9),par=e,th=0)
+        if not lit:BX((.030,.006,.030),(0,-.082,.150),b,bev=.003,par=e);lathe([(0,.158),(.011,.158),(.0125,.170),(.008,.190),(0,.196)],pbr((.95,.90,.74),rough=.9),(0,-.082,0),par=e,n=24)
+        if not lit:[sheetm(lambda u,v,a0=a0,wd=wd,h0=h0,h1=h1:(lambda a,R_:(R_*math.sin(a),-R_*math.cos(a),.140+h0+(h1-h0)*v))(D(a0+wd*(u-.5)*2-3*v),.0905-.012*(h0+(h1-h0)*v+.14-.2)**2*60),4,16,pbr((.95,.98,.97),rough=.9),par=e,th=0) for a0,wd,h0,h1 in((-32,2.2,.02,.115),(-24,1.0,.045,.095))]
         lathe([(0,.392),(.018,.392),(.030,.386),(.034,.376),(.050,.366),(.058,.350),(.054,.340),(.038,.336)],b,par=e,n=64);lathe([(0,.424),(.010,.422),(.014,.412),(.010,.402),(.016,.394),(.018,.390)],b,par=e,n=32)
         for i in range(10):a=math.radians(i*36);BX((.006,.004,.010),(.047*math.sin(a),-.047*math.cos(a),.361),INK_(),(24,0,math.degrees(a)),bev=0,par=e)
     if not open_:tube([(-.050*math.cos(D(q)),0,.366+.100*math.sin(D(q))) for q in range(0,181,12)],.0045,b,e);lathe([(.0075,-.022),(.0085,-.020),(.0085,.020),(.0075,.022)],wood('dark'),(0,0,.466),(0,90,0),e,n=24)
@@ -57,7 +57,7 @@ def pencil_(x,y,z,r=0,s=1):
 def glass(x,y,z,c,r=0,s=1,tilt=0):
     """a square pane of coloured glass in a brass frame"""
     e=empty((x,y,z),(tilt,0,r),s);b=brass(.25);BX((.096,.096,.004),(0,0,.006),pbr(c,rough=.25,emit=.10,ecol=c),bev=0,par=e);[(BX((.116,.012,.012),(0,q*.052,.006),b,bev=.002,par=e),BX((.012,.116,.012),(q*.052,0,.006),b,bev=.002,par=e)) for q in(-1,1)];[screw((x_*.052,y_*.052,.012),(0,0,0),e,.0042,35) for x_ in(-1,1) for y_ in(-1,1)]
-    sheetm(lambda u,v:(-.036+u*.012+v*.022,-.034+v*.050,.0088),2,2,pbr((.95,.96,.96),rough=.9),par=e,th=0);lathe([(.0050,0),(.0062,.006),(.0085,.050),(.0070,.070),(0,.073)],wood('dark'),(0,-.058,.006),(90,0,0),e,n=32);return e
+    [sheetm(lambda u,v,x=x,w_=w_,h_=h_:(x+u*w_+v*.020,-.034+v*h_,.0088),2,2,pbr((.95,.96,.96),rough=.9),par=e,th=0) for x,w_,h_ in((-.038,.006,.044),(-.026,.0025,.034))];lathe([(.0050,0),(.0062,.006),(.0085,.050),(.0070,.070),(0,.073)],wood('dark'),(0,-.058,.006),(90,0,0),e,n=32);return e
 def valve(x,y,z,s=1,rot=(0,0,0),m=None,notch=9,rings=3,hole='sq',big=1):
     """the valve: a notched head with a square hole, a stem with rings, a tapered foot. The same everywhere."""
     e=empty((x,y,z),rot,s);b=m or brass(.22);pts=[]

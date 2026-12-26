@@ -32,3 +32,5 @@ Give each round a frozen copy of the game, so that your repairs do not change it
 Run at least three rounds with **new** players each time. Mix the languages and the screen sizes. After each round fix the worst things first, run the machine tests again, then send the next players.
 
 Stop when, in one round, every story is finished by every player without the solution button (one use at most), no puzzle scores under 7 for fun, no one found a second valid answer, and story, puzzles and visuals each average 8 or more. If you stop earlier, say so and say what is still weak.
+
+**What agents cannot tell you.** They find dead ends, second answers, unreadable text and contradictions. They do not get bored, do not laugh, and do not argue about who holds the phone. Their scores compare one version with the next, nothing more. Before calling an adventure finished, let three or four people play it who have not seen it, say nothing, and note where they go quiet, where they laugh, and where they pick up another phone. Write every score in `docs/scores.md`.
