@@ -237,7 +237,7 @@ def window(cx,y,z,w,h,rot=0,frame=None,img='night',strength=1,par=None,cols=2):
     plane(w,h,(0,-.005,0),sky,(90,0,0),par=e)
     f=frame or tex('walnut_veneer',.6)
     for d_,l_ in(((w+.14,.07,.08),(0,-.03,h/2)),((w+.2,.13,.07),(0,-.05,-h/2)),((.08,.07,h),(-w/2,-.03,0)),((.08,.07,h),(w/2,-.03,0)),*[((.035,.05,h),(w*(k/cols-.5),-.03,0)) for k in range(1,cols)],((w,.05,.035),(0,-.03,h/6)),((w,.05,.035),(0,-.03,-h/6))):box(d_,l_,f,bev=.008,par=e)
-    if img!='fog':ball(1,(0,-.045,-h/2+.045),tex('snow_02',.4,tint=(.6,.75,1)),(w*.47,.04,.055),par=e)
+    if img[:3]!='fog':ball(1,(0,-.045,-h/2+.045),tex('snow_02',.4,tint=(.6,.75,1)),(w*.47,.04,.055),par=e)
     return e
 ROM=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI']
 def dial(e,r,h,m,face=(.86,.78,.6),sec=None):
