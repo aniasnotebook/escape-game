@@ -1,6 +1,7 @@
 /* SPOILERS. London: hands and eyes. Things are taken apart, rubbed, turned, lit; places are found on the map. */
 STORIES.l={
  name:['The Croft lamps','Les lampes Croft'],when:['London, November 1895','Londres, novembre 1895'],
+ way:['Hands and eyes','Mains et regard'],
  pitch:['Somebody steals ugly, worthless lamps all over London, and brings them back mended. All of them were made by a man who vanished ten years ago. His daughter would like to know who has his hands.','À Londres, quelqu’un vole des lampes laides et sans valeur, puis les rapporte réparées. Toutes ont été fabriquées par un homme disparu depuis dix ans. Sa fille aimerait savoir qui a ses mains.'],
  theme:{e:'#4f8069',d:'#1b3a39',d2:'#2b5450'},back:'bl',table:'zl',cover:'k1',ink:'#e0b468',bag:{img:()=>'',items:[]},
  /* numbers the players work out themselves, and the cards that give them (used by tests/logic.js) */
