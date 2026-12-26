@@ -70,7 +70,7 @@ def v2():
 def v4():
     """the menu where it fell: on the carpet, by a chair leg and the hem of the cloth"""
     room_(3.6,3.0,(.10,-.25,2.9,1.9));box((1.6,.8,.04),(-.35,1.05,.72),wood('oak'));tablecloth(-.35,1.05,.745,1.7,.95,.34);chair(.52,.62,-26)
-    flatcard(-.02,-.34,.012,-5,.44,.58);cutlery((-.42,-.10,.016),(0,0,-30),'fork',None,1.7);shards(.52,-.42,.012,1.0,5);warm(30,-.7,-1.4,2.2,(0,.1,.2));light((-.1,-.7,1.5),(0,-.2,0),.2,7,(1,.95,.88));cam((.04,-1.62,1.50),(.04,.02,.20),36);out('v4',low=90)
+    flatcard(-.06,-.42,.012,-4,.80,.70);cutlery((-.60,-.02,.016),(0,0,-30),'fork',None,1.7);shards(.62,-.14,.012,.85,5);warm(30,-.7,-1.4,2.2,(0,.1,.2));light((-.1,-.7,1.5),(0,-.2,0),.2,7,(1,.95,.88));cam((.04,-1.62,1.50),(.04,.02,.20),36);out('v4',low=90)
 def v5():
     """the empty case, back on the sideboard between two candles"""
     room_(3.4,2.4);commode(0,.62,0,2.2,.62,.74,3);sheetm(lambda u,v:((u-.5)*.95,.24+v*.62,.768+.002*math.sin(u*30)),60,20,cloth((.93,.90,.82)),th=.004);sheetm(lambda u,v:((u-.5)*.95,.24-.006*math.sin(u*40)*v,.768-v*.13),60,8,cloth((.93,.90,.82)),th=.004);b=brass(.25)
