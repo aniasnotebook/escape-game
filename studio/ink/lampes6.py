@@ -24,6 +24,12 @@ def k61():
     reset(800,1000,64,hs=.07);flags();brickw(3,2.6,1.05,1.3);z=bench2(0,.35,1.9,.86,.74);tray8(.0,.16,z,1.75,-7);vice(-.62,.52,z,14);oldlamp(.56,.58,z,1,1.2)
     BX((.9,.05,.16),(0,1.02,1.52),wood('dark'),bev=.008);[CY(.012,.16,(-.34+i*.17,.98,1.42),steel(.3),(0,0,0)) for i in range(5)]
     L3(34,(0,.2,.8));light((.1,-.6,1.9),(0,.2,.8),.25,10,(1,.92,.76));cm((.05,-.72,1.52),(.0,.22,.74),42);out('k61')
+def k11():
+    """the first valve, lying on its side on a folded cloth: its three rings and its foot are seen, not only its head as on the new one"""
+    parlour();fogwin(0,1.62,1.9,1.1,1.2,GR,3);BX((1.7,.60,.05),(0,1.33,1.0),wood('oak'),bev=.010);[BX((.06,.34,.20),(q*.7,1.44,.88),wood('dark'),bev=.010) for q in(-1,1)]
+    croft(-.24,1.50,1.025,1.1,1,0,12,open_=1,first=1);v=vat((.42,.05,.04),.52,.30,.03,1.24,-6);v.location.z+=1.027
+    valve(-.055,1.19,1.142,2.15,(90,0,-52))
+    light((-.7,.0,2.0),(0,1.4,1.1),.3,28,(1,.88,.68));light((.9,.2,1.8),(0,1.4,1.1),.4,12,(.62,.80,.78));light((0,.9,2.6),(0,1.6,1.2),.4,14,(1,.9,.7));cm((.02,.66,1.62),(.0,1.28,1.09),42);out('k11')
 def k12():
     """the new valve, on the parlour table, on its green cloth"""
     desk0('paper');valve(.0,.06,.848,2.1,(62,0,-14));screwdr(-.30,-.10,.760,64,1.2);[screw((.26+i*.07,-.12+.03*(i%2),.756),(0,0,0),None,.013,i*40) for i in range(3)]
