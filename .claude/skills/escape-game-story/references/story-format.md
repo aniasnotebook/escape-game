@@ -21,10 +21,10 @@ One file: `src/stories/<number>-<name>.js`, starting with `STORIES.<key>={`. The
 
 | field | meaning |
 |---|---|
-| `t` | `start`, `place` (room or discovery), `obj` (gold circle), `use` (blue diamond: add an object here), `gear` (has a machine), `doc` (paper to read), `no` (trap, costs two minutes), `end` |
+| `t` | `start`, `place` (room or discovery), `obj` (gold circle), `use` (blue diamond: add an object here), `gear` (has a machine), `doc` (paper to read), `no` (trap; three wrong cards in two minutes cost one minute), `end` |
 | `img` | picture name. `paper:1` for a sheet of paper instead |
 | `n`, `x` | name and text. `x2` replaces the text once the machine is solved |
-| `need` | what must have happened before the card can be turned: card numbers, `'bag'`, `'done32'` (machine of card 32 solved). A card taken too early goes back and costs 30 seconds. **Every card except 1 and 10 needs this**, or a lucky guess breaks the story |
+| `need` | what must have happened before the card can be turned: card numbers, `'bag'`, `'done32'` (machine of card 32 solved). A card taken too early goes back. **Every card except 1 and 10 needs this**, or a lucky guess breaks the story |
 | `out` | cards it sends to the discard, shown crossed out. Never discard a card whose text or picture is still useful for the final proof |
 | `tags`, `hid` | numbers visible in the picture; small numbers hidden in it. Their places come from the drawing (`tag('7', point)`) or from `pos:{7:[x%, y%]}` |
 | `glow` | what only the glass shows: `['book', key]`, `['print', key, dx, dy]`, `['num', key, dx, dy, 21]`. `key` is a position name of the picture |
@@ -40,9 +40,14 @@ Also:
 
 | field | meaning |
 |---|---|
-| `early` | what the app says when a card is found by reasoning but the story is not there yet: the card goes back, free of charge. Without it, a card taken too early costs 30 seconds |
+| `early` | what the app says when a card is found by reasoning but the story is not there yet: the card goes back, free of charge. It must sound like "not yet", never like "wrong idea". The app says by itself when that card can be taken |
 | `imgL:['x19','x19f']` | another picture per language, when lettering is painted in it |
 | `[[94\|sentence]]` | in a text: a sentence with a number, which the notebook keeps |
+| `act:['Fold the letter','Plier la lettre']` | what the button that opens the machine says: name the gesture |
+| `mach.after:[50]` | the machine is only suggested once these cards have been seen |
+| `pos:{17:[37,62]}` | place of a number in %, when it hides something in the picture |
+| `cls:'… roomy'` | larger writing for a paper with few words |
+| `<br>` in `end` | cuts the last text into paragraphs |
 | `overlay`, `mach` | the machine opened on the card |
 
 ## Machines

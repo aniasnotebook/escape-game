@@ -60,3 +60,11 @@ Look at each full-size picture alone and ask:
 3. With the number covered: which adventure is it from?
 4. **Could any shape in it be taken for something on the forbidden list?** Real catches: a ribbon and its bow on a round lid (a cross), a flame seen through glass (an eye), a pan on a sign (a banjo), an oil lamp (a bell), two lanterns behind a window (bottles), a slit in paper (an eye), a hat on a shelf (a bird). If the answer is "perhaps", change the object.
 5. Does it say the same as the text: how many, what colour, what hour, what weather?
+
+## Lessons of the last rounds
+
+- A square of loose letters reads as a talisman. Hide a message in **words**, handwritten.
+- Bars or beams that cross in the middle read as a star or a cross. Make a cage: two one way, three the other.
+- A handle bent in five straight pieces reads as a pentagon. Make it a true arc.
+- What players have worked out goes on a slip of paper in handwriting (`.slip`), never on a typed panel.
+- Small pictures for the table are made by `build.py` (`img/s/`). A phone cannot hold thirty full-size pictures at once.
