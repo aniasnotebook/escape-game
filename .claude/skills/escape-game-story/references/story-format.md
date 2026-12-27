@@ -21,7 +21,7 @@ One file: `src/stories/<number>-<name>.js`, starting with `STORIES.<key>={`. The
 
 | field | meaning |
 |---|---|
-| `t` | `start`, `place` (room or discovery), `obj` (gold circle), `use` (blue diamond: add an object here), `gear` (has a machine), `doc` (paper to read), `no` (trap; three wrong cards in two minutes cost one minute), `end` |
+| `t` | `start`, `place` (room or discovery), `obj` (gold circle), `use` (blue square: add an object here), `gear` (has a machine), `doc` (paper to read), `no` (trap; three wrong cards in two minutes cost one minute), `end` |
 | `img` | picture name. `paper:1` for a sheet of paper instead |
 | `n`, `x` | name and text. `x2` replaces the text once the machine is solved |
 | `need` | what must have happened before the card can be turned: card numbers, `'bag'`, `'done32'` (machine of card 32 solved). A card taken too early goes back. **Every card except 1 and 10 needs this**, or a lucky guess breaks the story |

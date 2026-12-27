@@ -1,6 +1,7 @@
 """the backs of the cards: one drawn view for each adventure, with a plain disc for the number"""
 from guests import *
 import rooms
+UP=.02   # one bar only, never a cross: near the middle, or high up on the train
 def snow():return pbr((.80,.88,1),rough=.9)
 def fir(x,y,s=1):
     g=paint((.03,.16,.13));n=snow();cyl(.05*s,.3*s,(x,y,.12*s),paint((.16,.08,.04)))
@@ -20,7 +21,7 @@ def roof(w,d,h,loc,m,ov=.10):
     return mk(f,m,loc,(0,0,0),None,False)
 def pane(x,y,z,w,h,lit=1,fr=None):
     box((w+.07,.06,h+.07),(x,y,z),fr or paint((.80,.74,.60)),bev=.008);box((w,.02,h),(x,y-.030,z),pbr((1,.62,.16) if lit else (.06,.10,.20),rough=.4,emit=.75 if lit else 0,ecol=(1,.50,.09)),bev=0);(glow(x,y-.28,z,4.5) if lit else 0)
-    box((.022,.03,h),(x,y-.036,z),fr or paint((.80,.74,.60)),bev=0);box((w,.03,.022),(x,y-.036,z),fr or paint((.80,.74,.60)),bev=0);box((w+.14,.09,.05),(x,y-.03,z-h/2-.05),snow(),bev=.018)
+    box((w,.03,.024),(x,y-.036,z+UP*h),fr or paint((.80,.74,.60)),bev=0);box((w+.14,.09,.05),(x,y-.03,z-h/2-.05),snow(),bev=.018)
 def rows(a,b,gap,W=.22,H=.075,k=.35):
     """bricks or tiles laid in rows that run along the wall, whatever way it faces"""
     m=pbr(a,rough=.85);n=m.node_tree;N=n.nodes;L=n.links.new;t=N.new('ShaderNodeTexBrick');g=N.new('ShaderNodeNewGeometry');p=N.new('ShaderNodeSeparateXYZ');L(g.outputs['Position'],p.inputs[0]);nn=N.new('ShaderNodeSeparateXYZ');L(g.outputs['True Normal'],nn.inputs[0]);q=N.new('ShaderNodeMath');q.operation='ABSOLUTE';L(nn.outputs[0],q.inputs[0]);r=N.new('ShaderNodeMath');r.operation='GREATER_THAN';r.inputs[1].default_value=.7;L(q.outputs[0],r.inputs[0])
@@ -52,6 +53,7 @@ def bm():
     for x in(-.55,.55):cyl(.018,.8,(x,-.35,.45),paint((.05,.05,.07)));box((.11,.11,.15),(x,-.35,.92),pbr((1,.8,.4),emit=1.4,ecol=(1,.7,.3)),bev=.01);glow(x,-.47,.92,16);box((.15,.15,.03),(x,-.35,1.01),paint((.05,.05,.07)),bev=.005)
     cam((0,-7.4,2.5),(0,1,2.45),50);out('bm')
 def bt():
+    global UP;UP=.24
     night((.42,.46,.72),(1.0,.70,.36),'sky_t',(1,.80,.60));bk=lib.sc.objects;w=[q for q in bk if q.type=='MESH'][0];w.location.x+=6;w.scale.x*=1.7;w.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=1.25;st=aged('plastered_wall_02',1.2,(.50,.62,1.0),.0,.2,.6,.8)
     from mathutils import noise
     PK=((-3.1,8.6,4.1,2.6),(-.9,9.6,3.2,2.0),(1.0,8.9,5.6,3.1),(4.6,8.8,4.6,2.8),(7.6,9.0,6.0,3.3),(10.6,8.8,4.4,2.6))

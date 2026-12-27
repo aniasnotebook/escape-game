@@ -1,6 +1,6 @@
 // Checks a story on paper, before any picture exists: node tests/logic.js [story]
 // - every card can be reached, in an order the "need" lists allow, and the end can be reached
-// - no sum of an object and a blue diamond lands on a real card by accident
+// - no sum of an object and a blue square lands on a real card by accident
 // - no two number circles on a card touch each other, so a finger can always hit the right one
 // - every card has a name, a text and three hints in both languages; texts are short enough to fit
 const X=require('./lib').load(),pos=JSON.parse(require('fs').readFileSync(__dirname+'/../src/positions.json'));let bad=0;const say=(k,t)=>{bad++;console.log('BAD ',k,t)};

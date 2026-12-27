@@ -41,7 +41,7 @@ You start from one card. Every card you find leads to others, until the end.
 | To do this | Touch |
 |---|---|
 | Take a card | its number in a picture. Or **Deck**, then the number you have worked out |
-| Use an object | **Deck**: add its number (gold circle) to the number of what you use it on (blue diamond), and take that card |
+| Use an object | **Deck**: add its number (gold circle) to the number of what you use it on (blue square), and take that card |
 | Move a card | drag it. Onto **Discard** when you have finished with it; you can take it back |
 | Look closer | the card, then double tap or pinch. Swipe for the next card, swipe down to close |
 | See the back of a card | **Turn over** |

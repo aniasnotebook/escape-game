@@ -319,6 +319,6 @@ def v78():
         for q in(-1,1):box((.06,.30,2.7),(c+q*.47,Y,1.35),k,bev=.008)
         for j in range(8):z=.12+j*.355;box((.90,.29,.035),(c,Y,z),w,bev=.005);tomes(c-.43,c+.43,Y-.02,z+.02,int(c*10)+j*3+40,.26) if j<7 else 0
         box((1.04,.36,.12),(c,Y,2.74),k,bev=.012)
-    l=load('wooden_ladder_02',(0,0,0));f=2.5/max(l['dim']);l.scale=(f,)*3;l.location=(.60,.95,0);l.rotation_euler=(D(-12),0,D(4));teal(load('ArmChair_01',(-.80,.35,0),(0,0,38),.95),(.30,.78,.80));lustre(0,.2,2.45,.7);light((0,.2,2.4),None,.1,30,(1,.82,.56),'POINT');warm(50,-.8,-1.4,2.3);cam((.22,-2.15,1.52),(-.02,.6,1.12),29);out('v78')
+    l=load('wooden_ladder_02',(0,0,0));f=2.5/max(l['dim']);l.scale=(f,)*3;l.location=(.62,.86,0);l.rotation_euler=(0,0,D(58));teal(load('ArmChair_01',(-.80,.35,0),(0,0,38),.95),(.30,.78,.80));lustre(0,.2,2.45,.7);light((0,.2,2.4),None,.1,30,(1,.82,.56),'POINT');warm(50,-.8,-1.4,2.3);cam((.22,-2.15,1.52),(-.02,.6,1.12),29);out('v78')
 P.adopt(globals())
 if __name__=='__main__':globals()[ARGS[0]]()

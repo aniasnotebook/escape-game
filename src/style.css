@@ -30,7 +30,7 @@ button:disabled{opacity:.38;cursor:default}
 u{display:block;height:.7cqw;background:currentColor;margin-top:.6cqw;text-decoration:none}
 .struck{position:absolute;left:23cqw;top:6.500cqw;display:flex;gap:1.500cqw}.struck s{position:relative;width:9.500cqw;height:9.500cqw;border-radius:50%;background:#1b1016e6;display:grid;place-items:center;font:700 5cqw/1 Bitter,serif;text-decoration:none;color:#f3e3c2;font-variant-numeric:lining-nums}.struck s:after{content:'';position:absolute;width:115%;height:.7cqw;background:#ff5a44;opacity:.85;transform:rotate(-45deg)}
 .k{position:absolute;right:4cqw;top:4cqw;width:13cqw;height:13cqw}
-i.obj{border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd977,#b06f14);box-shadow:0 0 0 .8cqw #2a1410}i.use{transform:rotate(45deg) scale(.72);background:linear-gradient(135deg,#6fb0ee,#173f7a);box-shadow:0 0 0 1cqw #0c1c38;border-radius:1cqw}.gear{fill:#6fbd74;stroke:#0e2b19;stroke-width:1}
+i.obj{border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd977,#b06f14);box-shadow:0 0 0 .8cqw #2a1410}i.use{transform:scale(.86);background:linear-gradient(135deg,#6fb0ee,#173f7a);box-shadow:0 0 0 1cqw #0c1c38;border-radius:1cqw}.gear{fill:#6fbd74;stroke:#0e2b19;stroke-width:1}
 .gear circle{fill:#0e2b19}
 .txt{position:absolute;left:3.500cqw;right:3.500cqw;bottom:3.500cqw;padding:3cqw 4cqw 3.200cqw;background:linear-gradient(100deg,#f8ebcd,#ecd7ac);color:#2a1a18;border-radius:1.200cqw;transform:rotate(-.35deg);box-shadow:0 0 0 .5cqw #6b4a2c,0 1cqw 3cqw #000a}
 .txt p{font-size:4.450cqw;line-height:1.24;text-wrap:pretty}
@@ -329,7 +329,7 @@ svg.grid text{stroke:#1c2c4e!important;stroke-width:.35px!important}
 .shadow .sg path{fill:none}
 
 /* the letter with mistakes: what it says, letter by letter, and the keys to write it */
-.over u{color:#b3202a;text-decoration-thickness:.4cqw;text-underline-offset:.6cqw}
+.over em{font-style:normal;color:#b3202a;-webkit-text-stroke:.24cqw;text-decoration:underline;text-decoration-thickness:.4cqw;text-underline-offset:1cqw}
 .slots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;margin:4px 0 14px!important}.slots span{display:flex;gap:4px}.slots b{width:clamp(22px,6.4vw,34px);height:42px;border-bottom:3px solid currentColor;font:700 34px/40px Caveat,cursive;text-align:center}
 .abc{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;width:100%;margin-bottom:12px}.abc button{min-width:0!important;min-height:42px;padding:0!important;font-size:18px!important}
 
