@@ -174,3 +174,17 @@
   font-display: swap;
   src: url(fonts/barlow-latin-700.woff2) format('woff2');
 }
+@font-face {
+  font-family: 'La Belle Aurore';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/belleaurore-latin.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Playwrite FR Moderne';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/playwrite-latin.woff2) format('woff2');
+}
