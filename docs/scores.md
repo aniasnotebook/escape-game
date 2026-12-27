@@ -29,6 +29,8 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 | 16 | Train | the regular | FR | 7 | 8 | 8 | 6 | 7 | 7 | 9:05 | 0 |
 | 16 | London | the mystery reader | FR | 7 | 7 | 8 | 6 | 7 | 6 | 13:59 | 3 |
 | 16 | London | the first-timer | EN, tablet | 8 | 7 | 8 | 6 | 7 | 6 | 15:14 | 3 |
+| 17 | Manor | the one with the eye | FR, tablet | 8 | 7 | 8 | 6 | 7 | 6 | 9:04 | 0 |
+| 17 | Train | the mystery reader | EN, computer | 6 | 7 | 8 | 6 | 8 | 6 | 11:11 | 0 |
 
 ## What each round changed
 - **Round 12, train:** meeting moved after the stop it depends on; corridor doors and carriage plan now agree; pages that say something on the back say so; pictures redrawn to match their text (cupboard, robbed compartment, red case); lettering redrawn cleanly; stars now count dead-end cards and hints.
@@ -59,3 +61,8 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 - London: the tray of valves no longer gives its answer away; the bench keeps its number once solved; the drawing no longer covers the line under it; the house by the river is on dry land; the three inks are pen strokes.
 - Pictures: a lamp foot that looked like a desk bell, a box that looked like a drum and a modern skyline in an 1890s window are redrawn.
 - Known limit: players can only see still pictures of the flashing windows (London, 52), so that one machine has to be tried by a person.
+
+### What round 17 changed
+- Manor: the letter that announced the visit no longer comes a year too early; the officer's cap is low and soft, it looked like a drum; the doctor's bag is wine red, so it is no longer mistaken for the notary's; the ink on the scrambled letter is in no language, so it fits both.
+- Train: three tunnels at the border instead of two, so the same dark minute is not used twice; the friend with the lantern no longer lists the proofs; the ending says why only one person could have opened the box; the lining of the open cases no longer pokes through their edge.
+- Kept on purpose: the numbers left in the deck stay visible, the family asked for a deck they can see.

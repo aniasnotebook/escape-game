@@ -160,7 +160,7 @@ def opencase(p,rot,w,d,h,col,lin,lid=108,s=1):
         if f<L1:t_=math.radians(ang+90*f/L1);return(cx+rr*math.cos(t_),cy+rr*math.sin(t_))
         g_=(f-L1)/(1-L1);t_=math.radians(ang+90);nx_,ny_=n0[0]*(W-rr),n0[1]*(D_-rr);return((cx+(nx_-cx)*g_)+rr*math.cos(t_),(cy+(ny_-cy)*g_)+rr*math.sin(t_))
     sheetm(lambda u,v:(*loop(u,.031+.014*(1-v)**1.6+.0015*nz(u*30,v*2)),.024+v*(h-.034)),160,5,n,par=e,th=.004)
-    sheetm(lambda u,v:(lambda p:(p[0]*v,p[1]*v,.026+.004*nz(p[0]*v*9,p[1]*v*9,3)))(loop(u,.040)),120,8,n,par=e,th=.002)
+    sheetm(lambda u,v:(lambda p:(p[0]*v,p[1]*v,.040+.002*nz(p[0]*v*9,p[1]*v*9,3)))(loop(u,.036)),120,8,n,par=e,th=.002)
     # lid lining: buttoned padding, with an elastic pocket
     lw,ld=w-2*t,d-2*t;nx,ny=min(6,max(4,round(lw/.13))),min(4,max(3,round(ld/.13)))
     def pad(u,v):

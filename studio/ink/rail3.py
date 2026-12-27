@@ -206,9 +206,19 @@ def candles():
     return f
 def van(y=1.05):troom(3,2.6,2.5,0,'carpC.png');floorb(3,2.6);vanwall(y,-1.35,18)
 def lvan(a=(0,.35,.7),p=27):light((-.7,-.8,1.9),a,.25,p,(1,.86,.64));light((.9,-.5,1.5),a,.4,12,(.58,.70,1));light((0,-.3,2.1),(0,.9,1.3),.4,16,(1,.88,.7))
+def wools(e):
+    """twenty-six balls of wool: eleven below, fifteen on top, each wound with its own thread"""
+    C=((.62,.08,.06),(.84,.62,.14),(.10,.36,.24),(.86,.80,.66),(.06,.16,.42));L=[(-.29+i*.145,-.13+j*.13,.150,.074) for j in range(3) for i in range(5)]+[(-.28+i*.112,-.10+k*.2,.080,.050) for k in(0,1) for i in range(5)]+[(0,0,.08,.05)]
+    for n,(x,y,z,r) in enumerate(L):
+        c=C[(n*2+n//5)%5];m=cloth(c);q=empty((x,y,z),(random.uniform(-40,40),random.uniform(-40,40),random.uniform(0,180)));q.parent=e
+        ball(r*.965,(0,0,0),m,par=q)
+        if n<15:
+            for a,b in((0,0),(62,20),(-58,70)):
+                w=empty((0,0,0),(a,b,0));w.parent=q
+                for h in(-.62,-.31,0,.31,.62):ring(r*math.cos(math.asin(h)),r*.045,(0,0,r*h),m,par=w)
 def n71():
     """on the floor of the van, lantern beside it"""
-    van();e=opencase((.04,.18,.03),(0,0,14),.84,.50,.16,HAV,(.62,.16,.14),104);random.seed(4);candles()(e);lan(.66,.02,.015,2.2,195,12);suitcase((-.72,.62,.015),(.50,.20,.40),HAV,24);suitcase((-.30,.80,.015),(.54,.20,.42),HAV,-6,1,1)
+    van();e=opencase((.04,.18,.03),(0,0,14),.84,.50,.16,HAV,(.62,.16,.14),104);random.seed(4);wools(e);lan(.66,.02,.015,2.2,195,12);suitcase((-.72,.62,.015),(.50,.20,.40),HAV,24);suitcase((-.30,.80,.015),(.54,.20,.42),HAV,-6,1,1)
     lvan((0,.2,.3),30);cam((-.14,-.95,1.42),(.10,.22,.24),37);out('n71',low=60)
 def n73():
     """jam on top of two crates, seen from the side"""

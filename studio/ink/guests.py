@@ -55,9 +55,11 @@ def tweezers(e):
 def ruler(e):
     y=paint((.80,.50,.08));k=pbr((.06,.04,.04),rough=.8);box((.36,.050,.008),(0,0,.005),y,bev=.002,par=e);[box((.0028,.022 if i%5 else .034,.0006),(-.165+.0165*i,.024-(.011 if i%5 else .017),.0093),k,bev=0,par=e) for i in range(21)]
 def pearls(e):
-    m=pbr((.95,.90,.80),rough=.12,coat=1);P=[(.235*math.cos(t)*(1+.10*math.sin(3*t)),.155*math.sin(t)+.030*math.sin(2*t)) for t in [i*2*math.pi/400 for i in range(401)]];d=0;last=None
+    """a necklace left undone: a loose double bend, never a closed loop, a gold clasp at each end"""
+    m=pbr((.95,.90,.80),rough=.12,coat=1);g=gold();P=[(-.24+.48*u-.05*math.sin(u*math.pi*3.1),.135*math.sin(u*math.pi*3.1+.35)*(1-.45*u)) for u in [i/500 for i in range(501)]];last=None;L=[]
     for p in P:
-        if last is None or math.dist(p,last)>=.0345:ball(.0172,(*p,.0172),m,par=e);last=p
+        if last is None or math.dist(p,last)>=.0262:L.append(p);last=p
+    [ball(.0132,(*p,.0132),m,par=e) for p in L[1:-1]];[ball(.0105,(*p,.0110),g,par=e) for p in(L[0],L[-1])]
 def fan(e,c=(.17,.012,.075)):
     w=paint((.50,.30,.14));n=15;V=[];cl=paint(c)
     for i in range(n):
