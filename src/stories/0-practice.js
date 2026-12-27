@@ -39,7 +39,7 @@ STORIES.p={
    return}
   if(V){const n=V.n;
    if(n==1)return[act('begin'),['This is a card. Touch the button to begin.','Voici une carte. Touchez le bouton pour commencer.']];
-   if(V.peek)return[act('reveal'),n==11?['3 + 8 = 11. Turn it over!','3 + 8 = 11. Retournez-la !']:['Are you sure? Three wrong cards in a short time cost a minute. You can put it back.','En êtes-vous sûrs ? Trois mauvaises cartes en peu de temps coûtent une minute. Vous pouvez la remettre.']];
+   if(V.peek)return[act('reveal'),n==11?(has(3)&&has(8)?['3 + 8 = 11. Turn it over!','3 + 8 = 11. Retournez-la !']:['Not yet: put it back. First find two cards to add together.','Pas encore : remettez-la. Trouvez d’abord deux cartes à additionner.']):['Are you sure? Three wrong cards in a short time cost a minute. You can put it back.','En êtes-vous sûrs ? Trois mauvaises cartes en peu de temps coûtent une minute. Vous pouvez la remettre.']];
    if(n==30)return[act('closeV'),['A trap card. Here it costs nothing.','Une carte piège. Ici, elle ne coûte rien.']];
    if(n==10){
     if(!has(8))return['#big [data-tag="8"]',['A number in the picture is another card. Touch 8.','Un numéro dans l’image est une autre carte. Touchez 8.']];

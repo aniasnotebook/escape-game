@@ -44,6 +44,8 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 | 23 | Train | the one with the eye | FR, phone | 8 | 7 | 8 | 6 | 7 | 6 | 12:37 | 0 |
 | 24 | London | the mystery reader | EN, computer | 8 | 7 | 8 | 7 | 6 | 7 | 19:26 | 3 |
 | 24 | London | the first-timer | FR, phone | 8 | 7 | 8 | 6 | 7 | 6 | 18:46 | 3 |
+| 25 | Train | the host | FR, computer | 7 | 8 | 8 | 6 | 7 | 7 | 11:54 | 0 |
+| 25 | Train | the impatient one | EN, phone | 7 | 8 | 8 | 6 | 7 | 6 | 16:07 | 0 |
 
 ## What each round changed
 - **Round 12, train:** meeting moved after the stop it depends on; corridor doors and carriage plan now agree; pages that say something on the back say so; pictures redrawn to match their text (cupboard, robbed compartment, red case); lettering redrawn cleanly; stars now count dead-end cards and hints.
@@ -120,3 +122,10 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 - Manor and train, pictures: each guest of the manor is questioned in a room of their own colours; the dining car has pale walls and a blue carpet, the sleeping car keeps its own.
 - Every game: with many cards on the table the rows now overlap instead of shrinking; nothing is cut at the edges, on any screen.
 - Kept: the last windows, valves and threads are judged easy by one player and long by the other.
+
+### What round 25 changed
+- Train, story: the knot is on a corded bundle of newspapers, no longer on a coil of rope. The friend says the name himself: the text no longer pretends that the players said it. One rule of the last plan could be argued with, and is now settled.
+- Train, play: the numbers painted on shelves and cases can be tapped; the list of the plan keeps still while it is filled; when nothing is left of a walk but a safe corridor, the last steps walk by themselves; a refusal no longer confirms the answer.
+- Train, pictures: the yard seen from the signal box shows the four carriages of the puzzle; the last walk looks out on the tunnel that has just gone by; armchairs from above no longer look like dice.
+- Practice: asking for a card too early no longer says "turn it over".
+- Not solved: pictures stay at 6. Both players say it again: clean and consistent, but stiff, more like a drawing made from a model than like brushwork.

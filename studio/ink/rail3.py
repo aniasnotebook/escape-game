@@ -11,7 +11,7 @@ def wclock(x,y,z,r,h,m,rot=0,par=None):
     lathe([(0,0),(r*1.36,0),(r*1.40,r*.05),(r*1.34,r*.16),(r*1.22,r*.20),(r*1.18,r*.27),(r*1.06,r*.27),(r*1.04,r*.20),(0,r*.20)],k,par=q,n=72)
     ring(r*1.035,r*.055,(0,0,r*.27),brass(.25),par=q)
     d=empty((0,0,r*.21));d.parent=q;face_(d,r,h,m)
-    P._box((r*.56,r*.18,r*.34),(0,-r*.10,-r*1.46),k,bev=r*.03,par=e);P._box((r*.62,r*.22,r*.06),(0,-r*.11,-r*1.65),k,bev=r*.02,par=e);knob((0,-r*.19,-r*1.46),(90,0,0),e);return e
+    P._box((r*.56,r*.18,r*.34),(0,-r*.10,-r*1.46),k,bev=r*.03,par=e);P._box((r*.62,r*.22,r*.06),(0,-r*.11,-r*1.65),k,bev=r*.02,par=e);P._box((r*.17,r*.03,r*.22),(0,-r*.20,-r*1.46),brass(.25),bev=r*.01,par=e);P._box((r*.035,r*.02,r*.11),(0,-r*.222,-r*1.46),INK_(),bev=0,par=e);return e
 def face_(e,r,h,m):
     """plain railway figures, bold minute marks, one short hand and one long"""
     k=pbr((.02,.015,.02),rough=.5);P._cyl(r,.004,(0,0,0),pbr((.95,.90,.74),rough=.5),v=96,par=e);z=.0035

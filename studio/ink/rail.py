@@ -259,7 +259,7 @@ def n49():
     [bill((.46+i*.03,.17+i*.05,.535+i*.022),20-i*16) for i in range(3)];b=brass(.25);[lathe([(0,0),(.018,0),(.019,.0015),(.019,.004),(.017,.0052),(.015,.0042),(0,.0042)],b if i%2 else ST(),(-.46+random.uniform(-.08,.08),.12+random.uniform(-.08,.08),.522+i*.0012),(random.uniform(-8,8),random.uniform(-8,8),0),n=28) for i in range(12)]
     note(.20,.15,(-.02,.06,.535),(0,0,-10),lines=5,col=(.98,.86,.62));tag('88',(-.02,.02,.54));light((-.7,-.8,1.9),(0,.35,.6),.25,25,(1,.86,.64));light((.9,-.5,1.5),(0,.4,.7),.4,11,(.58,.70,1));light((0,-.2,2.1),(0,1.2,1.2),.4,12,(1,.88,.7));cm((.08,-.66,1.32),(-.0,.36,.68),36);out('n49',low=90)
 def n94():
-    reset(800,1000,64,hs=.10);s=SNOW();mounts([(-13,40,11,19),(-4,46,9,12),(4,38,6,8),(13,42,11,15)]);bx=lambda y:-.011*max(0,y-2)**2;sheetm(lambda u,v:((u-.5)*44,1.2+v*34,-.36+.30*nz(u*9,v*7)*min(1,abs(u-.5)*12)+.04*nz(u*60,v*50)),160,120,s,th=0);ir=ST();k=IR();b=brass(.25)
+    reset(800,1000,64,hs=.10);s=SNOW();mounts([(-13,40,11,19),(-5.2,30.5,9,13),(4,38,6,8),(13,42,11,15)]);bx=lambda y:-.011*max(0,y-2)**2;sheetm(lambda u,v:((u-.5)*44,1.2+v*34,-.36+.30*nz(u*9,v*7)*min(1,abs(u-.5)*12)+.04*nz(u*60,v*50)),160,120,s,th=0);ir=ST();k=IR();b=brass(.25)
     from math import atan2,degrees
     for i in range(44):
         y=1.6+i*.62;a=degrees(atan2(-(bx(y+.1)-bx(y)),.1));f=empty((bx(y),y,0),(0,0,a));P._box((2.4,.24,.12),(0,0,-.25),wood('dark'),bev=.012,par=f)
@@ -272,6 +272,17 @@ def n94():
         for j in range(5):X=q*(.44+j*.13);lathe([(.010,0),(.010,.24),(.018,.27),(.022,.34),(.018,.41),(.010,.44),(.010,.70)],k,(X,.90,1.01),n=16)
         box((.16,.20,3.6),(q*1.30,.3,2.3),wood('blue'),bev=.02);box((.05,.05,3.6),(q*1.20,.20,2.3),wood('dark'),bev=.01)
     N_=15;[ring(.024,.0065,(-.38+i*.76/N_,.90,1.66-.17*(1-((i-N_/2)/(N_/2))**2)),ir,(90 if i%2 else 0,0 if i%2 else 90,40*(i-N_/2)/N_)) for i in range(N_+1)]
+    # the tunnel the train has just come out of, and the lineman's hut beside the track
+    Y=21;tn=empty((bx(Y)-.10,Y,-.3),(0,0,degrees(atan2(-(bx(Y+.1)-bx(Y)),.1))));rk=P._aged('plastered_wall_02',.6,(.62,.60,.56),.25,.3,.6,.9);dkk=pbr((.010,.014,.035),rough=1);R_=1.75;import random as rn;rn.seed(4)
+    P._box((3.5,.2,2.2),(0,.62,1.1),dkk,bev=0,par=tn);P._cyl(R_,.2,(0,.62,2.2),dkk,(90,0,0),par=tn)
+    for q in(-1,1):
+        for j in range(5):P._box((.62,.9,.42),(q*(R_+.30),0,.21+j*.44),rk,bev=.04,par=tn)
+        for j in range(8):[P._box((.80,.6,.42),(q*(R_+1.02+i*.84+(.2 if j%2 else 0)),.30,.21+j*.44),rk,bev=.05,par=tn) for i in range(3) if j<8-i*2]
+    for i in range(11):
+        a=math.pi*(i+.5)/11;f=empty(((R_+.30)*math.cos(a),0,2.2+(R_+.30)*math.sin(a)),(0,-math.degrees(a)+90,0));f.parent=tn;P._box((.54,.95,.66 if i!=5 else .86),(0,0,0),rk,bev=.04,par=f)
+    [P._box((.80,.62,.40),(-2.5+i*.84,.32,4.42+j*.42),rk,bev=.05,par=tn) for i in range(7) for j in range(2)];P._box((6.6,1.2,.30),(0,.3,5.35),s,bev=.12,par=tn)
+    [P._box((.80,.5,.42),(-2.3+i*.84,.42,3.2+j*.42),rk,bev=.05,par=tn) for i in range(7) for j in range(3) if abs(-2.3+i*.84)>1.3+.0*j]
+    house(3.3,18.5,-16,2.6,2.2,1.7,(1.0,.84,.60),(1,0))
     [box((.20,1.6,.05),(-1.6+i*.21,.4,3.08),wood('blue'),bev=.006) for i in range(16)]
     e=empty((-1.02,.90,2.02),(0,0,0),1.1);P._box((.17,.15,.22),(0,0,0),k,bev=.015,par=e);P._box((.130,.02,.160),(0,-.080,0),b,bev=.004,par=e);P._box((.100,.02,.130),(0,-.088,0),pbr((.70,.03,.03),rough=.4,emit=.35,ecol=(1,.05,.03)),bev=.006,par=e);lathe([(.075,.11),(.085,.115),(.070,.135),(.040,.150),(.040,.170),(.060,.176),(.030,.19),(0,.195)],k,par=e);tube([(-.065*__import__('math').cos(i*__import__('math').pi/12),0,.14+.12*__import__('math').sin(i*__import__('math').pi/12)) for i in range(13)],.006,b,e)
     light((-1.0,-1.4,2.8),(.1,.8,1.2),.5,60,(1,.86,.64));light((3,-2,6),(0,8,0),2,500,(.60,.74,1));light((-2,4,5),(0,12,0),2,420,(.60,.74,1));P._box((9,.05,3),(0,-.58,-.80),pbr((.012,.02,.05),rough=1),bev=0);cam((.62,-1.75,2.12),(-.34,1.6,1.62),30);back_('night.png',60,zoom=1.05,flip=1,dy=.05);out('n94',low=60)
@@ -292,7 +303,7 @@ def house(x,y,r,w,d,h,col,lits,chim=1):
         B((.44,.44,.07),(w*.28,0,h+d*.45+.66),rk,bev=.02,par=e);sheetm(lambda u,v:(w*.28+(u-.5)*.46,(v-.5)*.46,h+d*.45+.72+.05*math.sin(math.pi*u)*math.sin(math.pi*v)),8,8,s,par=e,th=.05)
     [box((.145,.05,1.42),(-w*.02-.225+i*.15,-d/2-.03,.72),wood('blue'),bev=.006,par=e) for i in range(4)];[box((.09,.09,1.52),(-w*.02+q*.36,-d/2-.03,.76),k,bev=.01,par=e) for q in(-1,1)];box((.86,.11,.10),(-w*.02,-d/2-.03,1.52),k,bev=.01,par=e);knob((-w*.02+.20,-d/2-.055,.70),(90,0,0),e,1.2,0);B((.80,.34,.10),(-w*.02,-d/2-.18,.05),rk,bev=.03,par=e)
     for i,q in enumerate((-.33,.33)):
-        x_=q*w;B((.62,.04,.72),(x_,-d/2-.01,1.15),W if lits[i] else dn,bev=0,par=e);[box((.05,.07,.80),(x_+u*.32,-d/2-.03,1.15),k,bev=.006,par=e) for u in(-1,0,1)];[box((.70,.07,.05),(x_,-d/2-.03,1.15+v*.37),k,bev=.006,par=e) for v in(-1,0,1)];sheetm(lambda u,v:(x_+(u-.5)*.84,-d/2-.01-v*.14,.80+.045*math.sin(math.pi*min(1,.2+v*.8))+.012*nz(u*9,x)),16,5,s,par=e,th=.03)
+        x_=q*w;B((.62,.04,.72),(x_,-d/2-.01,1.15),W if lits[i] else dn,bev=0,par=e);[box((.05,.07,.80),(x_+u*.32,-d/2-.03,1.15),k,bev=.006,par=e) for u in(-1,1)];[box((.70,.07,.05),(x_,-d/2-.03,1.15+v*.37),k,bev=.006,par=e) for v in(-1,0,1)];sheetm(lambda u,v:(x_+(u-.5)*.84,-d/2-.01-v*.14,.80+.045*math.sin(math.pi*min(1,.2+v*.8))+.012*nz(u*9,x)),16,5,s,par=e,th=.03)
         for u in(-1,1):[box((.115,.035,.78),(x_+u*(.42+j*.12),-d/2-.03,1.15),wood('blue'),bev=.005,par=e) for j in(0,1)];[box((.24,.02,.06),(x_+u*.48,-d/2-.05,1.15+v*.26),k,bev=.004,par=e) for v in(-1,1)]
     return e
 night.house=house

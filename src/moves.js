@@ -19,13 +19,18 @@ MA.patrol={html:(d,m)=>{const L_=LV[m.lv],s=(S().m[d.n]=S().m[d.n]||{s:fresh0(L_
    L_.w.forEach((w,i)=>{const g=$(`#pt [data-w="${i}"]`);g.style.cssText=cellAt(PT.at(w,s.t));g.classList.toggle('ok',w.w===s.o)});$('#me').style.cssText=cellAt([s.x,s.y]);$('#mh').innerHTML=hat(s.o);$('#me').classList.toggle('has',!!s.i);if($('#th'))$('#th').style.display=s.i?'none':'';
    $('#nb').innerHTML=d.fin?'':[[-1,0],[1,0],[0,-1],[0,1]].filter(q=>PT.cell(L_,s.x+q[0],s.y+q[1])!='#').map(q=>`<circle class="st" cx="${(s.x+q[0])*U+20}" cy="${(s.y+q[1])*U+20}" r="4.500"/>`).join('');$('#dk').style.opacity=dk?.72:0;
    const b=$('#bt');if(b)b.innerHTML=[...Array(12)].map((_,i)=>`<i class="${PT.dark(L_,s.t+i)?'n':''}${i?'':' c'}"></i>`).join('')};
-  const say=t=>{const p=$('.pt');if(p)p.textContent=t};
-  d.mv=q=>{if(d.fin||d.hold)return;const z=PT.go(L_,M.s,q);if(z===undefined){if(PT.cell(L_,M.s.x+q[0],M.s.y+q[1])=='X')say(T('ptneed'));return}
+  let on=0;const say=t=>{const p=$('.pt');if(p)p.textContent=t};
+  d.mv=q=>{if(!on)step(q)};
+  const step=q=>{if(d.fin||d.hold)return;const z=PT.go(L_,M.s,q);if(z===undefined){if(PT.cell(L_,M.s.x+q[0],M.s.y+q[1])=='X')say(T('ptneed'));return}
    if(!z){const was=M.s;M.s={...was,x:was.x+q[0],y:was.y+q[1],t:was.t+1};d.hold=1;draw();e.classList.add('hit');sfx.bad();pen(15);M.k++;save();setTimeout(()=>{M.s={...M.c};d.hold=0;if(D!==d)return;e.classList.remove('hit');say(T('ptseen')+(S().free?'':` ${T('lose')} 15 s.`));draw()},850);return}
-   const was0=M.s.i,ch=z.o!=M.s.o||z.i!=M.s.i;M.s=z;if(ch){M.c={...z};sfx.lock();say(T(z.i&&!was0?'pttin':'ptnew'))}else{sfx.step();say(T('patrol'))};save();draw();if(PT.cell(L_,z.x,z.y)=='X'){d.fin=1;draw();sfx.good();fin(d.n,900)}};
+   const was0=M.s.i,ch=z.o!=M.s.o||z.i!=M.s.i;M.s=z;if(ch){M.c={...z};sfx.lock();say(T(z.i&&!was0?'pttin':'ptnew'))}else{sfx.step();say(T('patrol'))};save();draw();if(PT.cell(L_,z.x,z.y)=='X'){d.fin=1;draw();sfx.good();fin(d.n,900)}else if(!on)home_()};
+  /* nothing left but a straight corridor, and every step of it safe: the last taps walk by themselves */
+  const home_=()=>{if(L_.need&&!M.s.i)return;for(const f of[[-1,0],[1,0],[0,-1],[0,1]]){const r=run_(f);if(r)return walk_(r)}},
+   run_=f=>{let s=M.s,go=[],q=f;for(let k=0;k<5;k++){const from=s.x+','+s.y,z=PT.go(L_,s,q);if(!z)return;go.push(q);s=z;if(PT.cell(L_,s.x,s.y)=='X')return go;const o=[[-1,0],[1,0],[0,-1],[0,1]].filter(d=>PT.cell(L_,s.x+d[0],s.y+d[1])!='#'&&(s.x+d[0])+','+(s.y+d[1])!=from);if(o.length!=1)return;q=o[0]}},
+   walk_=g=>{on=1;const n=()=>{if(D!==d||!g.length)return;step(g.shift());setTimeout(n,230)};setTimeout(n,230)};
   /* stand still until one step before the next tunnel, or until a lantern comes too close */
-  d.dark=()=>{if(d.fin||d.hold)return;let k=0;const go=()=>{if(D!==d||k++>24||k>1&&PT.dark(L_,M.s.t+1)&&!PT.dark(L_,M.s.t))return;if(!PT.go(L_,M.s,[0,0]))return say(['A lantern is coming this way: move.','Une lanterne vient par ici : bougez.'][G.lang]);d.mv([0,0]);setTimeout(go,170)};go()};
-  d.back=()=>{M.s={...M.c};draw()};draw();
+  d.dark=()=>{if(d.fin||d.hold||on)return;let k=0;const go=()=>{if(D!==d||k++>24||k>1&&PT.dark(L_,M.s.t+1)&&!PT.dark(L_,M.s.t))return;if(!PT.go(L_,M.s,[0,0]))return say(['A lantern is coming this way: move.','Une lanterne vient par ici : bougez.'][G.lang]);d.mv([0,0]);setTimeout(go,170)};go()};
+  d.back=()=>{if(on)return;M.s={...M.c};draw()};draw();
   let p0=null;e.onpointerdown=q=>{p0=[q.clientX,q.clientY]};e.onpointerup=q=>{if(!p0)return;const dx=q.clientX-p0[0],dy=q.clientY-p0[1];p0=null;if(Math.hypot(dx,dy)>26)return d.mv(Math.abs(dx)>Math.abs(dy)?[Math.sign(dx),0]:[0,Math.sign(dy)]);const r=e.getBoundingClientRect(),W=L_.map[0].length,x=(q.clientX-r.left)/r.width*W-M.s.x-.5,y=(q.clientY-r.top)/r.height*L_.map.length-M.s.y-.5;if(Math.abs(x)<.5&&Math.abs(y)<.5)return d.mv([0,0]);d.mv(Math.abs(x)>Math.abs(y)?[Math.sign(x),0]:[0,Math.sign(y)])};
   e.onkeydown=q=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1],' ':[0,0]}[q.key];if(k){q.preventDefault();q.stopPropagation();d.mv(k)}}}};
 acts2.ptwait=()=>D.mv&&D.mv([0,0]);acts2.ptdark=()=>D.dark&&D.dark();acts2.ptback=()=>D.back&&D.back();
