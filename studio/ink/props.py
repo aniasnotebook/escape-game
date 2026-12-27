@@ -337,7 +337,7 @@ def bowler(loc,rot,s=1,col=(.045,.050,.075),band=(.50,.08,.07)):
     _box((.010,.012,.024),(.110,0,.025),cloth(band),bev=.003,par=e);return e
 def tin(e):
     """the school's money tin: pressed sheet with rolled edges, hinged lid, clasp, bail handle, an enamel plaque of a small house"""
-    c=(.012,.105,.090);m=enamel(c);b=brass(.25);cr=enamel((.94,.87,.66));k=ink_()
+    c=(.012,.020,.060);m=enamel(c);b=brass(.25);cr=enamel((.94,.87,.66));k=ink_()
     _box((.30,.20,.150),(0,0,.077),m,bev=.018,par=e);_box((.312,.212,.040),(0,0,.178),m,bev=.012,par=e);_box((.280,.180,.012),(0,0,.202),m,bev=.006,par=e)
     def rr(w,d,z,r=.018):return[(math.copysign(w/2-r,x)+r*cx,math.copysign(d/2-r,y)+r*cy,z) for x,y,a0 in((1,1,0),(-1,1,90),(-1,-1,180),(1,-1,270)) for cx,cy in[(math.cos(D(a0+t)),math.sin(D(a0+t))) for t in(0,30,60,90)]]
     for w,d,z,r in((.306,.206,.008,.0045),(.303,.203,.030,.0026),(.303,.203,.140,.0026),(.316,.216,.160,.0046),(.306,.206,.195,.0030)):tube(rr(w,d,z),r,m if r<.004 else b,e,True)
