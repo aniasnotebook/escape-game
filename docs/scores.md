@@ -118,4 +118,5 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 - London, story: the year stands on a card that stays on the table; the last question now asks who is behind the door; "no papers" is repeated beside the answers.
 - London, play: the windows flash a quarter faster. In every game, the hint list opens on the latest cards instead of the oldest.
 - Manor and train, pictures: each guest of the manor is questioned in a room of their own colours; the dining car has pale walls and a blue carpet, the sleeping car keeps its own.
+- Every game: with many cards on the table the rows now overlap instead of shrinking; nothing is cut at the edges, on any screen.
 - Kept: the last windows, valves and threads are judged easy by one player and long by the other.

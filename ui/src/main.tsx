@@ -34,11 +34,11 @@ const onPile=(x:number,y:number)=>{const b=pile()?.getBoundingClientRect();retur
 function Floor(){const s=E.S(),cards:number[]=s.table,pos=s.pos||{},top:number[]=s.top||[],el=React.useRef<HTMLElement>(null),[box,sbox]=React.useState([0,0]),drag=React.useRef<any>(null),moved=React.useRef(false);
  React.useLayoutEffect(()=>{const e=el.current!,f=()=>sbox([e.clientWidth,e.clientHeight]),o=new ResizeObserver(f);o.observe(e);f();return()=>o.disconnect()},[]);
  React.useEffect(()=>{const h=el.current!,f=(e:TouchEvent)=>{if(drag.current&&e.cancelable)e.preventDefault()};h.addEventListener('touchmove',f,{passive:false});return()=>h.removeEventListener('touchmove',f)},[]);
- const[W,H]=box,n=Math.max(cards.length,W<H?4:3),g=Math.min(28,Math.max(10,W*.02));let cols=1,cw=0;
- for(let c=1;c<=n;c++){const q=Math.ceil(n/c),w=Math.min((W-g*(c+1))/c,(H-g*(q+1))/q/R,420);if(w>cw+1){cw=w;cols=c}}
- const least=Math.min(96,W/3);if(cw<least){cw=least;cols=Math.max(2,Math.floor((W-6)/(cw+6)))}
- cw=Math.floor(cw);const ch=cw*R,fw=Math.max(1,W-cw),fh=Math.max(1,H-ch),rows=Math.ceil(cards.length/cols),sx=Math.min(cw+g,fw/Math.max(1,cols-1)),sy=Math.min(ch+g,fh/Math.max(1,rows-1));
- const place=(c:number)=>{if(pos[c])return pos[c];const i=cards.indexOf(c),y=Math.floor(i/cols),k=Math.min(cols,cards.length-y*cols);return[amp((fw/2+(i%cols-(k-1)/2)*sx)/fw),amp((fh/2+(y-(rows-1)/2)*sy)/fh)]};
+ /* side by side while the cards stay large enough to be told apart; after that the rows overlap, as on a real table: a number and its picture always show */
+ const[W,H]=box,n=Math.max(cards.length,W<H?4:3),g=Math.min(28,Math.max(8,W*.02)),good=Math.min(126,W/3.9);let cols=1,cw=0,lap=1;
+ for(const o of[1,.85,.7,.58,.46,.36]){cols=1;cw=0;for(let c=1;c<=n;c++){const q=Math.ceil(n/c),w=Math.min((W-g*(c+1))/c,(H-g*(o<1?2:q+1))/((1+(q-1)*o)*R),420);if(w>cw+1){cw=w;cols=c}}lap=o;if(cw>=good)break}
+ cw=Math.floor(cw);const ch=cw*R,fw=Math.max(1,W-cw),fh=Math.max(1,H-ch),rows=Math.ceil(cards.length/cols),sx=cw+g,sy=Math.min(ch+g,(H-2*g-ch)/Math.max(1,rows-1));
+ const place=(c:number)=>{if(pos[c])return pos[c];const i=cards.indexOf(c),y=Math.floor(i/cols),k=lap<1?cols:Math.min(cols,cards.length-y*cols);return[amp((fw/2+(i%cols-(k-1)/2)*sx)/fw),amp((fh/2+(y-(rows-1)/2)*sy)/fh)]};
  const mv=(x:number,y:number)=>`translate(${x}px,${y}px)`;
  /* while a card is held it is moved directly, without redrawing the page: that is what keeps it under the finger */
  const over=(d:any,v:boolean)=>{if(d.over==v)return;d.over=v;d.el.classList.toggle('over-',v);pile()?.classList.toggle('on',v)};
