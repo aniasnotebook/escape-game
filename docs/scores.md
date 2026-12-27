@@ -15,6 +15,10 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 | 13 | Manor | the mystery reader | EN | 8 | 7 | 9 | 6 | 7 | 7 | 10:21 | 2 |
 | 13 | London | the one with the eye | EN, tablet | 7 | 6 | 8 | 6 | 7 | 6 | 11:12 | 3 |
 | 13 | London | the one who brought the game | FR | 7 | 7 | 8 | 6 | 7 | 6 | 14:32 | 2 |
+| 14 | Manor | the regular | EN | 7 | 6 | 8 | 6 | 7 | 6 | 6:16 | 0 |
+| 14 | Train | the one with the eye | EN | 8 | 8 | 9 | 6 | 7 | 7 | 8:08 | 0 |
+| 14 | Train | the first-timer | FR, tablet | 7 | 8 | 8 | 7 | 7 | 7 | 8:42 | 0 |
+| 14 | London | the mystery reader | FR | 6 | 6 | 8 | 6 | 7 | 5 | 14:51 | 0 |
 
 ## What each round changed
 - **Round 12, train:** meeting moved after the stop it depends on; corridor doors and carriage plan now agree; pages that say something on the back say so; pictures redrawn to match their text (cupboard, robbed compartment, red case); lettering redrawn cleanly; stars now count dead-end cards and hints.
@@ -23,3 +27,10 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 - The small games are drawn like the cards: gears, bars, screws, valves, lamps, train cars, floor plans, table plan, map landmarks (`img/m/`).
 - London: the last conversation now rests on one new fact (who approved the brass), not on a man who believed himself guilty; clearer refusals; texts match their pictures; the collar must be turned to see the way.
 - Manor: the notary's tics are less loud, a valid moment to press him is announced, his motive is written down, the wind replaces a storm that no window showed.
+
+### What round 14 changed
+- Manor: a new late riddle; the culprit and the family secret are no longer said early; the shut case is planted by a second witness; no candles near the open box.
+- Train: the galley opens after the platform (the clock no longer runs backwards); the friend with the lantern no longer names the thief; the plan and its hours stay on screen together; the steps are drawn above the lanterns.
+- London: a second and a third believable suspect; the three inks can no longer be read by eye; valves are held one by one beside the drawing; fewer windows to watch; the mirror clue is written on the card before the lock, not in the error message.
+- Each machine's button says what it does.
+- Pictures: a drawn fire, six different brown cases, bread instead of a dish cover, a lamp instead of a candle on the shop sign, the attic trunk the same outside and inside.

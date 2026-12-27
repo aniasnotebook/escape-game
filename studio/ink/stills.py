@@ -86,10 +86,14 @@ def boards(z):
         for k in range(-3,4):box((B*.965,1.29,.02),(i*B+.05,k*1.3+(i*37%11)*.118,z-.01+random.uniform(-.0008,.0008)),m,bev=.003)
 def bag(name,lin,items,c=None):
     reset(800,1000,72,hs=.16);l=tex('brown_leather',.35,tint=(.55,.32,.2));v=pbr(lin,rough=.95);plane(4,4,(0,0,-.13),tex({'m':'dark_wood','t':'deco','l':'tilesL','p':'planks'}[name[0]],.9)) if name[0] not in 'mpt' else redcarpet(-.13) if name[0]=='t' else oakfloor(-.13) if name[0]=='m' else boards(-.13)
+    if name=='p11':l=aged('brown_leather',.35,(.62,1.15,.50),.05,.25,.5,.6,(.6,.7,.4),sat=.8)   # the olive trunk of cards 8 and 10
     w,d=.60,.74;box((w,d,.012),(0,0,-.006),v,bev=.003)
     for x,y,a,b in((0,d/2,w+.06,.03),(0,-d/2,w+.06,.03),(-w/2,0,.03,d),(w/2,0,.03,d)):box((a,b,.13),(x,y,0),l,bev=.012);box((a*.97 if a>.1 else .006,b*.97 if b>.1 else .006,.004),(x,y,.0665),brass(),bev=.001)
     box((w+.06,.05,.56),(0,d/2+.12,.3),l,(-14,0,0),bev=.014);box((w-.02,.02,.5),(0,d/2+.093,.3),v,(-14,0,0),bev=.01)
     for x in(-.17,.17):box((.03,.006,.44),(x,d/2+.078,.3),l,(-14,0,0),bev=.002);box((.05,.03,.035),(x,-d/2-.02,.02),brass(),bev=.004)
+    if name=='p11':
+        lt=aged('brown_leather',.3,(.75,.55,.40),.05,.3,.6,.55,(.7,.5,.3))
+        for q in(-1,1):box((.085,.012,.115),(q*(w/2-.026),-d/2-.0135,-.004),lt,bev=.005);box((.012,.085,.115),(q*(w/2+.0135),-d/2+.028,-.004),lt,bev=.005);[ball(.0045,(q*(w/2-.026)+u*.026,-d/2-.0205,v*.036),brass(.3)) for u in(-1,1) for v in(-1,1)]
     dk=pbr(tuple(c*.55 for c in lin),rough=.9);n=6
     for k_ in range(-n,n+1):
         for sg in(-1,1):

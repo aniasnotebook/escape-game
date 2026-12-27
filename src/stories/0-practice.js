@@ -60,7 +60,7 @@ STORIES.p={
    if(n==70)return[act('quiz'),['This one ends with a question: give your answer.','Celle-ci finit par une question : donnez votre réponse.']];
    return[x,['Close the card with the cross to go back to the table.','Fermez la carte avec la croix pour revenir à la table.']]}
   g.tab=1;
-  if(!has(3))return[slot(10),['This is your floor. Your cards stay here. Touch one to open it: card 10.','Voici votre sol. Vos cartes y restent. Touchez-en une pour l’ouvrir : la carte 10.']];
+  if(!has(3))return[slot(10),['This is your table. Your cards stay here. Touch one to open it: card 10.','Voici votre table. Vos cartes y restent. Touchez-en une pour l’ouvrir : la carte 10.']];
   if(!Object.keys(s.pos||{}).length&&!g.drag)return[slot(8),['Drag this card somewhere else: the table is yours.','Faites glisser cette carte ailleurs : la table est à vous.']];g.drag=1;
   if(!has(11))return[dock('deck'),['3 + 8 = 11. Ask for card 11.','3 + 8 = 11. Demandez la carte 11.']];
   if(!has(15))return[slot(11),['Open card 11 again.','Rouvrez la carte 11.']];
