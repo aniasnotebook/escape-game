@@ -4,9 +4,13 @@ from lucie4 import *
 from lucie3 import hearth
 import guests as G,props as P,bpy
 from manor import umbrellas
+def sash(x,y,z,w,h,lit=1):
+    """a window that slides up: one bar across the middle, never a cross"""
+    f=BK.paint((.80,.74,.60));BK.box((w+.07,.06,h+.07),(x,y,z),f,bev=.008);BK.box((w,.02,h),(x,y-.030,z),pbr((1,.62,.16) if lit else (.06,.10,.20),rough=.4,emit=.75 if lit else 0,ecol=(1,.50,.09)),bev=0);BK.box((w,.03,.026),(x,y-.036,z+.02),f,bev=0);BK.box((w+.14,.09,.05),(x,y-.03,z-h/2-.05),BK.snow(),bev=.018)
+    if lit:BK.glow(x,y-.28,z,4.5)
 def house(at,s):
     """the very house of the card backs, set down somewhere else"""
-    was=set(bpy.data.objects);y=0;box=BK.box;cyl=BK.cyl;pane=BK.pane;br=BK.rows((.46,.15,.10),(.33,.10,.085),(.62,.52,.44));st=BK.paint((.62,.60,.62))
+    was=set(bpy.data.objects);y=0;box=BK.box;cyl=BK.cyl;pane=sash;br=BK.rows((.46,.15,.10),(.33,.10,.085),(.62,.52,.44));st=BK.paint((.62,.60,.62))
     box((3.0,1.3,1.7),(0,y,.95),br,bev=.01);BK.roof(3.0,1.3,.85,(0,y,1.80),BK.snow());box((3.16,1.46,.07),(0,y,1.80),st,bev=.01);box((1.0,1.6,2.05),(0,y-.12,1.12),br,bev=.01)
     def gable(b):
         v=[b.verts.new(p) for p in((-.62,-1,0),(.62,-1,0),(0,-1,.72),(-.62,.8,0),(.62,.8,0),(0,.8,.72))]

@@ -11,7 +11,7 @@ def pin_(x,y,z=.030):lathe([(0,0),(.006,0),(.007,.002),(.0045,.006),(.0045,.010)
 def dt16():
     """the staff notice board: blue boards, brass pins, a key on its hook"""
     base('planks');[P._box((.040,.44,.010),(X(-2+i*12.5),Y(86),.004),P.wood('blue'),bev=.002) for i in range(10)]
-    p=Pr(5,13.5,95,164);p.rect(7.5,16,92.5,33,N);p.rect(7.5,16,92.5,161.5,None,N,.5);p.rect(8.9,34.4,91.1,160,None,N,.22);sheet_(p,'t16',z=.0125);[pin_(x,y,.0135) for x in(9,91) for y in(15.2,162)]
+    p=Pr(5,13.5,95,164);p.rect(7.5,16,92.5,33,(17,40,68));p.rect(7.5,16,92.5,161.5,None,N,.5);p.rect(8.9,34.4,91.1,160,None,N,.22);sheet_(p,'t16',z=.0125);[pin_(x,y,.0135) for x in(9,91) for y in(15.2,162)]
     e=empty((X(74),Y(5.4),.016),(0,0,86),.62);k=P.brass(.28);ring(.018,.0036,(0,.0,0),k,par=e);tube([(0,-.018,0),(0,-.085,0)],.0036,k,e);[P._box((.017,.006,.006),(.009,-.066-q*.013,0),k,bev=.001,par=e) for q in(0,1)];lathe([(0,0),(.0055,0),(.0062,.002),(.004,.010),(.0065,.016),(0,.018)],k,(X(66),Y(5.4),.010),n=32);shot('dt16')
 def dt17b():
     """the driver's note, on the floor plate of the engine: rivets, a lump of coal, a rag"""
