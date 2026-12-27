@@ -326,3 +326,4 @@ svg.grid text{stroke:none!important}
 .slip.way svg{width:8.6cqw;fill:none;stroke:#1d3a78;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .dlg.plan .acts{position:sticky;bottom:-18px;z-index:2;background:inherit;padding:8px 0 14px;margin-bottom:-18px;width:100%;justify-content:center}
 .dlg.plan .sheet{overflow:auto}
+.shadow .sg path{fill:none}
