@@ -358,3 +358,5 @@ svg.grid text{stroke:#1c2c4e!important;stroke-width:.35px!important}
 .cipher.grd p{font:400 6.4cqw/1.25 'La Belle Aurore',cursive!important;-webkit-text-stroke:.12cqw}
 .dtxt.roomy .ov{text-align:right;font-style:italic;font-size:4.6cqw;margin-top:2cqw}
 .dtxt.keys4 p{padding-inline:1.8cqw;box-sizing:border-box}
+
+.spot{position:absolute;background:none;border:0;padding:0;cursor:pointer;border-radius:1cqw}.spot:focus-visible{outline:.6cqw solid var(--p)}

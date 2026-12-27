@@ -45,12 +45,12 @@ def menu_sheet():
 def v4():
     """the menu where it fell: on the carpet, by a chair leg and the hem of the cloth"""
     room_(3.6,3.0,(.10,-.25,2.9,1.9));box((1.6,.8,.04),(-.75,1.10,.72),wood('oak'));tablecloth(-.75,1.10,.745,1.7,.95,.34);chair(.66,.86,-34)
-    menu_sheet();cutlery((-.60,-.02,.016),(0,0,-30),'fork',None,1.7);shards(.60,-.10,.012,1.0,5);warm(30,-.7,-1.4,2.2,(0,.1,.2));light((-.5,-.9,1.3),(0,-.2,0),.2,2.5,(1,.95,.88));cam((.04,-1.62,1.50),(.04,.02,.20),36);out('v4',low=90)
+    menu_sheet();warm(30,-.7,-1.4,2.2,(0,.1,.2));light((-.5,-.9,1.3),(0,-.2,0),.2,2.5,(1,.95,.88));cam((.04,-1.62,1.50),(.04,.02,.20),36);out('v4',low=90)
 def v5():
     """the empty case on the sideboard, where it was found"""
     room_(3.4,2.4);z=.906;box((1.9,.54,.05),(0,.92,.88),wood('oak'),bev=.010);box((1.8,.44,.80),(0,.95,.45),wood('oak'),bev=.006)
     for i in range(3):panel(.52,.36,(-.58+i*.58,.73,.33),m=wood('oak'),t=wood('dark'));box((.52,.016,.17),(-.58+i*.58,.725,.68),wood('oak'),bev=.006);lathe([(0,0),(.018,.004),(.012,.02),(.022,.03),(0,.045)],brass(.25),(-.58+i*.58,.715,.68),(90,0,0))
-    lampe(.50,1.0,z,12);[plate_((-.52,.98,z+k*.013),(0,0,k*7),.125) for k in range(6)]
+    [plate_((.50,.98,z+k*.013),(0,0,k*7),.125) for k in range(6)]
     jcase(.0,.86,z,-10,1.75);L4((0,.8,1.0),32,-.7,-.5,2.1);cam((.10,-.56,1.56),(.0,.86,1.00),38);out('v5')
 def v24():
     """the menu held upside down, on the doctor's side of the big table: his glass, his napkin, no case"""
@@ -73,10 +73,10 @@ def fire(x,y,z,s=1):
         me=bpy.data.meshes.new('fl');bm=bmesh.new();V_=[bm.verts.new((p[0],Y,p[1])) for p in L_]+[bm.verts.new((p[0],Y,p[1])) for p in reversed(R_[:-1])];bm.faces.new(V_);bm.to_mesh(me);bm.free();o=bpy.data.objects.new('fl',me);lib.sc.collection.objects.link(o);o.parent=e;o.data.materials.append(pbr(c,rough=1,emit=.10,ecol=c))
     r_,o_,y_=(.52,.035,.004),(.86,.17,.008),(1,.52,.05)
     for a in((-.24,.11,.20,-.07,.020,.04,r_),(-.13,.17,.36,.04,-.030,.05,r_),(.03,.20,.50,-.05,.034,.06,r_),(.16,.16,.38,.05,-.026,.05,r_),(.26,.10,.22,.07,.018,.04,r_),(-.17,.12,.21,-.03,.022,.0,o_),(-.05,.15,.33,.04,-.026,.01,o_),(.09,.14,.30,-.02,.026,.0,o_),(.20,.11,.19,.04,-.018,.01,o_),(-.10,.08,.13,.02,-.012,-.04,y_),(.02,.10,.20,-.02,.016,-.04,y_),(.13,.08,.12,.02,.010,-.04,y_)):lick(*a)
+from fire2 import fire,standf,tclock
 def v65():
     """the case shut, on the mantelpiece, above the fire"""
-    room_(3.6,2.4);hearth(0,1.04,0,0);fire(.0,.86,.27);b=brass(.25);jcase(-.06,.98,1.31,8,1.45,0,0);standf(-.50,1.02,1.31);q=.46
-    lathe([(0,0),(.075,0),(.078,.012),(.022,.03),(.020,.10),(.030,.115),(0,.12)],b,(q,1.02,1.31));P._cyl(.070,.045,(q,1.02,1.475),b,(90,0,0),bev=.006);P._cyl(.058,.050,(q,1.02,1.475),pbr((.95,.92,.84),rough=.6),(90,0,0),bev=.002);[P._box((.007,.004,l),(q+dx,.992,1.475+dz),INK_(),(0,a,0),bev=0) for l,a,dx,dz in((.036,-50,-.013,.010),(.044,20,.007,.019))]
+    room_(3.6,2.4);hearth(0,1.04,0,0);fire(.0,.86,.27);jcase(-.06,.98,1.31,8,1.45,0,0);standf(-.50,1.02,1.31);tclock(.46,1.02,1.31)
     warm(34,-.7,-1.0,2.3,(0,1,1.2));light((.1,-.2,2.0),(0,1,1.3),.2,8,(1,.95,.88));light((0,.55,.55),(0,1,.4),.2,5,(1,.55,.22));cam((.16,-1.02,1.72),(.0,1.0,1.18),36);out('v65')
 def v70():
     """the hall before dawn: Lucie's coat, her suitcase, and two lanterns coming up the drive"""
@@ -103,4 +103,7 @@ def v89():
     e=empty((.545,.20+n*.125,1.00+n*.095),(a,0,0));P._box((.050,L_+.2,.060),(0,0,0),d,bev=.018,par=e);[P._box((.07,.030,.030),(.04,q,-.03),b,bev=.004,par=e) for q in(-1.45,-.72,0,.72,1.45)]
     window(0,3.32,3.10,.52,.66,frame=d,strength=1.3,cols=2);lampe_=None
     m=E3(-.10,.42,.405,16,1.75);G.medal(m,MED);warm(48,-.2,-1.5,2.6,(0,1,1.2));light((0,2.4,3.6),(0,2.2,1.5),.4,22,(1,.90,.74));light((0,2.2,3.7),(0,3.4,2.9),.5,16,(1,.93,.80));cam((.0,-1.95,1.80),(-.0,1.0,1.18),30);out('v89')
+import re as _r
+for _f in (lucie4.v82,lucie4.v85):  # the same fire, clock and photograph in every room
+    _s=_i.getsource(_f);_m=_r.search(r"hearth\(([-.\d]+),([-.\d]+),0\)",_s);assert _m,_s[:80];exec(_s.replace(_m[0],f"hearth({_m[1]},{_m[2]},0,0);fire({_m[1]},{float(_m[2])-.18:.3f},.27)"),globals())
 if __name__=='__main__':globals()[ARGS[0]]()

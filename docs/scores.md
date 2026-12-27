@@ -50,6 +50,8 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 | 26 | Manor | the first-timer (stopped half-way: the test machine ran out of memory) | FR, phone | 7 | 7 | 8 | 6 | 5 | 6 | - | 0 |
 | 27 | Manor | the regular | EN, tablet | 8 | 6 | 8 | 6 | 8 | 6 | 9:27 | 0 |
 | 27 | Manor | the first-timer | FR, phone | 8 | 7 | 8 | 6 | 8 | 7 | 10:30 | 0 |
+| 28 | Manor | the mystery reader | EN, computer | 7 | 7 | 8 | 6 | 7 | 6 | 9:35 | 0 |
+| 28 | Manor | the impatient one | FR, tablet | 8 | 6 | 8 | 6 | 7 | 6 | 8:20 | 0 |
 
 ## What each round changed
 - **Round 12, train:** meeting moved after the stop it depends on; corridor doors and carriage plan now agree; pages that say something on the back say so; pictures redrawn to match their text (cupboard, robbed compartment, red case); lettering redrawn cleanly; stars now count dead-end cards and hints.
@@ -149,3 +151,11 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 - Manor, pictures: three people write in the guest book in three hands; four keys on the rack as on the wall; the same menu wherever it lies.
 - Train, pictures: a fountain pen instead of a pen from another age; a plain ring on top of the lantern.
 - Not solved: pictures stay at 6, for the same reason as before.
+
+### What round 28 changed
+- Manor, story holes: the Major's link with the absent son, the timing of the sketch, the place where everybody sat, and where the money went are now all accounted for.
+- Manor, too easy: the culprit's favourite phrase appears less often; one shaky answer is gone from the last question.
+- Manor, play: two things in the first room now answer when tapped, instead of staying silent.
+- Every game: a machine can be opened while two cards lie side by side.
+- Manor, pictures: a new fire, a real photograph and a proper clock on the mantelpiece; the sideboard is the same wherever it is seen; the menu lies where it lay in the first room.
+- Not solved: pictures stay at 6. The culprit is still suspected early by careful readers; proving it is the game.
