@@ -135,6 +135,7 @@ def suitcase(p,dims,col,rot=0,straps=1,rope=0,labels=None,s=1):
     """shut, standing on its base (dims w,d,h)"""
     w,d,h=dims;e=empty(p,(0,0,rot) if not isinstance(rot,tuple) else rot,s);c=_case(col,['01_'],e);c.parent=e;D0=c['dim'];hh=h/.559;c.scale=(w/.694,d/.24,hh);c.location=(0,0,D0[2]/2*hh)
     if straps:[strap(e,q*w*.27,d*.985,h*.966,-.002) for q in(-1,1)]
+    [_box((w*.075,.034,.012),(q*w*.37,-.004,h+.004),brass(.25),bev=.003,par=e) for q in(-1,1)]
     H=h
     if labels:
         for i,x,z,lw,lh,r in labels:
