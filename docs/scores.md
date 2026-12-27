@@ -46,6 +46,10 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 | 24 | London | the first-timer | FR, phone | 8 | 7 | 8 | 6 | 7 | 6 | 18:46 | 3 |
 | 25 | Train | the host | FR, computer | 7 | 8 | 8 | 6 | 7 | 7 | 11:54 | 0 |
 | 25 | Train | the impatient one | EN, phone | 7 | 8 | 8 | 6 | 7 | 6 | 16:07 | 0 |
+| 26 | Manor | the mystery reader | EN, computer | 8 | 7 | 8 | 6 | 6 | 6 | 12:45 | 1 |
+| 26 | Manor | the first-timer (stopped half-way: the test machine ran out of memory) | FR, phone | 7 | 7 | 8 | 6 | 5 | 6 | - | 0 |
+| 27 | Manor | the regular | EN, tablet | 8 | 6 | 8 | 6 | 8 | 6 | 9:27 | 0 |
+| 27 | Manor | the first-timer | FR, phone | 8 | 7 | 8 | 6 | 8 | 7 | 10:30 | 0 |
 
 ## What each round changed
 - **Round 12, train:** meeting moved after the stop it depends on; corridor doors and carriage plan now agree; pages that say something on the back say so; pictures redrawn to match their text (cupboard, robbed compartment, red case); lettering redrawn cleanly; stars now count dead-end cards and hints.
@@ -129,3 +133,19 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 - Train, pictures: the yard seen from the signal box shows the four carriages of the puzzle; the last walk looks out on the tunnel that has just gone by; armchairs from above no longer look like dice.
 - Practice: asking for a card too early no longer says "turn it over".
 - Not solved: pictures stay at 6. Both players say it again: clean and consistent, but stiff, more like a drawing made from a model than like brushwork.
+
+### What round 26 changed
+- Manor, faults: once solved, the last letter broke at every corrected character; it now keeps its layout. Closing the final form erased the answers; they are kept.
+- Manor, story: two guests can now be suspected of the telegrams, not one. Both players had named the culprit too early.
+- Manor, play: the pierced card no longer explains itself. The practice case now says that things without a number can be touched too.
+- Every game: the mark on places where an object is used is a square, no longer a diamond like a card suit.
+- Pictures: every picture of the game was looked at again. The last windows with crossed bars were on the card backs and in one zoomed picture; they are gone. Four dishes, four lines on every drawing of the menu; a stepladder with its steps in view.
+- Not solved: pictures stay at 6.
+
+### What round 27 changed
+- Manor, too easy: the four labels are a new riddle in which every label is needed; the pierced card says less; three gentlemen now share the turn of phrase that gave the culprit away; nobody tells the players to come back later.
+- Manor, unfair: the page that proves who brought the telegrams now sends the reader overleaf; the last question no longer offers a second pair that could be defended.
+- Manor, story: the jewel case is put on the mantelpiece in front of the players; dates and places that did not quite meet are mended.
+- Manor, pictures: three people write in the guest book in three hands; four keys on the rack as on the wall; the same menu wherever it lies.
+- Train, pictures: a fountain pen instead of a pen from another age; a plain ring on top of the lantern.
+- Not solved: pictures stay at 6, for the same reason as before.

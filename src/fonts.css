@@ -188,3 +188,15 @@
   font-display: swap;
   src: url(fonts/playwrite-latin.woff2) format('woff2');
 }
+@font-face {
+  font-family: 'Cedarville Cursive';
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/cedarville-latin.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Petit Formal Script';
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/petitformal-latin.woff2) format('woff2');
+}

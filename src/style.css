@@ -353,3 +353,8 @@ svg.grid text{stroke:#1c2c4e!important;stroke-width:.35px!important}
 @media (min-aspect-ratio:1/1) and (max-height:820px) and (min-height:541px){.dlg.grille .acts{grid-template-columns:1fr 1.15fr 1.1fr .8fr;gap:6px}.dlg.grille .acts button{font-size:16px!important;padding-inline:2px!important;line-height:1.05;white-space:normal}.dlg.patrol .ptr{width:min(100%,340px,39dvh)}.yard svg{max-height:30dvh}}
 /* the numbers painted on shelves and cases: tap one, and the deck opens on it */
 .lab{border:0;padding:0;cursor:pointer}button.lab::after{content:'';position:absolute;inset:-3cqw}
+/* the guest book: three people, three hands */
+.dtxt.roomy .hand.h1{font-size:8.2cqw;letter-spacing:.02em}.dtxt.roomy .hand.h2{font:400 5.6cqw/1.4 'Cedarville Cursive',cursive;-webkit-text-stroke:.1cqw}.dtxt.roomy .hand.h3{font:400 4.7cqw/1.42 'Petit Formal Script',cursive;color:#1b1a24}
+.cipher.grd p{font:400 6.4cqw/1.25 'La Belle Aurore',cursive!important;-webkit-text-stroke:.12cqw}
+.dtxt.roomy .ov{text-align:right;font-style:italic;font-size:4.6cqw;margin-top:2cqw}
+.dtxt.keys4 p{padding-inline:1.8cqw;box-sizing:border-box}
