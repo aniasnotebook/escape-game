@@ -26,7 +26,7 @@ def dining(star=0,cards=1,lum_=1,camk=None,case=1):
     window(2.17,1.55,1.75,1.0,1.7,-90,wood('dark'),strength=1.2,cols=2);[sheetm(lambda u,t,y0=y0:(2.03+.035*math.sin(u*22),y0+u*.30,.03+t*2.85),60,8,v,th=.01) for y0 in(.72,2.08)];P._cyl(.018,1.9,(2.03,1.55,2.92),b,(90,0,0));hearth(2.05,-.35,-90)
     door((-2.10,1.75,0),90,.84,2.1)
     box((1.10,2.7,.04),(0,.55,.72),wood('oak'));tablecloth(0,.55,.745,1.24,2.84,.30)
-    for x,y,r in((0,2.18,0),(.92,1.15,-90),(.92,-.05,-90),(-.92,-.05,90),(-.92,1.15,90),(.10,-1.28,176)):chair(x,y,r+random.uniform(-6,6))
+    for x,y,r in((.04,1.80,0),(.92,1.15,-90),(.92,-.05,-90),(-.92,-.05,90),(-.92,1.15,90),(.10,-1.28,176)):chair(x,y,r+random.uniform(-6,6))
     for x,y,r in((.40,1.15,90),(.40,-.05,90),(-.40,-.05,-90),(-.40,1.15,-90),(0,1.78,180),(0,-.62,0)):setting(x,y,r,nap=0)
     lustre(0,.75,2.10,1.0,0);[light((.42*math.cos(a),.75+.42*math.sin(a),2.43),None,.05,20,(1,.80,.55),'POINT') for a in(0,2.1,4.2)]
     warm(70,-.9,-2.2,2.3,(0,1,.8));light((0,1.2,2.6),(0,2.6,1.2),.4,30,(1,.90,.72))
@@ -103,11 +103,7 @@ def pierced(x,y,z,rot,s=1):
 def lettersheet(x,y,z,rot,s=1):
     e=E3(x,y,z,rot,s);P._box((.28,.36,.002),(0,-.04,0),pbr((.95,.91,.78),rough=.95),bev=0,par=e);random.seed(8);i=INK_();u=.040;blue_=pbr((.03,.06,.20),rough=1);W_='and house Yours Lucie at my you ask home that every old as her nobody please do me write friend in school has never help tell January I know A ever My any the it to'.split()
     # words in ink, apart from one another, in no language: the card that follows is the one to read
-    for r in range(6):
-        for q in range(5):
-            n=random.choice((3,4,5,6));w_=.0062*n;x0=(q-2)*.052-w_/2+random.uniform(-.004,.004);y0=(2.5-r)*u+random.uniform(-.003,.003);up=random.randrange(2*n)
-            tube([(x0+w_*k/(2*n),y0+(.0052 if k%2 else -.0040)+(.009 if k==up|1 else 0)+random.uniform(-.0012,.0012),.0020) for k in range(2*n+1)],.00115,blue_,e)
-    [P._box((.20-.05*(k%2),.0026,.0006),(-.01,-.150-k*.018,.0014),i,bev=0,par=e) for k in range(3)];return e
+    [lucie.hand(e,-.004,.108-r*.036,.225,.0068,blue_,r+5,.00095) for r in range(7)];[lucie.hand(e,x_,y_,w_,.0068,blue_,q,.00095) for x_,y_,w_,q in((-.03,-.160,.16,31),(.06,-.194,.08,32))];return e
 def v42():
     """the salon: a round table by the Major's armchair, the letter and the pierced card"""
     room_(3.6,2.8,(.0,.1,2.8,2.0));frame(-.75,1.37,1.62,.62,.46,img='news.png') if 0 else 0;load('ArmChair_01',(-.62,.86,0),(0,0,24),1.0);o=wood('dark');P._cyl(.62,.035,(.02,.12,.72),wood('oak'),bev=.008);P._cyl(.05,.66,(.02,.12,.36),o,bev=.01);P._cyl(.60,.05,(.02,.12,.68),o,bev=.008)

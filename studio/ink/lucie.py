@@ -21,7 +21,7 @@ def warm(p=26,x=-.7,y=-1.0,z=2.1,at=(0,.3,.8)):light((x,y,z),at,.35,p,(1,.86,.64
 def top(w=1.5,d=.9,y=.35,z=.72,m='oak'):tablet(w,d,y,z-.0225,m)
 def jcase(x,y,z,rot=0,s=1,star=0,op=1):
     """the jewel case: blue leather, brass edges, velvet with a hollow"""
-    e=E3(x,y,z,rot,s);l=leather((.05,.12,.42));b=brass(.25);v=cloth((.10,.20,.62));w,d,h=.26,.19,.075;B=P._box
+    e=E3(x,y,z,rot,s);l=pbr((.004,.005,.009),rough=.95);b=brass(.25);v=cloth((.10,.20,.62));w,d,h=.26,.19,.075;B=P._box
     B((w,d,h),(0,0,h/2),l,bev=.010,par=e);[B((w+.004,d+.004,.007),(0,0,q),b,bev=.002,par=e) for q in(.010,h-.004)];[B((.020,.020,h+.004),(q*(w/2-.007),r*(d/2-.007),h/2),b,bev=.004,par=e) for q in(-1,1) for r in(-1,1)]
     B((.040,.010,.034),(0,-d/2-.003,h-.022),b,bev=.003,par=e);lathe([(0,0),(.007,0),(.008,.004),(.005,.010),(0,.011)],b,(0,-d/2-.008,h-.024),(90,0,0),e)
     if op:
@@ -188,11 +188,23 @@ def v24():
 def v42():
     plinth();bench_();sp(-.20,.26,.750,40,1.45);p=paper(.22,.30,(.10,.24,.747),(0,0,-8),lines=9,col=(.96,.90,.74));tag('13',(.10,.20,.76));e=E3(.34,.50,.75,14);c=pbr((.62,.44,.20),rough=.9);[P._box((.030,.20,.004),(-.085+i*.0425 if i<5 else 0,0,0),c,bev=0,par=e) for i in range(5)];[P._box((.20,.030,.004),(0,-.085+i*.0425,.0002),c,bev=0,par=e) for i in range(5)]
     k=E3(-.22,.62,.85,-24,1.05);k.rotation_euler=(D(-14),0,D(-24));G.kepi(k);warm(26);cm((.06,-.62,1.46),(.02,.36,.82),40);out('v42',low=90)
+def hand(e,x,y,w,h,m,seed=1,th=.0009):
+    """a line of joined handwriting that says nothing in any language: words of loops, with tall and hanging letters"""
+    R_=random.Random(seed);X=x-w/2
+    while X<x+w/2-h:
+        n=R_.randint(3,8);st=h*.62;pts=[]
+        if X+n*st>x+w/2+h*.6:n=max(2,int((x+w/2-X)/st))
+        for k in range(n):
+            up=2.1 if R_.random()<.22 else 1;dn=-1.0 if up==1 and R_.random()<.12 else 0;a=h*R_.uniform(.85,1.1)
+            for q in range(7):
+                t=q/7;Y_=a*(up*max(0,math.sin(math.pi*t))**.8+dn*max(0,-math.sin(2*math.pi*t)));pts.append((X+st*(k+t)+.30*st*math.sin(2*math.pi*t)+.25*Y_,y+Y_,.0024))
+        tube(pts,th,m,e);X+=n*st+h*R_.uniform(.9,1.3)
 def env(x,y,z,rot,s=1,flip=0,name=1):
     e=E3(x,y,z,rot,s);c=pbr((.94,.87,.70),rough=.9);P._box((.23,.145,.004),(0,0,.002),c,bev=.001,par=e);i=pbr((.05,.08,.24),rough=.9)
     P._box((.030,.038,.001),(.092,.048,.0046),pbr((.58,.12,.10),rough=.8),bev=0,par=e);P._box((.021,.028,.0006),(.092,.048,.0053),pbr((.90,.72,.60),rough=.8),bev=0,par=e);ring(.020,.0010,(.066,.042,.0046),INK_(),par=e)
     if name:
-        q=text('Manoir de Varenne',.0215,(-.012,-.004,.0046),i,(0,0,0),.0002,par=e);q.data.shear=.42;q=text('Normandie',.0195,(.010,-.034,.0046),i,(0,0,0),.0002,par=e);q.data.shear=.42;tube([(-.05,-.050,.0046),(0,-.053,.0046),(.07,-.048,.0046)],.0009,i,e)
+        for t_,z_,p_ in(('Manoir de Varenne',.047,(-.012,-.004,.0046)),('Normandie',.044,(.022,-.046,.0046))):q=text(t_,z_,p_,i,(0,0,2),.0002,font='belleaurore',par=e);q.data.shear=.30;q.data.offset=.0005
+        if 0:tube([(-.05,-.050,.0046),(0,-.053,.0046),(.07,-.048,.0046)],.0009,i,e)
     return e
 def v7():plinth();bench_();env(0,.28,.744,-9,2.0);G.pen(E3(.10,.02,.747,-14,1.0)) if 0 else 0;G.inkwell(E3(-.30,.58,.745,20,1.0));warm(24);cm((.03,-.42,1.40),(0,.27,.77),42);out('v7',low=90)
 def v57():

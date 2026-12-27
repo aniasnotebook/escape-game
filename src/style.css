@@ -332,3 +332,5 @@ svg.grid text{stroke:#1c2c4e!important;stroke-width:.35px!important}
 .over u{color:#b3202a;text-decoration-thickness:.4cqw;text-underline-offset:.6cqw}
 .slots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;margin:4px 0 14px!important}.slots span{display:flex;gap:4px}.slots b{width:clamp(22px,6.4vw,34px);height:42px;border-bottom:3px solid currentColor;font:700 34px/40px Caveat,cursive;text-align:center}
 .abc{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;width:100%;margin-bottom:12px}.abc button{min-width:0!important;min-height:42px;padding:0!important;font-size:18px!important}
+
+.says{margin-top:10px!important}

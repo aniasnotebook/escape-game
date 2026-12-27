@@ -94,7 +94,10 @@ def mk(f,mat,loc,rot,par,smooth=True):
     bm=bmesh.new();f(bm);me=bpy.data.meshes.new('m')
     for q in bm.faces:q.smooth=smooth
     bm.to_mesh(me);bm.free();o=bpy.data.objects.new('m',me);sc.collection.objects.link(o);return put(o,loc,rot,mat,par)
+_nb=[0]
 def box(d,loc=(0,0,0),mat=None,rot=(0,0,0),bev=.004,par=None):
+    _nb[0]+=1  # each piece a hair thicker than the last, so that two faces never lie exactly on one another (they came out black)
+    if min(d)>.012:d=tuple(q+.0014*((_nb[0]*.618034)%1) for q in d)
     def f(bm):
         bmesh.ops.create_cube(bm,size=1);bmesh.ops.scale(bm,vec=d,verts=bm.verts)
         if bev:bmesh.ops.bevel(bm,geom=bm.edges[:],offset=min(bev,min(d)*.45),segments=2,profile=.6,affect='EDGES')
@@ -236,7 +239,7 @@ def window(cx,y,z,w,h,rot=0,frame=None,img='night',strength=1,par=None,cols=2):
     for l in list(b.inputs['Base Color'].links):sky.node_tree.links.remove(l)
     plane(w,h,(0,-.005,0),sky,(90,0,0),par=e)
     f=frame or tex('walnut_veneer',.6)
-    for d_,l_ in(((w+.14,.07,.08),(0,-.03,h/2)),((w+.2,.13,.07),(0,-.05,-h/2)),((.08,.07,h),(-w/2,-.03,0)),((.08,.07,h),(w/2,-.03,0)),*[((.035,.05,h),(w*(k/cols-.5),-.03,0)) for k in range(1,cols)],((w,.05,.035),(0,-.026,h/6)),((w,.05,.035),(0,-.026,-h/6))):box(d_,l_,f,bev=.008,par=e)
+    for d_,l_ in(((w+.14,.082,.08),(0,-.034,h/2)),((w+.2,.13,.07),(0,-.05,-h/2)),((.08,.07,h),(-w/2,-.03,0)),((.08,.07,h),(w/2,-.03,0)),*[((.035,.05,h),(w*(k/cols-.5),-.03,0)) for k in range(1,cols)],((w,.034,.035),(0,-.022,h/6)),((w,.034,.035),(0,-.022,-h/6))):box(d_,l_,f,bev=.008,par=e)
     if img[:3]!='fog':ball(1,(0,-.045,-h/2+.045),tex('snow_02',.4,tint=(.6,.75,1)),(w*.47,.04,.055),par=e)
     return e
 ROM=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI']

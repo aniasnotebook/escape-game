@@ -64,6 +64,8 @@ function Big({c,back,peek,lens,fresh,main,step,shut}:any){const el=React.useRef<
  React.useEffect(()=>{const h=el.current!.parentElement!,f=(e:TouchEvent)=>{if(e.cancelable)e.preventDefault()};h.addEventListener('touchmove',f,{passive:false});return()=>h.removeEventListener('touchmove',f)},[]);
  React.useLayoutEffect(()=>{if((back||lens)&&v.current.k>1){v.current={k:1,x:0,y:0};put()}},[back,lens]);
  const mid=()=>{const a=[...p.current.values()];return[(a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2,Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])]},still=peek||lens||back;
+ /* a mouse wheel goes closer to the point under the arrow */
+ React.useEffect(()=>{const h=el.current!.parentElement!,f=(e:WheelEvent)=>{if(still)return;e.preventDefault();const q=v.current,k=amp(q.k*Math.exp(-e.deltaY*(e.deltaMode?.05:.0018)),1,3.2);near(k,e.clientX,e.clientY);if(k<1.03)v.current={k:1,x:0,y:0};hold();put()};h.addEventListener('wheel',f,{passive:false});return()=>h.removeEventListener('wheel',f)},[still]);
  const n=c;return<div className="hold" onClick={e=>{if(g.current.slid){g.current.slid=false;e.stopPropagation()}}}
   onPointerDown={e=>{if(e.button||lens)return;p.current.set(e.pointerId,[e.clientX,e.clientY]);g.current={...g.current,slid:false,x:e.clientX,y:e.clientY,vx:v.current.x,vy:v.current.y,two:p.current.size>1,d:p.current.size==2?mid()[2]:0,k:v.current.k,tag:(e.target as Element).closest('[data-tag]')}}}
   onPointerMove={e=>{if(!p.current.has(e.pointerId))return;p.current.set(e.pointerId,[e.clientX,e.clientY]);const q=v.current,o=g.current,dx=e.clientX-o.x,dy=e.clientY-o.y;if(!o.slid){if(Math.hypot(dx,dy)<7)return;o.slid=true;try{e.currentTarget.setPointerCapture(e.pointerId)}catch{}}

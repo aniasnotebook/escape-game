@@ -44,18 +44,25 @@ def v5():
     jcase(.0,.86,z,-10,1.75);L4((0,.8,1.0),32,-.7,-.5,2.1);cam((.10,-.56,1.56),(.0,.86,1.00),38);out('v5')
 def v24():
     """the menu held upside down, on the doctor's side of the big table: his glass, his napkin, no case"""
-    plinth();box((1.9,1.0,.04),(0,.45,.70),wood('oak'));tablecloth(0,.45,.725,2.0,1.10,.22);e=flatcard(-.12,.20,.735,172,.26,.35);b=brass(.25);[P._box((.12-.03*(i%3),.0026,.0006),(-.12,.10+i*.020,.7375),INK_(),(0,0,-8),bev=0) for i in range(11)]
+    plinth();box((1.9,1.0,.04),(0,.45,.70),wood('oak'));tablecloth(0,.45,.725,2.0,1.10,.22);e=flatcard(-.12,.20,.735,172,.26,.35);b=brass(.25);[lucie.hand(e,0,.125-i*.030,(.10,.15,.12,.17,.13,.16,.11,.15,.12)[i],.0072,pbr((.03,.06,.20),rough=1),i+3,.0010) for i in range(9)]
     m=empty((.20,.10,.756),(0,0,34),1.5);ring(.055,.006,(0,0,0),b,par=m);P._cyl(.053,.004,(0,0,0),pbr((.80,.92,1),rough=.1,coat=.6),par=m);tube([(0,-.058,0),(0,-.085,0)],.006,b,m);lathe([(0,0),(.010,.002),(.012,.05),(.008,.09),(0,.092)],wood('dark'),(0,-.080,0),(90,0,0),m)
     setting(.24,.62,0,nap=0);tag('5',(.24,.54,.76));fold(.18,.13,.010,(.95,.90,.76),(-.38,.52,.735),16,None,2);tag('19',(-.38,.49,.75));warm(26);cm((.06,-.66,1.46),(-.02,.36,.80),40);out('v24',low=90)
 def v40():
     """the Major's cap on the post at the foot of the stairs, his medal and his cup on a step"""
     stairs();lathe([(.05,0),(.055,.02),(.030,.035),(.062,.075),(.058,.12),(.0,.15)],wood('oak'),(.255,.12,1.15),n=40);k=E3(.255,.11,1.215,-24,.70);k.rotation_euler=(D(-5),D(3),D(-24));G.kepi(k);m=E3(-.30,.35,.222,16,1.7);G.medal(m,MED);P._cyl(.115,.012,(-.66,.33,.218),enamel((.90,.86,.74)),bev=.004);G.mug(E3(-.66,.33,.224,150,1.05));fold(.50,.24,.09,(.16,.20,.34),(-.40,.87,.565),4,None,3,(.80,.52,.14))
     L4((0,.3,.8),40,-.8,-1.3,2.2);cam((-.02,-1.50,1.52),(-.08,.35,.80),33);out('v40')
+import lib
 def fire(x,y,z,s=1):
-    """a fire drawn with a brush: big orange tongues that lean, smaller yellow ones inside"""
+    """a fire drawn with a brush: tongues that bend like an S and split at the tip, red behind, orange, then yellow in front"""
+    import bmesh
     e=E3(x,y,z,0,s)
-    for X,w,h,l,Y,c in((-.17,.17,.24,-.26,.02,(.86,.10,.02)),(-.02,.24,.40,.20,.0,(.86,.10,.02)),(.16,.18,.29,.34,.02,(.86,.10,.02)),(-.15,.10,.13,-.20,-.02,(1,.55,.05)),(-.01,.14,.23,.24,-.04,(1,.55,.05)),(.15,.10,.16,.30,-.02,(1,.55,.05)),(0,.07,.11,.1,-.07,(1,.86,.36))):
-        P_poly(e,[(X+p*w,q*h) for p,q in((-.50,0),(-.64,.16),(-.52,.36),(-.24,.54),(-.10+l*.4,.74),(l,1),(.14+l*.3,.70),(.40,.52),(.58,.32),(.60,.14),(.48,0))],Y,c)
+    def lick(X,w,h,lean,sway,Y,c):
+        L_,R_=[],[]
+        for k in range(25):
+            t=k/24;cx=X+lean*t**1.6+sway*math.sin(t*5.2)*(.25+t);hw=w*.5*(1-t)**.72*(.62+.62*math.sin(math.pi*min(1,t*1.55+.12)));L_.append((cx-hw,h*t));R_.append((cx+hw,h*t))
+        me=bpy.data.meshes.new('fl');bm=bmesh.new();V_=[bm.verts.new((p[0],Y,p[1])) for p in L_]+[bm.verts.new((p[0],Y,p[1])) for p in reversed(R_[:-1])];bm.faces.new(V_);bm.to_mesh(me);bm.free();o=bpy.data.objects.new('fl',me);lib.sc.collection.objects.link(o);o.parent=e;o.data.materials.append(pbr(c,rough=1,emit=.10,ecol=c))
+    r_,o_,y_=(.52,.035,.004),(.86,.17,.008),(1,.52,.05)
+    for a in((-.24,.11,.20,-.07,.020,.04,r_),(-.13,.17,.36,.04,-.030,.05,r_),(.03,.20,.50,-.05,.034,.06,r_),(.16,.16,.38,.05,-.026,.05,r_),(.26,.10,.22,.07,.018,.04,r_),(-.17,.12,.21,-.03,.022,.0,o_),(-.05,.15,.33,.04,-.026,.01,o_),(.09,.14,.30,-.02,.026,.0,o_),(.20,.11,.19,.04,-.018,.01,o_),(-.10,.08,.13,.02,-.012,-.04,y_),(.02,.10,.20,-.02,.016,-.04,y_),(.13,.08,.12,.02,.010,-.04,y_)):lick(*a)
 def v65():
     """the case shut, on the mantelpiece, above the fire"""
     room_(3.6,2.4);hearth(0,1.04,0,0);fire(.0,.86,.27);b=brass(.25);jcase(-.06,.98,1.31,8,1.45,0,0);standf(-.50,1.02,1.31);q=.46
@@ -74,4 +81,16 @@ assert 'workbox(.42,.18,.015,-16,1.35);hooks(1.05,1.42,1.62,3,.16)' in _t
 exec(_t.replace('workbox(.42,.18,.015,-16,1.35);hooks(1.05,1.42,1.62,3,.16)',"load('ClassicNightstand_01',(9,9,0),(0,0,0),1) if 0 else None;[box((.045,.045,.42),(.44+q*.17,.62+r*.13,.21),wood('dark'),bev=.006) for q in(-1,1) for r in(-1,1)];box((.44,.34,.04),(.44,.62,.44),wood('oak'),bev=.010);workbox(.44,.60,.462,-14,.86)"))
 import inspect as _i
 exec(_i.getsource(lucie2.v80).replace("hearth(.75,1.18,0)","hearth(.75,1.18,0,0);fire(.75,1.00,.27,.9)"),globals())
+def v89():
+    """the back stairs: plain narrow wood between two pale walls, a rail on the wall, a small window; the Major's medal dropped on a step"""
+    reset(800,1000,64,hs=.08);w,d=wood('oak'),wood('dark');pl=P._aged('plastered_wall_02',1.4,(1.02,.97,.84),.02,.10,.4,.9,(.92,.84,.66));gr=pbr((.16,.26,.24),rough=.85);b=brass(.25);n=11
+    [box((.10,9,7),(q*.67,.6,3),pl,bev=0) for q in(-1,1)];box((1.24,.10,7),(0,3.40,3),pl,bev=0);floorb(1.24,3.4,-.6)
+    for i in range(n):
+        y=.20+i*.25;z=.19+i*.19;box((1.24,.29,.040),(0,y,z),w,bev=.010);box((1.24,.026,.17),(0,y-.115,z-.100),w,bev=.003)
+    box((1.24,.60,.04),(0,.20+n*.25+.16,.19*n+.19),w,bev=.006);box((1.24,.026,.17),(0,.20+n*.25-.115,.19*n+.09),w,bev=.003)
+    a=math.degrees(math.atan2(.19,.25));L_=n*math.hypot(.25,.19)
+    for q in(-1,1):e=empty((q*.605,.20+n*.125,.19+n*.095+.10),(a,0,0));P._box((.028,L_+.3,.22),(0,0,0),d,bev=.004,par=e)
+    e=empty((.545,.20+n*.125,1.00+n*.095),(a,0,0));P._box((.050,L_+.2,.060),(0,0,0),d,bev=.018,par=e);[P._box((.07,.030,.030),(.04,q,-.03),b,bev=.004,par=e) for q in(-1.45,-.72,0,.72,1.45)]
+    window(0,3.32,3.10,.52,.66,frame=d,strength=1.3,cols=2);lampe_=None
+    m=E3(-.10,.42,.405,16,1.75);G.medal(m,MED);warm(48,-.2,-1.5,2.6,(0,1,1.2));light((0,2.4,3.6),(0,2.2,1.5),.4,22,(1,.90,.74));light((0,2.2,3.7),(0,3.4,2.9),.5,16,(1,.93,.80));cam((.0,-1.95,1.80),(-.0,1.0,1.18),30);out('v89')
 if __name__=='__main__':globals()[ARGS[0]]()

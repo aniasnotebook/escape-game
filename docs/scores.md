@@ -36,6 +36,8 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 | 19 | London | the regular | EN, phone | 8 | 6 | 8 | 6 | 7 | 6 | 15:14 | 0 |
 | 20 | Train | the first-timer | EN, computer | 7 | 8 | 8 | 6 | 7 | 6 | 13:18 | 0 |
 | 20 | Train | the regular | FR, phone | 7 | 7 | 8 | 6 | 7 | 6 | 13:59 | 0 |
+| 21 | Manor | the eye | EN, computer | 8 | 7 | 9 | 6 | 8 | 7 | 11:35 | 0 |
+| 21 | Manor | the host | FR, phone | 8 | 7 | 8 | 6 | 7 | 6 | 12:00 | 0 |
 
 ## What each round changed
 - **Round 12, train:** meeting moved after the stop it depends on; corridor doors and carriage plan now agree; pages that say something on the back say so; pictures redrawn to match their text (cupboard, robbed compartment, red case); lettering redrawn cleanly; stars now count dead-end cards and hints.
@@ -85,3 +87,9 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 - Train, pictures: six cases of the same brown; the robbed compartment seen from another corner, with the rope coiled on the carpet; the case is the same open and shut; a last picture with a foreground.
 - Computer screens: the line of the train sits beside the clock, so the cards on the table are larger.
 - Kept: three rounds with lanterns. Both players found the third one too many; each has its own rule (follow, change hats, use the dark).
+
+### What round 21 changed
+- Manor, play: the last letter is a new riddle, it no longer repeats the pierced card of the schoolboys; the notary's refusal says when to come back, and why it works then; two proofs that could be argued for are gone from the ending.
+- Manor, pictures: the jewel case is black with gold corners wherever it appears; six chairs at the table and on the plan; the letters are written by a hand and not by a printer; plain back stairs instead of the red carpet again; a fire with more than three flames.
+- App: a mouse wheel goes closer to a card; the notebook no longer writes the same card twice; accents on capitals are whole.
+- Every game: where two planks met exactly, a small black square could appear. The drawing tool can no longer make one.
