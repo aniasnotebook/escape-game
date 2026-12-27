@@ -25,6 +25,10 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 | 15 | Train | the one who brought the game | EN, computer | 7 | 8 | 8 | 6 | 7 | 7 | 13:08 | 0 |
 | 15 | London | the mystery reader | FR | 6 | 6 | 7 | 7 | 7 | 5 | not finished (crash) | |
 | 15 | London | the regular | EN, tablet | 8 | 7 | 8 | 6 | 7 | 7 | 15:40 | 4 |
+| 16 | Manor | the regular | EN | 8 | 7 | 8 | 6 | 7 | 7 | 9:37 | 0 |
+| 16 | Train | the regular | FR | 7 | 8 | 8 | 6 | 7 | 7 | 9:05 | 0 |
+| 16 | London | the mystery reader | FR | 7 | 7 | 8 | 6 | 7 | 6 | 13:59 | 3 |
+| 16 | London | the first-timer | EN, tablet | 8 | 7 | 8 | 6 | 7 | 6 | 15:14 | 3 |
 
 ## What each round changed
 - **Round 12, train:** meeting moved after the stop it depends on; corridor doors and carriage plan now agree; pages that say something on the back say so; pictures redrawn to match their text (cupboard, robbed compartment, red case); lettering redrawn cleanly; stars now count dead-end cards and hints.
@@ -47,3 +51,11 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 - London: the family secret comes at the end and no longer in the middle; five bars cross like a cage; the lock can only be opened once the note that explains it has been read.
 - App: a "Where should we look?" button in the hints; an ending laid out to be read; what the players work out is noted by hand on the card; small pictures on the table, so that a phone holds one large picture at a time instead of thirty.
 - Pictures: redrawn at a higher resolution, one after the other.
+
+### What round 16 changed
+- App: the message "Something you tried too early tonight would work now" had lost its words and only said "Think again"; in the train's plan, all eleven ideas can be read.
+- Manor: a clearer reason why the culprit knew what he knew; one refusal no longer tells the players what to do next.
+- Train: the timetable, the last walk, the searched compartment and the six shelves no longer contradict one another.
+- London: the tray of valves no longer gives its answer away; the bench keeps its number once solved; the drawing no longer covers the line under it; the house by the river is on dry land; the three inks are pen strokes.
+- Pictures: a lamp foot that looked like a desk bell, a box that looked like a drum and a modern skyline in an 1890s window are redrawn.
+- Known limit: players can only see still pictures of the flashing windows (London, 52), so that one machine has to be tried by a person.

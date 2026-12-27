@@ -24,7 +24,10 @@ def croft(x,y,z,s=1,no=38,bars=5,rot=0,lit=0,open_=0,first=0,tw=0):
     """a Croft lamp: stepped foot, tap, fat glass belly, five brass bars like a cage, vented cap"""
     e=empty((x,y,z),(0,0,rot),s);b=brass(.25);dk=pbr((.030,.085,.085),rough=.5) if not first else pbr((.42,.05,.03),rough=.5)
     lathe([(0,0),(.105,0),(.108,.006),(.104,.018),(.092,.024),(.090,.034),(.088,.060),(.072,.078),(.050,.086),(0,.086)],dk,par=e,n=96);[lathe([(R-.002,h),(R+.004,h+.002),(R+.004,h+.008),(R-.002,h+.010)],b,par=e,n=96) for R,h in((.104,.004),(.090,.026),(.070,.076))]
-    lathe([(0,.084),(.056,.084),(.062,.090),(.062,.104),(.054,.110),(0,.110)],b,par=e,n=64)
+    lathe([(0,.084),(.056,.084),(.062,.090),(.062,.104),(.054,.110),(0,.110)],b,par=e,n=64) if not open_ else None
+    if open_:   # the foot without its glass: a threaded collar, wide open, with the wick tube standing in the middle
+        lathe([(.052,.084),(.060,.088),(.060,.124),(.056,.130),(.048,.130),(.046,.124),(.046,.090),(0,.090)],b,par=e,n=64);[ring(.0605,.0016,(0,0,.096+i*.008),b,par=e) for i in range(4)]
+        CY(.044,.002,(0,0,.092),INK_(),par=e);lathe([(.0,.090),(.015,.090),(.015,.182),(.012,.186),(0,.186)],b,par=e,n=32);BX((.018,.004,.030),(0,0,.198),pbr((.95,.90,.74),rough=.9),bev=.001,par=e);CY(.004,.05,(.030,0,.150),b,(0,90,0),par=e);CY(.012,.004,(.056,0,.150),b,(0,90,0),par=e)
     CY(.007,.050,(.080,0,.098),b,(0,90,0),par=e);BX((.009,.012,.040),(.106,0,.098),b,bev=.003,par=e)
     if not open_:
         lathe([(.050,.108),(.066,.122),(.082,.155),(.087,.200),(.084,.245),(.070,.290),(.052,.322),(.046,.336)],GLOW() if lit else GLS(),par=e,n=96)
@@ -98,7 +101,7 @@ def k10():
 def k71():
     """the last picture: lamp number 1 alight by the window, two chairs, two cups"""
     parlour();window(.0,1.79,1.75,1.15,1.35,frame=wood('dark'),img='evening',strength=.9,cols=3);m=cloth(GR)
-    for q in(-1,1):X=q*.76;sheetm(lambda u,t,X=X:(X+(u-.5)*.38,1.69+.030*math.sin(u*24),.06+t*2.42),70,6,m,th=.01)
+    for q in(-1,1):X=q*.76;sheetm(lambda u,t,X=X:(X+(u-.5)*.38,1.69+.030*math.sin(u*24),.06+t*2.55),70,6,m,th=.01)
     CY(.016,2.1,(0,1.69,2.60),brass(.25),(0,90,0));BX((1.5,.30,.045),(0,1.60,.90),wood('oak'),bev=.008);[BX((.05,.24,.16),(q*.55,1.62,.81),wood('dark'),bev=.008) for q in(-1,1)]
     croft(-.04,1.56,.925,1.35,1,5,-6,first=1,lit=1)
     lathe([(0,.62),(.36,.62),(.37,.635),(.36,.655),(0,.655)],wood('oak'),(0,.50,0),n=96);lathe([(.07,0),(.05,.10),(.045,.50),(.10,.62),(0,.62)],wood('dark'),(0,.50,0),n=48);[BX((.34,.06,.05),(.15*math.cos(D(a)),.50+.15*math.sin(D(a)),.05),wood('dark'),(0,0,a),bev=.014) for a in(30,150,270)]

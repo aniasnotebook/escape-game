@@ -12,6 +12,10 @@ def k64(on=0,n='k64'):
     lampes.flags=_boards
     try:lampes3.k64(on,n)
     finally:lampes.flags=_f
+def k45():
+    lampes.flags=lampes3.flags=_boards
+    try:lampes3.k45()
+    finally:lampes.flags=lampes3.flags=_f
 def k64b():k64(1,'k64b')
 # the last evening: lamp number 1 has its own red foot
 again(lampes,'k71',("croft(-.04,1.56,.925,1.35,1,5,-6,first=1,lit=1)","croft(-.04,1.56,.925,1.35,1,5,-6,first=1)"),("light((-.04,1.40,1.35),(0,.2,.6),.06,30","light((-.04,1.18,1.55),(0,.2,.6),.06,24"))

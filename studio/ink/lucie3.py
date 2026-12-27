@@ -41,7 +41,7 @@ def v40():
     plinth();top(1.9,.9,.45,.74);k=E3(-.02,.52,.86,-20,1.35);k.rotation_euler=(D(-14),0,D(-20));G.kepi(k);G.medal(E3(.30,.18,.745,-12,1.15),((.42,.03,.03),(.85,.80,.66),(.03,.10,.32)));P._cyl(.115,.012,(-.27,.16,.750),enamel((.90,.86,.74)),bev=.004);G.mug(E3(-.27,.16,.757,150,1.05))
     warm(28);light((-.1,-.3,1.7),(-.2,.2,.75),.25,6,(1,.95,.85));cm((.10,-.78,1.46),(.02,.40,.86),40);out('v40',low=90)
 import inspect,re
-_s=inspect.getsource(lucie2.v89);i=_s.index("g=load('garden_glo");j=_s.index("box((3,.04");exec(_s[:i]+"m_=E3(-.16,.18,.224,16,2.1);G.medal(m_,((.42,.03,.03),(.85,.80,.66),(.03,.10,.32)))\n    "+_s[j:],globals())
+_s=inspect.getsource(lucie2.v89);i=_s.index("g=load('garden_glo");j=_s.index("box((3,.04");exec(_s[:i]+"m_=E3(-.16,-.16,.008,-24,1.45);G.medal(m_,((.42,.03,.03),(.85,.80,.66),(.03,.10,.32)))\n    "+_s[j:].replace('cam((.34,-2.35,1.62),(-.10,1.0,1.34),29)','cam((.42,-2.10,1.72),(-.12,.95,1.12),31)'),globals())
 _s=inspect.getsource(lucie.v70);exec(_s.replace("coat(-1.32,1.64,1.68);","umbrellas(-1.30,1.45);").replace("def v70","def v70"),globals())
 import lucie as _l
 _s=inspect.getsource(lucie2.v65);exec(_s,globals())

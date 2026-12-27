@@ -72,4 +72,6 @@ import lucie2 as L2,inspect
 _t=inspect.getsource(L2.v81)
 assert 'workbox(.42,.18,.015,-16,1.35);hooks(1.05,1.42,1.62,3,.16)' in _t
 exec(_t.replace('workbox(.42,.18,.015,-16,1.35);hooks(1.05,1.42,1.62,3,.16)',"load('ClassicNightstand_01',(9,9,0),(0,0,0),1) if 0 else None;[box((.045,.045,.42),(.44+q*.17,.62+r*.13,.21),wood('dark'),bev=.006) for q in(-1,1) for r in(-1,1)];box((.44,.34,.04),(.44,.62,.44),wood('oak'),bev=.010);workbox(.44,.60,.462,-14,.86)"))
+import inspect as _i
+exec(_i.getsource(lucie2.v80).replace("hearth(.75,1.18,0)","hearth(.75,1.18,0,0);fire(.75,1.00,.27,.9)"),globals())
 if __name__=='__main__':globals()[ARGS[0]]()
