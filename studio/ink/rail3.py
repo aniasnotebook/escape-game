@@ -62,12 +62,26 @@ def aisle(L=5.0,xs=(0,1,2),img='night'):
         y=L/2-.95-i*1.5
         for q in(-1,1):window(q*1.345,y,1.52,.95,.80,-90*q,k,strength=1,img=img)
         ceil_lamp(0,y,2.5,1.1)
+def galleyend(Y,h,m,bread=1):
+    """the galley end of the dining car, always the same: sideboard and clock on the left, galley door with its plate on the right"""
+    k=wood('dark');b=brass(.25);door((.76,Y,0),0,.80,2.02,-1);e=empty((.76,Y-.05,1.50));P._box((.36,.02,.40),(0,0,0),b,bev=.006,par=e);P._box((.33,.02,.37),(0,-.005,0),enamel(WH),bev=.004,par=e)
+    [P.cutlery((q*.055,-.018,-.01),(90,0,0),k_,e,1.35) for q,k_ in((-1,'fork'),(1,'knife'))]
+    wclock(-.36,Y-.03,1.76,.31,h,m);buffet(-.33,Y-.26,.98,.42,.92);pile(-.66,Y-.30,.925,9,.105);cup(-.42,Y-.36,.925,20,1.1);cup(-.30,Y-.26,.925,-40,1.1);cloche(-.02,Y-.28,.922,.92)
+def n25():
+    """the whole dining car, seen from the lounge: the same end wall, far away"""
+    troom(2.7,8.4,2.5,.92,'carpC.png');k=wood('dark')
+    for i in range(4):
+        y=-1.7+i*1.55
+        for q in(-1,1):window(q*1.345,y,1.52,.95,.80,-90*q,k,strength=1,img='night' if q>0 else 'night2');ttable(q*.98,y);chaise(q*.98,y-.60,180);chaise(q*.98,y+.60,0)
+        ceil_lamp(0,y,2.5,1.15);light((0,y,2.25),None,.1,20,(1,.82,.58),'POINT')
+    galleyend(4.10,9,38)
+    light((0,3,2.0),(0,4.1,1.3),.3,20,(1,.88,.70));light((0,-3.2,1.7),(0,-1,.6),.6,24,(1,.88,.70));cam((.34,-3.55,1.72),(-.16,1.2,1.10),33);out('n25')
 def n84():
-    """the length of the dining car, over the Inspector's shoulder: his table close to us, the lantern far down on the last one, the clock above"""
-    aisle();k=wood('dark');b=brass(.25);Y=2.46;wclock(.50,Y,1.84,.31,10,58);door((-.42,Y,0),0,.76,2.02,-1,glass=1);P._box((.51,.02,.84),(-.42,Y-.002,1.42),WARM(.5),bev=.004)
-    ttable(.92,1.45,None,0);lan(.86,1.34,.765,2.1,195,14);hero(cap_((.98,1.62,.768),(0,0,30),1.15));chaise(.92,.80,180);ttable(-.98,1.2,None,1);chaise(-.98,.58,180)
-    ttable(-.98,-.2,None,0);napkin(-.90,-.05,.765,10);ttable(.42,-1.20,None,0);cloche(.40,-1.20,.765,1.12);cruet(.20,-.99,.762,1.25);napkin(.60,-.98,.765,14,s=1.1);note(.16,.11,(.62,-1.34,.768),(0,0,-16),lines=4,col=(.98,.86,.62));tag('90',(.90,1.3,.80))
-    light((0,1.4,2.3),(.4,2.4,1.4),.3,24,(1,.86,.64));light((-.4,-1.9,2.2),(.3,-1.1,.8),.3,20,(1,.88,.68));light((0,.4,2.3),(0,.9,.6),.5,22,(1,.86,.66));light((.9,-1.4,1.7),(.4,-.9,.9),.4,8,(.58,.70,1));cam((-.16,-2.10,1.70),(.27,1.2,.98),37);out('n84',low=60)
+    """over the Inspector's plate, down to the galley end: under the clock, a lantern on the last table and an old friend's cap"""
+    aisle();Y=2.46;galleyend(Y,10,58)
+    ttable(-.92,1.10,None,0);lan(-.80,1.02,.765,2.1,165,14);hero(cap_((-1.02,.98,.768),(0,0,-20),1.15));chaise(-.92,.44,180);ttable(-.98,-.55,None,1);chaise(-.98,-1.1,180)
+    napkin(-.88,-.45,.765,10);ttable(.42,-1.20,None,0);cloche(.40,-1.20,.765,1.12);cruet(.20,-.99,.762,1.25);napkin(.60,-.98,.765,14,s=1.1);note(.16,.11,(.62,-1.34,.768),(0,0,-16),lines=4,col=(.98,.86,.62));tag('90',(-1.0,1.0,.80))
+    light((0,1.2,2.3),(-.3,2.4,1.4),.3,28,(1,.86,.64));light((.4,-1.9,2.2),(.3,-1.1,.8),.3,20,(1,.88,.68));light((0,.4,2.3),(-.6,.9,.6),.5,24,(1,.86,.66));light((.9,-1.4,1.7),(.4,-.9,.9),.4,8,(.58,.70,1));cam((.52,-2.20,1.72),(-.18,1.2,1.00),37);out('n84',low=60)
 def n93():
     """two old friends: a cap, two cups, bread broken in two, the lantern between them. Seen from the bench, very near"""
     troom(3,2.8,2.5,.92,'carpC.png');k=wood('dark');window(.10,1.39,1.52,1.25,.95,frame=k,strength=1,cols=3);drape(-.90,-.62,1.29,.90,2.16,1);drape(.78,1.04,1.29,.90,2.16,2)
