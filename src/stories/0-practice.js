@@ -1,7 +1,7 @@
 /* The practice case. "guide" watches what the players do and says what to touch next:
    it returns [what to point at (CSS), text], or nothing. g holds what has been tried already. */
 STORIES.p={
- poster:{bg:'#e9a23b',ink:'#1c130a',at:'35% 42%'},way:['Learn to play','Apprendre à jouer'],
+ poster:{bg:'#e9a23b',ink:'#1c130a',at:'35% 42%'},tagline:['He left you a trunk. Now open it.','Il vous a légué une malle. À vous de l’ouvrir.'],
  name:['The attic trunk','La malle du grenier'],when:['First time? Start here','Première fois ? Par ici'],
  pitch:['An old detective left you a trunk. Open it, and learn how to play on the way.','Un vieux détective vous a légué une malle. Ouvrez-la, et apprenez à jouer en chemin.'],
  theme:{e:'#b9792c',d:'#3b2619',d2:'#573a26'},back:'bp',table:'zp',cover:'p1',ink:'#e0a63a',glass:['Red filter','Filtre rouge'],lens:'red',bagName:['The detective’s bag','Le sac du détective'],

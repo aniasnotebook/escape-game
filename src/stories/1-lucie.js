@@ -1,6 +1,6 @@
 /* SPOILERS. The manor: words and logic. [[94|a sentence]] is a sentence with a number: two that cannot both be true are added together. */
 STORIES.m={
- poster:{bg:'#c22f25',ink:'#fff',at:'50% 48%'},way:['Words and logic','Mots et logique'],
+ poster:{bg:'#c22f25',ink:'#fff',at:'50% 48%'},tagline:['Five witnesses. One perfect lie.','Cinq témoins. Un mensonge parfait.'],
  name:['Everyone against Lucie','Tous contre Lucie'],when:['Normandy, 1912','Normandie, 1912'],
  pitch:['A diamond has vanished at dinner, and five people at the table swear to the same story. It is a little too perfect. The young maid will be taken away at dawn. Who will speak for her?','Un diamant a disparu au dîner, et cinq convives racontent la même histoire. Elle est un peu trop parfaite. À l’aube, on emmènera la jeune femme de chambre. Qui parlera pour elle ?'],
  theme:{e:'#c2453f',d:'#143440',d2:'#1f4d5a'},cast:['v_cast',5],back:'bm',table:'zm',cover:'v1',ink:'#e3b567',bag:{img:()=>'',items:[]},

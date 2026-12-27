@@ -32,6 +32,7 @@ The family once said of three finished games: "I couldn't tell you which card is
 
 - Choose **one way to play** that no other adventure has, before the story. Taken so far (`docs/three-games.md`): the manor is *words and logic* (question guests, catch two sentences that cannot both be true); the train is *movement and timing* (routes, disguises as keys, a clock that moves); London is *hands and eyes* (take things apart, gears, shadow, coloured light, a map).
 - A tool, a lock, a kind of riddle or a kind of ending belongs to **one** adventure. `docs/riddles.md` lists every riddle in one line each. A new riddle that reads like one of those lines is not new.
+- The poster line (`tagline`) sells the mystery, like the line on a film poster: short, a situation or a question, no spoiler. Never the kind of puzzle ("Words and logic" was turned down: it means nothing to a player).
 - Its own look: wallpaper, floor, three colours, card back, table. Test: cover the number and ask which game the card is from.
 - Its own feeling: defend someone, outwit everyone, find someone. Next ones could be: protect, repair, race, understand a place, keep a promise.
 - No picture is used twice, unless the riddle is the difference between the two.

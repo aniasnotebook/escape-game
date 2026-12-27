@@ -26,7 +26,7 @@ body{overflow-x:clip}
 .po-{display:flex;flex-direction:column;text-align:left;container-type:size;overflow:hidden;padding:18px}
 
 .po- span{display:block}.po- .art-{flex:1;min-height:0;background-size:cover;background-repeat:no-repeat;background-position:50% 48%;margin-bottom:min(16px,3cqh);transition:transform .3s}
-.po- .tt-{font:400 min(18cqw,13cqh)/1.06 Anton;text-transform:uppercase;order:1}.po- .hd-{order:2;font:600 clamp(15px,min(6.500cqw,4cqh),25px)/1.2 var(--sans);margin-top:min(10px,2cqh)}.po- .cr-{order:3;font:500 clamp(15px,min(6cqw,3.700cqh),23px)/1.2 var(--sans);display:flex;justify-content:space-between;gap:8px}.po- .cr- b{font-weight:inherit}
+.po- .tt-{font:400 min(18cqw,13cqh)/1.06 Anton;text-transform:uppercase;order:1}.po- .hd-{order:2;font:600 clamp(17px,min(8.200cqw,4.800cqh),32px)/1.12 var(--sans);text-wrap:balance;margin:min(10px,2cqh) 0 min(6px,1cqh)}.po- .cr-{order:3;font:500 clamp(15px,min(6cqw,3.700cqh),23px)/1.2 var(--sans);display:flex;justify-content:space-between;gap:8px}.po- .cr- b{font-weight:inherit}
 @media(hover:hover){.po-:hover .art-{transform:scale(1.02)}}
 @media(min-width:600px){.wall{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(400px,1fr)}.po-{padding:24px}}
 @media(min-width:640px) and (min-aspect-ratio:1/1){.home{height:var(--h)}.wall{grid-template-columns:none;grid-template-rows:minmax(0,1fr);grid-auto-flow:column;grid-auto-columns:max(25%,200px);overflow-x:auto}.po-{padding:clamp(12px,1.600vw,30px)}}
