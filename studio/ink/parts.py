@@ -224,4 +224,23 @@ def pmap():
         for z in(.13,.26):ring(.140,.005,(0,0,z),ir,(0,0,0),e)
     cell('mtower',-.62,.16,tower);cell('mclock',0,.16,clock,up=.13);cell('mchimney',.60,.16,chimney,up=.13);cell('mgas',-.40,-.42,gas,up=.08);cell('mbridge',.35,-.42,bridge,up=.04)
     suns(20);grid('pmap',1.8,1.2,C);out('pmap')
+def phouse():
+    """the numbered houses of the same map: a red brick house for a lamp, a plain block for the others; both carry a pale plate for the number"""
+    ortho(1.0,.5,1100,2.4,50);ground(z=-.02);C=[];f=1/math.cos(D(50));br=pbr((.50,.15,.08),rough=.8);st=pbr((.80,.72,.56),rough=.8);sl=pbr((.16,.20,.24),rough=.6);wh=pbr((.95,.91,.78),rough=.6);oc=pbr((.72,.52,.24),rough=.8);tc=pbr((.72,.32,.14),rough=.8);wn=pbr((.95,.75,.25),rough=.4)
+    def gable(e,w,d,h,r,m,rm):
+        P._box((w,d,h),(0,0,h/2),m,bev=.003,par=e)
+        for s in(-1,1):
+            L=math.hypot(d/2+.02,r);P._box((w+.03,L,.014),(0,s*(d/4+.004),h+r/2),rm,(-s*math.degrees(math.atan2(r,d/2+.02)),0,0),bev=.003,par=e)
+    pl=pbr((.96,.90,.72),emit=.55,ecol=(1,.93,.74));dk=wood('dark')
+    def plate(e,y,z):P._box((.255,.008,.160),(0,y-.004,z),dk,bev=.002,par=e);P._box((.238,.008,.144),(0,y-.007,z),pl,bev=.001,par=e)
+    def house(e):
+        gable(e,.29,.17,.235,.055,br,sl);plate(e,-.088,.139);P._box((.040,.006,.052),(-.095,-.088,.026),dk,bev=.002,par=e);[P._box((.034,.006,.030),(x,-.088,.026),wn,bev=.002,par=e) for x in(-.02,.045,.10)]
+        P._box((.045,.045,.09),(.085,.02,.305),br,bev=.002,par=e);P._box((.056,.056,.012),(.085,.02,.353),st,bev=.002,par=e);[P._cyl(.010,.026,(.085+q*.013,.02,.371),tc,bev=.001,par=e) for q in(-1,1)]
+        for y in(-.035,.035):P._box((.006,.030,.045),(.147,y,.13),wn,bev=.002,par=e)
+    def block(e):
+        P._box((.29,.17,.235),(0,0,.1175),oc,bev=.003,par=e);P._box((.31,.19,.016),(0,0,.242),st,bev=.003,par=e);P._box((.265,.145,.006),(0,.0,.253),sl,bev=.001,par=e);plate(e,-.086,.142);[P._box((.030,.006,.036),(x,-.088,.030),wn,bev=.002,par=e) for x in(-.09,-.03,.03,.09)]
+        P._box((.05,.045,.055),(-.07,.03,.276),br,bev=.002,par=e);P._box((.06,.055,.010),(-.07,.03,.306),st,bev=.002,par=e)
+        for y in(-.035,.035):P._box((.006,.030,.045),(.147,y,.14),wn,bev=.002,par=e)
+    for n,x,o in(('mhouse',-.25,house),('mblock',.25,block)):e=empty((x,-.10*f,0),(0,0,-15),1);o(e);C.append((n,x,.02,.42,.42))
+    suns(20);grid('phouse',1.0,.5,C);out('phouse')
 if __name__=='__main__':[globals()[a]() for a in ARGS[:1]]

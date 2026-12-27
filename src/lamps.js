@@ -78,12 +78,14 @@ const cityMap=(m,v,btn,sel)=>{const R=[[-6,24],[34,18],[70,14],[100,26],[130,42]
  for(let i=0;i<7;i++){const a=[-26+i*54,306],b=[14+i*48,i==3?47:46];E.push(st(a,b,i%3==1?3.400:2.200,i),st(b,a,i%3==1?3.400:2.200,i+20))}
  for(let i=0;i<5;i++){const a=[-6,92+i*50],b=[306,78+i*50];E.push(st(a,b,i==2?3.400:2.200,i+40),st(b,a,i==2?3.400:2.200,i+60))}
  o+=E.map(([a,b,n])=>`<path class="str" d="${wob([a,b],.9,n)}"/>`).join('');
- for(let i=0;i<46;i++){const x=(i*67.3+13)%292+4,y=58+(i*41.7+i*i*3.100)%236;if([...m.bl.map(q=>[q[1],q[2]]),...Object.values(m.hs),...Object.values(m.lm)].some(([a,b])=>Math.abs(a-x)<27&&Math.abs(b-y)<26))continue;o+=`<path class="rf" d="${wob([[x-7,y+4],[x-7,y-2],[x,y-6],[x+7,y-2],[x+7,y+4],[x-7,y+4]],.5,i)}M${x-4} ${y+3}l4-5M${x} ${y+3}l4-5"/>`}
+ for(let i=0;i<46;i++){const x=(i*67.3+13)%292+4,y=58+(i*41.7+i*i*3.100)%236;if([...m.bl.map(q=>[q[1],q[2]]),...Object.values(m.hs),...Object.values(m.lm)].some(([a,b])=>Math.abs(a-x)<27&&Math.abs(b-y)<26))continue;o+=`<g opacity=".7">${IM((i%3?'mhouse':'mblock')+'.webp',x-9,y-10,18)}</g>`}
  for(const[k,[x,y]]of Object.entries(m.lm)){const w=LMW[k];o+=`<g class="lmk0" transform="translate(${x} ${y})">${IM('m'+k+'.webp',-w/2,-w*.58,w)}</g>`}
+ const HB=(x,y,k,w=48)=>IM(k+'.webp',x-w/2,y-w*.583,w),HT=(x,y,n)=>`<text transform="translate(${x} ${y}) skewY(6)" x="-1.5" y="8.4">${n}</text>`;
+ [...m.bl.map(([n,x,y])=>[y,HB(x,y,'mblock')]),...Object.entries(m.hs).map(([h,[x,y]])=>[y,`<g class="hsd${sel==h?' sel':''}">${HB(x,y,'mhouse')}</g>`])].sort((a,b)=>a[0]-b[0]).forEach(q=>o+=q[1]);
  v.forEach(([h,k],i)=>{const a=m.hs[h],b=m.lm[k],l=Math.hypot(b[0]-a[0],b[1]-a[1]),t=420/l;o+=`<path class="thr0" d="M${a[0]+1.500} ${a[1]+2.500}L${a[0]+(b[0]-a[0])*t+1.500} ${a[1]+(b[1]-a[1])*t+2.500}"/><path class="thr t${i}" d="M${a}L${a[0]+(b[0]-a[0])*t} ${a[1]+(b[1]-a[1])*t}"/>`});
- m.bl.forEach(([n,x,y],i)=>o+=`<g transform="translate(${x} ${y})"><path class="bd" d="${wob([[-12,-10],[12,-10],[12,10],[-12,10],[-12,-10]],1,i)}"/><path class="bdh" d="M12.500-7l3 2.500v15h-24l-2-1.500"/><text y="5">${n}</text></g>`);
+ m.bl.forEach(([n,x,y])=>o+=HT(x,y,n));for(const[h,[x,y]]of Object.entries(m.hs))o+=`<g class="hsd">${HT(x,y,h)}</g>`;
  for(const[k,[x,y]]of Object.entries(m.lm))o+=`<g data-lmk="${k}" class="lmk" transform="translate(${x} ${y})"><circle class="hit" r="19"/></g>`;
- for(const[h,[x,y]]of Object.entries(m.hs))o+=`<g data-hs="${h}" class="hse${sel==h?' sel':''}" transform="translate(${x} ${y})"><circle class="hit" r="19"/><path d="${wob([[-13,10],[-13,-5],[0,-15],[13,-5],[13,10],[-13,10]],.8,+h)}"/><path class="bdh" d="M13.500-3l3 1.500v14.500h-26l-2-1.500M-16-2.500l16-13 16 13"/><text y="7">${h}</text></g>`;
+ for(const[h,[x,y]]of Object.entries(m.hs))o+=`<g data-hs="${h}" class="hse${sel==h?' sel':''}" transform="translate(${x} ${y})"><circle class="hit" r="19"/></g>`;
  return`<svg class="cmap" ${btn?'id="cmp"':''} viewBox="0 0 300 300">${o}</svg>`};
 OV.sight=(c,done,v)=>`<div class="mapw">${cityMap(c.mach,done?c.mach.a:v||[])}</div>`;
 MA.sight={html:(d,m)=>{const v=LM(d,[]);return`<p>${T('sight')}</p>${cityMap(m,v,1,d.sel)}`},
