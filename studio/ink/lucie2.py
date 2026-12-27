@@ -14,11 +14,14 @@ G.cane=cane_
 def sjar(x,y,z,c,k):
     jar(x,y,z,c,1.35,0);e=empty((x,y-.079,z+.085));P._box((.075,.004,.062),(0,0,0),pbr((.95,.90,.76),rough=.9),bev=.001,par=e);[P._box((w,.002,.005),(0,-.003,.011-i*.018),INK_(),bev=0,par=e) for i,w in enumerate((.050,.034))]
 lucie.sjar=sjar
+def pile_(x,y,z):
+    """clean plates on the sideboard"""
+    [plate_((x,y,z+k*.013),(0,0,k*7),.125) for k in range(7)]
 def dining(star=0,cards=1,lum_=1,camk=None,case=1):
     """six chairs, six places; the painting where the plan puts it, near the pantry door"""
     room_(4.4,5.6,(.0,.3,2.9,4.7));Y=2.60;commode(0,Y,0);b=brass(.25)
     if case:jcase(-.10,Y-.05,.945,6,1.45,star)
-    for q in(-1,1):lathe([(0,0),(.055,0),(.058,.008),(.016,.02),(.013,.13),(.030,.15),(.030,.165),(.012,.17),(0,.17)],b,(q*.72,Y,.945));lathe([(.012,.165),(.012,.34),(0,.345)],pbr((.95,.92,.84),rough=.6),(q*.72,Y,.945));flame((q*.72,Y,1.31),.8,2)
+    pile_(.62,Y-.02,.945)
     frame(-2.16,.52,1.80,1.00,.70,r=90);v=cloth((.52,.05,.07))
     window(2.17,1.55,1.75,1.0,1.7,-90,wood('dark'),strength=1.2,cols=2);[sheetm(lambda u,t,y0=y0:(2.03+.035*math.sin(u*22),y0+u*.30,.03+t*2.85),60,8,v,th=.01) for y0 in(.72,2.08)];P._cyl(.018,1.9,(2.03,1.55,2.92),b,(90,0,0));hearth(2.05,-.35,-90)
     door((-2.10,1.75,0),90,.84,2.1)

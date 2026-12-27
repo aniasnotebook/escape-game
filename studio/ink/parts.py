@@ -103,24 +103,24 @@ def plan_(n):
     """one floor of the train from above: carpet where one can walk, seats, tables and stoves where one cannot"""
     M=json.load(open('r/levels.json'))[str(n)];H,W=len(M),len(M[0]);w,h=W*U,H*U;ortho(w,h,1100,2.2);X=lambda x:(x+.5)*U-w/2;Yv=lambda y:h/2-(y+.5)*U
     wd,dk=wood('oak'),wood('dark');red=pbr((.40,.022,.045),rough=.95);dm=pbr((.90,.62,.16),rough=.9);cu=pbr((.05,.11,.30),rough=.95);wh=pbr((.93,.91,.85),rough=.9);b=brass(.25)
-    o=P._box((w,h,.01),(0,0,-.005),red,bev=0);o['flat']=1
+    til=pbr((.80,.74,.58),rough=.9);o=P._box((w,h,.01),(0,0,-.005),til if n==2 else red,bev=0);o['flat']=1
     wall=lambda x,y:not(0<=y<H and 0<=x<W) or M[y][x]=='#'
     for y in range(H):
         for x in range(W):
             c=M[y][x];cx,cy=X(x),Yv(y)
             if c!='#':
-                q=P._box((.020,.020,.002),(cx,cy,.001),dm,(0,0,45),bev=0);q['flat']=1;q.scale=(.82,.82,1);continue
+                q=P._box((.020,.020,.002),(cx,cy,.001),dm if n!=2 else pbr((.12,.30,.36),rough=.9),(0,0,45),bev=0);q['flat']=1;q.scale=(.82,.82,1);continue
             edge=x in(0,W-1) or y in(0,H-1);P._box((U*.985,U*.985,.050),(cx,cy,.025),wd if edge else dk,bev=.004)
             if edge:
                 if (x in(0,W-1))!=(y in(0,H-1)):P._box((.030,.086,.004) if x in(0,W-1) else (.086,.030,.004),(cx,cy,.052),pbr((.12,.26,.52),rough=.5),bev=.002);P._box((.040,.096,.003) if x in(0,W-1) else (.096,.040,.003),(cx,cy,.0505),dk,bev=.002)
             elif n==1:
                 P._box((.088,.088,.026),(cx,cy,.060),cu,bev=.012);[ball(.004,(cx+i*.022,cy+j*.022,.073),b) for i in(-1,1) for j in(-1,1)]
             elif (x*7+y*5)%3==0:
-                P._box((.100,.100,.012),(cx,cy,.056),iron(),bev=.003);[ring(.019,.004,(cx+i*.024,cy+j*.024,.064),steel(.3)) for i in(-1,1) for j in(-1,1)]
+                P._box((.100,.100,.012),(cx,cy,.056),iron(),bev=.003);[P._box((.008,.084,.006),(cx+i*.018,cy,.064),steel(.3),bev=.002) for i in(-2,-1,0,1,2)]
             elif (x*7+y*5)%3==1:
-                P._box((.100,.100,.010),(cx,cy,.056),wh,bev=.004);lathe([(0,0),(.030,0),(.036,.006),(.030,.004),(0,.003)],wh,(cx,cy,.062),n=48);ring(.036,.0014,(cx,cy,.068),cu)
+                P._box((.100,.100,.010),(cx,cy,.056),wh,bev=.004);[P._box((.066,.044,.006),(cx-.004+i*.004,cy-.004+i*.005,.064+i*.006),(wh,cu,wh)[i],(0,0,(8,-6,14)[i]),bev=.002) for i in range(3)]
             else:
-                P._box((.096,.096,.012),(cx,cy,.056),wd,bev=.004);P._cyl(.030,.030,(cx,cy,.075),b,bev=.004);P._cyl(.010,.012,(cx,cy,.095),b,bev=.002)
+                P._box((.096,.096,.012),(cx,cy,.056),wd,bev=.004);P._box((.060,.060,.030),(cx,cy,.076),b,(0,0,20),bev=.006);P._box((.046,.046,.004),(cx,cy,.092),dk,(0,0,20),bev=.002);P._box((.050,.010,.008),(cx+.040,cy+.015,.086),b,(0,0,20),bev=.002)
     light((-.5,.6,1.9),(0,0,0),.9,24,(1,.95,.86));light((.6,-.5,1.6),(0,0,0),1.2,10,(.9,.95,1));out(f'pt{n}')
 def pt1():plan_(1)
 def pt2():plan_(2)
