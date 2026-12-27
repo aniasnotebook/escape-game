@@ -157,8 +157,8 @@ def n66():
     # his rope, coiled on the carpet as he left it, with its fat double knot
     C_=[]
     for q in range(64):
-        a=q*math.pi/8;r_=.205-.0011*q+.008*math.sin(q*1.7);C_.append((-.30+r_*math.cos(a),.10+r_*.92*math.sin(a),.020+.0014*q+.006*(q%3==1)))
-    rope_(C_,.012);rope_([C_[0],(-.05,.00,.018),(.02,-.10,.016),(.11,-.12,.016),(.17,-.20,.015)],.012)
+        a=q*math.pi/8;k_=1-.0035*q;C_.append((-.30+.235*k_*math.cos(a)*math.cos(.5)-.052*k_*math.sin(a)*math.sin(.5),.10+.235*k_*math.cos(a)*math.sin(.5)+.052*k_*math.sin(a)*math.cos(.5),.018+.0010*q+.004*(q%3==1)))
+    rope_(C_,.012);[rope_([(-.30+j_*.021+.072*math.cos(a)*-.48,.10+j_*.012+.072*math.cos(a)*.88,.050+.052*math.sin(a)) for a in[k_*math.pi/9 for k_ in range(-1,11)]],.012,None,2) for j_ in(-1,0,1)];rope_([C_[0],(-.05,.00,.018),(.02,-.10,.016),(.11,-.12,.016),(.17,-.20,.015)],.012)
     for j_ in range(3):rope_([(.045+j_*.020,-.118+.028*math.cos(a),.034+.028*math.sin(a)) for a in[k_*math.pi/8 for k_ in range(17)]],.012,None,2)
     note(.20,.14,(.66,-.10,.715),(0,0,18),lines=3,col=(.95,.72,.42));tag('46',(.66,-.12,.72));shelf(-.83,1.26,1.30,.56);tomes(-1.07,-.72,1.26,1.316,11,.24);note(.13,.17,(-.86,1.215,1.50),(82,14,0),lines=5,col=(.98,.86,.62));tag('55',(-.86,1.18,1.52));Y=.62;box((.03,.60,.08),(-1.12,Y,1.70),wood('dark'),bev=.01);[knob((-1.105,Y+q*.18,1.70),(0,90,0),s=.9) for q in(-1,1)]
     c=cloth((.10,.16,.30));sheetm(lambda u,v:(-1.075+.05*math.sin(u*9)*v+.02,Y-.18-.10+u*.20,1.69-v*.62),20,20,c,th=.010)

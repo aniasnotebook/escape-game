@@ -40,6 +40,8 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 | 21 | Manor | the host | FR, phone | 8 | 7 | 8 | 6 | 7 | 6 | 12:00 | 0 |
 | 22 | London | the regular | EN, computer | 8 | 6 | 8 | 6 | 7 | 6 | 14:17 | 2 |
 | 22 | London | the impatient one | FR, phone | 8 | 7 | 7 | 7 | 6 | 6 | 21:57 | 3 |
+| 23 | Train | the mystery reader | EN, computer | 8 | 9 | 9 | 6 | 7 | 8 | 12:03 | 0 |
+| 23 | Train | the one with the eye | FR, phone | 8 | 7 | 8 | 6 | 7 | 6 | 12:37 | 0 |
 
 ## What each round changed
 - **Round 12, train:** meeting moved after the stop it depends on; corridor doors and carriage plan now agree; pages that say something on the back say so; pictures redrawn to match their text (cupboard, robbed compartment, red case); lettering redrawn cleanly; stars now count dead-end cards and hints.
@@ -101,3 +103,10 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 - London, unfair: the shadow accepts any position where the number can be read, says when it is close, and really scatters when the lamp is too near or too far; the windows show each flash as it comes; two messages no longer give the story away.
 - London, pictures: the last door is seen ajar once it is open; its rivets no longer shine like little hearts; the rug has one green.
 - App: an object let go on a place where it can be used opens the deck on the sum of the two numbers.
+
+### What round 23 changed
+- London, before the next players: one more step near the end. Until now the last third asked for care; it now asks for a conclusion drawn from four cards at once.
+- Train, story: nobody names the culprit before the players can; the first clue about the key is given early, in the culprit's own words. Why the whole train is in pieces at the second station is now said.
+- Train, play: the second walk stops when it has nothing left to ask; the last one is a sixth shorter, with less waiting; the sheet of the plan fits on a phone in French.
+- Train, pictures: two cards showed the same room from the same place. The second is now seen from a table where somebody has just had dessert. Windows are a railway carriage's windows, one pane under a small one that slides: no two bars cross any more. The moon has set by the end of the night.
+- Not solved: pictures stay at 6 for every player. The remarks are about repeated rooms and materials more than about any one drawing.

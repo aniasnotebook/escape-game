@@ -3,6 +3,7 @@ Nothing stands alone on an empty carpet any more; the drawing fills the part of 
 import rail,rail2,props as P
 from rail2 import *
 from lib import dial
+import lib;lib.BARS='train'
 CR=(.88,.82,.66)
 def wclock(x,y,z,r,h,m,rot=0,par=None):
     """a railway clock: turned oak ring, brass bezel, enamel dial"""
@@ -20,7 +21,7 @@ def face_(e,r,h,m):
     for L,w,ang,q in((.50,.075,(h%12+m/60)*30,.004),(.86,.042,m*6,.007)):
         p=empty((0,0,z+q),(0,0,-ang));p.parent=e;P._box((r*w,r*L*1.18,.002),(0,r*L*.41,0),k,bev=0,par=p)
     P._cyl(r*.055,.006,(0,0,z+.010),k,par=e)
-def cloche(x,y,z,s=1,par=None):
+def breadrolls(x,y,z,s=1,par=None):
     """bread rolls in a folded napkin, on a plate (there is no dish cover any more: it could be taken for a bell)"""
     e=empty((x,y,z),(0,0,0),s);e.parent=par;plate_((0,0,0),(0,0,0),.17,e);c=pbr((.80,.48,.17),rough=.9);w=pbr((.42,.20,.06),rough=.95);n=cloth((.93,.90,.82))
     for q in(0,90):o=P._box((.23,.115,.008),(0,0,.022+q*.0001),n,(0,0,28+q),bev=.003,par=e)
@@ -52,10 +53,10 @@ def n36():
     door((-1.32,.62,0),90,.78,2.02,glass=1);window(-1.31,.62,1.50,.54,.84,90,frame=k,strength=1,cols=1);sign((-1.24,.62,1.50),(0,0,90),.50,.13,'VALSERRE',.080,(.75,.68,.50),(.05,.03,.03))
     door((.76,Y,0),0,.80,2.02,-1);e=empty((.76,Y-.05,1.50));P._box((.36,.02,.40),(0,0,0),b,bev=.006,par=e);P._box((.33,.02,.37),(0,-.005,0),enamel(WH),bev=.004,par=e)
     [P.cutlery((q*.055,-.018,-.01),(90,0,0),k_,e,1.35) for q,k_ in((-1,'fork'),(1,'knife'))]
-    wclock(-.36,Y-.03,1.76,.31,9,47);buffet(-.33,Y-.26,.98,.42,.92);pile(-.66,Y-.30,.925,9,.105);cup(-.42,Y-.36,.925,20,1.1);cup(-.30,Y-.26,.925,-40,1.1);cloche(-.02,Y-.28,.922,.92)
-    x,y=.74,-.42;ttable(x,y,None,0);cloche(x-.02,y+.02,.765,1.0);cruet(x-.22,y+.24,.762,1.1);napkin(x+.20,y+.20,.765,-20)
+    wclock(-.36,Y-.03,1.76,.31,9,47);buffet(-.33,Y-.26,.98,.42,.92);pile(-.66,Y-.30,.925,9,.105);cup(-.42,Y-.36,.925,20,1.1);cup(-.30,Y-.26,.925,-40,1.1);breadrolls(-.02,Y-.28,.922,.92)
+    x,y=.74,-.42;ttable(x,y,None,0);breadrolls(x-.02,y+.02,.765,1.0);cruet(x-.22,y+.24,.762,1.1);napkin(x+.20,y+.20,.765,-20)
     chaise(-.82,-.28,60);tag('33',(-1.20,.60,1.02));tag('24',(.76,Y-.13,.98));ceil_lamp(0,.5,2.5,1.1)
-    light((0,-.8,2.3),(-.1,1.5,1.4),.5,54,(1,.86,.64));light((.6,-1.3,1.7),(.6,-.3,.8),.3,14,(1,.88,.70));light((-.4,.7,2.3),(-1.3,.6,1.2),.4,12,(1,.88,.7));cam((.46,-1.62,1.60),(-.24,.95,1.06),32);out('n36',low=60)
+    light((0,-.8,2.3),(-.1,1.5,1.4),.5,54,(1,.86,.64));light((.6,-1.3,1.7),(.6,-.3,.8),.3,14,(1,.88,.70));light((-.4,.7,2.3),(-1.3,.6,1.2),.4,12,(1,.88,.7));light((0,.3,1.2),(0,.6,2.5),.8,20,(1,.90,.74));cam((.46,-1.62,1.60),(-.24,.95,1.06),32);out('n36',low=60)
 def aisle(L=5.0,xs=(0,1,2),img='night'):
     troom(2.7,L,2.5,.92,'carpC.png');k=wood('dark')
     for i in xs:
@@ -66,7 +67,7 @@ def galleyend(Y,h,m,bread=1):
     """the galley end of the dining car, always the same: sideboard and clock on the left, galley door with its plate on the right"""
     k=wood('dark');b=brass(.25);door((.76,Y,0),0,.80,2.02,-1);e=empty((.76,Y-.05,1.50));P._box((.36,.02,.40),(0,0,0),b,bev=.006,par=e);P._box((.33,.02,.37),(0,-.005,0),enamel(WH),bev=.004,par=e)
     [P.cutlery((q*.055,-.018,-.01),(90,0,0),k_,e,1.35) for q,k_ in((-1,'fork'),(1,'knife'))]
-    wclock(-.36,Y-.03,1.76,.31,h,m);buffet(-.33,Y-.26,.98,.42,.92);pile(-.66,Y-.30,.925,9,.105);cup(-.42,Y-.36,.925,20,1.1);cup(-.30,Y-.26,.925,-40,1.1);cloche(-.02,Y-.28,.922,.92)
+    wclock(-.36,Y-.03,1.76,.31,h,m);buffet(-.33,Y-.26,.98,.42,.92);pile(-.66,Y-.30,.925,9,.105);cup(-.42,Y-.36,.925,20,1.1);cup(-.30,Y-.26,.925,-40,1.1);breadrolls(-.02,Y-.28,.922,.92)
 def n25():
     """the whole dining car, seen from the lounge: the same end wall, far away"""
     troom(2.7,8.4,2.5,.92,'carpC.png');k=wood('dark')
@@ -76,15 +77,18 @@ def n25():
         ceil_lamp(0,y,2.5,1.15);light((0,y,2.25),None,.1,20,(1,.82,.58),'POINT')
     galleyend(4.10,9,38)
     light((0,3,2.0),(0,4.1,1.3),.3,20,(1,.88,.70));light((0,-3.2,1.7),(0,-1,.6),.6,24,(1,.88,.70));cam((.34,-3.55,1.72),(-.16,1.2,1.10),33);out('n25')
+def dome(x,y,z,r=0,s=1):
+    """the Inspector's round hat, brim down"""
+    e=empty((x,y,z),(0,0,r),s);c=pbr((.10,.10,.13),rough=.95);o=lathe([(0,.012),(.086,.012),(.128,.006),(.140,.012),(.143,.020),(.134,.021),(.100,.016),(.094,.022),(.095,.060),(.086,.100),(.060,.128),(.028,.138),(0,.140)],c,par=e,n=72);o.scale=(1,1.16,1);q=lathe([(.0955,.020),(.0975,.021),(.0975,.046),(.0955,.047)],pbr((.42,.08,.06),rough=.7),par=e,n=72);q.scale=(1,1.16,1);return e
 def n84():
-    """over the Inspector's plate, down to the galley end: under the clock, a lantern on the last table and an old friend's cap"""
-    aisle();Y=2.46;galleyend(Y,10,58)
-    ttable(-.92,1.10,None,0);lan(-.80,1.02,.765,2.1,165,14);hero(cap_((-1.02,.98,.768),(0,0,-20),1.15));chaise(-.92,.44,180);ttable(-.98,-.55,None,1);chaise(-.98,-1.1,180)
-    napkin(-.88,-.45,.765,10);ttable(.42,-1.20,None,0);cloche(.40,-1.20,.765,1.12);cruet(.20,-.99,.762,1.25);napkin(.60,-.98,.765,14,s=1.1);note(.16,.11,(.62,-1.34,.768),(0,0,-16),lines=4,col=(.98,.86,.62));tag('90',(-1.0,1.0,.80))
-    light((0,1.2,2.3),(-.3,2.4,1.4),.3,28,(1,.86,.64));light((.4,-1.9,2.2),(.3,-1.1,.8),.3,20,(1,.88,.68));light((0,.4,2.3),(-.6,.9,.6),.5,24,(1,.86,.66));light((.9,-1.4,1.7),(.4,-.9,.9),.4,8,(.58,.70,1));cam((.52,-2.20,1.72),(-.18,1.2,1.00),37);out('n84',low=60)
+    """close to the last table: the lantern, the cap; across the aisle, the Inspector's place, his hat, two dessert plates already empty, his notebook"""
+    aisle(img='night2');Y=2.46;galleyend(Y,10,58)
+    ttable(-.90,1.30,None,0);lan(-.86,1.42,.765,3.0,120,15);hero(cap_((-.72,1.12,.792),(-13,0,46),1.75));cup(-1.10,1.06,.764,30,1.4);chaise(-.96,.55,180)
+    ttable(.42,.40,None,0);dome(.20,.66,.765,24,1.05);[(plate_((.58-q*.05,.50-q*.30,.766),(0,0,q*40),.095),P._box((.014,.006,.004),(.59-q*.05,.52-q*.30,.779),pbr((.80,.48,.17),rough=.9),(0,0,30),bev=.001),P.cutlery((.62-q*.05,.50-q*.30,.778),(0,0,64),'fork',None,1.0)) for q in(0,1)];note(.17,.12,(.22,.24,.768),(0,0,30),lines=5,col=(.98,.86,.62));tag('90',(-.9,1.2,.80))
+    light((.2,.9,2.3),(-.9,1.6,1.2),.3,34,(1,.86,.64));light((.9,-.8,2.2),(.4,.4,.8),.3,20,(1,.88,.68));light((0,.6,1.2),(0,1.2,2.5),.8,18,(1,.90,.74));light((-.4,.9,1.3),(-.9,1.4,.8),.3,8,(1,.72,.34));cam((1.02,-.62,1.86),(-.52,1.36,1.02),29);out('n84',low=60)
 def n93():
     """two old friends: a cap, two cups, bread broken in two, the lantern between them. Seen from the bench, very near"""
-    troom(3,2.8,2.5,.92,'carpC.png');k=wood('dark');window(.10,1.39,1.52,1.25,.95,frame=k,strength=1,cols=3);drape(-.90,-.62,1.29,.90,2.16,1);drape(.78,1.04,1.29,.90,2.16,2)
+    lib.NIGHT='night2';troom(3,2.8,2.5,.92,'carpC.png');k=wood('dark');window(.10,1.39,1.52,1.25,.95,frame=k,strength=1,cols=3);drape(-.90,-.62,1.29,.90,2.16,1);drape(.78,1.04,1.29,.90,2.16,2)
     box((1.5,.86,.03),(0,.80,.735),wood('oak'));tablecloth(0,.80,.757,1.52,.88,.30);lan(.02,.98,.762,2.7,195,16);hero(cap_((-.34,.80,.768),(0,0,24),1.55))
     cup(.24,.60,.764,-30,1.5);cup(.44,.86,.764,40,1.5);random.seed(3)
     c=pbr((.74,.42,.14),rough=.9);w=pbr((.95,.86,.66),rough=.95)
@@ -97,7 +101,7 @@ def mine(name,L,extra=0):
     if extra:note(.17,.115,(.50,.08,.012),(0,0,28),col=(.98,.86,.62));tag('3',(.50,.08,.02))
     fold(.50,.34,.075,OC,(-.72,-.36,.70),4,None,3,RD);lived();lum();light((.7,-1.0,1.6),(.2,.4,.4),.3,14,(1,.88,.70));cam((.36,-1.74,1.70),(-.10,.62,.62),30);out(name,low=60)
 def nA():mine('nA',[('trunk','b1',.62,.92,0,-14),('teal','b4',.00,.30,0,20),('big','b6',.00,.30,.24,14),('red','b3',.01,.30,.44,26),('hat','b2',-.74,.30,.70,0)],1)
-def nA2():mine('nA2',[('trunk','b1',.05,.98,0,8),('teal','b4',-.72,.02,.700,86),('big','b6',.52,.26,0,-24),('red','b3',.05,.98,.52,-5),('hat','b2',.52,.26,.20,0)])
+def nA2():lib.NIGHT='night2';mine('nA2',[('trunk','b1',.05,.98,0,8),('teal','b4',-.72,.02,.700,86),('big','b6',.52,.26,0,-24),('red','b3',.05,.98,.52,-5),('hat','b2',.52,.26,.20,0)])
 def nyw(on=1):
     """the front of the little station"""
     reset(800,1000,64,hs=.10);s=SNOW();k=wood('dark');g=enamel((.02,.13,.19));b=brass(.25);st=P._aged('plastered_wall_02',.8,(.62,.62,.64),.16,.3,.6,.8,(.7,.65,.55))
