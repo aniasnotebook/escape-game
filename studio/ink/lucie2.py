@@ -109,7 +109,7 @@ def lettersheet(x,y,z,rot,s=1):
     [P._box((.20-.05*(k%2),.0026,.0006),(-.01,-.150-k*.018,.0014),i,bev=0,par=e) for k in range(3)];return e
 def v42():
     """the salon: a round table by the Major's armchair, the letter and the pierced card"""
-    room_(3.6,2.8,(.0,.1,2.8,2.0));frame(-.75,1.37,1.62,.62,.46,img='news.png') if 0 else 0;load('ArmChair_01',(-.62,.98,0),(0,0,24),1.0);o=wood('dark');P._cyl(.62,.035,(.02,.12,.72),wood('oak'),bev=.008);P._cyl(.05,.66,(.02,.12,.36),o,bev=.01);P._cyl(.60,.05,(.02,.12,.68),o,bev=.008)
+    room_(3.6,2.8,(.0,.1,2.8,2.0));frame(-.75,1.37,1.62,.62,.46,img='news.png') if 0 else 0;load('ArmChair_01',(-.62,.86,0),(0,0,24),1.0);o=wood('dark');P._cyl(.62,.035,(.02,.12,.72),wood('oak'),bev=.008);P._cyl(.05,.66,(.02,.12,.36),o,bev=.01);P._cyl(.60,.05,(.02,.12,.68),o,bev=.008)
     lettersheet(-.16,.12,.742,8,1.05);pierced(.20,.14,.745,-14,1.05);tag('13',(.06,.02,.76));sp(-.02,-.22,.748,74,1.25);k=E3(.14,.52,.83,-24,.95);k.rotation_euler=(D(-14),0,D(-24));G.kepi(k);lampe(-.38,.42,.738,9) if 0 else 0
     warm(32,-.8,-1.2,2.3);cam((.10,-1.12,1.86),(.02,.26,.74),38);out('v42',low=90)
 def v65():

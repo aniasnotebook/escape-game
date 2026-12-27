@@ -32,6 +32,8 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 | 17 | Manor | the one with the eye | FR, tablet | 8 | 7 | 8 | 6 | 7 | 6 | 9:04 | 0 |
 | 17 | Train | the mystery reader | EN, computer | 6 | 7 | 8 | 6 | 8 | 6 | 11:11 | 0 |
 | 17 | London | the one who brought the game | EN | 7 | 7 | 8 | 6 | 6 | 6 | not finished (crash) | 1 |
+| 19 | Manor | the impatient one | FR, tablet | 8 | 7 | 8 | 6 | 7 | 6 | 8:34 | 0 |
+| 19 | London | the regular | EN, phone | 8 | 6 | 8 | 6 | 7 | 6 | 15:14 | 0 |
 
 ## What each round changed
 - **Round 12, train:** meeting moved after the stop it depends on; corridor doors and carriage plan now agree; pages that say something on the back say so; pictures redrawn to match their text (cupboard, robbed compartment, red case); lettering redrawn cleanly; stars now count dead-end cards and hints.
@@ -69,3 +71,8 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 - London: the flashing windows were too hard to follow for the third time. The window you touch is now written down as it flashes, and a wrong answer says what was wrong; the shadow locks as soon as the number can be read, and the lamp stays where it was left; the shop wall shows as many wheels and axles as the text says.
 - Pictures: the black squares where window bars cross are gone from twenty cards; a case of wool replaces a case of candles.
 - Kept on purpose: the numbers left in the deck stay visible, the family asked for a deck they can see.
+
+### What round 19 changed
+- App: it no longer offers help by itself while people are thinking; it speaks up only after three minutes without anything new, and the hint button says the same thing at once to anyone who asks. The practice case no longer reads a number out loud for the player.
+- London: a line in chalk on the shutter says what to do with the signal.
+- Pictures: the grain of the wood runs along every plank, frame and box instead of across it, and bricks lie flat on every wall; all London cards are being redrawn with this.

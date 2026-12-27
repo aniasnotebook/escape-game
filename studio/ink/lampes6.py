@@ -26,8 +26,8 @@ def k61():
     L3(34,(0,.2,.8));light((.1,-.6,1.9),(0,.2,.8),.25,10,(1,.92,.76));cm((.05,-.72,1.52),(.0,.22,.74),42);out('k61')
 def k12():
     """the new valve, on the parlour table, on its green cloth"""
-    desk0('paper');valve(.0,.06,.80,2.1,(62,0,-14));screwdr(-.30,-.10,.760,64,1.2);[screw((.26+i*.07,-.12+.03*(i%2),.756),(0,0,0),None,.013,i*40) for i in range(3)]
-    for i in range(3):e=E3(-.28+i*.08,.30+.02*i,.762,70+i*7);tube([(-.16,0,0),(-.08,0,.022),(.08,0,.022),(.16,0,0)],.010,brass(.25),e)
+    desk0('paper');valve(.0,.06,.848,2.1,(62,0,-14));screwdr(-.30,-.10,.760,64,1.2);[screw((.26+i*.07,-.12+.03*(i%2),.756),(0,0,0),None,.013,i*40) for i in range(3)]
+    for i in range(3):e=E3(-.28+i*.08,.30+.02*i,.762,70+i*7);sheetm(lambda u,v:((u-.5)*.34,(v-.5)*.030,.004+.026*math.sin(math.pi*u)),36,4,brass(.22),par=e,th=.006);[screw((q*.158,0,.012),(0,0,0),e,.0085,30+q*20) for q in(-1,1)]
     L3(30,(0,.05,.9));cm((.06,-.62,1.40),(.0,.16,.86),46);out('k12')
 def k37():
     """behind the sign: the very axles and the very wheels of the machine"""

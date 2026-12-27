@@ -51,7 +51,7 @@ STORIES.p={
    if(n==11){if(!has(15))return['#big [data-tag="15"]',['The crossed-out cards 3 and 8 are finished with: they go to the discard. Now take the letter, 15.','Les cartes barrées, 3 et 8, ne servent plus : elles vont à la défausse. Prenez la lettre, 15.']];if(!has(20))return['#big [data-tag="20"]',['Now the small chest: 20.','Maintenant le petit coffre : 20.']]}
    if(n==15&&V.flip)return[act('flip'),['Nothing here. Turn the card again.','Rien ici. Retournez la carte.']];
    if(n==15&&!g.slid){if(!V.lens)return[act('lens'),['A new button: your red filter. Touch it.','Un nouveau bouton : votre filtre rouge. Touchez-le.']];
-    if(Math.hypot(V.lens.x-50,(V.lens.y-42)*1.6)<14){g.slid=1;return[x,['4 1 7 2! Remember it, and close the card.','4 1 7 2 ! Retenez-le, et fermez la carte.']]}return['#rim',['Drag the filter over the red ink.','Faites glisser le filtre sur l’encre rouge.']]}
+    if(Math.hypot(V.lens.x-50,(V.lens.y-42)*1.6)<14){g.slid=1;return[x,['There, under the ink. Remember it, and close the card.','Voilà, sous l’encre. Retenez-le, et fermez la carte.']]}return['#rim',['Drag the filter over the red ink.','Faites glisser le filtre sur l’encre rouge.']]}
    if(n==15)return[x,['Remember the four figures, and close the card.','Retenez les quatre chiffres, et fermez la carte.']];
    if(n==20&&!s.done.includes(20)){if(V.flip){g.flip=1;return[act('flip'),['Read it, then turn the card again.','Lisez, puis retournez la carte.']]}
     if(!g.flip)return[act('flip'),['The green cog means a machine. But first look at the back: some cards have a word there.','L’engrenage vert signale une machine. Mais regardez d’abord le dos : certaines cartes y cachent un mot.']];

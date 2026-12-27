@@ -9,17 +9,18 @@ from lib import mk,empty,load,light,ring,ball,text,hero,pbr,tex,D,R
 # ------------------------------------------------ materials
 TONE=dict(oak=(2.05,1.74,1.0),dark=(1.25,.88,.52),grey=(1.35,1.42,1.30),blue=(.36,1.05,1.95),red=(1.35,.42,.26),floor=(1.55,1.36,.90))
 _W={}
-def wood(tone='oak'):
+def wood(tone='oak',along='y'):
     """the wood under the approved chest. The grain follows local y on all four long faces"""
+    tone_=tone;tone=tone if along=='y' else tone+'|z'
     k=(tone,len(bpy.data.materials)and bpy.data.materials[0].name)
     try:
         if _W.get(tone) and _W[tone].name:return _W[tone]
     except ReferenceError:pass
-    m=_aged('dark_wood',.62,TONE[tone],.30 if tone=='oak' else .14,.3,.8,.36,(.8,.58,.27),coat=.18,sat=.82 if tone!='blue' else 1.0,rot=0);n=m.node_tree;N=n.nodes;L=n.links.new;mp=N['Mapping']
-    s=N.new('ShaderNodeSeparateXYZ');c=N.new('ShaderNodeCombineXYZ');a=N.new('ShaderNodeMath');src=mp.inputs[0].links[0].from_socket;L(src,s.inputs[0]);L(s.outputs[0],a.inputs[0]);L(s.outputs[2],a.inputs[1]);L(a.outputs[0],c.inputs[1]);L(s.outputs[1],c.inputs[0]);L(c.outputs[0],mp.inputs[0])
+    m=_aged('dark_wood',.62,TONE[tone_],.30 if tone_=='oak' else .14,.3,.8,.36,(.8,.58,.27),coat=.18,sat=.82 if tone_!='blue' else 1.0,rot=0);n=m.node_tree;N=n.nodes;L=n.links.new;mp=N['Mapping']
+    s=N.new('ShaderNodeSeparateXYZ');c=N.new('ShaderNodeCombineXYZ');a=N.new('ShaderNodeMath');src=mp.inputs[0].links[0].from_socket;L(src,s.inputs[0]);I,J=(2,1) if along=='y' else (1,2);L(s.outputs[0],a.inputs[0]);L(s.outputs[I],a.inputs[1]);L(a.outputs[0],c.inputs[1]);L(s.outputs[J],c.inputs[0]);L(c.outputs[0],mp.inputs[0])
     for q in N:
         if q.type=='TEX_IMAGE':q.projection='FLAT'
-    m['wood']=1;_W[tone]=m;return m
+    m['wood']=1;m['tone']=tone_;_W[tone]=m;return m
 def leather(c,k=1):return _aged('brown_leather',.35,c,.05,.18,.4,.6,(.6,.45,.3))
 def cloth(c,s=.30):return tex('linen2',s,tint=c,rough=.95)
 def wool(c):return tex('linen2',.16,tint=c,rough=.98)
@@ -29,12 +30,22 @@ def steel(q=.35):return pbr((.52,.54,.58),.85,q)
 def enamel(c):return pbr(c,rough=.42,coat=.25)
 def ink_():return pbr((.03,.02,.02),rough=.9)
 # ------------------------------------------------ boards
+_raw=_box;_rawcyl=_cyl
+def _box(d,loc=(0,0,0),mat=None,rot=(0,0,0),bev=.004,par=None):
+    """one piece. In wood its grain runs along its length, as a joiner cuts it; in brick its courses lie flat"""
+    if mat is not None and mat.name.startswith('brick'):import backs;return _raw(d,loc,backs.rows((.40,.13,.08),(.30,.095,.065),(.13,.075,.06)),rot,bev,par)
+    if mat is None or not mat.get('wood'):return _raw(d,loc,mat,rot,bev,par)
+    ax=max(range(3),key=lambda i:d[i]);e=Matrix.Rotation(D(rot[2]),4,'Z')@Matrix.Rotation(D(rot[1]),4,'Y')@Matrix.Rotation(D(rot[0]),4,'X')
+    Q={0:Matrix.Rotation(D(90),4,'Z'),1:Matrix.Identity(4),2:Matrix.Rotation(D(90),4,'X')}[ax];dd={0:(d[1],d[0],d[2]),1:tuple(d),2:(d[0],d[2],d[1])}[ax]
+    o=_raw(dd,(0,0,0),mat,(0,0,0),bev,par);o.matrix_basis=Matrix.Translation(Vector(loc))@e@Q;return o
+def alongz(m):return wood(m['tone'],'z') if m is not None and m.get('wood') and m.get('tone') else m
+def _cyl(r,h,loc=(0,0,0),mat=None,*a,**k):return _rawcyl(r,h,loc,alongz(mat) if h>r*2 else mat,*a,**k)
 def box(d,loc=(0,0,0),mat=None,rot=(0,0,0),bev=.004,par=None):
     if mat is None or not mat.get('wood'):return _box(d,loc,mat,rot,bev,par)
     who=sys._getframe(1).f_code.co_name;solid=who in('room','panel');ax=2 if solid and d[2]>.25 else max(range(3),key=lambda i:d[i]);e=Matrix.Rotation(D(rot[2]),4,'Z')@Matrix.Rotation(D(rot[1]),4,'Y')@Matrix.Rotation(D(rot[0]),4,'X')
     P={0:Matrix.Rotation(D(90),4,'Z'),1:Matrix.Identity(4),2:Matrix.Rotation(D(90),4,'X')}[ax];dd={0:(d[1],d[0],d[2]),1:tuple(d),2:(d[0],d[2],d[1])}[ax]
     def one(dims,off):
-        b=_box(dims,(0,0,0),mat,(0,0,0),min(bev or .001,min(dims)*.3),par);M=Matrix.Translation(Vector(loc))@e@P@Matrix.Translation(Vector(off))
+        b=_raw(dims,(0,0,0),mat,(0,0,0),min(bev or .001,min(dims)*.3),par);M=Matrix.Translation(Vector(loc))@e@P@Matrix.Translation(Vector(off))
         b.matrix_basis=M;return b
     w,L,t=dd
     big,k=(w,0) if w>=t else (t,2)
@@ -66,7 +77,7 @@ def lathe(P,m,loc=(0,0,0),rot=(0,0,0),par=None,n=48,wave=None):
             for i in range(n):bm.faces.new((a[i],a[(i+1)%n],b[(i+1)%n],b[i]))
         if P[0][0]>1e-4:bm.faces.new(V[0][::-1])
         if P[-1][0]>1e-4:bm.faces.new(V[-1])
-    o=mk(f,m,loc,rot,par,True);s=o.modifiers.new('e','EDGE_SPLIT');s.split_angle=D(38);return o
+    R_=max(p[0] for p in P);o=mk(f,alongz(m) if abs(P[-1][1]-P[0][1])>R_*2 else m,loc,rot,par,True);s=o.modifiers.new('e','EDGE_SPLIT');s.split_angle=D(38);return o
 def sheetm(f,U,V,m,loc=(0,0,0),rot=(0,0,0),par=None,th=.004,sm=True):
     """a surface f(u,v)->xyz, u,v in 0..1"""
     def g(bm):
