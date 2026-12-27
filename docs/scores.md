@@ -31,6 +31,7 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 | 16 | London | the first-timer | EN, tablet | 8 | 7 | 8 | 6 | 7 | 6 | 15:14 | 3 |
 | 17 | Manor | the one with the eye | FR, tablet | 8 | 7 | 8 | 6 | 7 | 6 | 9:04 | 0 |
 | 17 | Train | the mystery reader | EN, computer | 6 | 7 | 8 | 6 | 8 | 6 | 11:11 | 0 |
+| 17 | London | the one who brought the game | EN | 7 | 7 | 8 | 6 | 6 | 6 | not finished (crash) | 1 |
 
 ## What each round changed
 - **Round 12, train:** meeting moved after the stop it depends on; corridor doors and carriage plan now agree; pages that say something on the back say so; pictures redrawn to match their text (cupboard, robbed compartment, red case); lettering redrawn cleanly; stars now count dead-end cards and hints.
@@ -65,4 +66,6 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 ### What round 17 changed
 - Manor: the letter that announced the visit no longer comes a year too early; the officer's cap is low and soft, it looked like a drum; the doctor's bag is wine red, so it is no longer mistaken for the notary's; the ink on the scrambled letter is in no language, so it fits both.
 - Train: three tunnels at the border instead of two, so the same dark minute is not used twice; the friend with the lantern no longer lists the proofs; the ending says why only one person could have opened the box; the lining of the open cases no longer pokes through their edge.
+- London: the flashing windows were too hard to follow for the third time. The window you touch is now written down as it flashes, and a wrong answer says what was wrong; the shadow locks as soon as the number can be read, and the lamp stays where it was left; the shop wall shows as many wheels and axles as the text says.
+- Pictures: the black squares where window bars cross are gone from twenty cards; a case of wool replaces a case of candles.
 - Kept on purpose: the numbers left in the deck stay visible, the family asked for a deck they can see.
