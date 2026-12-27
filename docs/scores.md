@@ -19,6 +19,12 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 | 14 | Train | the one with the eye | EN | 8 | 8 | 9 | 6 | 7 | 7 | 8:08 | 0 |
 | 14 | Train | the first-timer | FR, tablet | 7 | 8 | 8 | 7 | 7 | 7 | 8:42 | 0 |
 | 14 | London | the mystery reader | FR | 6 | 6 | 8 | 6 | 7 | 5 | 14:51 | 0 |
+| 15 | Manor | the regular | EN | 8 | 6 | 8 | 6 | 7 | 6 | 14:39 | 2 |
+| 15 | Manor | the first-timer | FR, tablet | 8 | 7 | 8 | 6 | 7 | 7 | 11:57 | 3 |
+| 15 | Train | the impatient one | FR | 7 | 7 | 8 | 6 | 7 | 6 | 12:47 | 0 |
+| 15 | Train | the one who brought the game | EN, computer | 7 | 8 | 8 | 6 | 7 | 7 | 13:08 | 0 |
+| 15 | London | the mystery reader | FR | 6 | 6 | 7 | 7 | 7 | 5 | not finished (crash) | |
+| 15 | London | the regular | EN, tablet | 8 | 7 | 8 | 6 | 7 | 7 | 15:40 | 4 |
 
 ## What each round changed
 - **Round 12, train:** meeting moved after the stop it depends on; corridor doors and carriage plan now agree; pages that say something on the back say so; pictures redrawn to match their text (cupboard, robbed compartment, red case); lettering redrawn cleanly; stars now count dead-end cards and hints.
@@ -34,3 +40,10 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 - London: a second and a third believable suspect; the three inks can no longer be read by eye; valves are held one by one beside the drawing; fewer windows to watch; the mirror clue is written on the card before the lock, not in the error message.
 - Each machine's button says what it does.
 - Pictures: a drawn fire, six different brown cases, bread instead of a dish cover, a lamp instead of a candle on the shop sign, the attic trunk the same outside and inside.
+
+### What round 15 changed
+- Manor: the scrambled letter is made of whole words, written by hand; two lines that explained a clue are gone; when something tried too early would work now, the app says so.
+- Train: the waiter, the knot of rope and the tidy compartment agree with the pictures and with each other; the last walk has an "until dark" button.
+- London: the family secret comes at the end and no longer in the middle; five bars cross like a cage; the lock can only be opened once the note that explains it has been read.
+- App: a "Where should we look?" button in the hints; an ending laid out to be read; what the players work out is noted by hand on the card; small pictures on the table, so that a phone holds one large picture at a time instead of thirty.
+- Pictures: redrawn at a higher resolution, one after the other.

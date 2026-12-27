@@ -23,7 +23,7 @@ def pbar():
     """five brass bars, the plain screw and the one with a notch"""
     BR_=[[78,62,186,138],[60,86,176,240]] if 0 else json.load(open('r/bars.json'));H=.9;ortho(.9,H);ground();b=brass(.22);C=[]
     for i,(x1,y1,x2,y2) in enumerate(BR_):
-        l=math.hypot(x2-x1,y2-y1)*K;y=.36-i*.12;x0=-l/2-.06;P._box((l,.050,.012),(x0+l/2,y,.006),b,bev=.004)
+        l=math.hypot(x2-x1,y2-y1)*K;y=.36-i*.12;x0=-l/2-.03;P._box((l,.050,.012),(x0+l/2,y,.006),b,bev=.004)
         for q in(0,l):P._cyl(.0255 if q else .036,.0126,(x0+q,y,.0064),b,bev=.003)
         P._box((l*.70,.010,.004),(x0+l*.53,y,.0135),b,bev=.002);lathe([(0,0),(.014,0),(.013,.006),(.006,.010),(0,.011)],b,(x0+l,y,.0132),n=32);C.append((f'b{i}',x0+l/2,y,l+.1,.1))
     for i,x in enumerate((.32,.40)):
@@ -95,7 +95,7 @@ def ptok():
     f=1/math.cos(D(42))
     def cell(n,i,j,o,s=1,w=.34,up=.05):
         x=-.6+i*.4;y=(.36-j*.40);e=empty((x,y*f,0),(0,0,0),s);o(e);C.append((n,x,y+up,w,w))
-    cell('hat0',0,0,felt,.72);cell('hata',1,0,G.cap,.74);cell('hatb',2,0,cook,.86,up=.07);cell('box',3,0,lambda e:None,1)
+    cell('hat0',0,0,felt,.72);cell('hata',1,0,G.cap,.66,up=.0);cell('hatb',2,0,cook,.86,up=.07);cell('box',3,0,lambda e:None,1)
     e=empty((.60,.36*f,0),(0,0,14));t=enamel((.03,.24,.22));P._box((.22,.13,.12),(0,0,.06),t,bev=.012,par=e);b=brass(.25);[P._box((.228,.136,.010),(0,0,z),b,bev=.003,par=e) for z in(.080,)];P._box((.030,.012,.030),(0,-.068,.072),b,bev=.003,par=e);tube([(-.04,0,.120),(-.03,0,.150),(.03,0,.150),(.04,0,.120)],.007,b,e)
     for i,(n,c) in enumerate((('la',(.05,.16,.55)),('lb',(.88,.84,.72)),('l0',(.80,.42,.05)))):cell(n,i,1,lambda e:lant_(e,c),1.05,up=.09)
     suns(16);grid('ptok',1.6,1.2,C);out('ptok')

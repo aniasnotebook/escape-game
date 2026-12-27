@@ -43,13 +43,26 @@ def used(js, css):
     for b in re.findall(r'bag:\{img:(.*?),items', js): n |= set(re.findall(r"'([a-z]\w*bag\d*)'", b))
     return n
 
+def small(names):
+    """a small version of each card picture for the table, so that a phone never holds thirty full-size pictures at once"""
+    from PIL import Image
+    os.makedirs(f'{D}/img/s', exist_ok=True)
+    for n in names:
+        a, b = f'{D}/img/{n}.jpg', f'{D}/img/s/{n}.jpg'; h = hashlib.sha1(open(a, 'rb').read()).hexdigest()[:12]
+        if os.path.exists(b) and Image.open(b).info.get('comment', b'').decode() == h: continue
+        i = Image.open(a).convert('RGB'); w = min(480, i.width); i.resize((w, round(i.height * w / i.width)), Image.LANCZOS).save(b, quality=82, optimize=True, comment=h)
+    for f in glob.glob(f'{D}/img/s/*.jpg'):
+        if os.path.basename(f)[:-4] not in names: os.remove(f)
+
 DESC = "Escape games for the family, in English and French: a deck of cards, small machines and hints, all on one screen."
 def main():
     js, css = script(), '@layer theme,base,game,components,utilities;\n@layer game{\n' + read('src/style.css') + '}\n' + read('src/ui.css')
+    need = used(js, css); have = {os.path.basename(f)[:-4] for f in glob.glob(f'{D}/img/*.jpg')}; mini = sorted(n for n in need & have if not n.endswith('_x')); small(mini)
     if '--page' in sys.argv:
         out = sys.argv[sys.argv.index('--page') + 1]; os.makedirs(f'{out}/img', exist_ok=True)
         for n in used(js, css): shutil.copy(f'{D}/img/{n}.jpg', f'{out}/img/')
         for f in glob.glob(f'{D}/img/*.png'): shutil.copy(f, f'{out}/img/')
+        shutil.copytree(f'{D}/img/s', f'{out}/img/s', dirs_exist_ok=True)
         shutil.copytree(f'{D}/img/m', f'{out}/img/m', dirs_exist_ok=True)  # the parts of the machines
         write(f'{out}/index.html', f'''<!DOCTYPE html>
 <html lang="en">
@@ -99,8 +112,7 @@ def main():
 ''')
     write(f'{D}/manifest.webmanifest', json.dumps({"name": "Escapade", "short_name": "Escapade", "description": DESC, "id": "./", "lang": "en", "categories": ["games", "entertainment"], "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#8b6cf6", "theme_color": "#8b6cf6",
         "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": "icons/icon-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1) + '\n')
-    need = used(js, css); have = {os.path.basename(f)[:-4] for f in glob.glob(f'{D}/img/*.jpg')}
-    files = [f'img/{n}.jpg' for n in sorted(need & have)] + sorted(os.path.relpath(f, D) for g in ('fonts/*.woff2', 'icons/*.png', 'img/*.png', 'img/m/*') for f in glob.glob(f'{D}/{g}')) + ['index.html', 'style.css', 'game.js', 'manifest.webmanifest']
+    files = [f'img/{n}.jpg' for n in sorted(need & have)] + [f'img/s/{n}.jpg' for n in mini] + sorted(os.path.relpath(f, D) for g in ('fonts/*.woff2', 'icons/*.png', 'img/*.png', 'img/m/*') for f in glob.glob(f'{D}/{g}')) + ['index.html', 'style.css', 'game.js', 'manifest.webmanifest']
     h = hashlib.sha1()
     for f in files: h.update(f.encode() + open(f'{D}/{f}', 'rb').read())
     write(f'{D}/sw.js', f'''// keeps the whole game on the device, so it plays without a connection; a new version waits until the app is next opened

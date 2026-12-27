@@ -295,3 +295,34 @@ svg.plan{width:100%;max-width:440px;max-height:46dvh;margin:auto;display:block}.
 @media(min-width:760px){.dlg.plan .names{max-height:none}}@media(max-height:760px){.dlg.plan .names{max-height:21dvh}.dlg.plan .tl button,.tend{min-height:27px;font-size:13px}}
 .fits .ref.pair{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:min(100%,330px);padding:4px;background:#f3e3c2}.fits .ref.pair .vlv{height:21dvh;max-height:210px;width:100%}.fits .ref.pair .plan{background:#dfe7e6}.fits .ref.pair i{border:2px dashed #14253a55;margin:8px}.fits .sel{outline:3px solid var(--cta,#1f5fd6);outline-offset:1px}
 .mach-err,.dlg .lck{margin-top:0}.dlg p:has(+.lck){min-height:4.2em;display:grid;place-items:center}
+
+/* pages with little to say are written larger, so that no card looks half empty */
+.dtxt.roomy{font-size:5.700cqw!important;line-height:1.27}
+.dtxt.roomy h3{font-size:7.600cqw!important;margin-bottom:3cqw!important}
+.dtxt.roomy p{margin-bottom:3.600cqw;font-size:inherit}
+.dtxt.roomy .hand{font-size:7.200cqw;line-height:1.08}
+.dtxt.roomy.mid{font-size:5.100cqw!important;line-height:1.22}
+.dtxt.roomy.mid p{margin-bottom:3cqw}
+.dtxt.roomy.mid .hand{font-size:6.400cqw}
+/* the two schoolboys' letter: words in handwriting, and a pierced card that finds the right ones */
+svg.grid text{font:600 12px Caveat,cursive;fill:#1c2c4e}
+.dlg.grille .grid{width:min(100%,340px,44dvh)}
+.dlg.grille .dec{letter-spacing:0;font:600 17px/1.25 Caveat,cursive;color:#1c2c4e;min-height:85px}
+.cipher.grd p{font:600 7.600cqw/1.2 Caveat,cursive!important;color:#1c2c4e!important;letter-spacing:0!important;text-transform:none}
+.grw{left:9cqw;right:9cqw;top:21cqw}
+svg.grid text{stroke:none!important}
+.dtxt.map2{font-size:4.100cqw;line-height:1.16}
+.dtxt.map2 td{padding:.950cqw 1cqw!important}
+.dtxt.map2 td:first-child{white-space:nowrap}
+.dtxt.map2 table{margin:0}
+.dlg.grille .acts{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;width:100%}.dlg.grille .acts button{width:100%;padding-inline:6px}
+.dlg.patrol .acts{display:flex!important;flex-wrap:nowrap;gap:6px;width:100%}.dlg.patrol .acts button{flex:1 1 0;padding-inline:4px!important;min-width:0;white-space:normal;line-height:1.05}
+
+/* what the players worked out, noted by hand on a slip of paper */
+.slip{position:absolute;z-index:3;background:#f6edd2;border:.6cqw solid var(--k);color:#1d3a78;box-shadow:1cqw 1.2cqw 0 #0004}
+.slip.said{left:27cqw;right:9cqw;top:52cqw;padding:3cqw 4cqw;transform:rotate(-2.5deg);font:700 7.4cqw/1.12 Caveat,cursive}
+.slip.said:first-letter{text-transform:uppercase}
+.slip.way{left:10cqw;right:10cqw;top:101cqw;padding:2.4cqw 3cqw;display:flex;justify-content:space-between;transform:rotate(-1.5deg)}
+.slip.way svg{width:8.6cqw;fill:none;stroke:#1d3a78;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.dlg.plan .acts{position:sticky;bottom:-18px;z-index:2;background:inherit;padding:8px 0 14px;margin-bottom:-18px;width:100%;justify-content:center}
+.dlg.plan .sheet{overflow:auto}

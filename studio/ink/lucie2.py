@@ -100,9 +100,9 @@ def pierced(x,y,z,rot,s=1):
             else:P._box((u,u,.0035),((q-2.5)*u,(2.5-r)*u,0),c,bev=0,par=e)
     return e
 def lettersheet(x,y,z,rot,s=1):
-    e=E3(x,y,z,rot,s);P._box((.28,.36,.002),(0,-.04,0),pbr((.95,.91,.78),rough=.95),bev=0,par=e);random.seed(8);i=INK_();u=.040
+    e=E3(x,y,z,rot,s);P._box((.28,.36,.002),(0,-.04,0),pbr((.95,.91,.78),rough=.95),bev=0,par=e);random.seed(8);i=INK_();u=.040;blue_=pbr((.03,.06,.20),rough=1);W_='and house Yours Lucie at my you ask home that every old as her nobody please do me write friend in school has never help tell January I know A ever My any the it to'.split()
     for r in range(6):
-        for q in range(6):text(random.choice('ELSIANRTU'),.026,((q-2.5)*u,(2.5-r)*u,.0014),i,(0,0,0),.0002,par=e)
+        for q in range(6):text(W_[r*6+q],.027,((q-2.5)*.044,(2.5-r)*u,.0014),blue_,(0,0,random.uniform(-4,4)),.0004,'caveat',par=e)
     [P._box((.20-.05*(k%2),.0026,.0006),(-.01,-.150-k*.018,.0014),i,bev=0,par=e) for k in range(3)];return e
 def v42():
     """the salon: a round table by the Major's armchair, the letter and the pierced card"""
