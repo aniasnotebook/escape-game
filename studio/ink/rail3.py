@@ -47,6 +47,11 @@ def cruet(x,y,z,s=1):
     e=empty((x,y,z),(0,0,20),s);m=ST(.25);g=pbr((.62,.80,.86),rough=.15);lathe([(0,0),(.062,0),(.064,.006),(.055,.012),(0,.012)],m,par=e)
     P._cyl(.004,.15,(0,0,.085),m,par=e);ring(.016,.004,(0,0,.172),m,(90,0,0),par=e)
     for q in(-1,1):lathe([(0,.012),(.020,.012),(.023,.02),(.023,.060),(.012,.074),(.012,.084)],g,(q*.032,0,0),par=e,n=28);lathe([(.014,.084),(.015,.10),(.006,.110),(0,.111)],m,(q*.032,0,0),par=e,n=28)
+# the dining car is not the sleeping car: pale walls and a blue carpet, on every card that happens there
+DINING='n12 n25 n36 n84 n93 n91 n28 n95'.split()
+if ARGS and ARGS[0] in DINING:
+    import train as _t
+    _t.wall_=lambda:_t.aged('wpTr',.7,(1,1,1),0,0,.6,.85,shift=False);_c=_t.carpet;_t.carpet=lambda img,*a,**k:_c('carpF.png' if img=='carpC.png' else img,*a,**k)
 def n36():
     """the end of the dining car: the platform door in the side wall, the galley at the end, and between them the clock"""
     troom(2.7,3.4,2.5,.92,'carpC.png');k=wood('dark');b=brass(.25);Y=1.66
@@ -109,7 +114,7 @@ def nyw(on=1):
     sheetm(lambda u,v:((u-.5)*5,-2.2+v*3.2,.03+.04*nz(u*9,v*9)+.02*nz(u*40,v*30)+.10*max(0,v-.88)/.12),120,90,s,th=0);return s,k,g,b
 def n42():
     """the stationmaster's corner of the platform: his window, his two flags, his lamp, his orders in a frame"""
-    s,k,g,b=nyw();lit(-.62,.95,1.52,.74,.92,k,WARM(.8),cols=2,rows=3,snow=s);wclock(.42,.95,1.98,.20,9,49)
+    s,k,g,b=nyw();lit(-.62,.95,1.52,.74,.92,k,WARM(.8),cols=1,rows=2,snow=s);wclock(.42,.95,1.98,.20,9,49)
     e=empty((.42,.94,1.38));P._box((.44,.03,.52),(0,0,0),k,bev=.008,par=e);P._box((.37,.03,.45),(0,-.004,0),pbr((.90,.84,.66),rough=.9),bev=.002,par=e);P._box((.37,.004,.09),(0,-.021,.17),pbr((.05,.12,.30),rough=.9),bev=0,par=e)
     [P._box(((.28,.22,.30,.18)[i],.003,.012),((-.0,-.03,.01,-.05)[i],-.0205,.075-i*.062),INK_(),bev=0,par=e) for i in range(4)]
     bx=empty((-.10,.52,0),(0,0,-8));[box((1.35,.10,.035),(0,-.17+i*.115,.46),wood('oak'),bev=.008,par=bx) for i in range(4)];[tube([(q*.55,-.20,.06),(q*.55,-.18,.40),(q*.55,.18,.42),(q*.55,.24,.90)],.020,IR(),bx) for q in(-1,1)];[box((1.35,.03,.10),(0,.24+i*.01,.64+i*.13),wood('oak'),bev=.008,par=bx) for i in range(3)]

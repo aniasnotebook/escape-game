@@ -8,6 +8,7 @@ from props import *
 G.aged=P._aged          # painted things get their own colour, never the shared wood's
 WB=(.05,.13,.36)
 from lib import star
+import lib;lib.BARS='leaf'   # the manor: two tall leaves side by side
 @star
 def key(loc,rot,s=1,mat=None,kind='old',tag_=None):
     """a plain house key: one oval ring, two collars, stem and bit"""
@@ -16,7 +17,12 @@ def key(loc,rot,s=1,mat=None,kind='old',tag_=None):
     P._box((.013,.022,.0045),(.047,-.013,0),m,bev=.001,par=e);P._box((.005,.013,.0045),(.0365,-.008,0),m,bev=.001,par=e);P._box((.004,.007,.0045),(.050,-.0255,0),m,bev=.0008,par=e);return e
 G.key=key
 E3=lambda x,y,z,r=0,s=1:empty((x,y,z),(0,0,r),s)
-def room_(w=4.2,d=3.0,rg=None):return mroom(w,d,rg,img='manorrug.png')
+# every guest is questioned in a room of their own colours: the paper on the wall and the rug say whose card it is
+ROOMS={'wpRose rugrose':'v80 v85 v87','wpCream rugcream':'v30 v35','wpWine rugwine':'v60 v68 v7'}
+def room_(w=4.2,d=3.0,rg=None):
+    for k,v in ROOMS.items():
+        if ARGS and ARGS[0] in v.split():a,b=k.split();return mroom(w,d,rg,wall=a,tint=(1,1,1),img=b+'.png')
+    return mroom(w,d,rg,img='manorrug.png')
 def warm(p=26,x=-.7,y=-1.0,z=2.1,at=(0,.3,.8)):light((x,y,z),at,.35,p,(1,.86,.64));light((-x*1.3,y*.8,z*.7),at,.45,p*.42,(.58,.70,1))
 def top(w=1.5,d=.9,y=.35,z=.72,m='oak'):tablet(w,d,y,z-.0225,m)
 def jcase(x,y,z,rot=0,s=1,star=0,op=1):

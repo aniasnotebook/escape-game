@@ -1,6 +1,6 @@
 """the practice case: an attic, an old detective's trunk"""
 from rooms import *
-import stills
+import stills,lib;lib.BARS='sash'
 from stills import S,C as CC,velvet,mag,candle,drums,bag
 def label_(e,x,z,w,h,rot,name,kind,bg,fg,y=-.1240):
     """a printed travel label: flat colours, a small drawn view, the name of the town"""
