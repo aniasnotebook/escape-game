@@ -15,18 +15,25 @@ def salon():
     plane(3.1,2.4,(0,.25,.006),pic(f'{R}/rugM.png',.95))
     clock((-1.42,1.78,0),1.08);tag('clock',(-1.42,1.5,1.87))
     load('GothicCommode_01',(1.32,1.72,0),s=.95);tag('15',(1.32,1.42,.62))
-    load('brass_candleholders',(1.02,1.68,1.151),s=.62,only=['02']);load('brass_candleholders',(1.66,1.68,1.151),s=.75,only=['01']);load('brass_goblets',(1.36,1.62,1.151),s=.8,only=['_01'])
+    load('Lantern_01',(1.06,1.66,1.151),(0,0,15),1.0);load('brass_vase_03',(1.58,1.66,1.151),s=.8)
     window(0,2.08,1.95,.95,1.6,frame=wal(),strength=1)
     for s in(-1,1):
         for i in range(6):cyl(.05,2.0,(s*(.55+i*.075),1.96-(i%2)*.04,1.95),tex('velour_velvet',.5,tint=(.42,.04,.07),rough=.9,sheen=.4))
     box((2.1,.05,.05),(0,1.95,2.96),brass(),bev=.02)
     load('side_table_tall_01',(0,.75,0),s=1.12);z=.853
     box((.21,.21,.035),(0,.75,z+.018),tex('velour_velvet',.2,tint=(.05,.06,.2),rough=.9,sheen=.6),bev=.017);gem(.05,(0,.75,z+.082),(12,8,0),dia())
-    ball(.17,(0,.75,z+.12),pbr((1,1,1),0,.0,1,1.02,coat=1),(1,1,1.15));ring(.165,.012,(0,.75,z+.008),brass());light((.1,.5,1.75),(0,.75,.9),.08,7,(1,.95,.85));tag('20',(.0,.58,.66))
+    vitrine(0,.75,z,.30,.30);light((.1,.5,1.75),(0,.75,.9),.08,7,(1,.95,.85));tag('20',(.0,.58,.66))
     load('ArmChair_01',(-.86,.25,0),(0,0,38),.9,mat=pbr((.33,.52,.55),rough=.85));tag('7',(-1.0,.25,.60))
     load('side_table_tall_01',(.86,.1,0),(0,0,20),.86);paper(.17,.11,(.86,.07,.66),(0,0,24),lines=3,col=(.95,.9,.8));tag('11',(.86,-.02,.58))
     load('Chandelier_02',(0,.6,2.25),s=1.15);light((0,.6,2.5),None,.25,75,(1,.68,.38),'POINT');light((1.3,1.5,1.75),None,.06,14,(1,.55,.25),'POINT');light((-1.7,-.6,2.2),(-1,1.5,.9),.7,34,(1,.7,.42));light((1.2,-1.4,2.2),(.6,1,.7),.9,34,(1,.72,.45));light((0,1.7,2.3),(0,0,.6),.8,16,(.35,.55,1))
     cam(C('mA',(1.05,-3.0,1.42)),A('mA',(.0,1,1.12)),37);out('mA')
+def vitrine(x,y,z,w=.27,h=.27):
+    """a square museum display case: thin glass, brass edges, a small lock in front"""
+    b=brass(.25);g=pbr((1,1,1),0,.0,1,1.02,coat=1);box((w,w,h),(x,y,z+h/2),g,bev=0);q=w/2
+    for a in(-1,1):
+        for c in(-1,1):box((.009,.009,h),(x+a*q,y+c*q,z+h/2),b,bev=.001)
+        for k in(0,h):box((w+.009,.009,.012 if k==0 else .009),(x,y+a*q,z+k),b,bev=.001);box((.009,w+.009,.012 if k==0 else .009),(x+a*q,y,z+k),b,bev=.001)
+    box((.036,.014,.042),(x,y-q-.006,z+.030),b,bev=.003);cyl(.005,.004,(x,y-q-.014,z+.034),pbr((.01,.01,.01)),(90,0,0));box((.004,.004,.012),(x,y-q-.014,z+.026),pbr((.01,.01,.01)),bev=0)
 def clock(loc,s,lit=1):
     e=load('vintage_grandfather_clock_01',(0,0,0),skip=('Hand',))
     for n in e['parts']:
@@ -54,6 +61,9 @@ def shelf(cx,y,w,h,n,seed,skip=()):
     for i in range(n):
         z=.12+i*(h-.12)/n;box((w,.32,.03),(cx,y,z),m)
         if i not in skip:books(cx-w/2+.05,cx+w/2-.05-(i*37%5)*.05,y-.04,z+.016,seed+i,min(.3,(h/n)*.78))
+def cup(x,y,z,rot=0,s=1.0):
+    """a white tea cup on its saucer"""
+    e=empty((x,y,z),(0,0,rot),s);w=pbr((.86,.82,.72),rough=.3,coat=.6);b=pbr((.05,.16,.42),rough=.4);cyl(.050,.010,(0,0,.006),w,r2=.076,par=e);cyl(.026,.062,(0,0,.044),w,r2=.050,par=e);cyl(.0505,.006,(0,0,.070),b,par=e);cyl(.045,.002,(0,0,.0745),pbr((.16,.06,.02),rough=.1),par=e);ring(.020,.005,(.056,0,.046),w,(90,0,0),par=e)
 def library():
     reset(800,1000,64,hs=.04)
     room(4.2,4.2,3.2,tex('dark_wood',1.4),tex('wpB',.7,rough=.8),wal(),wh=1.05)
@@ -63,10 +73,9 @@ def library():
     B=[tex('brown_leather',.3,tint=c) for c in((.8,.12,.1),(.1,.35,.25),(.14,.2,.55),(.6,.4,.15),(.25,.15,.12))];g=brass(.4)
     for i in range(5):box((.25-.01*i,.18,.032),(-.45,.33,z+.017+i*.034),B[i],(0,0,(i*47%17)-8),bev=.006);box((.23-.01*i,.174,.022),(-.45,.332,z+.017+i*.034),pbr((.75,.66,.48)),(0,0,(i*47%17)-8),bev=.001)
     load('treasure_chest',(.06,.42,z),s=.34);tag('32',(.06,.2,.95))
-    for i,(x,y) in enumerate(((.38,.18),(.52,.32),(.40,.44))):load('brass_goblets',(x,y,z),(0,0,i*70),.62,only=['_01'])
-    for x in(-.24,.27):load('wooden_candlestick',(x,.55,z),s=1.15);flame((x,.55,z+.268),1.3,7)
+    for i,(x,y) in enumerate(((.40,.02),(.57,.13),(.42,.21))):cup(x,y,z,-40+i*50)
+    for x in(-.23,.33):load('Lantern_01',(x,.54,z),(0,0,20),1.05);flame((x,.54,z+.125),1.4,5)
     load('side_table_01',(-.98,.3,0),s=.8)
-    for i in range(4):load('wine_bottles_01',(-.52+i*.17,-.27+(i%2)*.09,.006),(0,0,i*50),1.1,only=['bordeaux'])
     load('GreenChair_01',(1.05,.1,0),(0,0,-48),.9)
     paper(.21,.29,(-.02,.1,z+.002),(0,0,-9),lines=11);tag('38',(-.05,-.05,.72))
     light((0,-.2,2.75),(0,.5,.7),.5,60,(1,.7,.42));light((-1.6,-1.2,2.4),(-.9,1.6,1.4),.8,55,(1,.68,.4));light((1.7,-1.2,2.4),(1,1.6,1.4),.8,48,(1,.68,.4));light((1.9,.6,2),(0,.3,.7),.8,16,(.4,.6,1))
@@ -146,7 +155,7 @@ def office():
     load('Lantern_01',(-1.55,1.42,.785),s=1.1);flame((-1.55,1.42,.92),1.4,6);load('book_encyclopedia_set_01',(-1.05,1.45,.785),s=.85)
     load('small_wooden_table_01',(.1,.55,0),s=1.5);z=.80;shade(.62,.68,z,13)
     paper(.21,.29,(-.02,.4,z+.002),(0,0,8),lines=10);tag('45',(-.02,.3,.74));load('vintage_pocket_watch',(-.38,.36,z+.008),(90,0,20),1.5,ground=False);tag('26',(-.43,.28,.72))
-    load('decorative' if 0 else 'cigarette_case',(.32,.38,z),(0,0,20),.7,only=['cover_b'])if 0 else None;load('seadogs_compass',(.33,.42,z),(0,0,20),1.1)
+    load('seadogs_compass',(.33,.42,z),(0,0,20),1.1)
     load('ArmChair_01',(.98,.2,0),(0,0,-42),.92,mat=tex('brown_leather',.5,tint=(.8,.5,.4)))
     bin_=pbr((.10,.08,.07),.8,.45);cyl(.17,.34,(-.85,.1,.17),bin_,r2=.21);cyl(.19,.02,(-.85,.1,.325),tex('snow_02',.12,tint=(.05,.05,.05)));random.seed(2)
     for i in range(16):box((.07,.05,.002),(-.85+random.uniform(-.1,.1),.1+random.uniform(-.1,.1),.34+random.uniform(0,.03)),tex('rough_linen',.1,tint=random.choice([(.05,.04,.04),(.3,.2,.12),(.12,.09,.07)])),(random.uniform(-40,40),random.uniform(-40,40),random.uniform(0,180)),bev=0)
@@ -165,7 +174,8 @@ def lab():
     paper(.62,.86,(1.12,1.975,1.86),(90,0,0));ink_=pbr((.05,.03,.05),rough=.9);box((.52,.004,.012),(1.12,1.968,2.12),ink_,bev=0);tag('12',(1.12,1.95,1.86))
     for i in range(3):box((.50,.004,.075),(1.12,1.968,2.03-i*.2),pbr((.45,.05,.04),rough=.9),bev=0);[box((.50-.12*(k%2),.004,.014),(1.12-.03*(k%2),1.968,1.965-i*.2-k*.03),ink_,bev=0) for k in range(3)]
     box((.95,.22,.03),(1.12,1.86,1.30),m,bev=.004);random.seed(5)
-    for i in range(6):cyl(.045,.2+.05*(i%3),(.74+i*.15,1.86,1.42+.025*(i%3)),pbr([(.10,.28,.16),(.42,.16,.05),(.12,.20,.34)][i%3],rough=.25,coat=1),bev=.008);cyl(.017,.08,(.74+i*.15,1.86,1.55+.05*(i%3)),pbr((.55,.38,.2),rough=.6))
+    for i in range(5):
+        x=.76+i*.18;h=(.17,.13,.20)[i%3];co=pbr([(.10,.30,.18),(.50,.24,.06),(.14,.24,.42)][i%3],rough=.2,coat=1);cyl(.058,h,(x,1.86,1.315+h/2),co,bev=.012);cyl(.052,.04,(x,1.86,1.315+h+.018),co,r2=.020);cyl(.020,.05,(x,1.86,1.315+h+.055),co);cyl(.024,.028,(x,1.86,1.315+h+.09),pbr((.50,.34,.18),rough=.7));box((.07,.004,.07),(x,1.800,1.315+h*.45),pbr((.92,.86,.70),rough=.8),bev=0)
     load('WoodenTable_01',(0,.95,0),s=1.55);z=.851
     load('chemistry_set',(-.35,1.05,z),s=1.25);load('vintage_microscope',(.62,.95,z),(0,0,35),1.0);load('Lantern_01',(1.02,.82,z),(0,0,10),1.05);tag('47',(1.02,.7,z-.03))
     c=GC

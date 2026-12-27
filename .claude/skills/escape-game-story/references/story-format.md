@@ -8,8 +8,10 @@ One file: `src/stories/<number>-<name>.js`, starting with `STORIES.<key>={`. The
 |---|---|
 | `name`, `when`, `pitch` | shown on the home page. The pitch ends on the question that makes people press Open |
 | `theme` | `{e: accent, d: dark background, d2: lighter dark}`. A new trio for every story |
+| `poster` | the poster on the home page: `{bg:'#c22f25',ink:'#fff',at:'50% 48%'}`: paper colour, letter colour, which part of the cover shows. A paper colour no other adventure has |
+| `when`, `way` | one short line each, both languages: place and year; the way to play in three words |
 | `back`, `table`, `cover` | picture names: card back, table top, home picture |
-| `cast` | `['cast_x', N]`, the strip of N portraits |
+| `cast` | `['cast_x', N]`, a strip of N squares showing the belongings of N people (never faces) |
 | `glass`, `lens` | name of the viewing glass, and its effect: `amber`, `blue` or `red` (red hides everything red). A new effect is a CSS rule `.lens.<name> .tint` |
 | `bagName`, `bag` | the bag picture and its items: `{lens:1}` for the glass, `{n:9}` an object that adds 9, `later:1` when it is won during the game |
 | `found` | for `tests/logic.js`: numbers players work out, and the card(s) that give them, `{19:29, 92:[35,10]}` |
@@ -19,10 +21,10 @@ One file: `src/stories/<number>-<name>.js`, starting with `STORIES.<key>={`. The
 
 | field | meaning |
 |---|---|
-| `t` | `start`, `place` (room or discovery), `obj` (gold circle), `use` (blue diamond: add an object here), `gear` (has a machine), `doc` (paper to read), `no` (trap, costs two minutes), `end` |
+| `t` | `start`, `place` (room or discovery), `obj` (gold circle), `use` (blue square: add an object here), `gear` (has a machine), `doc` (paper to read), `no` (trap; three wrong cards in two minutes cost one minute), `end` |
 | `img` | picture name. `paper:1` for a sheet of paper instead |
 | `n`, `x` | name and text. `x2` replaces the text once the machine is solved |
-| `need` | what must have happened before the card can be turned: card numbers, `'bag'`, `'done32'` (machine of card 32 solved). A card taken too early goes back and costs 30 seconds. **Every card except 1 and 10 needs this**, or a lucky guess breaks the story |
+| `need` | what must have happened before the card can be turned: card numbers, `'bag'`, `'done32'` (machine of card 32 solved). A card taken too early goes back. **Every card except 1 and 10 needs this**, or a lucky guess breaks the story |
 | `out` | cards it sends to the discard, shown crossed out. Never discard a card whose text or picture is still useful for the final proof |
 | `tags`, `hid` | numbers visible in the picture; small numbers hidden in it. Their places come from the drawing (`tag('7', point)`) or from `pos:{7:[x%, y%]}` |
 | `glow` | what only the glass shows: `['book', key]`, `['print', key, dx, dy]`, `['num', key, dx, dy, 21]`. `key` is a position name of the picture |
@@ -34,25 +36,34 @@ One file: `src/stories/<number>-<name>.js`, starting with `STORIES.<key>={`. The
 | `doc`, `cls` | HTML of a paper; `cls` picks the look: `wire` telegram, `rail` timetable, `seal` official record, `bill` poster (a line with `<i class="redx"></i>` is painted over in red until the red glass is held on it), `cast` list of people made with `who('cast_x',N,i,name,text)`, `pict` with a picture `pic` |
 | `h` | hints: `[[1, 2, solution], [1, 2, solution]]`. Hint 1 says where to look, hint 2 how to think, 3 is the full answer with the number of the next card |
 
-## Machines (`mach`)
+Also:
 
-`win` is the text on success; `go` offers the next card; `bag` adds an object with that number to the bag.
+| field | meaning |
+|---|---|
+| `early` | what the app says when a card is found by reasoning but the story is not there yet: the card goes back, free of charge. It must sound like "not yet", never like "wrong idea". The app says by itself when that card can be taken |
+| `imgL:['x19','x19f']` | another picture per language, when lettering is painted in it |
+| `[[94\|sentence]]` | in a text: a sentence with a number, which the notebook keeps |
+| `act:['Fold the letter','Plier la lettre']` | what the button that opens the machine says: name the gesture |
+| `mach.after:[50]` | the machine is only suggested once these cards have been seen |
+| `pos:{17:[37,62]}` | place of a number in %, when it hides something in the picture |
+| `cls:'… roomy'` | larger writing for a paper with few words |
+| `<br>` in `end` | cuts the last text into paragraphs |
+| `overlay`, `mach` | the machine opened on the card |
 
-| `k` | the player | data |
-|---|---|---|
-| `code` | sets four wheels | `a:'3524'`, `sep:1` for a time |
-| `dials` | turns three rings of words | `o:` the words, `a:[i,j,k]`, `s:` start |
-| `books` | presses the true items in order | `b:[[description, sunAngle, shadow], …]` or `[description, '<svg…>']`, `a:` order |
-| `plates` | slides and turns one glass plate over another until a number appears | `a:'58'`, card has `overlay:'plates'` |
-| `strips` | puts a torn page back together; a pale number appears | card has `overlay:'torn', torn:{n, h, rows}` |
-| `wheel` | sets a cipher wheel | `code:[[TEXT, shift],[TEXTE, shift]]`, card has `overlay:'cipher'` |
-| `pipes` | turns pipes until the gas flows | nothing, or `path` and `rot` for a new layout. `shadow:'42'` adds a second half: slide the lamp until the shadow draws that number |
-| `fold` | chooses two of three folds, so that the letter says something else | `rows:` four columns of words per language, `a:[1,3]` the right folds; every other pair of folds must read as nonsense or as innocent. Card has `overlay:'fold'` |
-| `seats` | places people round a table from what they said | `behind:` what stands behind each chair, clockwise, `names:`, `a:` index of the name on each chair. Card has `overlay:'seats'`. Check on paper that only one seating works |
+## Machines
 
-`overlay:'ticket', tick:{n:'40', t:[…]}` is a punched ticket whose true holes only show through the glass.
+`mach:{k:'name', …, win:[en,fr], go:n}`: `win` is said on success, `go` offers the next card, `why:[[a, b, [en,fr]], …]` gives a reason when `a` was done before `b`.
 
-**Every new story brings at least one new machine.** Add an entry to `MA` in `src/app.js`: `html(d, m)` draws it, `ok(d, m)` or `bind(d)` decides. Keep the state in `d` while it is open, or in `S().m[d.n]` when it must be saved. It must work with a finger, a mouse and the keyboard, and be drawn like the cards: thick ink outline, flat colour.
+Shared by all: `code`, `dials`. Everything else belongs to one adventure and is **not reused**: `src/moves.js` and `src/patrol.js` (train: `patrol`, `shunt`, `plan`), `src/lamps.js` (London: `strip`, `rub`, `gears`, `tint`, `sight`, `blink`, `pipes`, `fit`, `turns`, `fold`), the manor's `seats` and `grille` in `src/app.js`. Read them as examples.
+
+A new adventure brings its own file `src/<name>.js`, added to the list in `build.py`:
+
+- `MA.x={html(d,m){…}, ok(d,m){…}, bind(d){…}}` draws the machine in its window and decides;
+- `OV.x=…` draws one that lies on the card itself, `DO.x=…` adds a tap action;
+- words go in `TXT`, always `['English','Français']`;
+- keep the state in `d` while it is open, or in `S().m[d.n]` when it must be saved;
+- it works with a finger, a mouse and the keyboard, and is drawn like the cards: thick ink outline, flat colour;
+- a program in `tests/machines.js` or `tests/logic.js` must prove that it has exactly one answer.
 
 ## The ending (card 70)
 

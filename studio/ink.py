@@ -5,7 +5,8 @@ hx=lambda s:[np.array([int(c[i:i+2],16) for i in(0,2,4)],'f4')/255 for c in s.sp
 PAL={ # ink, cool shade tint, warm light, then the paints
  'm':('14122a','5a5f9c','ffe3b0',hx('1d4650 2f6f72 7fb0a0 7d2440 c2453f e8825a f0c08a f7ead0 c98a35 6b3f3a 3a2a44 8f86a8')),
  't':('101a33','4a67a8','ffd9a0',hx('17375e 2c6a94 8fbccb 7c1f33 b8372f e0713c f2b978 f8ecd4 b9803a 5e3232 2c2745 7d93a8')),
- 'l':('14201f','4f7a80','ffe6a0',hx('1f423f 4a7466 9dbb98 6e2a2a a8472c d98438 eec275 f6ebcf a87a34 57402f 2b2e33 8a9690'))}
+ 'l':('14201f','4f7a80','ffe6a0',hx('1f423f 4a7466 9dbb98 6e2a2a a8472c d98438 eec275 f6ebcf a87a34 57402f 2b2e33 8a9690')),
+ 'p':('1b1433','5d549a','ffe0a8',hx('34275a 5a4688 a08fc4 7a2a4a c2476a e08a3c f0c480 f8ecd4 bf8a3a 6b4238 2b2342 8c84a8'))}
 def blur(a,s):return cv2.GaussianBlur(a,(0,0),s)
 def ss(a,b,x):t=np.clip((x-a)/(b-a),0,1);return t*t*(3-2*t)
 def load(n):
@@ -59,6 +60,7 @@ def go(n,case=None,out=None):
     shade=ss(.34-edge,.34+edge,T)[...,None];deep=ss(.10-edge,.10+edge,T)[...,None];lit=ss(.70-edge,.70+edge,T)[...,None];hot=ss(1.0-edge,1.0+edge,T)[...,None]
     pale=ss(.62,.80,base.min(-1))[...,None];sh=base*(cool*.60+.10)*.78+cool*.13;sh=sh*(1-pale)+(base*np.array([.74,.70,.72]))*pale;dp=sh*.72+ink*.34;li=base*.55+(1-(1-base)*(1-warm*.55))*.45;ho=li*.35+warm*.65
     O=dp*(1-deep)+sh*deep;O=O*(1-shade)+base*.94*shade;O=O*(1-lit)+li*lit;O=O*(1-hot)+ho*hot;m1=ss(.52-edge,.52+edge,T)[...,None];m2=ss(.86-edge,.86+edge,T)[...,None];m0=ss(.23-edge,.23+edge,T)[...,None];O=O*(.90+.12*m0)*(.94+.09*m1)*(.97+.07*m2);O=O*(1+.30*(T-blur(T,14)).clip(-.5,.5)[...,None])
+    fig=blur((ob>2000).astype('f4'),.7)[...,None];l0=O.mean(2,keepdims=True);O=O*(1-fig)+fig*((ink*.80+cool*.10+O*.16)*(1-lit*.55)+(O*.55+warm*.10)*lit*.55)
     em=ss(.4,1.2,E.max(2))[...,None];O=O*(1-em)+(warm*.35+np.array([1,.98,.9])*.65)*em
     # views through windows are drawn from their own colours
     e1=E.max(2);vw=((e1>.0005)|(cv2.morphologyEx((e1>.0005).astype('u1'),cv2.MORPH_CLOSE,np.ones((9,9)))>0))&(em[...,0]<.5)
