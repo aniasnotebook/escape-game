@@ -62,7 +62,7 @@ def main():
         out = sys.argv[sys.argv.index('--page') + 1]; os.makedirs(f'{out}/img', exist_ok=True)
         for n in used(js, css): shutil.copy(f'{D}/img/{n}.jpg', f'{out}/img/')
         for f in glob.glob(f'{D}/img/*.png'): shutil.copy(f, f'{out}/img/')
-        shutil.copytree(f'{D}/img/s', f'{out}/img/s', dirs_exist_ok=True)
+        js = js.replace('img/s/', 'img/')  # one size of picture is enough there: fewer files to send
         shutil.copytree(f'{D}/img/m', f'{out}/img/m', dirs_exist_ok=True)  # the parts of the machines
         write(f'{out}/index.html', f'''<!DOCTYPE html>
 <html lang="en">
