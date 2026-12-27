@@ -37,11 +37,12 @@ def jcase(x,y,z,rot=0,s=1,star=0,op=1):
     return e
 def shards(x,y,z=.012,s=1,seed=2):
     """a broken plate: the same plate as everywhere, in seven clean pieces"""
-    random.seed(seed);w=pbr((.93,.89,.78),rough=.3);n_=pbr((.10,.18,.42),rough=.4);A=[0,.8,1.7,2.4,3.5,4.4,5.4,6.2832]
-    for a0,a1 in zip(A,A[1:]):
-        am=(a0+a1)/2;k=random.uniform(.03,.11)*s;e=empty((x+math.cos(am)*k,y+math.sin(am)*k,z+.004),(random.uniform(-9,9),random.uniform(-9,9),random.uniform(-22,22)),s);R0=random.uniform(.012,.03)
-        f=lambda u,v:(lambda a,r:(r*math.cos(a),r*math.sin(a),.004+.018*max(0,(r-.085)/.045)**1.3))(a0+(a1-a0)*u,R0+(.13-R0)*v);sheetm(f,16,14,w,par=e,th=.006)
-        for r0,r1 in((.098,.102),(.118,.125)):sheetm(lambda u,v:(lambda a,r:(r*math.cos(a),r*math.sin(a),.0062+.018*max(0,(r-.085)/.045)**1.3))(a0+(a1-a0)*u,r0+(r1-r0)*v),16,2,n_,par=e,th=0)
+    w=pbr((.93,.89,.78),rough=.3);n_=pbr((.10,.18,.42),rough=.4)
+    # one big piece that stayed where it fell, and six others thrown to one side: never a ring
+    for a0,a1,R0,dx,dy,rz in((.5,3.3,.0,-.075,.030,0),(3.3,4.1,.030,-.045,-.105,38),(4.1,4.75,.050,.085,-.150,-70),(4.75,5.5,.018,.120,-.010,24),(5.5,6.05,.060,.235,.055,115),(6.05,6.35,.075,.180,-.205,-150),(6.35,6.783,.055,.060,.150,60)):
+        am=(a0+a1)/2;cx,cy=.075*math.cos(am),.075*math.sin(am);e0=empty((x+dx*s+cx*s*(a1-a0<2),y+dy*s+cy*s*(a1-a0<2),z+.004),(0,0,rz),s);e=empty((-cx*(a1-a0<2),-cy*(a1-a0<2),0),(0,0,0));e.parent=e0
+        f=lambda u,v:(lambda a,r:(r*math.cos(a),r*math.sin(a),.004+.018*max(0,(r-.085)/.045)**1.3))(a0+(a1-a0)*u,R0+(.13-R0)*v);sheetm(f,24,14,w,par=e,th=.006)
+        for r0,r1 in((.098,.102),(.118,.125)):sheetm(lambda u,v:(lambda a,r:(r*math.cos(a),r*math.sin(a),.0062+.018*max(0,(r-.085)/.045)**1.3))(a0+(a1-a0)*u,r0+(r1-r0)*v),24,2,n_,par=e,th=0)
 def pcard(x,y,z,rot,s=1,t=''):
     e=empty((x,y,z),(0,0,rot),s);c=pbr((.95,.90,.76),rough=.9);P._box((.13,.004,.075),(0,-.020,.036),c,(-28,0,0),bev=.001,par=e);P._box((.13,.004,.075),(0,.020,.036),c,(28,0,0),bev=.001,par=e)
     if t:text(t,.024,(0,-.0232,.036),INK_(),(62,0,0),.0003,par=e)
