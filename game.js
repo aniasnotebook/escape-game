@@ -91,7 +91,7 @@ STORIES.p={
    if(D.k=='quiz')return['.quiz fieldset',['Choose your answer, then press Accuse. In some cases you also show two cards as proof.','Choisissez votre réponse, puis Accuser. Dans certaines enquêtes, vous montrez aussi deux cartes comme preuves.']];
    if(D.k=='bag'){g.bag=1;return['.dlg .x',['Here is what you own. Objects with a number are added to a blue diamond. Close the bag with the cross.','Voici ce que vous possédez. Un objet avec un numéro s’ajoute à un losange bleu. Fermez le sac avec la croix.']]}
    if(D.k=='notes'){g.notes=1;return['.dlg .x',['Handy when you stop and come back another day. Close it.','Pratique quand on reprend un autre jour. Fermez.']]}
-   if(D.k=='hint'&&D.n==20){if(!D.l)return['[data-lv="1"]',['Two hints, then the solution. They cost no time, only a star or two at the end. Try the first one.','Deux indices, puis la solution. Ils ne coûtent pas de temps, seulement une étoile ou deux à la fin. Essayez le premier.']];g.hint=1;return['.dlg .x',['Every card has its hints. The Hint button opens them for any card. Close.','Chaque carte a ses indices. Le bouton Indice les ouvre pour n’importe quelle carte. Fermez.']]}
+   if(D.k=='hint'&&D.n==20){if(!D.l)return['[data-lv="1"]',['Two hints, then the solution. They cost no time, only a little of your score at the end. Try the first one.','Deux indices, puis la solution. Ils ne coûtent pas de temps, seulement un peu de votre score à la fin. Essayez le premier.']];g.hint=1;return['.dlg .x',['Every card has its hints. The Hint button opens them for any card. Close.','Chaque carte a ses indices. Le bouton Indice les ouvre pour n’importe quelle carte. Fermez.']]}
    if(D.k=='mach')return['.wheels',['Your turn! Set the four wheels with the arrows, then press Open. The letter gives the figures, the back of the card tells how to read them.','À vous ! Réglez les quatre molettes avec les flèches, puis Ouvrir. La lettre donne les chiffres, le dos de la carte dit comment les lire.']];
    if(D.k=='deck')return has(11)?null:['.dlg [data-peek="11"]',['The cards still to be found, face down. Take number 11, or type it.','Les cartes encore à découvrir, face cachée. Prenez le numéro 11, ou tapez-le.']];
    if(D.go)return['[data-act=goto]',['A machine that is solved often gives you the next card.','Une machine résolue donne souvent la carte suivante.']];
@@ -602,7 +602,7 @@ const left=g=>{const t=3600-g.t;return t<0?'+'+fmt(-t):fmt(t).replace(/^0/,'')};
 const steps=()=>{if(window.claude||!(G.at||PG||D))return;for(let d=history.state?.in||0;d<4;)history.pushState({in:++d},'')};
 document.addEventListener('click',()=>setTimeout(steps));document.addEventListener('pointerup',()=>setTimeout(steps));let away=0;
 function home(){if(history.state?.in&&!window.claude){away=1;history.go(-history.state.in)}if(G.at&&S()){save()}G.at=null;PG=null;cv.hidden=true;V=D=null;save();document.body.style.cssText='';awake();overlay()}
-const stars=n=>[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" class="${i<=n?'on':''}"><path d="M12 2l3 6.600 7 .8-5.200 4.800 1.500 7L12 17.600 5.700 21.200l1.500-7L2 9.400l7-.8z"/></svg>`).join('');
+const stars=n=>[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" class="${i<=n?'on':''}"><path d="M5.500 2.500h13v18h-13z"/><path class="sl" d="M2.500 21.500h19"/><circle class="kn" cx="15" cy="12" r="1.300"/></svg>`).join('');
 function game(){document.body.style.cssText=themed(st())}
 const deckLeft=()=>Object.keys(st().cards).map(Number).filter(n=>!S().seen.includes(n)&&n!=1);
 const draw=()=>{if(G.at)game();overlay()};

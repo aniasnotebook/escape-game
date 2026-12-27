@@ -100,7 +100,7 @@ const left=g=>{const t=3600-g.t;return t<0?'+'+fmt(-t):fmt(t).replace(/^0/,'')};
 const steps=()=>{if(window.claude||!(G.at||PG||D))return;for(let d=history.state?.in||0;d<4;)history.pushState({in:++d},'')};
 document.addEventListener('click',()=>setTimeout(steps));document.addEventListener('pointerup',()=>setTimeout(steps));let away=0;
 function home(){if(history.state?.in&&!window.claude){away=1;history.go(-history.state.in)}if(G.at&&S()){save()}G.at=null;PG=null;cv.hidden=true;V=D=null;save();document.body.style.cssText='';awake();overlay()}
-const stars=n=>[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" class="${i<=n?'on':''}"><path d="M12 2l3 6.600 7 .8-5.200 4.800 1.500 7L12 17.600 5.700 21.200l1.500-7L2 9.400l7-.8z"/></svg>`).join('');
+const stars=n=>[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" class="${i<=n?'on':''}"><path d="M5.500 2.500h13v18h-13z"/><path class="sl" d="M2.500 21.500h19"/><circle class="kn" cx="15" cy="12" r="1.300"/></svg>`).join('');
 function game(){document.body.style.cssText=themed(st())}
 const deckLeft=()=>Object.keys(st().cards).map(Number).filter(n=>!S().seen.includes(n)&&n!=1);
 const draw=()=>{if(G.at)game();overlay()};
