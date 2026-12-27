@@ -18,12 +18,12 @@ def dk35():
 def dk48():
     rug_(OC_);p=Pr(3,9,97,163,(236,222,184),14);p.rect(5.5,11.5,94.5,160.5,None,(70,60,50),.6);p.rect(6.6,12.6,93.4,159.4,None,(70,60,50),.22);sheet_(p,'k48',z=.024);[pin_(x,y,.026) for x in(6,94) for y in(12,160)];shot('dk48')
 def dk19():
-    """the bench where he left it: the envelope with a name and no stamp, his pencil, two screws. The letter itself is laid over by the game"""
+    """the bench where he left it: the envelope with a name and no stamp, his pencil, one screw. The letter itself is laid over by the game"""
     base();u=X(1)-X(0);e=E3(X(55),Y(121),.004,-5);c=pbr((.86,.76,.54),rough=.95);BX((70*u,37*u,.004),(0,0,.002),c,bev=.001,par=e)
     BX((60*u,30*u,.0015),(-3*u,3*u,-.0015),c,(0,0,3),bev=0,par=e);i=pbr((.05,.09,.26),rough=.9)
     q=text('Miss A. Croft',11.5*u,(-2*u,-1*u,.0042),i,(0,0,1),.0002,font='caveat',par=e);q.data.offset=.0002
     sheetm(lambda a,b:((a-.5)*34*u,-9*u+.25*u*math.sin(a*9)+(b-.5)*.55*u,.0043),30,2,i,par=e,th=0)
-    pencil(37,19.5,76,14.5,(.03,.14,.09),.006);[screw((X(x),Y(y),.004),(0,0,0),None,.0085,a) for x,y,a in((9,109,20),(14,119,70))];shot('dk19')
+    pencil(37,19.5,76,14.5,(.03,.14,.09),.006);[screw((X(x),Y(y),.004),(0,0,0),None,.0085,a) for x,y,a in((12,116,58),)];shot('dk19')
 def dk75():
     PA.book('k75',(.20,.045,.030),1,1,ribbon=(.05,.20,.22));shot('dk75')
 def dk50():

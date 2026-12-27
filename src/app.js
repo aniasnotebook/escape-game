@@ -128,7 +128,9 @@ addEventListener('resize',()=>coach());addEventListener('scroll',()=>!cv.hidden&
 function bindLens(){
  const f=$('#big .front'),l=$('#lens'),r=$('#rim');if(!l)return;const set=()=>{l.style.clipPath=`circle(${22}cqw at ${V.lens.x}% ${V.lens.y}%)`;r.style.left=V.lens.x+'%';r.style.top=V.lens.y+'%'};set();
  const mv=e=>{const b=f.getBoundingClientRect();V.lens={x:Math.max(3,Math.min(97,(e.clientX-b.left)/b.width*100)),y:Math.max(3,Math.min(97,(e.clientY-b.top)/b.height*100))};set()};
- f.onpointerdown=e=>{e.preventDefault();f.setPointerCapture(e.pointerId);mv(e);f.onpointermove=mv};f.onpointerup=f.onpointercancel=()=>{f.onpointermove=null;coach()};
+ f.onpointerdown=e=>{e.preventDefault();f.setPointerCapture(e.pointerId);f.at=[e.clientX,e.clientY];mv(e);f.onpointermove=mv};f.onpointercancel=()=>{f.onpointermove=null;coach()};
+ /* a short tap on a number takes the card, with the filter on or off */
+ f.onpointerup=e=>{f.onpointermove=null;const t=f.at&&Math.hypot(e.clientX-f.at[0],e.clientY-f.at[1])<8&&document.elementsFromPoint(e.clientX,e.clientY).find(q=>q.dataset?.tag);if(t){V.lens=null;return t.click()}coach()};
  r.onkeydown=e=>{const d={ArrowLeft:[-3,0],ArrowRight:[3,0],ArrowUp:[0,-2],ArrowDown:[0,2]}[e.key];if(d){e.preventDefault();e.stopPropagation();V.lens.x=Math.max(3,Math.min(97,V.lens.x+d[0]));V.lens.y=Math.max(3,Math.min(97,V.lens.y+d[1]));set()}}}
 /* pop-ups whose inside is written here: [class, title, can be closed] and the inside itself */
 const PN={rules:()=>['wide',T('rules'),true],bag:()=>['bagd',st().bagBtn?L(st().bagBtn):T('bag'),true],mach:d=>['mach '+C(d.n).mach.k,L(C(d.n).n),true],quiz:()=>['wide quiz',L(C(70).n),true],end:()=>['wide endd',T('solved'),false]};
