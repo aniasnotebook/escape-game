@@ -70,7 +70,7 @@ function face(n,o={}){const c=C(n),s=S(),done=s.done.includes(n),lens=o.lens;
  if(c.overlay=='ticket')inner+=ticket(c.tick,0);if(c.overlay=='torn')inner+=`<div class="tornwrap${done?" ok":""}">${strips(c.torn,done?[0,1,2,3,4,5]:s.m[n]||STR0)}</div>`;
  if(c.overlay=='cipher')inner+=cipher(c.mach,lens,done);if(c.overlay=='plates'&&done)inner+=joined(c.mach.a);if(c.overlay=='grille')inner+=done?`<div class="cipher clear grd"><p>${L(c.mach.msg)}</p></div>`:`<div class="grw">${grid(c.mach)}</div>`;if(c.overlay=='round')inner+=`<div class="rdw">${streets(c.mach,s.m[n]||[c.mach.s])}</div>`;if(c.overlay=='fold')inner+=letter(c.mach,done?c.mach.a:[]);if(c.overlay=='seats')inner+=`<div class="seatwrap">${seating(c.mach,done?c.mach.a:s.m[n]||[])}</div>`;
  if(OV[c.overlay])inner+=OV[c.overlay](c,done,s.m[n]);
- if(c.labs)inner+=Object.entries(c.labs).map(([k,v])=>`<span class="lab" style="${at(pos(c.img,k))}">${v}</span>`).join('');
+ if(c.labs)inner+=Object.entries(c.labs).map(([k,v])=>`<${o.thumb?'span':`button data-lab="${v}"`} class="lab" style="${at(pos(c.img,k))}">${v}</${o.thumb?'span':'button'}>`).join('');
  if(c.doc)inner+=`<div class="dtxt ${c.cls||''}">${L(c.doc)}</div>`;
   if(lens)return`${inner}<div class="tint"></div>${c.overlay=='ticket'?ticket(c.tick,1):''}${lensArt(c)}`;
  const tag=(k,cls)=>{const p=c.pos?.[k]||pos(c.img,k),got=s.seen.includes(k);return`<${o.thumb?'span':`button data-tag="${k}"`} class="${cls}${got?' got':''}" style="${at(p)}">${k}</${o.thumb?'span':'button'}>`};
@@ -262,6 +262,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-seat]');if
  if(d.two){V.two=+d.two;V.flip2=false;V.fresh=false;sfx.flip();return overlay()}
  if(d.pick){const n=+d.pick;sfx.click();D=D.k=='hint'?{k:'hint',n,l:S().hints[n]||0}:{k:'mach',n};return overlay()}
  if(d.tag){const n=+d.tag;if(V.lens)return;return S().seen.includes(n)?(V={n},overlay()):can(n)?take(n):attempt(n,1)}
+ if(d.lab){if(V.lens)return;V=null;D={k:'deck',v:d.lab};sfx.click();return overlay()}
  if(d.key)return pad(d.key);if(d.lv){const l=+d.lv,s=S();s.hints[D.n]=Math.max(s.hints[D.n]||0,l);unlock('notes');D.l=l;sfx.click();save();return overlay()}
  if(d.item){sfx.click();const i=st().bag.items.find(x=>(x.n||'lens')==d.item);D.t=`<b>${L(i.name)}${i.n?` +${i.n}`:''}.</b> ${i.x?L(i.x):T(i.n?'bagX':'lensX')}`;return overlay()}
  if(d.up||d.dn){const i=+(d.up??d.dn),mc=C(D.n).mach,nn=MA[mc.k].n,k=nn?nn(mc):10;D.v[i]=(D.v[i]+(d.up?1:-1)+k)%k;D.err='';sfx.click();overlay();$(`[data-${d.up?'up':'dn'}="${i}"]`,ov)?.focus();return}

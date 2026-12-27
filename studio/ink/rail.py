@@ -1,4 +1,5 @@
 """Mr Tomorrow, redrawn with the fixed set (props.py). Same places, same clues, same cameras as night.py"""
+import random
 import fresh,night
 from night import *
 from fresh import ARGS
@@ -152,17 +153,22 @@ def n40():
     for q in(-2.1,2.1):P._cyl(.012,.34,(q,-1.55,4.1),k);lathe([(.05,.16),(.07,.12),(.20,0),(.21,-.02),(.19,-.02),(.05,.10)],g,(q,-1.55,3.80));lathe([(0,-.12),(.05,-.10),(.07,-.05),(.05,0),(0,.01)],WARM(1.2),(q,-1.55,3.80));light((q,-1.6,3.6),(q*.8,0,.4),.12,85,(1,.80,.50))
     light((-4,-6,6),(0,1,1.8),2.5,600,(.60,.74,1));light((0,-5,3.0),(-.6,.6,1.3),1.2,150,(1,.88,.68));cam((-.2,-8.3,1.75),(0,1.4,2.45),31);back_('night.png',60,zoom=1.05,dy=.04);out('n40',low=60)
 def shelf(x,y,z,w):box((w,.24,.03),(x,y,z),wood('oak'),bev=.006);[tube([(x+q*w*.36,y+.11,z-.17),(x+q*w*.36,y+.02,z-.15),(x+q*w*.36,y-.06,z-.08),(x+q*w*.36,y-.10,z-.018)],.010,brass(.25)) for q in(-1,1)]
+def bundle(p,rot):
+    """old newspapers tied up with cord: two turns side by side, and a fat double knot on top"""
+    e=empty(p,(0,0,rot));R=random.Random(4);h=.17
+    for i in range(9):box((.46+R.uniform(-.012,.012),.33+R.uniform(-.010,.010),h/9-.0015),(R.uniform(-.006,.006),R.uniform(-.006,.006),h/9*(i+.5)),pbr((.90,.86,.74) if i%2 else (.80,.77,.68),rough=.95),bev=.004,par=e)
+    k=ink_()
+    box((.40,.030,.001),(0,.115,h+.001),k,bev=0,par=e);[box((.17,.006,.001),(q*.115,.085-.026*j,h+.001),k,bev=0,par=e) for q in(-1,1) for j in range(9)]
+    for x in(-.016,.016):rope_([(x,-.172,.004),(x,-.176,h*.5),(x,-.170,h+.006),(x,0,h+.012),(x,.170,h+.006),(x,.176,h*.5),(x,.172,.004)],.0125,e,2)
+    for q in(-1,1):
+        for j in range(3):rope_([((j-1)*.024+q*.004,q*.026-.01+.030*math.cos(a),h+.036+.026*math.sin(a)) for a in[k_*math.pi/6 for k_ in range(13)]],.0125,e,2)
 def n66():
     cab();bed(.72);lampe(-.24,1.24,.88);e=empty((.22,1.10,.88),(0,0,-12),.74);cashbox(e);tag('19',(.24,1.0,.93))
-    # his rope, coiled on the carpet as he left it, with its fat double knot
-    C_=[]
-    for q in range(64):
-        a=q*math.pi/8;k_=1-.0035*q;C_.append((-.30+.235*k_*math.cos(a)*math.cos(.5)-.052*k_*math.sin(a)*math.sin(.5),.10+.235*k_*math.cos(a)*math.sin(.5)+.052*k_*math.sin(a)*math.cos(.5),.018+.0010*q+.004*(q%3==1)))
-    rope_(C_,.012);[rope_([(-.30+j_*.021+.072*math.cos(a)*-.48,.10+j_*.012+.072*math.cos(a)*.88,.050+.052*math.sin(a)) for a in[k_*math.pi/9 for k_ in range(-1,11)]],.012,None,2) for j_ in(-1,0,1)];rope_([C_[0],(-.05,.00,.018),(.02,-.10,.016),(.11,-.12,.016),(.17,-.20,.015)],.012)
-    for j_ in range(3):rope_([(.045+j_*.020,-.118+.028*math.cos(a),.034+.028*math.sin(a)) for a in[k_*math.pi/8 for k_ in range(17)]],.012,None,2)
+    # his old newspapers, tied up with the same cord and the same fat double knot as the case
+    bundle((-.30,-.02,0),24)
     note(.20,.14,(.66,-.10,.715),(0,0,18),lines=3,col=(.95,.72,.42));tag('46',(.66,-.12,.72));shelf(-.83,1.26,1.30,.56);tomes(-1.07,-.72,1.26,1.316,11,.24);note(.13,.17,(-.86,1.215,1.50),(82,14,0),lines=5,col=(.98,.86,.62));tag('55',(-.86,1.18,1.52));Y=.62;box((.03,.60,.08),(-1.12,Y,1.70),wood('dark'),bev=.01);[knob((-1.105,Y+q*.18,1.70),(0,90,0),s=.9) for q in(-1,1)]
     c=cloth((.10,.16,.30));sheetm(lambda u,v:(-1.075+.05*math.sin(u*9)*v+.02,Y-.18-.10+u*.20,1.69-v*.62),20,20,c,th=.010)
-    light((-.7,.3,1.9),(-.95,.7,1.5),.2,7,(1,.9,.75));lum();light((-.3,-.9,1.7),(-.25,.1,0),.3,10,(1,.88,.68));cam((-.62,-1.80,1.92),(.06,.62,.70),34);out('n66')
+    light((-.7,.3,1.9),(-.95,.7,1.5),.2,7,(1,.9,.75));lum();light((-.3,-.9,1.7),(-.25,.1,0),.3,10,(1,.88,.68));cam((-.62,-1.84,1.94),(-.03,.62,.70),35);out('n66')
 def n19f():n19('Monsieur Demain')
 def n19(w='Mr Tomorrow'):
     troom(3,2.4,2.4,.92,'carpC.png');tablet(1.5,.80,.40,.70);e=empty((0,.42,.725),(0,0,-14),1.35);cashbox(e)

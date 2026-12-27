@@ -291,7 +291,7 @@ svg.plan{width:100%;max-width:440px;max-height:46dvh;margin:auto;display:block}.
 .tag{width:9cqw;height:9cqw;font-size:4.600cqw;box-shadow:0 0 0 .6cqw var(--k),0 0 0 1.300cqw var(--e),0 0 0 1.800cqw var(--k)}button.tag:after{inset:-9px}
 .names.lay{display:grid!important;grid-template-columns:1fr 1fr;gap:6px;width:100%;max-height:30dvh;overflow:auto}.names.lay button{text-align:left;font-size:14px;padding:6px 10px}.names.lay b{font-family:'Playfair Display',serif;margin-right:6px}
 /* the plan: the hours and the moves stay on screen together */
-.dlg.plan .tl{gap:3px;flex:none}.dlg.plan .tl button,.tend{min-height:30px;padding:1px 10px;font-size:14px;line-height:1.15;grid-template-columns:48px 1fr;border-radius:5px}.dlg.plan .tl button:not(.on){background:#ffffff14;border:1px dashed #ffffff66}.dlg.plan .tl em{display:inline;margin-right:7px}.dlg.plan .names{flex:none;margin-top:4px;gap:5px}.dlg.plan .names button:disabled{display:none}.dlg.plan .names button{font-size:14px;line-height:1.2;padding:5px 9px}
+.dlg.plan .tl{gap:3px;flex:none}.dlg.plan .tl button,.tend{min-height:30px;padding:1px 10px;font-size:14px;line-height:1.15;grid-template-columns:48px 1fr;border-radius:5px}.dlg.plan .tl button:not(.on){background:#ffffff14;border:1px dashed #ffffff66}.dlg.plan .tl em{display:inline;margin-right:7px}.dlg.plan .names{flex:none;margin-top:4px;gap:5px}.dlg.plan .names button:disabled{opacity:.22}.dlg.plan .names button{font-size:14px;line-height:1.2;padding:5px 9px}
 @media(max-height:760px){.dlg.plan .tl button,.tend{min-height:27px;font-size:13px}}
 .fits .ref.pair{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:min(100%,330px);padding:4px;background:#f3e3c2}.fits .ref.pair .vlv{height:21dvh;max-height:210px;width:100%}.fits .ref.pair .plan{background:#dfe7e6}.fits .ref.pair i{border:2px dashed #14253a55;margin:8px}.fits .sel{outline:3px solid var(--cta,#1f5fd6);outline-offset:1px}
 .mach-err,.dlg .lck{margin-top:0}.dlg p:has(+.lck){min-height:4.2em;display:grid;place-items:center}
@@ -351,3 +351,5 @@ svg.grid text{stroke:#1c2c4e!important;stroke-width:.35px!important}
 .abc button{background:var(--p)!important;color:var(--k)!important;border-radius:6px!important;box-shadow:0 2px 0 var(--k)}.abc button:active{transform:translateY(2px);box-shadow:none}
 /* laptops: every button in sight without scrolling */
 @media (min-aspect-ratio:1/1) and (max-height:820px) and (min-height:541px){.dlg.grille .acts{grid-template-columns:1fr 1.15fr 1.1fr .8fr;gap:6px}.dlg.grille .acts button{font-size:16px!important;padding-inline:2px!important;line-height:1.05;white-space:normal}.dlg.patrol .ptr{width:min(100%,340px,39dvh)}.yard svg{max-height:30dvh}}
+/* the numbers painted on shelves and cases: tap one, and the deck opens on it */
+.lab{border:0;padding:0;cursor:pointer}button.lab::after{content:'';position:absolute;inset:-3cqw}

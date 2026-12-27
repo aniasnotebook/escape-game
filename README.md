@@ -10,7 +10,7 @@ Escape games for the family, played together around one screen: a deck of number
 |---|---|---|
 | Everyone against Lucie | A snowed-in manor, Normandy, 1912 | Words and logic: listen, and catch the sentence that cannot be true |
 | Mr Tomorrow | The Night Express, 1932 | Moves and timing: tunnels, lanterns, wagons and costumes |
-| The Croft lamps | London, 1895 | Hands and eyes: take things apart, look through them, light them |
+| The Croft lamps | London, 1895 | Observe and tinker: take things apart, look through them, light them |
 
 For 1 to 6 players, adults and older teenagers, up to 60 minutes each. A tablet or a computer is best with a group; a phone works too.
 
