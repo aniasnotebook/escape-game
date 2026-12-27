@@ -32,10 +32,16 @@ def v1():
         load('Lantern_01',(q*1.75,-.05,2.70),(0,0,20),1.6,mat=pbr((.62,.34,.07),.55,.38));flame((q*1.75,-.05,2.87),1.5,20);[B((.50,.36,.30),(q*(2.28+i*.52),.02,.15+j*.31),rk,bev=.03) for i in range(7) for j in range(5)];sheetm(lambda u,v:(q*(2.0+u*3.8),-.22+v*.5,1.60+.06*math.sin(u*30)*.4+.05*math.sin(math.pi*v)),40,4,s,th=.06)
     for q in(-1,1):tube([(q*.36-.0,-6,.03),(q*.36,2,.045),(q*.38,8,.05),(q*.38,13,.05)],.055,pbr((.40,.52,.78),rough=1))
     light((-9,4,16),(0,16,3),4,6500,(.60,.74,1));light((3,-5,5),(0,0,1.2),1,170,(.80,.86,1));light((0,8,3.0),(0,15,2.6),1.5,150,(1,.86,.62));cam((.0,-5.2,1.75),(0,10,3.55),35);back_('night.png',80,zoom=1.05,dy=.05);out('v1',low=60)
+def menu_sheet():
+    """thick cream paper that has just landed: one corner and one side still in the air, a drawn double border"""
+    e=E3(-.06,-.42,.016,-4);w,h=.80,.70;lift=lambda u,v:.44*max(0,u+v-1.45)**1.6+.9*max(0,.30-u-v)**1.6
+    sheetm(lambda u,v:((u-.5)*w,(v-.5)*h,lift(u,v)),60,50,pbr((.74,.62,.40),rough=1),par=e,th=.004);i=pbr((.10,.20,.48),rough=.9)
+    for q,l_ in((.034,.0036),):
+        for A,B in(((q,q),(1-q,q)),((1-q,q),(1-q,1-q)),((1-q,1-q),(q,1-q)),((q,1-q),(q,q))):tube([((A[0]+(B[0]-A[0])*k/14-.5)*w,(A[1]+(B[1]-A[1])*k/14-.5)*h,lift(A[0]+(B[0]-A[0])*k/14,A[1]+(B[1]-A[1])*k/14)+.004) for k in range(15)],l_*.6,i,e)
 def v4():
     """the menu where it fell: on the carpet, by a chair leg and the hem of the cloth"""
     room_(3.6,3.0,(.10,-.25,2.9,1.9));box((1.6,.8,.04),(-.75,1.10,.72),wood('oak'));tablecloth(-.75,1.10,.745,1.7,.95,.34);chair(.66,.86,-34)
-    flatcard(-.06,-.42,.012,-4,.80,.70);cutlery((-.60,-.02,.016),(0,0,-30),'fork',None,1.7);shards(.57,-.14,.012,.90,5);warm(30,-.7,-1.4,2.2,(0,.1,.2));light((-.1,-.7,1.5),(0,-.2,0),.2,7,(1,.95,.88));cam((.04,-1.62,1.50),(.04,.02,.20),36);out('v4',low=90)
+    menu_sheet();cutlery((-.60,-.02,.016),(0,0,-30),'fork',None,1.7);shards(.60,-.10,.012,1.0,5);warm(30,-.7,-1.4,2.2,(0,.1,.2));light((-.5,-.9,1.3),(0,-.2,0),.2,2.5,(1,.95,.88));cam((.04,-1.62,1.50),(.04,.02,.20),36);out('v4',low=90)
 def v5():
     """the empty case on the sideboard, where it was found"""
     room_(3.4,2.4);z=.906;box((1.9,.54,.05),(0,.92,.88),wood('oak'),bev=.010);box((1.8,.44,.80),(0,.95,.45),wood('oak'),bev=.006)
