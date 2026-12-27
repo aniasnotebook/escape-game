@@ -42,6 +42,8 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 | 22 | London | the impatient one | FR, phone | 8 | 7 | 7 | 7 | 6 | 6 | 21:57 | 3 |
 | 23 | Train | the mystery reader | EN, computer | 8 | 9 | 9 | 6 | 7 | 8 | 12:03 | 0 |
 | 23 | Train | the one with the eye | FR, phone | 8 | 7 | 8 | 6 | 7 | 6 | 12:37 | 0 |
+| 24 | London | the mystery reader | EN, computer | 8 | 7 | 8 | 7 | 6 | 7 | 19:26 | 3 |
+| 24 | London | the first-timer | FR, phone | 8 | 7 | 8 | 6 | 7 | 6 | 18:46 | 3 |
 
 ## What each round changed
 - **Round 12, train:** meeting moved after the stop it depends on; corridor doors and carriage plan now agree; pages that say something on the back say so; pictures redrawn to match their text (cupboard, robbed compartment, red case); lettering redrawn cleanly; stars now count dead-end cards and hints.
@@ -110,3 +112,10 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 - Train, play: the second walk stops when it has nothing left to ask; the last one is a sixth shorter, with less waiting; the sheet of the plan fits on a phone in French.
 - Train, pictures: two cards showed the same room from the same place. The second is now seen from a table where somebody has just had dessert. Windows are a railway carriage's windows, one pane under a small one that slides: no two bars cross any more. The moon has set by the end of the night.
 - Not solved: pictures stay at 6 for every player. The remarks are about repeated rooms and materials more than about any one drawing.
+
+### What round 24 changed
+- London, a real fault: nothing said which card to take after the last lamp. Both players needed the solution there. The card now says it, and the first hint too. The new step near the end, added before this round, is the riddle they both liked best.
+- London, story: the year stands on a card that stays on the table; the last question now asks who is behind the door; "no papers" is repeated beside the answers.
+- London, play: the windows flash a quarter faster. In every game, the hint list opens on the latest cards instead of the oldest.
+- Manor and train, pictures: each guest of the manor is questioned in a room of their own colours; the dining car has pale walls and a blue carpet, the sleeping car keeps its own.
+- Kept: the last windows, valves and threads are judged easy by one player and long by the other.
