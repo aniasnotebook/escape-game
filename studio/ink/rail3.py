@@ -22,11 +22,11 @@ def face_(e,r,h,m):
     P._cyl(r*.055,.006,(0,0,z+.010),k,par=e)
 def cloche(x,y,z,s=1,par=None):
     """bread rolls in a folded napkin, on a plate (there is no dish cover any more: it could be taken for a bell)"""
-    e=empty((x,y,z),(0,0,0),s);e.parent=par;plate_((0,0,0),(0,0,0),.17,e);c=pbr((.80,.48,.17),rough=.9);w=pbr((.97,.86,.62),rough=.95);n=cloth((.93,.90,.82))
+    e=empty((x,y,z),(0,0,0),s);e.parent=par;plate_((0,0,0),(0,0,0),.17,e);c=pbr((.80,.48,.17),rough=.9);w=pbr((.42,.20,.06),rough=.95);n=cloth((.93,.90,.82))
     for q in(0,90):o=P._box((.23,.115,.008),(0,0,.022+q*.0001),n,(0,0,28+q),bev=.003,par=e)
     for i,(u,v,h,a) in enumerate(((-.062,-.030,.055,20),(.058,-.040,.055,-28),(.004,.058,.055,6),(.0,.0,.105,-52))):
         g=empty((u,v,h),(0,0,a));g.parent=e;o=lathe([(0,-.036),(.034,-.034),(.056,-.018),(.060,.0),(.050,.022),(.030,.036),(0,.041)],c,par=g,n=40);o.scale=(1.28,.86,1)
-        for k in(-1,0,1):P._box((.008,.052,.006),(k*.026,0,.039-abs(k)*.004),w,(0,k*14,16),bev=.002,par=g)
+        for q in(-.013,.013):tube([(X,q+X*.10,.0425-.0085*(abs(X)/.05)**2-.002) for X in(-.042,-.028,-.014,0,.014,.028,.042)],.0020,w,g)   # two cuts of the baker's knife, along the crust
     return e
 def pile(x,y,z,n,r=.11,par=None):[plate_((x+math.sin(i*2.1)*.002,y+math.cos(i*1.7)*.002,z+i*.012),(0,0,i*17),r,par) for i in range(n)]
 def pot(x,y,z,r=0,s=1):return hero(load('tea_set_01',(x,y,z),(0,0,r),s,only=['pot']))
