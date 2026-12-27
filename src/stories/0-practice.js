@@ -21,7 +21,7 @@ STORIES.p={
   h:[['Red ink hides something.','Slide the red filter over the stain.','Under the ink: 4 1 7 2.'],['L’encre rouge cache quelque chose.','Promenez le filtre rouge sur la tache.','Sous l’encre : 4 1 7 2.']]},
  20:{t:'gear',img:'p20',need:[11],n:['The small chest','Le petit coffre'],x:['Four wheels, and not a scratch on them. Somebody took good care of it.','Quatre molettes, sans une rayure. Quelqu’un en a pris grand soin.'],back:['I always read from right to left.','Je lis toujours de droite à gauche.'],mach:{k:'code',a:'2714',win:['Click! A spring lifts the lid.','Clic ! Un ressort soulève le couvercle.'],go:70},
   h:[['The letter gives four figures. The back of this card tells you how to read them.','4 1 7 2, read from right to left.','The code is 2714.'],['La lettre donne quatre chiffres. Le dos de cette carte dit comment les lire.','4 1 7 2, lu de droite à gauche.','Le code est 2714.']]},
- 30:{t:'no',img:'p30',n:['A broken key','Une clé cassée'],x:['Crack. That was not the right idea. In a real case, a card like this one costs you two minutes.','Crac. Mauvaise idée. Dans une vraie enquête, une carte comme celle-ci coûte deux minutes.']},
+ 30:{t:'no',img:'p30',n:['A broken key','Une clé cassée'],x:['Crack. That was not the right idea. In a real case, three of these in a short time cost you a minute.','Crac. Mauvaise idée. Dans une vraie enquête, trois cartes comme celle-ci en peu de temps coûtent une minute.']},
  70:{t:'end',img:'p70',need:['done20'],out:[],n:['The badge','L’insigne'],x:['His badge. It is yours now. There is just one question left.','Son insigne. Il est à vous. Il ne reste qu’une question.'],
   h:[['Who does the badge belong to now?','Look around the table.','You.'],['À qui est l’insigne, désormais ?','Regardez autour de la table.','À vous.']],
   q:[{q:['Who is the detective now?','Qui est le détective, maintenant ?'],o:[['The armchair','Le fauteuil'],['The person holding the lamp','La personne qui tient la lampe'],['All of us','Nous tous']],a:2}],
@@ -39,7 +39,7 @@ STORIES.p={
    return}
   if(V){const n=V.n;
    if(n==1)return[act('begin'),['This is a card. Touch the button to begin.','Voici une carte. Touchez le bouton pour commencer.']];
-   if(V.peek)return[act('reveal'),n==11?['3 + 8 = 11. Turn it over!','3 + 8 = 11. Retournez-la !']:['Are you sure? A wrong card costs time. You can put it back.','En êtes-vous sûrs ? Une mauvaise carte coûte du temps. Vous pouvez la remettre.']];
+   if(V.peek)return[act('reveal'),n==11?['3 + 8 = 11. Turn it over!','3 + 8 = 11. Retournez-la !']:['Are you sure? Three wrong cards in a short time cost a minute. You can put it back.','En êtes-vous sûrs ? Trois mauvaises cartes en peu de temps coûtent une minute. Vous pouvez la remettre.']];
    if(n==30)return[act('closeV'),['A trap card. Here it costs nothing.','Une carte piège. Ici, elle ne coûte rien.']];
    if(n==10){
     if(!has(8))return['#big [data-tag="8"]',['A number in the picture is another card. Touch 8.','Un numéro dans l’image est une autre carte. Touchez 8.']];

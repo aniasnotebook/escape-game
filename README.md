@@ -12,7 +12,7 @@ Escape games for the family, played together around one screen: a deck of number
 | Mr Tomorrow | The Night Express, 1932 | Moves and timing: tunnels, lanterns, wagons and costumes |
 | The Croft lamps | London, 1895 | Hands and eyes: take things apart, look through them, light them |
 
-For 1 to 6 players, from about 12 years old, up to 60 minutes each. A tablet or a computer is best with a group; a phone works too.
+For 1 to 6 players, adults and older teenagers, up to 60 minutes each. A tablet or a computer is best with a group; a phone works too.
 
 > **No spoilers, please.** The solutions are in `src/`, `docs/` and `tests/`. If you want to play, stop at "Make more adventures".
 
@@ -92,4 +92,4 @@ then open `http://localhost:8000`.
 
 ## Credits
 
-The pictures are drawn over 3D scenes; models and textures: [Poly Haven](https://polyhaven.com), CC0. Fonts: Anton, Archivo, Barlow Condensed, Bitter, Caveat, Dela Gothic One, Playfair Display and Special Elite (Open Font License / Apache). Screens: React, shadcn/ui and Phosphor icons (MIT). Stories, puzzles and pictures were made for this game.
+The pictures are inked over scenes built in 3D; some models and textures: [Poly Haven](https://polyhaven.com), CC0. Fonts: Anton, Archivo, Barlow Condensed, Bitter, Caveat, Dela Gothic One, Playfair Display and Special Elite (Open Font License / Apache). Screens: React, shadcn/ui and Phosphor icons (MIT). Stories, puzzles and pictures were made for this game.

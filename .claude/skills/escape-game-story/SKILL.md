@@ -14,7 +14,7 @@ The bar: strangers would pay for it. A story that merely works is a draft.
 They come from the family. They are never up for debate inside a story, in any language, word, label, sound or picture.
 
 - Investigations in the spirit of Agatha Christie, Arsène Lupin, Poirot or Sherlock. **Never a murder.**
-- **No magic, sorcery or occult, and nothing that looks like it.** Every surprise has an everyday cause. In pictures: no eyes, crosses (two ribbons on a box lid are a cross), faces, stars, circles of signs, glass balls, flasks, cauldrons, candles in a ring, keys with a clover head.
+- **No magic, sorcery or occult, and nothing that looks like it.** Every surprise has an everyday cause. In pictures: no eyes, crosses (two ribbons on a box lid are a cross), faces, stars, circles of signs, glass balls, flasks, cauldrons, candles in a ring.
 - **No music**, instrument, tune or bell, not even a shape that looks like one (a pan can look like a banjo).
 - **No alcohol, tobacco, gambling or pork**, and nothing like them: no bottles that could be read as wine, no cards for play.
 - **No romance.** Friendship, a best friend, family nobody knew of.

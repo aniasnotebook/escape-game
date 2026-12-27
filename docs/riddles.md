@@ -13,7 +13,7 @@ If you want to play, stop reading here.
 | 47, 11 | the right coat opens the van | a disguise is a key |
 | 46, 62 | follow one case through a night of swaps | tracking one thing |
 | 35 | bring a wagon to the front with few moves | shunting |
-| 55 | where is the conductor at 23:05 | a round, with a halt |
+| 55 | where the friend's round takes him at 22:51 | a round, with two halts |
 | 82, 49 | what moved in his own room since the start | memory of a place |
 | 88, 94 | out of the last door with the tin before the border | plan of all he learnt |
 
@@ -25,7 +25,7 @@ If you want to play, stop reading here.
 | | add the numbers of two sentences that cannot both be true | contradiction |
 | | who saw it, and who only repeats it: find the first mouth | chain of hearsay |
 | | who knows a thing nobody has told him | one sentence too many |
-| | three labels, one tells the truth | true and false |
+| | four labels, one tells the truth | true and false |
 | | the letter under a turning card | hidden words |
 | | three telegrams, one sender | style of writing |
 | | who is she to whom | kinship |
