@@ -28,12 +28,12 @@ def jcase(x,y,z,rot=0,s=1,star=0,op=1):
         def cu(u,t):
             X,Y=(u-.5)*(w-.030),(t-.5)*(d-.030);r=math.hypot(X,Y);ed=min(1,(1-abs(u*2-1))*7)*min(1,(1-abs(t*2-1))*6);return(X,Y,h+.002+.020*ed**.5-.011*math.exp(-(r/.040)**2))
         sheetm(cu,40,32,v,par=e,th=0);f=empty((0,d/2,h),(-16,0,0));f.parent=e;B((w,.052,d),(0,.028,d/2),l,bev=.010,par=f);[B((w+.004,.007,d+.004),(0,q,d/2),b,bev=.002,par=f) for q in(.004,)];g=cloth((.62,.72,.95))
-        sheetm(lambda u,t:((u-.5)*(w-.034),-.004-.012*(min(1,(1-abs(u*2-1))*8)*min(1,(1-abs(t*2-1))*7))**.5,.017+t*(d-.034)),24,20,g,par=f,th=0);text('VARENNE',.020,(0,-.0175,d*.52),pbr((.80,.52,.14),rough=.5),(90,0,0),.0004,par=f)
+        sheetm(lambda u,t:((u-.5)*(w-.034),-.004-.012*(min(1,(1-abs(u*2-1))*8)*min(1,(1-abs(t*2-1))*7))**.5,.017+t*(d-.034)),24,20,g,par=f,th=0);text('VARENNE',.030,(0,-.0175,d*.52),INK_(),(90,0,0),.0004,par=f)
         for q in(-1,1):P._cyl(.0035,.05,(q*(w/2-.010),d/2-.002,h+.010),b,(0,90,0),par=e)
         if star:
             o=gem(.036,(0,0,0),(18,8,10),dia());o.parent=e;o.location=(0,-.002,h+.022);hero(o)
     else:
-        B((w,d,.050),(0,0,h+.026),l,bev=.012,par=e);B((w+.004,d+.004,.007),(0,0,h+.004),b,bev=.002,par=e);text('VARENNE',.022,(0,0,h+.0515),pbr((.80,.52,.14),rough=.5),(0,0,0),.0004,par=e)
+        B((w,d,.050),(0,0,h+.026),l,bev=.012,par=e);B((w+.004,d+.004,.007),(0,0,h+.004),b,bev=.002,par=e);text('VARENNE',.030,(0,0,h+.0515),pbr((.95,.70,.25),rough=.5),(0,0,0),.0004,par=e)
     return e
 def shards(x,y,z=.012,s=1,seed=2):
     """a broken plate: the same plate as everywhere, in seven clean pieces"""

@@ -50,7 +50,7 @@ function Floor(){const s=E.S(),cards:number[]=s.table,pos=s.pos||{},top:number[]
   onPointerMove={e=>{const d=drag.current;if(!d||d.id!=e.pointerId)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!moved.current){if(Math.hypot(dx,dy)<7)return;moved.current=true;try{d.el.setPointerCapture(e.pointerId)}catch{}d.el.classList.add('held');pile()?.classList.add('ready');el.current?.closest('.game-')?.classList.add('moving')}d.nx=d.px+dx;d.ny=d.py+dy;d.el.style.transform=mv(d.nx,d.ny);over(d,onPile(e.clientX,e.clientY))}}
   onPointerUp={end} onPointerCancel={()=>end()} onLostPointerCapture={()=>end()}
   onClickCapture={e=>{if(moved.current){moved.current=false;e.stopPropagation()}}}
-  onKeyDown={e=>{const k=({ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]} as any)[e.key];if(!k)return;e.preventDefault();E.move(c,[amp(x+k[0]*24/fw),amp(y+k[1]*24/fh)])}}><Thumb n={c} html={small(c)}/></button>})}{!s.tip&&!E.st().guide&&cards.length>0&&<p className="tip">{E.T('tipX')}</p>}</main>}
+  onKeyDown={e=>{const k=({ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]} as any)[e.key];if(!k)return;e.preventDefault();E.move(c,[amp(x+k[0]*24/fw),amp(y+k[1]*24/fh)])}}><Thumb n={c} html={small(c)}/></button>})}{!s.tip&&!E.st().guide&&cards.length>0&&cards.length<5&&<p className="tip">{E.T('tipX')}</p>}</main>}
 
 /* one card, large: pinch or double tap to go closer, swipe for the next one, swipe down to close */
 function Big({c,back,peek,lens,fresh,main,step,shut}:any){const el=React.useRef<HTMLDivElement>(null),v=React.useRef({k:1,x:0,y:0}),p=React.useRef(new Map<number,number[]>()),g=React.useRef<any>({}),last=React.useRef(0);

@@ -26,7 +26,7 @@ Rule: every conclusion has at least three supports, on different cards, found on
 | The case left by the window at Valserre | 40 (rope, third window), 66 (rope on the hook), 46 (rope, 21:46, his name) |
 | Which shelf at the end | 58 (six shelves), 62 (moves in order), 46 (first shelf) |
 | Someone has been here first | 52 (bricks, note), 55 (round), 66 (page that is not his) |
-| Where Basile is at 22:15 | 55 (round, station pauses), 14 (timetable), 52 (ten past ten) |
+| Where Basile is at 22:51 | 55 (round, two station pauses), 14 (timetable), 52 (ten past ten) |
 | Which bag moved after the search | 10 (before), 26 (search report), 29 (after) |
 
 **Trails:** kitchen and van (24 58 46 62) / platform and compartment (40 66 19 55). They meet at 74, 35, 52, then 84. The tin (29 26 49) runs beside the planning (52 88).

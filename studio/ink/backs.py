@@ -100,7 +100,7 @@ def bl():
     cam((.5,-7.4,1.9),(0,1,2.35),50);out('bl')
 def bp():
     import lesson
-    reset(800,1000,64,hs=.35);still('planks',1,(.14,.09,.24));load('vintage_suitcase',(.0,.62,0),(0,0,-10),1.25,only=['02_']);rooms.books(-.42,-.05,.16,0,3,.26);load('Lantern_01',(.36,.10,0),(0,0,10),1.7);flame((.36,.10,.18),1.6,3)
+    reset(800,1000,64,hs=.35);still('planks',1,(.14,.09,.24));lesson.trunk((.0,.62,0),(0,0,-10),1.25);rooms.books(-.42,-.05,.16,0,3,.26);load('Lantern_01',(.36,.10,0),(0,0,10),1.7);flame((.36,.10,.18),1.6,3)
     import stills;stills.mag((-.14,-.16,.01),(0,0,-28),2.0);glow(.36,-.08,.26,5)
     for i in range(-14,15):box((.206,.03,3.2),(i*.21,1.94,1.55),aged('dark_wood',.6,(1.35,1.22,1.05),.22,.3,.7,.7,(.7,.55,.4)) if i==-14 else lib.sc.objects[-1].data.materials[0],bev=.006)
     cam((0,-1.95,1.05),(0,.4,.62),46);out('bp')

@@ -51,8 +51,13 @@ def go(n,out,ex=1.0,ink=(.055,.045,.075)):
     def hatch(c,cov,seed):
         px=Z/1500*1.0;sp=2.0**np.round(np.log2((px*S*4.0).clip(1e-4)));ph=c/sp+nz2(14)*.10;tr=np.abs(ph%1-.5)*2;id2=np.floor(ph);j=np.sin(id2*12.9898+seed)*43758.5453;j=(j-np.floor(j))-.5;return ss(-.16,.16,cov*(1+.7*j)+nz2(7)*.05-tr-.12)*ss(.04,.16,cov)
     dk=1-I;view=bl((bl(eraw,1)>.0008).astype('f4'),1.5);hv=(1-em)*(1-hero)*(~glass)*(1-view.clip(0,1));H1=hatch(c1,1.0*ss(.56,1.0,dk)-.05,1)*hv;H2=hatch(c2,.9*ss(.80,1.02,dk)-.05,5)*hv;blk=ss(.955,.99,dk+fe*.6)*hv
+    if os.path.basename(out)[:3] in('k17',):H1=H1*0;H2=H2*0 # things laid flat on cloth: a plain painted shadow, no stray strokes
     K=np.maximum.reduce([K,H1*.78,H2*.72,blk*.92])
-    K=K*(1-bl(cv2.dilate(tx,np.ones((3,3))),.6).clip(0,1))
+    # lettering: no contour round it, and one clean flat colour inside smooth edges
+    K=K*(1-bl(cv2.dilate(tx,np.ones((9,9))),1.0).clip(0,1))
+    if tx.any():
+        big_=bl(tx,4)+1e-4;col=np.stack([bl(O[...,i]*tx,4)/big_ for i in range(3)],-1);out_=1-cv2.dilate(tx,np.ones((5,5)));bo=bl(out_,6)+1e-4;pap=np.stack([bl(O[...,i]*out_,6)/bo for i in range(3)],-1)
+        ring_=ss(.02,.25,bl(cv2.dilate(tx,np.ones((7,7))),1))*(1-view.clip(0,1));m_=ss(.36,.60,bl(tx,1.3));O=O*(1-ring_[...,None])+pap*ring_[...,None];O=O*(1-m_[...,None])+col*m_[...,None]
     # white pen on the brightest edges
     cv_=bl((Nb@np.array([-.4,-.35,.85],'f4')),1)-bl((Nb@np.array([-.4,-.35,.85],'f4')),7);hl=ss(.10,.24,cv_)*ss(.45,.75,I)*(1-em);O=O+(1-O)*(hl*.45)[...,None]*np.array([1,.93,.78])
     K=K*(1-em*.85);O=O*(1-K[...,None])+np.minimum(ink,O*.5)*K[...,None]

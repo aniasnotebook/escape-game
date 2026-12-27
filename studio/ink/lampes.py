@@ -65,7 +65,7 @@ def valve(x,y,z,s=1,rot=(0,0,0),m=None,notch=9,rings=3,hole='sq',big=1):
         a=2*math.pi*i/(notch*8);t=(i%8)/8;pts.append((a,.050 if t<.62 else .042))
     def head(bm):
         lo=[bm.verts.new((r*math.cos(a),r*math.sin(a),0)) for a,r in pts];hi=[bm.verts.new((r*math.cos(a),r*math.sin(a),.020)) for a,r in pts];n=len(pts);bm.faces.new(lo[::-1]);bm.faces.new(hi);[bm.faces.new((lo[i],lo[(i+1)%n],hi[(i+1)%n],hi[i])) for i in range(n)]
-    mk(head,b,(0,0,0),(0,0,0),e,False);lathe([(.026,.0205),(.030,.0205),(.030,.0235),(.026,.0235)],b,par=e,n=48);BX((.021,.021,.003),(0,0,.0245),INK_(),bev=0,par=e)
+    mk(head,b,(0,0,0),(0,0,0),e,False);lathe([(.026,.0205),(.030,.0205),(.030,.0235),(.026,.0235)],b,par=e,n=48);(BX((.021,.021,.003),(0,0,.0245),INK_(),bev=0,par=e) if hole=='sq' else BX((.036,.009,.003),(0,0,.0245),INK_(),bev=0,par=e) if hole=='sl' else lathe([(0,0),(.013 if hole=='ro' else .017,0),(.013 if hole=='ro' else .017,.003),(0,.003)],INK_(),(0,0,.023),par=e,n=40 if hole=='ro' else 6))
     lathe([(0,0),(.018,0),(.018,-.030)]+[q for i in range(rings) for q in((.018,-.034-i*.016),(.026,-.036-i*.016),(.026,-.044-i*.016),(.018,-.046-i*.016))]+[(.018,-.034-rings*.016-.004),(.020,-.036-rings*.016-.004),(.012,-.066-rings*.016-.004),(0,-.066-rings*.016-.004)],b,par=e,n=48);return e
 def gear(x,y,z,R,m,rot=(90,0,0),n=None,par=None,a=0,axle=1):
     n=n or round(R*115);e=empty((x,y,z),rot);e.parent=par;q=[]
@@ -196,8 +196,11 @@ def k47():
 def shutl(x,y,z,s=1,lit=1):
     """a signalling lamp: square body, round front with slats, handle on the side"""
     e=E3(x,y,z,-10,s);d=enamel((.03,.20,.13));b=brass(.25);BX((.17,.15,.19),(0,0,.105),d,bev=.008,par=e);BX((.19,.17,.018),(0,0,.009),wood('dark'),bev=.004,par=e);lathe([(.055,.20),(.050,.23),(.030,.24),(.030,.262),(.050,.27),(0,.285)],d,par=e,n=48);BX((.132,.014,.132),(0,.080,.108),b,bev=.004,par=e);BX((.112,.014,.112),(0,.083,.108),GLOW(),bev=0,par=e);[BX((.112,.010,.012),(0,.092,.066+i*.021),b,(35,0,0),bev=.002,par=e) for i in range(5)];BX((.012,.10,.012),(.096,.0,.15),b,bev=.003,par=e);lathe([(0,0),(.011,.004),(.011,.03),(0,.034)],wood('dark'),(.098,-.05,.15),(90,0,0),e,n=24);ring(.045,.006,(0,0,.32),b,(90,0,0),par=e);return e
+def flags(w=3.6,d=4.6,y=-.2):
+    """big flagstones: the floor of everything that lies under the street"""
+    random.seed(3);st=pbr((.62,.56,.44),rough=1);n=int(w/.62)+2;[BX((.60,.44,.03),(-w/2+i*.62+(j%2)*.30,y+d/2-j*.46,-.011),st,(random.uniform(-.4,.4),0,0),bev=.012) for i in range(n) for j in range(int(d/.46)+1)]
 def cellar():
-    reset(800,1000,64,hs=.07);dk=wood('dark');rooms.wal=lambda:dk;room(3.4,3.2,2.7,pbr((.05,.05,.05)),LO.brick(),None,ceil=(.50,.46,.40));LO.tiles(.004,3.4,3.2);st=pbr((.62,.58,.48),rough=.95)
+    reset(800,1000,64,hs=.07);dk=wood('dark');rooms.wal=lambda:dk;room(3.4,3.2,2.7,pbr((.05,.05,.05)),LO.brick(),None,ceil=(.50,.46,.40));flags();st=pbr((.62,.58,.48),rough=.95)
     [BX((.80,.30,.20*(i+1)),(-1.28,-.10+i*.30,.10*(i+1)),st,bev=.012) for i in range(6)];BX((.06,1.9,.06),(-.86,.65,1.45),dk,(33,0,0),bev=.01);[BX((.05,.05,.95),(-.86,-.10+i*.75,.55+i*.50),dk,bev=.006) for i in range(3)]
 def rods(e,on=0):
     b=brass(.22)
@@ -237,7 +240,7 @@ def hol(x,y,z,s,par):
 def tray8(x,y,z,s=1,r=-6):
     e=E3(x,y,z,r,s);w=wood('dark');BX((.40,.24,.010),(0,0,.005),wood('oak'),bev=.002,par=e);[BX((.42,.012,.034),(0,q*.12,.017),w,bev=.003,par=e) for q in(-1,1)];[BX((.012,.24,.034),(q*.205,0,.017),w,bev=.003,par=e) for q in(-1,1)];[BX((.006,.23,.024),(-.10+i*.10,0,.014),w,bev=.001,par=e) for i in range(3)];BX((.40,.006,.024),(0,0,.014),w,bev=.001,par=e)
     zn=pbr((.56,.60,.62),.55,.5)
-    for i in range(8):v=valve(-.15+(i%4)*.10,.055-(i//4)*.115+.010,.034,.62,(64,0,8*(i%3)-6),zn,(9,8,9,10,9,9,8,9)[i],(3,3,2,3,4,3,3,2)[i]);v.parent=e
+    for i in range(8):v=valve(-.15+(i%4)*.10,.055-(i//4)*.115+.010,.034,.62,(64,0,8*(i%3)-6),zn,(7,9,9,9,9,9,11,9)[i],(3,2,3,3,4,3,3,3)[i],('sq','sq','ro','sq','sq','tr','sq','sl')[i]);v.parent=e
     return e
 # ------------------------------------------------------------------ things
 def k5():desk0();screwdr(.0,.04,.760,28,1.45);[screw((-.12+i*.07,-.14-.03*(i%2),.756),(0,0,0),None,.011,i*40) for i in range(3)];BX((.20,.14,.09),(-.34,.32,.785),wood('oak'),(0,0,12),bev=.006);L3();cm((.02,-.44,1.36),(.0,.08,.78),44);out('k5')
