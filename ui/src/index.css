@@ -122,6 +122,8 @@ textarea{width:100%;background:var(--secondary);color:var(--foreground);border-r
 /* playing: extras */
 .mid-{display:flex;flex-direction:column;position:relative}.mid- .table{flex:1;min-height:0}
 .rail-{padding:0 16px 4px;pointer-events:none}.rail- svg{display:block;width:100%;max-width:560px;max-height:52px;margin:auto}.trk text{font:700 11px var(--sans)!important}
+/* a computer: the line of the train goes up beside the clock, and the cards get its room */
+@media(min-width:1100px) and (min-aspect-ratio:5/4) and (min-height:541px){.rail-{position:absolute;z-index:3;top:-64px;left:190px;width:calc(50vw - 300px);padding:0}}
 .rt-{position:absolute;right:calc(12px + var(--safe-r));display:flex;gap:6px}.rt- .tidy.tidy{position:static}
 .dock>i{width:70px}.tool.new span,.hb.new{position:relative}.tool.new span:after,.hb.new:after{content:'';position:absolute;top:0;right:0;width:16px;height:16px;border-radius:50%;background:#ffb200;border:3px solid var(--panel)}
 .tool.new span{animation:hop .5s 2}@keyframes hop{50%{transform:translateY(-6px)}}

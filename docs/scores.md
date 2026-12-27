@@ -34,6 +34,8 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 | 17 | London | the one who brought the game | EN | 7 | 7 | 8 | 6 | 6 | 6 | not finished (crash) | 1 |
 | 19 | Manor | the impatient one | FR, tablet | 8 | 7 | 8 | 6 | 7 | 6 | 8:34 | 0 |
 | 19 | London | the regular | EN, phone | 8 | 6 | 8 | 6 | 7 | 6 | 15:14 | 0 |
+| 20 | Train | the first-timer | EN, computer | 7 | 8 | 8 | 6 | 7 | 6 | 13:18 | 0 |
+| 20 | Train | the regular | FR, phone | 7 | 7 | 8 | 6 | 7 | 6 | 13:59 | 0 |
 
 ## What each round changed
 - **Round 12, train:** meeting moved after the stop it depends on; corridor doors and carriage plan now agree; pages that say something on the back say so; pictures redrawn to match their text (cupboard, robbed compartment, red case); lettering redrawn cleanly; stars now count dead-end cards and hints.
@@ -76,3 +78,10 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 - App: it no longer offers help by itself while people are thinking; it speaks up only after three minutes without anything new, and the hint button says the same thing at once to anyone who asks. The practice case no longer reads a number out loud for the player.
 - London: a line in chalk on the shutter says what to do with the signal.
 - Pictures: the grain of the wood runs along every plank, frame and box instead of across it, and bricks lie flat on every wall; all London cards are being redrawn with this.
+
+### What round 20 changed
+- Train, story: the old friend is named on the first card, so there is somebody else to suspect; the luggage slip no longer gives the culprit's name; the meeting says less.
+- Train, play: a right card taken too early says so instead of "nothing leads here"; the wait button stops one step before the tunnel.
+- Train, pictures: six cases of the same brown; the robbed compartment seen from another corner, with the rope coiled on the carpet; the case is the same open and shut; a last picture with a foreground.
+- Computer screens: the line of the train sits beside the clock, so the cards on the table are larger.
+- Kept: three rounds with lanterns. Both players found the third one too many; each has its own rule (follow, change hats, use the dark).
