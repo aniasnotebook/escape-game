@@ -340,3 +340,14 @@ svg.grid text{stroke:#1c2c4e!important;stroke-width:.35px!important}
 .front>.ltr .in,.lens>.ltr .in{max-width:0}
 .dlg.fold .ltr{font:600 clamp(12px,3.75vw,21.5px)/1 Caveat,cursive;color:#1d2a52}.dlg.fold .ltr>div{flex:none}
 .ltr>div:not(.in){overflow:visible}.ltr p{position:relative;z-index:1}
+/* the driver's map: names one can read on a phone */
+.ln text{font-size:13px}.ln .k,.ln text.k{font-size:11.5px}
+/* the signal box: a button keeps its size when it cannot be used */
+.shb button,.shb button:disabled{border:2.5px solid transparent}.shb button:not(:disabled){border-color:var(--k)}
+@media (max-height:700px) and (max-width:500px){.shb{gap:6px;margin-top:6px}.shb div{gap:4px}.shb button{padding:5px 4px}.want{margin:4px 0}}
+@media (max-height:700px) and (max-width:500px){.sheet:has(.yard) p{font-size:15px;line-height:1.22;margin:0 0 4px}.want{font-size:12.5px;gap:4px}.want span{padding:2px 5px}.want b{flex-basis:100%;text-align:center}.yard{padding:0 10px}.yard svg{max-height:26dvh}.shb button{min-height:36px}}
+.dtxt.map2 p{line-height:1.12}.dtxt.map2 td{padding:.55cqw 1cqw!important}
+/* the last letter: every letter is a key one can see */
+.abc button{background:var(--p)!important;color:var(--k)!important;border-radius:6px!important;box-shadow:0 2px 0 var(--k)}.abc button:active{transform:translateY(2px);box-shadow:none}
+/* laptops: every button in sight without scrolling */
+@media (min-aspect-ratio:1/1) and (max-height:820px) and (min-height:541px){.dlg.grille .acts{grid-template-columns:1fr 1.15fr 1.1fr .8fr;gap:6px}.dlg.grille .acts button{font-size:16px!important;padding-inline:2px!important;line-height:1.05;white-space:normal}.dlg.patrol .ptr{width:min(100%,340px,39dvh)}.yard svg{max-height:30dvh}}
