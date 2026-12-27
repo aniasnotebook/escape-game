@@ -44,6 +44,7 @@ function Floor(){const s=E.S(),cards:number[]=s.table,pos=s.pos||{},top:number[]
  const over=(d:any,v:boolean)=>{if(d.over==v)return;d.over=v;d.el.classList.toggle('over-',v);pile()?.classList.toggle('on',v)};
  const end=(e?:any)=>{const d=drag.current;if(!d)return;drag.current=null;d.el.classList.remove('held','over-');pile()?.classList.remove('ready','on');el.current?.closest('.game-')?.classList.remove('moving');if(!moved.current)return;setTimeout(()=>{moved.current=false},0);
   if(e&&onPile(e.clientX,e.clientY))return E.discard(d.c);
+  const on=e&&document.elementsFromPoint(e.clientX,e.clientY).map(q=>q.closest<HTMLElement>('.slot')).find(q=>q&&q!=d.el);if(on&&E.join(d.c,+on.dataset.card!)){d.el.style.transform=mv(d.px,d.py);return}
   const x=amp(d.nx/fw),y=amp(d.ny/fh);d.el.style.transform=mv(x*fw,y*fh);E.move(d.c,[x,y])};
  return<main ref={el} className="table lay">{W>0&&cards.map(c=>{const[x,y]=place(c);return<button key={c} className="slot" data-card={c} aria-label={`${c}. ${E.L(E.C(c).n)}`} style={{width:cw,height:ch,transform:mv(x*fw,y*fh),zIndex:top.indexOf(c)+2}}
   onPointerDown={e=>{if(e.button||drag.current)return;moved.current=false;drag.current={id:e.pointerId,c,el:e.currentTarget,x:e.clientX,y:e.clientY,px:x*fw,py:y*fh,nx:x*fw,ny:y*fh,over:false}}}

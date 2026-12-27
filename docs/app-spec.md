@@ -122,6 +122,7 @@ Built into the real app: sections 3 to 9. Screens in `ui/src/`, rules and machin
 | `tests/play.js` | every adventure from start to finish, in both languages, on phones, tablets and computers |
 | `tests/devices.js` | eight kinds of screen, light and dark: nothing cut, nothing too small to touch |
 | `tests/machs.js` | every machine on one kind of screen, on one picture |
+| `tests/join.js` | an object dropped on a place opens the deck on their sum |
 | `tests/touch.js` | fingers on a slowed phone: dragging, pinching, swiping, the back button |
 | `tests/rules.js` | penalties, free answers, hints, moving, discarding, pausing, restarting |
 | `tests/install.js` | installing, and playing without a connection |

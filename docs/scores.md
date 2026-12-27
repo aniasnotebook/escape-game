@@ -38,6 +38,8 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 | 20 | Train | the regular | FR, phone | 7 | 7 | 8 | 6 | 7 | 6 | 13:59 | 0 |
 | 21 | Manor | the eye | EN, computer | 8 | 7 | 9 | 6 | 8 | 7 | 11:35 | 0 |
 | 21 | Manor | the host | FR, phone | 8 | 7 | 8 | 6 | 7 | 6 | 12:00 | 0 |
+| 22 | London | the regular | EN, computer | 8 | 6 | 8 | 6 | 7 | 6 | 14:17 | 2 |
+| 22 | London | the impatient one | FR, phone | 8 | 7 | 7 | 7 | 6 | 6 | 21:57 | 3 |
 
 ## What each round changed
 - **Round 12, train:** meeting moved after the stop it depends on; corridor doors and carriage plan now agree; pages that say something on the back say so; pictures redrawn to match their text (cupboard, robbed compartment, red case); lettering redrawn cleanly; stars now count dead-end cards and hints.
@@ -93,3 +95,9 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 - Manor, pictures: the jewel case is black with gold corners wherever it appears; six chairs at the table and on the plan; the letters are written by a hand and not by a printer; plain back stairs instead of the red carpet again; a fire with more than three flames.
 - App: a mouse wheel goes closer to a card; the notebook no longer writes the same card twice; accents on capitals are whole.
 - Every game: where two planks met exactly, a small black square could appear. The drawing tool can no longer make one.
+
+### What round 22 changed
+- London, too easy: the old valves are gilded like the good one, so they have to be compared one by one; every thread on the map now crosses two houses; the crank hangs on a wall with a small number instead of lying beside its hole.
+- London, unfair: the shadow accepts any position where the number can be read, says when it is close, and really scatters when the lamp is too near or too far; the windows show each flash as it comes; two messages no longer give the story away.
+- London, pictures: the last door is seen ajar once it is open; its rivets no longer shine like little hearts; the rug has one green.
+- App: an object let go on a place where it can be used opens the deck on the sum of the two numbers.

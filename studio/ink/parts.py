@@ -38,7 +38,7 @@ def key(x,y,m,k=9,r=3,h='sq',s=1,S=1):
     """the valve seen from three quarters above: head, hole, shoulder, rings, foot, all of them in one look"""
     v=valve(x,y,0,S,(-SEEN[0],0,0),m,k,r,h,0);lathe([(0,-.018),(.043 if s else .029,-.018),(.043 if s else .029,-.030),(0,-.030)],m,par=v,n=64);return v
 def pvalve():
-    ortho(.84,.63);ground(z=-.2);zn=pbr((.52,.57,.60),.55,.45);C=[]
+    ortho(.84,.63);ground(z=-.2);zn=brass(.24);C=[]
     for i,o in enumerate(json.load(open('r/valves.json'))):
         x,y=-.315+(i%4)*.21,.235-(i//4)*.21;key(x,y,zn if i<8 else brass(.2),o['k'],o['r'],o['h'],o['s'],1.12);C.append((f'v{i}',x,y-.030,.16,.20))
     suns(10);grid('pvalve',.84,.63,C);out('pvalve')
