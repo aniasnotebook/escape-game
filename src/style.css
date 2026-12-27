@@ -334,3 +334,9 @@ svg.grid text{stroke:#1c2c4e!important;stroke-width:.35px!important}
 .abc{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;width:100%;margin-bottom:12px}.abc button{min-width:0!important;min-height:42px;padding:0!important;font-size:18px!important}
 
 .says{margin-top:10px!important}
+/* London 19: his own hand on his own paper; every word is whole in both languages */
+.front>.ltr,.lens>.ltr{top:25cqw;font:600 4.7cqw/1 Caveat,cursive;color:#1d2a52;filter:drop-shadow(.5cqw .9cqw 0 rgba(24,14,18,.45))}
+.front>.ltr>div,.lens>.ltr>div{flex:none;max-width:none;border-width:.45cqw 0}.front>.ltr>.f0,.lens>.ltr>.f0{border-left-width:.45cqw}.front>.ltr>.f3,.lens>.ltr>.f3{border-right-width:.45cqw}
+.front>.ltr .in,.lens>.ltr .in{max-width:0}
+.dlg.fold .ltr{font:600 clamp(12px,3.75vw,21.5px)/1 Caveat,cursive;color:#1d2a52}.dlg.fold .ltr>div{flex:none}
+.ltr>div:not(.in){overflow:visible}.ltr p{position:relative;z-index:1}

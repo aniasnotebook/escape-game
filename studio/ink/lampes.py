@@ -175,16 +175,26 @@ def mapsheet(x,y,z,r,w=.42):
     e=E3(x,y,z,r);BX((w,w*.78,.003),(0,0,0),pbr((.90,.82,.60),rough=.95),bev=0,par=e);k=pbr((.45,.34,.20),rough=1);[BX((.0022,w*.74,.0006),(-w*.42+i*w*.14,0,.0022),k,(0,0,4*(i%3-1)),bev=0,par=e) for i in range(7)];[BX((w*.94,.0022,.0006),(0,-w*.30+i*w*.13,.0022),k,(0,0,3*(i%3-1)),bev=0,par=e) for i in range(5)];sheetm(lambda u,v:((u-.5)*w*.96,w*.28+.018*math.sin(u*7)+(v-.5)*.035,.0030),30,2,pbr((.42,.66,.70),rough=.9),par=e,th=0);random.seed(4)
     for i in range(8):X,Y=random.uniform(-.42,.42)*w,random.uniform(-.33,.18)*w;lathe([(0,0),(.0035,0),(.005,.010),(.0035,.016),(0,.017)],enamel((.66,.05,.04)),(X,Y,.002),par=e,n=16)
 def roofs(y0,n=7,seed=2,z=-1.0,col=None,lit=.4):
-    """a row of houses across the way: flat fronts, chimneys, sash windows"""
-    random.seed(seed);x=-4.6;br=LO.brick()
+    """a row of houses across the way, no two alike: brick, painted plaster, stone bands, rain pipes; sash windows of two panes, one above the other, with curtains and blinds"""
+    random.seed(seed);R=random.Random(seed+40);x=-4.6;br=LO.brick();cr=pbr((.95,.90,.74),rough=.8);st=pbr((.80,.74,.58),rough=.8);sl=pbr((.10,.13,.15),rough=.9);dk=pbr((.05,.09,.13),rough=.6);ir=pbr((.05,.07,.08),rough=.6)
+    PL=[None,(.62,.50,.30),None,(.36,.44,.40),None,(.66,.56,.42),None];CU=[(.52,.12,.07),(.70,.50,.16),(.13,.32,.30),(.72,.66,.50)]
     for i in range(n):
-        w=random.uniform(1.15,1.5);h=random.uniform(2.3,3.1);BX((w,.6,h),(x+w/2,y0,z+h/2),br,bev=0);BX((w+.06,.68,.08),(x+w/2,y0,z+h),wood('dark'),bev=.01);sl=pbr((.10,.13,.15),rough=.9)
-        sheetm(lambda u,v,x=x,w=w,h=h:(x+u*w,y0-.34+v*.55,z+h+.04+v*.42),2,2,sl,th=.02);cx=x+w*random.choice((.22,.78));BX((.26,.26,.62),(cx,y0+.05,z+h+.42),br,bev=.01);[lathe([(.045,0),(.052,.02),(.040,.16),(.046,.18)],pbr((.50,.20,.10),rough=.9),(cx+q*.065,y0+.05,z+h+.73),n=24) for q in(-1,1)]
+        w=random.uniform(1.15,1.5);h=random.uniform(2.3,3.1);X_=x+w/2;pl=PL[(i+seed)%7];wall=pbr(pl,rough=.95) if pl else br;f=y0-.30
+        BX((w,.6,h),(X_,y0,z+h/2),wall,bev=0);BX((w+.06,.68,.08),(X_,y0,z+h),cr if pl else wood('dark'),bev=.01)
+        for k in range(3):BX((w,.03,.05),(X_,f-.012,z+h-.87-k*.78),st if not pl else cr,bev=.004)
+        if i%2:tube([(x+.05,f-.05,z),(x+.05,f-.05,z+h-.10),(x+.05,f-.02,z+h-.02)],.022,ir);[BX((.07,.03,.03),(x+.05,f-.03,z+h-.5-k*.78),ir,bev=0) for k in range(3)]
+        sheetm(lambda u,v,x=x,w=w,h=h:(x+u*w,y0-.34+v*.55,z+h+.04+v*.42),2,2,sl,th=.02);cx=x+w*random.choice((.22,.78));BX((.26,.26,.62),(cx,y0+.05,z+h+.42),br,bev=.01);BX((.31,.31,.05),(cx,y0+.05,z+h+.71),st,bev=.006)
+        for q in((-1,1) if i%3 else (-1,0,1)):lathe([(.040,0),(.046,.02),(.034,.10+.05*R.random()),(.040,.18+.04*(i%2))],pbr((.50,.20,.10),rough=.9),(cx+q*(.065 if i%3 else .085),y0+.05,z+h+.73),n=24)
         for a in(-.27,.27):
             for b in range(3):
                 Z=z+h-.48-b*.78
                 if Z<z+.1:continue
-                on=random.random()<lit;BX((.36,.05,.52),(x+w/2+a*w,y0-.31,Z),pbr((.95,.90,.74),rough=.8),bev=.004);BX((.29,.05,.45),(x+w/2+a*w,y0-.32,Z),GLOW() if on else pbr((.05,.09,.13),rough=.6),bev=0);BX((.29,.055,.022),(x+w/2+a*w,y0-.325,Z),pbr((.95,.90,.74),rough=.8),bev=0);BX((.020,.055,.45),(x+w/2+a*w,y0-.325,Z),pbr((.95,.90,.74),rough=.8),bev=0);BX((.42,.10,.035),(x+w/2+a*w,y0-.34,Z-.28),pbr((.80,.74,.58),rough=.8),bev=.004)
+                on=random.random()<lit;W=X_+a*w;BX((.36,.05,.52),(W,y0-.31,Z),cr,bev=.004);BX((.29,.05,.45),(W,y0-.32,Z),GLOW() if on else dk,bev=0);BX((.29,.055,.026),(W,y0-.325,Z),cr,bev=0)
+                BX((.42,.10,.035),(W,y0-.34,Z-.28),st,bev=.004);BX((.42,.06,.05),(W,y0-.33,Z+.285),st if not pl else cr,bev=.004)
+                g=R.random();c=pbr(CU[R.randrange(4)],rough=.9)
+                if on:continue
+                if g<.42:[sheetm(lambda u,v,q=q,W=W,Z=Z:(W+q*(.145-u*(.052+.040*v**3)),y0-.3465-.004*math.sin(u*19),Z-.222+v*.444),10,8,c,th=0) for q in(-1,1)]
+                elif g<.72:H_=(.12,.20,.30)[R.randrange(3)];BX((.288,.004,H_),(W,y0-.347,Z+.222-H_/2),pbr((.86,.74,.48),rough=.9),bev=0);BX((.30,.008,.014),(W,y0-.348,Z+.222-H_),wood('dark'),bev=0)
         x+=w+.02
 def fogback():back_('fog2.png',60,zoom=1.0,dy=.0)
 def k47():
