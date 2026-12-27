@@ -66,14 +66,14 @@ def valve(x,y,z,s=1,rot=(0,0,0),m=None,notch=9,rings=3,hole='sq',big=1):
     def head(bm):
         lo=[bm.verts.new((r*math.cos(a),r*math.sin(a),0)) for a,r in pts];hi=[bm.verts.new((r*math.cos(a),r*math.sin(a),.020)) for a,r in pts];n=len(pts);bm.faces.new(lo[::-1]);bm.faces.new(hi);[bm.faces.new((lo[i],lo[(i+1)%n],hi[(i+1)%n],hi[i])) for i in range(n)]
     mk(head,b,(0,0,0),(0,0,0),e,False);lathe([(.026,.0205),(.030,.0205),(.030,.0235),(.026,.0235)],b,par=e,n=48);(BX((.021,.021,.003),(0,0,.0245),INK_(),bev=0,par=e) if hole=='sq' else BX((.036,.009,.003),(0,0,.0245),INK_(),bev=0,par=e) if hole=='sl' else lathe([(0,0),(.013 if hole=='ro' else .017,0),(.013 if hole=='ro' else .017,.003),(0,.003)],INK_(),(0,0,.023),par=e,n=40 if hole=='ro' else 6))
-    lathe([(0,0),(.018,0),(.018,-.030)]+[q for i in range(rings) for q in((.018,-.034-i*.016),(.026,-.036-i*.016),(.026,-.044-i*.016),(.018,-.046-i*.016))]+[(.018,-.034-rings*.016-.004),(.020,-.036-rings*.016-.004),(.012,-.066-rings*.016-.004),(0,-.066-rings*.016-.004)],b,par=e,n=48);return e
+    big and lathe([(0,-.018),(.043,-.018),(.043,-.030),(0,-.030)],b,par=e,n=64);lathe([(0,0),(.018,0),(.018,-.030)]+[q for i in range(rings) for q in((.018,-.034-i*.016),(.026,-.036-i*.016),(.026,-.044-i*.016),(.018,-.046-i*.016))]+[(.018,-.034-rings*.016-.004),(.020,-.036-rings*.016-.004),(.012,-.066-rings*.016-.004),(0,-.066-rings*.016-.004)],b,par=e,n=48);return e
 def gear(x,y,z,R,m,rot=(90,0,0),n=None,par=None,a=0,axle=1):
     n=n or round(R*115);e=empty((x,y,z),rot);e.parent=par;q=[]
     for i in range(n):
         for d,r in((.0,R*.90),(.16,R*1.06),(.44,R*1.06),(.60,R*.90)):t=2*math.pi*(i+d)/n+a;q.append((r*math.cos(t),r*math.sin(t)))
     def f(bm):
         lo=[bm.verts.new((*p,0)) for p in q];hi=[bm.verts.new((*p,.022)) for p in q];N=len(q);bm.faces.new(lo[::-1]);bm.faces.new(hi);[bm.faces.new((lo[i],lo[(i+1)%N],hi[(i+1)%N],hi[i])) for i in range(N)]
-    mk(f,m,(0,0,0),(0,0,0),e,False);lathe([(R*.70,.022),(R*.74,.026),(R*.80,.026),(R*.83,.022)],m,par=e,n=64)
+    mk(f,m,(0,0,0),(0,0,0),e,False);lathe([(R*.70,.0224),(R*.74,.026),(R*.80,.026),(R*.83,.0210)],m,par=e,n=64)
     for i in range(5):t=2*math.pi*i/5+a;CY(R*.13,.002,(R*.46*math.cos(t),R*.46*math.sin(t),.0228),INK_(),par=e)
     lathe([(0,.022),(R*.2,.022),(R*.2,.034),(0,.034)],m,par=e,n=32);screw((0,0,.034),(0,0,0),e,.012,a*57);return e
 def news_(x,y,z,r=0,s=1,t='THE LANTERN'):news((x,y,z),r,None,t)

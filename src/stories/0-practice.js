@@ -24,7 +24,7 @@ STORIES.p={
  30:{t:'no',img:'p30',n:['A broken key','Une clé cassée'],x:['Crack. That was not the right idea. In a real case, three of these in a short time cost you a minute.','Crac. Mauvaise idée. Dans une vraie enquête, trois cartes comme celle-ci en peu de temps coûtent une minute.']},
  70:{t:'end',img:'p70',need:['done20'],out:[],n:['The badge','L’insigne'],x:['His badge. It is yours now. There is just one question left.','Son insigne. Il est à vous. Il ne reste qu’une question.'],
   h:[['Who does the badge belong to now?','Look around the table.','You.'],['À qui est l’insigne, désormais ?','Regardez autour de la table.','À vous.']],
-  q:[{q:['Who is the detective now?','Qui est le détective, maintenant ?'],o:[['The armchair','Le fauteuil'],['The person holding the lamp','La personne qui tient la lampe'],['All of us','Nous tous']],a:2}],
+  q:[{q:['Who is the detective now?','Qui est le détective, maintenant ?'],o:[['The armchair','Le fauteuil'],['Nobody: the uncle has retired','Personne : l’oncle a pris sa retraite'],['All of us','Nous tous']],a:2}],
   end:['“Good,” says the last line of the letter. “I always worked better with company.” You know everything you need. Three real cases are waiting: there, nobody will tell you what to touch.','« Bien », dit la dernière ligne de la lettre. « J’ai toujours mieux travaillé en compagnie. » Vous savez tout. Trois vraies enquêtes vous attendent : là, personne ne vous dira quoi toucher.']}},
  guide(s,V,D,g){const has=n=>s.seen.includes(n),x='.view .x',act=a=>`#ov [data-act="${a}"]`,dock=a=>`.dock [data-act="${a}"]`,slot=n=>`.slot[data-card="${n}"]`;
   if(D){

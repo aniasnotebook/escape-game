@@ -50,6 +50,7 @@ def main():
         out = sys.argv[sys.argv.index('--page') + 1]; os.makedirs(f'{out}/img', exist_ok=True)
         for n in used(js, css): shutil.copy(f'{D}/img/{n}.jpg', f'{out}/img/')
         for f in glob.glob(f'{D}/img/*.png'): shutil.copy(f, f'{out}/img/')
+        shutil.copytree(f'{D}/img/m', f'{out}/img/m', dirs_exist_ok=True)  # the parts of the machines
         write(f'{out}/index.html', f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -99,7 +100,7 @@ def main():
     write(f'{D}/manifest.webmanifest', json.dumps({"name": "Escapade", "short_name": "Escapade", "description": DESC, "id": "./", "lang": "en", "categories": ["games", "entertainment"], "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#8b6cf6", "theme_color": "#8b6cf6",
         "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": "icons/icon-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1) + '\n')
     need = used(js, css); have = {os.path.basename(f)[:-4] for f in glob.glob(f'{D}/img/*.jpg')}
-    files = [f'img/{n}.jpg' for n in sorted(need & have)] + sorted(os.path.relpath(f, D) for g in ('fonts/*.woff2', 'icons/*.png', 'img/*.png') for f in glob.glob(f'{D}/{g}')) + ['index.html', 'style.css', 'game.js', 'manifest.webmanifest']
+    files = [f'img/{n}.jpg' for n in sorted(need & have)] + sorted(os.path.relpath(f, D) for g in ('fonts/*.woff2', 'icons/*.png', 'img/*.png', 'img/m/*') for f in glob.glob(f'{D}/{g}')) + ['index.html', 'style.css', 'game.js', 'manifest.webmanifest']
     h = hashlib.sha1()
     for f in files: h.update(f.encode() + open(f'{D}/{f}', 'rb').read())
     write(f'{D}/sw.js', f'''// keeps the whole game on the device, so it plays without a connection; a new version waits until the app is next opened
