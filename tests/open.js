@@ -4,7 +4,8 @@ const X=require('./lib').load();
 const once=(s,rnd)=>{const C=s.cards,N=Object.keys(C).map(Number),bag=s.bag.items.filter(i=>i.n),found=s.found||{},seen=new Set([1,10]),done=new Set(),own=new Set(),rows=[];
  const ok=n=>(C[n].need||[]).every(q=>typeof q=='number'?seen.has(q)||own.has(q):q=='bag'?own.has('bag'):done.has(+q.slice(4)));
  const add=n=>{seen.add(n);if(C[n].bag)own.add('bag');if(own.has('bag'))bag.filter(i=>!i.later||seen.has(i.later)).forEach(i=>own.add(i.n))};
- const sight=()=>{let g=1;while(g){g=0;for(const n of[...seen])for(const q of C[n].tags||[])if(C[q]&&C[q].t!='no'&&!seen.has(q)&&ok(q)){add(q);g=1}}};
+ /* the card a solved machine gives away by name is not a riddle: it is taken at once */
+ const sight=()=>{let g=1;while(g){g=0;for(const n of done){const q=C[n].mach.go;if(q&&!seen.has(q)&&ok(q)){add(q);g=1}}for(const n of[...seen])for(const q of C[n].tif&&!seen.has(C[n].tif)?[]:C[n].tags||[])if(C[q]&&C[q].t!='no'&&!seen.has(q)&&ok(q)){add(q);g=1}}};
  const hidden=q=>{for(const n of seen)if((C[n].hid||[]).includes(q))return 1};
  const open=()=>{const r=new Set();for(const n of seen)if(C[n].mach&&!done.has(n)&&ok(n)&&(C[n].mach.after||[]).every(q=>typeof q=='number'?seen.has(q):done.has(+q.slice(4))))r.add('m'+n);
   for(const n of N){if(seen.has(n)||C[n].t=='no'||!ok(n))continue;if(hidden(n))r.add(n);

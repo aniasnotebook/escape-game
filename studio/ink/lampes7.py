@@ -75,5 +75,19 @@ def k58():
     LO.glamp(-.80,.50,1.72,1.3,1,1);0
     e=E3(.42,.24,.20,-20,1.0);BX((.30,.22,.004),(0,0,.004),pbr((.93,.86,.66),rough=.95),bev=0,par=e);[BX((.24,.008,.0006),(0,-.07+i*.030,.0064),INK_(),bev=0,par=e) for i in range(5)]
     L3(50,(0,.5,1.2));light((-.80,.10,1.9),(0,.6,1.3),.12,9,(1,.78,.42));_soft();cm((.40,-2.05,1.56),(.24,.5,1.16),36);out('k58')
+def _orderbook(x,y,z,r=0,s=1):
+    """the lamp maker's order book, lying open: two fat halves of ruled pages in a green cloth cover, a ribbon in the fold"""
+    e=E3(x,y,z,r,s);c=cloth((.045,.16,.13));p=pbr((.95,.90,.74),rough=.95);k=INK_();rd=cloth((.50,.06,.05))
+    BX((.300,.215,.004),(0,0,.002),c,bev=.001,par=e)
+    for q in(-1,1):
+        sheetm(lambda u,v,q=q:(q*(.002+u*.140),(v-.5)*.200,.006+.015*math.sin(min(1,u*3.2)*math.pi/2)*(1-.40*u)),24,4,p,par=e,th=0)
+        [BX((.0012,.200,.010-.002*j),(q*(.1425-.0006*j),0,.0085-.001*j),p,bev=0,par=e) for j in range(3)]
+        for i in range(9):
+            w=.100-.022*((i*5+q)%3);BX((w,.0026,.0006),(q*.072-(.100-w)/2,.074-i*.0185,.0180),k,(0,q*4.5,0),bev=0,par=e)
+    sheetm(lambda u,v:((u-.5)*.008+.004*math.sin(v*5),.10-v*.27,.0125+.006*math.sin(min(1,v*1.4)*math.pi)-.02*max(0,v-.8)),4,30,rd,par=e,th=.0006)
+def k72():
+    t=inspect.getsource(lampes3.k72).replace('def k72','def _k72')
+    for a,b in(("oldlamp(-1.20,.02,.30,0,1.3)","oldlamp(-1.20,.02,.30,0,1.3);_orderbook(-.14,.10,.526,24,1.22);tag('75',(-.14,.02,.53))"),):assert a in t;t=t.replace(a,b)
+    exec(t,globals());_k72()
 P.adopt(globals())
 if __name__=='__main__':globals()[ARGS[0]]()

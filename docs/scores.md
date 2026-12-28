@@ -52,6 +52,8 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 | 27 | Manor | the first-timer | FR, phone | 8 | 7 | 8 | 6 | 8 | 7 | 10:30 | 0 |
 | 28 | Manor | the mystery reader | EN, computer | 7 | 7 | 8 | 6 | 7 | 6 | 9:35 | 0 |
 | 28 | Manor | the impatient one | FR, tablet | 8 | 6 | 8 | 6 | 7 | 6 | 8:20 | 0 |
+| 29 | Train | the one who brought the game | EN, phone | 8 | 8 | 8 | 7 | 7 | 7 | 9:09 | 0 |
+| 29 | London | the regular | EN, phone | 8 | 6 | 8 | 7 | 7 | 6 | 14:25 | 0 |
 
 ## What each round changed
 - **Round 12, train:** meeting moved after the stop it depends on; corridor doors and carriage plan now agree; pages that say something on the back say so; pictures redrawn to match their text (cupboard, robbed compartment, red case); lettering redrawn cleanly; stars now count dead-end cards and hints.
@@ -159,3 +161,10 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 - Every game: a machine can be opened while two cards lie side by side.
 - Manor, pictures: a new fire, a real photograph and a proper clock on the mantelpiece; the sideboard is the same wherever it is seen; the menu lies where it lay in the first room.
 - Not solved: pictures stay at 6. The culprit is still suspected early by careful readers; proving it is the game.
+
+### What round 29 changed
+- Before it: up to three trails open at once in the middle of the train, and in the London workshop. `tests/open.js` now leaves out cards that a machine hands over; with that count the train went from 8% to 37% and London from 47% to 50% (goal 60%, not reached).
+- Train, a real fault: the brown case and the old newspapers must have the same cord and the same knot; the pictures showed two different ones. The case is drawn again.
+- Train, story: who came into the compartment, when, and from where now agrees with the night round; the marker no longer leaves the station before the players do; the card of the meeting no longer speaks of a stop already behind them; the slip is no longer said to be handwritten.
+- London, story: the first valve comes back out of the lock; the door's note no longer speaks as its owner; the crank is taken off the wall; "say it back" has one meaning only.
+- Not solved: walks and the last steps still keep one player busy and the others watching; the regular finds London too easy (strip, inks, rods and letter can be found by trying everything); pictures "stiffer" than the published cards.
