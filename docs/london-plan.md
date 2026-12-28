@@ -14,11 +14,12 @@
 | 48 with 14 | two threads: house, landmark, and on; they cross | 47, the roof |
 | 19, then 47 + 19 | the folded letter, then a window that repeats itself | 52, and the word to send back |
 | 64 | the shadow on the wall | with 52: 72, the workshop |
-| 72 | drawing 50, tray of valves 61, last door 56 | |
+| 72 | drawing 50, tray of valves 61, last door 56, order book 75 | |
 | 5 + 34 (with 50) | the first lamp, a maze for the finger | 39, then 11, the first valve |
 | 11 + 56 (after 61) | the lock: turns felt by hand | 67 |
-| 67 | the last valve 16, the order book 75; the map again | 63, the ninth house |
+| 67 | the last valve 16 | |
+| 75 (from 72 on, beside 61 and 34) | which house cannot wait; the map again | 63, the ninth house |
 | 16 + 63 | | 79, just in time |
 | 70 | the end: two things to weigh in the hand, and who is behind the door | end |
 
-Trap cards: 22, 30, 33, 41, 42, 57, 58, 60, 74.
+Trap cards: 22, 30, 33, 41, 42, 57, 58, 73, 74 (the first valve is not for the ninth house).

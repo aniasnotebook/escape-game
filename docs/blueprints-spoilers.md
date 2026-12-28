@@ -25,11 +25,11 @@ Rule: every conclusion has at least three supports, on different cards, found on
 | The card came from a wall | 19 (pin holes), 3 (the real one), 93 |
 | The case left by the window at Valserre | 40 (rope, third window), 66 (rope on the hook), 46 (rope, 21:46, his name) |
 | Which shelf at the end | 58 (six shelves), 62 (moves in order), 46 (first shelf) |
-| Someone has been here first | 52 (bricks, note), 55 (round), 66 (page that is not his) |
+| Someone has been here first | 52 (bricks, note), 55 (round), 29 (lantern), 66 (page that is not his) |
 | Where Basile is at 22:51 | 55 (round, two station pauses), 14 (timetable), 52 (ten past ten) |
 | Which bag moved after the search | 10 (before), 26 (search report), 29 (after) |
 
-**Trails:** kitchen and van (24 58 46 62) / platform and compartment (40 66 19 55). They meet at 74, 35, 52, then 84. The tin (29 26 49) runs beside the planning (52 88).
+**Trails:** kitchen and van (24 58 46 62) / platform and compartment (40 66 19 55). They meet at 74. From there three things run side by side: the signal box (35), the tin (52 29 26 49), and the meeting (55 84, then 93 once the train has left). Tin, case and friend meet at 88.
 
 ## London: the eight lamps
 **Truth.** Elias Croft's lamps were copied by the company with cheap zinc valves that give way after ten years. A shop burned and he took the blame. Last spring he opened one, found zinc, and now takes the lamps one night each to fit his own brass valve.
@@ -43,4 +43,4 @@ Rule: every conclusion has at least three supports, on different cards, found on
 | The company changed the metal | 61 (eight copies), 50 (his drawing), 11 (the real one), 13 (cutting) |
 | Why lamp 1 is the proof | 34 (model, before the others), 61 (last lines), 50 |
 
-**Trails:** map and roof (35 14 48 47 52) / shop and hidden room (17 31 28 37 45 64). They meet at 72. Then 61, 50 and 39 for card 67.
+**Trails:** map and roof (35 14 48 47 52) / shop and hidden room (17 31 28 37 45 64). They meet at 72. Then three things run side by side: the tray (61, 50), Miss Croft's lamp (34, 39, 11) and the order book (75, 63). They meet at 67 and 79.
