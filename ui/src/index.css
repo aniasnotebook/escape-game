@@ -19,17 +19,29 @@ body{overflow-x:clip}
 .main-.m{background:var(--cm)}.main-.l{background:var(--cl)}.main-.p{background:var(--cp)}
 .wide-.wide-,.two- button{height:58px;font:600 22px var(--sans);border-radius:29px;background:var(--secondary);color:var(--foreground)}.two-{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
-/* home: posters. Phone: one after another. Tablet upright: two by two. Wide: side by side */
+/* home: the name, what it is, then the posters. Upright: two by two. Wide: side by side, everything on one screen.
+   The posters share their rows (subgrid), so pictures, titles and lines are level whatever the language */
 .home{min-height:var(--h);display:flex;flex-direction:column}
-.home>header{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + var(--safe-t)) calc(24px + var(--safe-r)) 12px calc(24px + var(--safe-l))}
-.wall{flex:1;display:grid;grid-auto-rows:min(calc(var(--h) - 160px),150vw)}
-.po-{display:flex;flex-direction:column;text-align:left;container-type:size;overflow:hidden;padding:18px}
+.hello-{position:relative;padding:calc(24px + var(--safe-t)) 20px 36px}.hello- .wm{font-size:min(calc((100vw - 104px)/5.700),84px);line-height:1;width:max-content}
+.hello- .rb{position:absolute;right:calc(16px + var(--safe-r));top:calc(20px + var(--safe-t))}
+.hello- h2{font:400 clamp(40px,12.800vw,56px)/1.160 Anton;text-transform:uppercase;margin:26px 0 10px}.hello- p{font:600 23px/1.250 var(--sans);text-wrap:balance}
+.hello- i,.hd- i{font-style:normal;display:inline-block}@media(max-width:599px){.hello- i{display:inline}}
+.wall{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}
+.po-{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;grid-row:span 4;grid-template-rows:auto auto auto 1fr;grid-template-rows:subgrid;text-align:left;--x:14px}.po-:focus-visible{outline-offset:-4px}
+.po- .art-{height:61vw;background-size:cover;background-repeat:no-repeat;transition:filter .2s}
+.po- .tt-{font:400 clamp(26px,7.700vw,40px)/1.100 Anton;text-transform:uppercase;padding:14px var(--x) 0}
+.po- .hd-{font:600 17px/1.200 var(--sans);text-wrap:balance;padding:5px var(--x) 0}
+.po- .cr-{font:500 16px/1.250 var(--sans);display:flex;flex-wrap:wrap;justify-content:space-between;align-content:end;column-gap:8px;padding:12px var(--x) 18px}.po- .cr- b{font-weight:700}
+@media(hover:hover){.po-:hover .art-{filter:brightness(1.08)}}
+@media(min-width:600px){.hello-{padding:calc(48px + var(--safe-t)) 40px 52px;display:flex;flex-direction:column;align-items:center;text-align:center}.hello- .wm{font-size:min(11.500vw,130px)}.hello- .rb{right:calc(32px + var(--safe-r));top:calc(28px + var(--safe-t))}
+ .hello- h2{font-size:min(6.800vw,72px);margin-top:34px}.hello- p{font-size:min(3.400vw,34px)}.po-{--x:24px}.po- .tt-{font-size:min(5.100vw,54px);padding-top:20px}.po- .hd-{font-size:min(2.800vw,29px)}.po- .cr-{font-size:min(2.560vw,26px);padding:14px var(--x) 24px}}
+@media(min-width:640px) and (min-aspect-ratio:1/1){.hello-{padding:calc(min(3.200vw,5vh) + var(--safe-t)) 3vw min(3.200vw,5vh)}.hello- .wm{font-size:min(10vw,17vh)}.hello- .rb{right:calc(2.400vw + var(--safe-r));top:calc(min(2.400vw,4vh) + var(--safe-t))}
+ .hello- h2{font-size:min(4.200vw,7vh);margin:min(3vw,5vh) 0 min(.7vw,1.100vh)}.hello- p{font-size:min(1.950vw,3.300vh)}
+ .wall{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:25%;grid-template-rows:minmax(200px,1fr) auto auto auto;overflow-x:auto}.po-{--x:1.500vw;scroll-snap-align:start}.po- .art-{height:auto}
+ .po- .tt-{font-size:2.700vw;padding-top:1.300vw}.po- .hd-{font-size:max(13px,1.360vw);padding-top:.3vw}.po- .cr-{font-size:max(13px,1.300vw);padding:1vw var(--x) 1.500vw}}
+@media(max-height:540px) and (min-width:640px) and (min-aspect-ratio:1/1){.hello-{padding-block:16px 18px}.hello- .wm{font-size:66px}.hello- h2{font-size:28px;margin:20px 0 4px}.hello- p{font-size:18px}.hello- .rb{top:14px}.wall{grid-template-rows:30vw auto auto auto}}
 
-.po- span{display:block}.po- .art-{flex:1;min-height:0;background-size:cover;background-repeat:no-repeat;background-position:50% 48%;margin-bottom:min(16px,3cqh);transition:transform .3s}
-.po- .tt-{font:400 min(18cqw,13cqh)/1.06 Anton;text-transform:uppercase;order:1}.po- .hd-{order:2;font:600 clamp(17px,min(8.200cqw,4.800cqh),32px)/1.12 var(--sans);text-wrap:balance;margin:min(10px,2cqh) 0 min(6px,1cqh)}.po- .cr-{order:3;font:500 clamp(15px,min(6cqw,3.700cqh),23px)/1.2 var(--sans);display:flex;justify-content:space-between;gap:8px}.po- .cr- b{font-weight:inherit}
-@media(hover:hover){.po-:hover .art-{transform:scale(1.02)}}
-@media(min-width:600px){.wall{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(400px,1fr)}.po-{padding:24px}}
-@media(min-width:640px) and (min-aspect-ratio:1/1){.home{height:var(--h)}.wall{grid-template-columns:none;grid-template-rows:minmax(0,1fr);grid-auto-flow:column;grid-auto-columns:max(25%,200px);overflow-x:auto}.po-{padding:clamp(12px,1.600vw,30px)}}
+@media(min-width:600px){:lang(en) .po- .tt-{font-size:min(4.500vw,48px)}}@media(min-width:640px) and (min-aspect-ratio:1/1){:lang(en) .po- .tt-{font-size:2.350vw}}
 
 /* the case */
 .case-{min-height:var(--h);display:grid;grid-template-rows:minmax(130px,1fr) auto;position:relative}.case- .pic-{background-size:cover;background-position:78% 46%}.case- .bk{position:absolute;left:calc(16px + var(--safe-l));top:calc(16px + var(--safe-t))}
@@ -58,7 +70,7 @@ body{overflow-x:clip}
 /* phone on its side: the buttons go down the right edge, so the cards keep the height */
 @media(max-height:540px) and (min-aspect-ratio:1/1){:root{--b:clamp(40px,12.500vh,56px);--B:clamp(52px,16.500vh,74px)}
  .game-{grid-template:minmax(0,1fr)/auto minmax(0,1fr) auto}.bin.bin{position:static}.hud{flex-direction:column;justify-content:flex-start;gap:12px;padding:12px 6px 12px calc(12px + var(--safe-l));width:calc(112px + var(--safe-l))}.hud time{font-size:28px;line-height:42px;padding:0 13px}.tidy.tidy{position:static}.hb.hb{height:44px;padding:0 10px!important;font-size:17px}.hud time{order:-1}
- .dock{flex-direction:column;align-items:center;justify-content:space-evenly;width:auto;padding:6px calc(12px + var(--safe-r)) 6px 6px}.tool.tool{gap:1px;font-size:15px;width:74px}.home>header{padding-block:6px}.rb.rb{width:46px;height:46px}.po- .art-{margin-bottom:8px}}
+ .dock{flex-direction:column;align-items:center;justify-content:space-evenly;width:auto;padding:6px calc(12px + var(--safe-r)) 6px 6px}.tool.tool{gap:1px;font-size:15px;width:74px}.rb.rb{width:46px;height:46px}}
 
 /* the discard pile, and a full floor */
 .hud{z-index:2;pointer-events:none}.hud button{pointer-events:auto}.game-.moving .mid-{z-index:2}.game-.moving .hud{z-index:3}

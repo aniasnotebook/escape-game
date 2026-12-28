@@ -28,3 +28,12 @@ Three directions in `studio/looks/round2`: A film posters, B printed posters, C 
 ## Built (26 December 2026)
 
 Each story gives its poster: `poster:{bg,ink,at}` (paper colour, letter colour, which part of the cover shows). The screens live in `ui/src/main.tsx` and `ui/src/index.css`; class names there end with a dash so that they never touch the inside of a card.
+
+## Landing page (28 December 2026)
+
+The home page now introduces the app. Compared first with Golden Idol, inkle, Monument Valley, Obra Dinn, Exploding Kittens, Board Game Arena and the Unlock! app: one idea on top, very few words, then the games.
+
+- One block: logo, title, sentence. Centred on wide screens and tablets, left-aligned on a phone like the page of a case.
+- The posters are the only drawings. A second drawing above them clashed and was turned down; so was a Play button.
+- Letters: Anton for the title and Barlow Condensed for the sentence, as on the posters. The logo alone keeps its own letters. Purple, the accent, stays on the door of the logo.
+- The posters share their rows (CSS subgrid), so titles and lines are level in both languages. The manor and the train have the same night sky, so another poster stands between them (`ORDER` in `main.tsx`).
