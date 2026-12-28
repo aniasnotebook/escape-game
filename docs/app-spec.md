@@ -27,7 +27,7 @@ The adventures have their own rules (`three-games.md`); the look is in `app-look
 
 ## 3. The journey
 
-1. **Home.** Posters. A family that has never played finds the practice case first. A started adventure says *Continue* and the time left. One settings button.
+1. **Home.** It says what Escapade is before anything else: a large logo, one title, one sentence. Then the posters, which are the only drawings and the only way in (no Play button: it would do what a poster already does). A family that has never played finds the practice case first. A started adventure says *Continue* and the time left. One settings button.
 2. **The case.** Picture, title, a few lines, Play. If a game is under way: *Continue* first, *Start again* second, and starting again asks for a confirmation.
 3. **Playing.** The floor, the clock, five buttons. The clock starts after the opening card has been read.
 4. **The end.** The last scene, then time, hints used and stars, then the other posters.
@@ -75,10 +75,10 @@ Always in the same order: Machine, Hint, **Deck**, Notebook, Pause.
 
 | Screen | Home | Playing |
 |---|---|---|
-| Phone, upright | One poster after another | Buttons at the bottom, cards two by two |
-| Phone, on its side | Posters side by side | Buttons down the right edge, clock on the left, cards the full height |
+| Phone, upright | Name and sentence, then the posters two by two | Buttons at the bottom, cards two by two |
+| Phone, on its side | Name and sentence, posters side by side | Buttons down the right edge, clock on the left, cards the full height |
 | Tablet, upright | Two by two | Bigger buttons at the bottom |
-| Tablet, on its side; computer | Side by side | Bigger buttons, two cards to compare, keyboard |
+| Tablet, on its side; computer | Name and sentence, posters side by side, all on one screen | Bigger buttons, two cards to compare, keyboard |
 
 - Turning the screen in the middle of anything keeps it open.
 - Notches and round corners are kept clear. Pop-ups fit without scrolling whenever they can.
