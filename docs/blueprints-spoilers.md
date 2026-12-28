@@ -25,7 +25,7 @@ Rule: every conclusion has at least three supports, on different cards, found on
 | The card came from a wall | 19 (pin holes), 3 (the real one), 93 |
 | The case left by the window at Valserre | 40 (rope, third window), 66 (rope on the hook), 46 (rope, 21:46, his name) |
 | Which shelf at the end | 58 (six shelves), 62 (moves in order), 46 (first shelf) |
-| Someone has been here first | 52 (bricks, note), 55 (round), 29 (lantern), 66 (page that is not his) |
+| Someone has been here first | 52 (bricks, note), 55 (round), 29 (window, from the platform: he stands there while the train is stopped), 66 (page that is not his) |
 | Where Basile is at 22:51 | 55 (round, two station pauses), 14 (timetable), 52 (ten past ten) |
 | Which bag moved after the search | 10 (before), 26 (search report), 29 (after) |
 
