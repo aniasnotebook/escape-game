@@ -214,3 +214,5 @@ textarea{width:100%;background:var(--secondary);color:var(--foreground);border-r
 @media(prefers-reduced-motion:reduce){.grp,.slot{transition:none}}
 .dock::before{content:'';position:absolute;z-index:-1;inset:34px -100vw 0;pointer-events:none;opacity:0;transition:opacity .2s;background:linear-gradient(transparent,var(--background) 62%)}.under- .dock::before{opacity:.94}
 @media(max-height:540px) and (min-aspect-ratio:1/1){.dock::before{inset:0;background:linear-gradient(to right,transparent,var(--background) 45%)}}
+.fbar.ask- p{flex:0 1 auto;min-width:0}.fbar.ask- span{flex:none}
+@media(max-width:430px){.fbar.ask-{padding-left:14px;gap:6px}.fbar.ask- p{font-size:17px}.fbar.ask- .hb.hb{padding-inline:12px}}
