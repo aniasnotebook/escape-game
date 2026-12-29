@@ -40,6 +40,10 @@ From opening the app to the first card: two taps, less than ten seconds.
 |---|---|---|
 | Look closely | Tap | Click, or Enter |
 | Move | Drag | Drag, or arrow keys |
+| Slide the floor | Drag an empty place | The same, or two fingers on a trackpad |
+| Zoom the floor | Pinch | Wheel, the − and + buttons, or the − and + keys |
+| Make a group | *Group*, tap the cards, *Group* | The same |
+| Change a group | Drag a card into its frame or out of it; drag the frame to move it all; tap its name to open it | The same |
 | Next / previous card, while looking | Swipe, or the arrows | Left and right arrows |
 | Look even closer | Pinch, or double tap, then drag | Double click, then drag |
 | Put away | Drag onto Discard, or the button on the large card | The same |
@@ -48,11 +52,14 @@ From opening the app to the first card: two taps, less than ten seconds.
 | Ask for a card | Deck, then the number | Type the number |
 
 - **New cards** turn over in front of everybody, large, then go to the floor when closed.
-- **Side by side** until somebody moves one. A moved card keeps its place when the screen turns, when the window changes and when the game is reopened. *Tidy up* lines everything up again.
-- **A full floor.** Cards get smaller to stay side by side. Below 96 px wide they overlap instead, in rows, with every number still showing. Tested with 16 cards on the smallest phone. The floor never scrolls and never zooms: that would fight with dragging.
+- **Side by side** until somebody moves one. From then on every card keeps its place, also when the screen turns and when the game is reopened. A new card takes the nearest free place, on the screen if there is one.
+- **An open floor** (asked for by the family after their first game, 29 December 2026: they felt cramped). It has no edges. *See all* comes back to everything; *Tidy up* lines everything up and keeps the groups together. A card held near the edge makes the floor slide.
+- **Cards out of sight.** An arrow on that edge says how many cards are there, or names the group. A tap goes there.
+- **Groups** belong to the players: the app never makes one, never suggests one and never says whether it is right. A group has a frame, a colour and a name of their choice; opened, it shows its cards side by side, and the arrows of a large card stay inside the group.
+- **A full floor.** As long as nobody has touched it, cards get smaller to stay side by side; below 96 px wide they overlap instead, in rows, with every number still showing.
 - **Discard.** The game discards replaced cards by itself and says so. Players may also discard, always, without any warning or cost: a card put away by mistake can be taken back, and it still counts as found.
 - **Two cards at once.** On tablets on their side and on computers, a second card opens beside the first, to compare.
-- A card never leaves the floor by accident: let go outside, it comes back to the edge.
+- A card never leaves the screen by accident: let go outside, it comes back to the edge.
 - The language switch changes everything at once, cards included, and keeps the game where it is.
 
 ## 5. The five buttons
@@ -123,6 +130,7 @@ Built into the real app: sections 3 to 9. Screens in `ui/src/`, rules and machin
 | `tests/devices.js` | eight kinds of screen, light and dark: nothing cut, nothing too small to touch |
 | `tests/machs.js` | every machine on one kind of screen, on one picture |
 | `tests/join.js` | an object dropped on a place opens the deck on their sum |
+| `tests/floor.js` | the open floor and the groups, on five screens |
 | `tests/touch.js` | fingers on a slowed phone: dragging, pinching, swiping, the back button |
 | `tests/rules.js` | penalties, free answers, hints, moving, discarding, pausing, restarting |
 | `tests/install.js` | installing, and playing without a connection |
