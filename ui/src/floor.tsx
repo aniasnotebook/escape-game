@@ -58,7 +58,7 @@ export const goTo=(id:number)=>{const s=E.S(),f:Fl=s.fl,g=groupOf(id);if(!g)retu
 const pile=()=>document.querySelector('.bin');
 const onPile=(x:number,y:number)=>{const b=pile()?.getBoundingClientRect();return!!b&&x>b.left-16&&x<b.right+16&&y>b.top-16&&y<b.bottom+16};
 const mv=(x:number,y:number)=>`translate(${x}px,${y}px)`;
-export function Floor({Thumb,small}:any){const s=E.S(),{T,L}=E,cards:number[]=s.table,top:number[]=s.top||[],guide=!!E.st().guide,el=React.useRef<HTMLElement>(null),world=React.useRef<HTMLDivElement>(null),[box,sbox]=React.useState<P>([0,0]),[sel,ssel]=React.useState<number[]|null>(null);
+export function Floor({Thumb,small}:any){const s=E.S(),{T,L}=E,cards:number[]=s.table,top:number[]=s.top||[],guide=!!E.st().guide&&!s.g?.floor,el=React.useRef<HTMLElement>(null),world=React.useRef<HTMLDivElement>(null),[box,sbox]=React.useState<P>([0,0]),[sel,ssel]=React.useState<number[]|null>(null);
  const g=React.useRef<any>({pts:new Map(),live:null}),moved=React.useRef(false),[W,H]=box;
  React.useLayoutEffect(()=>{const e=el.current!,f=()=>sbox(b=>same(b,[e.clientWidth,e.clientHeight])?b:[e.clientWidth,e.clientHeight]),o=new ResizeObserver(f);o.observe(e);f();return()=>o.disconnect()},[]);
  React.useEffect(()=>{const h=el.current!,f=(e:TouchEvent)=>{if(e.cancelable&&g.current.pts.size)e.preventDefault()};h.addEventListener('touchmove',f,{passive:false});return()=>h.removeEventListener('touchmove',f)},[]);
@@ -120,7 +120,8 @@ export function Floor({Thumb,small}:any){const s=E.S(),{T,L}=E,cards:number[]=s.
 
  /* cards out of sight: a signal on that edge says how many, or which group; a tap goes there */
  const away:Record<string,number[]>={};if(f)for(const c of cards){const[x,y]=place(c),m=[x+cw/2,y+ch/2],o=[-m[0],m[0]-W,-m[1],m[1]-H],i=o.indexOf(Math.max(...o));if(o[i]>-Math.min(12,cw*.2))(away['lrtb'[i]]=away['lrtb'[i]]||[]).push(c)}
- const fly=(cs:number[])=>{const bs=cs.map(c=>cardBox(f!.xy[c])),b=showing(bs,box,k);f!.cam=b;f!.auto=false;E.sfx.lay();keep()};
+ const fly=(cs:number[])=>{const bs=cs.map(c=>cardBox(f!.xy[c])),b=showing(bs,box,k);f!.cam=b;f!.auto=false;s.flew=1;E.sfx.lay();keep()};
+ React.useEffect(()=>{E.coach()},[sel]);
  const signs=Object.entries(away).map(([d,cs])=>{const mid=cs.map(place).reduce((a,p)=>[a[0]+(p[0]+cw/2)/cs.length,a[1]+(p[1]+ch/2)/cs.length],[0,0]),q=f!.g.find(x=>cs.every(c=>x.c.includes(c))),I=({l:Left,r:Right,t:Up,b:Down} as any)[d],style=d=='l'||d=='r'?{top:amp(mid[1],54,H-54)}:{left:amp(mid[0],96,W-96)};
   return<button key={d} className={'far- '+d} style={style} aria-label={`${cs.length} ${T('farN')}`} onClick={()=>fly(cs)}><I weight="bold"/><b>{cs.length}</b>{q&&<span>{nameOf(q)}</span>}</button>});
  const lost=!!f&&!f.auto,tip=!s.tip&&!guide&&cards.length>0&&cards.length<5?'tipX':!s.tip2&&!guide&&cards.length>6?(matchMedia('(pointer:fine)').matches?'tipW':'tipF'):'';

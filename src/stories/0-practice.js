@@ -35,6 +35,7 @@ STORIES.p={
    if(D.k=='hint'&&D.n==20){if(!D.l)return['[data-lv="1"]',['Two hints, then the solution. They cost no time, only a little of your score at the end. Try the first one.','Deux indices, puis la solution. Ils ne coûtent pas de temps, seulement un peu de votre score à la fin. Essayez le premier.']];g.hint=1;return['.dlg .x',['Every card has its hints. The Hint button opens them for any card. Close.','Chaque carte a ses indices. Le bouton Indice les ouvre pour n’importe quelle carte. Fermez.']]}
    if(D.k=='mach')return['.wheels',['Your turn! Set the four wheels with the arrows, then press Open. The letter gives the figures, the back of the card tells how to read them.','À vous ! Réglez les quatre molettes avec les flèches, puis Ouvrir. La lettre donne les chiffres, le dos de la carte dit comment les lire.']];
    if(D.k=='deck')return has(11)?null:['.dlg [data-peek="11"]',['The cards still to be found, face down. Take number 11, or type it.','Les cartes encore à découvrir, face cachée. Prenez le numéro 11, ou tapez-le.']];
+   if(D.k=='grp'){const b='#ov [data-act="closeD"]';if(D.fresh)return['.gname',['Give the group a name if you like, for example “The lock”. Then press Okay.','Donnez un nom au groupe si vous voulez, par exemple « La serrure ». Puis touchez D’accord.']];g.opened=1;return['.fam- [data-gc="20"]',['The cards of the group, side by side. Open the chest: its arrows go from one card of the group to the other.','Les cartes du groupe, côte à côte. Ouvrez le coffre : ses flèches passent d’une carte du groupe à l’autre.']]}
    if(D.go)return['[data-act=goto]',['A machine that is solved often gives you the next card.','Une machine résolue donne souvent la carte suivante.']];
    return}
   if(V){const n=V.n;
@@ -53,6 +54,7 @@ STORIES.p={
    if(n==15&&!g.slid){if(!V.lens)return[act('lens'),['A new button: your red filter. Touch it.','Un nouveau bouton : votre filtre rouge. Touchez-le.']];
     if(Math.hypot(V.lens.x-50,(V.lens.y-42)*1.6)<20){g.slid=1;return[x,['There, under the ink. Remember it, and close the card.','Voilà, sous l’encre. Retenez-le, et fermez la carte.']]}return['#rim',['Drag the filter over the red ink.','Faites glisser le filtre sur l’encre rouge.']]}
    if(n==15)return[x,['Remember the four figures, then touch the cross to close the card.','Retenez les quatre chiffres, puis touchez la croix pour fermer la carte.']];
+   if(n==20&&!s.done.includes(20)&&!g.opened&&!g.flip&&!V.flip)return[x,['A chest with a code. Before you try it, close the card: the floor has a few things to show you.','Un coffre à code. Avant de l’essayer, fermez la carte : le plancher a deux ou trois choses à vous montrer.']];
    if(n==20&&!s.done.includes(20)){if(V.flip){g.flip=1;return[act('flip'),['Read it, then turn the card again.','Lisez, puis retournez la carte.']]}
     if(!g.flip)return[act('flip'),['The green cog means a machine. But first look at the back: some cards have a word there.','L’engrenage vert signale une machine. Mais regardez d’abord le dos : certaines cartes y cachent un mot.']];
     if(!g.hint)return[act('hintN'),['Stuck? The hints are here. Try them once.','Coincés ? Les indices sont ici. Essayez une fois.']];
@@ -61,13 +63,23 @@ STORIES.p={
    return[x,['Close the card with the cross to go back to the table.','Fermez la carte avec la croix pour revenir à la table.']]}
   g.tab=1;
   if(!has(3))return[slot(10),['This is your table. Your cards stay here. Touch one to open it: card 10.','Voici votre table. Vos cartes y restent. Touchez-en une pour l’ouvrir : la carte 10.']];
-  if(!Object.keys(s.pos||{}).length&&!g.drag)return[slot(8),['Drag this card somewhere else: the table is yours.','Faites glisser cette carte ailleurs : la table est à vous.']];g.drag=1;
+  if(!s.fl&&!Object.keys(s.pos||{}).length&&!g.drag)return[slot(8),['Drag this card somewhere else: the table is yours.','Faites glisser cette carte ailleurs : la table est à vous.']];g.drag=1;
   if(!has(11))return[dock('deck'),['3 + 8 = 11. Ask for card 11.','3 + 8 = 11. Demandez la carte 11.']];
   if(!has(15))return[slot(11),['Open card 11 again.','Rouvrez la carte 11.']];
   if(!g.slid)return[slot(15),['Open the letter again.','Rouvrez la lettre.']];
   if(!g.bag)return['.hud [data-act=bag]',['A dot on a button means something new. Open your bag.','Un point sur un bouton annonce une nouveauté. Ouvrez votre sac.']];
   if(!g.notes&&s.btn.includes('notes'))return[dock('notes'),['The notebook remembers every card and every find, in order. Have a look.','Le carnet retient chaque carte et chaque trouvaille, dans l’ordre. Jetez un œil.']];
   if(!has(20))return[slot(11),['Something else was waiting in the trunk. Open card 11.','Autre chose attendait dans la malle. Ouvrez la carte 11.']];
+  /* the open floor: slide, zoom, an arrow, everything back, then a group */
+  if(!s.done.includes(20)&&!g.opened){g.floor=1;const f=s.fl,mouse=matchMedia('(pointer:fine)').matches,see=q=>document.querySelector(q),G=f&&f.g.find(q=>q.c.includes(20));
+   if(!g.pan){if(f&&!f.auto){g.pan=1;g.k0=f.cam[2]}else return['.table',['The floor has no edges. Drag it, beside the cards, to move around.','Le plancher n’a pas de bords. Faites-le glisser, à côté des cartes, pour vous déplacer.']]}
+   if(!g.zoomed){if(f&&f.cam[2]>g.k0*1.15&&see('.far-')){g.zoomed=1;s.flew=0}else return['.table',mouse?['Now go closer: turn the mouse wheel, or press +, until a card leaves the screen.','Approchez-vous : tournez la molette, ou touchez +, jusqu’à ce qu’une carte sorte de l’écran.']:['Now go closer: spread two fingers until a card leaves the screen.','Approchez-vous : écartez deux doigts jusqu’à ce qu’une carte sorte de l’écran.']]}
+   if(!g.flew){if(s.flew||!see('.far-'))g.flew=1;else return['.far-',['Some cards are out of sight. This arrow says how many, and where. Touch it to go there.','Des cartes sont hors de vue. Cette flèche dit combien, et où. Touchez-la pour y aller.']]}
+   if(!g.all){if(!f||f.auto)g.all=1;else return['.alls',['See all brings every card back on the screen.','« Tout voir » ramène toutes les cartes à l’écran.']]}
+   if(!G){if(!see('.table.picking'))return['.grpb',['You can put cards together yourselves. Here, the letter and the chest. Touch Group.','Vous pouvez réunir des cartes vous-mêmes. Ici, la lettre et le coffre. Touchez Grouper.']];
+    for(const n of[15,20])if(!see(slot(n)+'.sel-'))return[slot(n),n==15?['Touch the letter.','Touchez la lettre.']:['And the chest.','Et le coffre.']];
+    return['.yes-',['Press Group to put them together.','Touchez Grouper pour les réunir.']]}
+   return[`.gn-[data-grp="${G.id}"]`,['Drag the frame, and the whole group moves. Drag a card in or out to change it. Now touch its name to open it.','Glissez le cadre, et tout le groupe se déplace. Glissez une carte dedans ou dehors pour le modifier. Touchez maintenant son nom pour l’ouvrir.']]}
   if(!s.done.includes(20))return[slot(20),['Back to the chest, card 20.','Retour au coffre, carte 20.']];
   if(!has(70))return;return s.end?null:[slot(70),['Open card 70 to finish.','Ouvrez la carte 70 pour finir.']]}
 };

@@ -148,7 +148,7 @@ const BODY={
 const API={shut:null,STORIES,HI,S,C,L,T,st,card,backOf,stars,left,deckLeft,hasLens,canInst,clock,acts:acts2,lost:LOST,rail:()=>railway(),get G(){return G},get at(){return G.at},get V(){return V},get D(){return D},get PG(){return PG},
  front:(n,lens)=>face(n)+(lens?`<div class="lens ${st().lens}" id="lens">${face(n,{lens:1})}</div><div class="rim" id="rim" tabindex="0" aria-label="${L(st().glass)}"></div>`:''),
  panel:()=>PN[D.k](D),body:()=>BODY[D.k](D),write(t){S().notes=t;save()},near(on){if(V&&!!V.near!=on){V.near=on;coach()}},
- sfx,floor(){save();overlay()},moved(ns){const s=S();s.top=[...(s.top||[]).filter(x=>!ns.includes(x)),...ns];s.tip=1;save();sfx.lay();overlay()},
+ sfx,floor(){save();overlay()},coach,moved(ns){const s=S();s.top=[...(s.top||[]).filter(x=>!ns.includes(x)),...ns];s.tip=1;save();sfx.lay();overlay()},
  openG(id,fresh){save();sfx.lock();D={k:'grp',id,fresh};overlay()},nameG(id,n){const g=S().fl.g.find(x=>x.id==id);if(g)g.n=n;save()},discard:n=>put(n),
  /* an object let go on a place where it could be used: the deck opens on the sum of the two numbers */
  join(a,b){const n=a+b;if(C(a).t!='obj'||C(b).t!='use'||n>99||!S().btn.includes('deck'))return false;D={k:'deck',v:String(n),err:`${a} + ${b} = ${n}`};sfx.lay();overlay();return true}};
