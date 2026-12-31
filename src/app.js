@@ -82,9 +82,10 @@ function face(n,o={}){const c=C(n),s=S(),done=s.done.includes(n),lens=o.lens;
  if(c.note)inner+=`<div class="cnote">${L(c.note)}</div>`;if(c.raw)inner+=c.raw;
   if(lens)return`${inner}<div class="tint"></div>${c.overlay=='ticket'?ticket(c.tick,1):''}${lensArt(c)}`;
  const tag=(k,cls)=>{const p=c.pos?.[k]||pos(c.img,k),got=s.seen.includes(k);return`<${o.thumb?'span':`button data-tag="${k}"`} class="${cls}${got?' got':''}" style="${at(p)}">${k}</${o.thumb?'span':'button'}>`};
- inner+=(c.tif&&!s.seen.includes(c.tif)?[]:c.tags||[]).map(k=>tag(k,'tag')).join('')+shown(c).map(k=>tag(k,'hid')).join('');
- const out=(c.out||[]).filter(k=>k!=1);
- inner+=`<div class="top">${medal(c.t=='start'?1:n,c.t)}${out.length?`<span class="struck">${out.map(k=>`<s>${k}</s>`).join('')}</span>`:''}${icon[c.t]||''}</div>`;
+ const inC=SC()&&vue()=='c',ob=k=>inC&&C(k).t=='obj';inner+=(c.tif&&!s.seen.includes(c.tif)?[]:c.tags||[]).filter(k=>!ob(k)).map(k=>tag(k,'tag')).join('')+shown(c).filter(k=>!ob(k)).map(k=>tag(k,'hid')).join('');
+ if(inC&&!o.thumb)for(const k in HOT){const[h,x,y,w,q]=HOT[k];if(h==n&&(can(+k)||s.seen.includes(+k)))inner+=`<button class="pick-" data-tag="${k}" aria-label="${L(C(k).n)}" style="left:${x-w/2}%;top:${y-q/2}%;width:${w}%;height:${q}%"></button>`}
+ const out=(c.out||[]).filter(k=>k!=1&&!(SC()&&C(k).t=='obj')),mk=SC()&&MK[c.t];
+ inner+=`<div class="top">${medal(c.t=='start'?1:n,mk?'place':c.t)}${out.length?`<span class="struck">${out.map(k=>`<s>${k}</s>`).join('')}</span>`:''}${mk?(vue()=='a'?mk:''):icon[c.t]||''}</div>`;
  if(c.lay)inner+=`<div class="txt lay${c.bare?' bare':''}">${SC()&&!o.thumb&&n!=14?L(c.lay).replace(/<i class="sn">(\d+)<\/i>/g,'<button class="sn" data-sn="$1" aria-label="Confronter la phrase $1">$1</button>'):L(c.lay)}</div>`;if(SC()&&n==47&&!o.thumb)inner+=[[3,16],[9,39.1],[7,61.7],[6,84.5]].map(([k,x])=>`<button class="cle" data-cle="${k}" aria-label="Clé ${k}" style="left:${x-11}%"></button>`).join('');
  if(c.x)inner+=`<div class="txt"><p>${L(done&&c.x2||c.x)}</p></div>`;
  return inner}
@@ -111,7 +112,7 @@ document.addEventListener('click',()=>setTimeout(steps));document.addEventListen
 function home(){if(history.state?.in&&!window.claude){away=1;history.go(-history.state.in)}if(G.at&&S()){save()}G.at=null;PG='m';cv.hidden=true;V=D=null;save();document.body.style.cssText='';delete document.body.dataset.look;awake();overlay()}
 const stars=n=>[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" class="${i<=n?'on':''}"><path d="M5.500 2.500h13v18h-13z"/><path class="sl" d="M2.500 21.500h19"/><circle class="kn" cx="15" cy="12" r="1.300"/></svg>`).join('');
 function game(){document.body.style.cssText=themed(st());if(st().look)document.body.dataset.look=st().look;else delete document.body.dataset.look}
-const deckLeft=()=>Object.keys(st().cards).map(Number).filter(n=>!S().seen.includes(n)&&n!=1&&!SC()?.off.has(n));
+const deckLeft=()=>Object.keys(st().cards).map(Number).filter(n=>!S().seen.includes(n)&&n!=1&&!SC()?.off.has(n)&&!(SC()&&vue()!='a'&&C(n).t=='obj'));
 const draw=()=>{if(G.at)game();overlay()};
 
 /* overlay: card viewer (V) and dialogs (D) */
@@ -151,7 +152,7 @@ const BODY={
  quiz(d){const q=C(70).q;return q.map((x,i)=>`<fieldset><legend>${L(x.q)}</legend>${(x.pr?`<div class="proof">${x.pr.map(n=>`<button data-pr="${i}" data-o="${n}" aria-pressed="${(d.a[i]||'').split(',').includes(''+n)}"><span class="${C(n).img?'':'pp'}">${card(n,{thumb:1})}</span><em><b>${n}</b> ${L(C(n).n)}</em></button>`).join('')}</div>`:x.o.map((o,j)=>`<button data-q="${i}" data-o="${j}" aria-pressed="${d.a[i]==j}">${L(o)}</button>`).join(''))}</fieldset>`).join('')+`<span class="acts"><button class="main" data-act="judge" ${d.a.some((a,i)=>a==null||q[i].pr&&a.split(',').filter(Boolean).length<(q[i].k||2))?'disabled':''}>${st().judge?L(st().judge):T('check')}</button></span>`},
  end(d){const s=S();return `<div class="endpic"><img src="img/${C(70).endpic||C(70).img}.jpg" alt=""></div><div class="tale">${L(C(70).slow&&!s.free&&s.t>C(70).late?C(70).slow:C(70).end).replace(s.solo&&C(70).cut?L(C(70).cut):'','').split('<br>').map(x=>`<p>${x}</p>`).join('')}</div><div class="sum"><span class="stars">${stars(d.st)}</span><dl class="nums"><div><dt>${T('time')}</dt><dd>${fmt(s.t)}</dd></div><div><dt>${T('pens')}</dt><dd>${wrongs()}</dd></div><div><dt>${T('hintsN')}</dt><dd>${Object.values(s.hints).reduce((a,b)=>a+b,0)}</dd></div></dl><span class="acts"><button class="main" data-act="home" data-focus>${T('others')}</button></span></div>`}};
 /* everything the screens may ask for */
-const API={shut:null,onFloor:s=>onFloor(s),inBag:s=>inBag(s),montre:(a,b)=>montre(a,b),dites:()=>dites(),get sac(){return SC()},get hand(){return HAND},STORIES,HI,S,C,L,T,st,card,backOf,stars,left,deckLeft,hasLens,canInst,clock,acts:acts2,lost:LOST,rail:()=>railway(),get G(){return G},get at(){return G.at},get V(){return V},get D(){return D},get PG(){return PG},
+const API={shut:null,onFloor:s=>onFloor(s),inBag:s=>inBag(s),aide:n=>aide(n),get faces(){return FACE},get vue(){return SC()?vue():''},toShow:()=>toShow(),used:n=>used(n),answer:n=>answer(n),montre:(a,b)=>montre(a,b),dites:()=>dites(),get sac(){return SC()},get hand(){return HAND},STORIES,HI,S,C,L,T,st,card,backOf,stars,left,deckLeft,hasLens,canInst,clock,acts:acts2,lost:LOST,rail:()=>railway(),get G(){return G},get at(){return G.at},get V(){return V},get D(){return D},get PG(){return PG},
  front:(n,lens)=>face(n)+(lens?`<div class="lens ${st().lens}" id="lens">${face(n,{lens:1})}</div><div class="rim" id="rim" tabindex="0" aria-label="${L(st().glass)}"></div>`:''),
  stuck,panel:()=>PN[D.k](D),body:()=>BODY[D.k](D),write(t){S().notes=t;save()},near(on){if(V&&!!V.near!=on){V.near=on;coach()}},
  sfx,floor(){save();overlay()},coach,moved(ns){const s=S();s.top=[...(s.top||[]).filter(x=>!ns.includes(x)),...ns];s.tip=1;save();sfx.lay();overlay()},
@@ -230,7 +231,7 @@ const can=n=>(C(n).need||[]).every(has);
 const log=(n,x)=>S().log.push({t:S().t,n,...x});
 function unlock(b){const s=S();if(!s.btn.includes(b)){s.btn.push(b);s.nw.push(b)}}
 function put(n){const s=S();s.table=s.table.filter(x=>x!=n);s.out=[...s.out.filter(x=>x!=n),n];if(s.pos)delete s.pos[n];s.tip=1;save();sfx.lay();if(V){if(V.two==n)V.two=0;else if(V.n==n)V=null}draw();offer()}
-function take(n,anim){const s=S(),c=C(n);if(c.t!='no')s.no=0;else s.no=(s.no||0)+1;s.seen.push(n);if(c.t=='no'){s.out.push(n);sfx.bad();blind()}else{s.table.push(n);sfx.flip();(c.out||[]).forEach(k=>{const i=s.table.indexOf(k);if(i>=0){s.table.splice(i,1);s.out.push(k)}})}
+function take(n,anim){const s=S(),c=C(n);if(c.t!='no')s.no=0;else s.no=(s.no||0)+1;s.seen.push(n);if(c.t=='no'){s.out.push(n);sfx.bad();blind()}else{s.table.push(n);sfx.flip();(c.out||[]).filter(k=>!(SC()&&C(k).t=='obj')).forEach(k=>{const i=s.table.indexOf(k);if(i>=0){s.table.splice(i,1);s.out.push(k)}})}
  log(n);if(c.bag&&!s.bag.length){s.bag=['on',...st().bag.items.filter(i=>i.n&&!i.later).map(i=>i.n)];unlock('bag')}if(c.t=='gear')unlock('machine');if(s.seen.length>5)unlock('notes');
  save();game();V={n,fresh:!anim,got:C(n).t=='obj'};D=null;overlay()}
 /* where is something still waiting? the seen card whose own hint leads to a card or a machine that can be reached now */
@@ -305,6 +306,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)G.at&&save(
 const keepAll=()=>{try{if(!window.claude)navigator.storage?.persist?.()}catch(e){}};
 function tick(d=1){if(!G.at)return;const s=S();if(!s.run||s.end)return;if(d&&(D&&['pause','rules','end','restart'].includes(D.k)||document.hidden))return;s.t+=d;const e=$('#time');if(e){$('b',e).textContent=clock();e.classList.toggle('late',!s.free&&s.t>3300)}if(!s.free&&s.t>=3600&&!s.over&&!D&&!V){s.over=true;note(T('over'))}const q=stuck();if(q!=stuck0&&!D){stuck0=q;overlay()}if(s.t%5==0)save()}
 setInterval(tick,1000);
-function boot(d){let g=d&&d.s?d:null;if(!g)try{g=JSON.parse(localStorage.getItem('escapade-essai-sac'))}catch(e){}if(g&&g.s)G={...G,...g};G.lang=1;document.documentElement.lang=G.lang?'fr':'en';if(G.at&&S()&&STORIES[G.at]){if(S().seen.length<2)V={n:1};else if(!S().end)D={k:'pause'};draw();awake()}else home()}
+function boot(d){let g=d&&d.s?d:null;if(!g)try{g=JSON.parse(localStorage.getItem('escapade-essai-sac'))}catch(e){}if(g&&g.s)G={...G,...g};G.lang=1;if(G.s.m)G.s.m.out=G.s.m.out.filter(n=>STORIES.m.cards[n].t!='obj');document.documentElement.lang=G.lang?'fr':'en';if(G.at&&S()&&STORIES[G.at]){SC()?.regle(vue());if(S().seen.length<2)V={n:1};else if(!S().end)D={k:'pause'};draw();awake()}else home()}
 window.claude?.hot?.snapshot?.(()=>G);
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
