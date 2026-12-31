@@ -145,3 +145,6 @@ body[data-look=manor] .grid .pc path{fill:url(#kr);stroke:#241a18;stroke-width:1
 body[data-look=manor] .dlg.grille .dec,body[data-look=manor] .slots{background:url(img/m/mpap.jpg) center/cover;border:2px solid #241a18;color:#1c2c4e}
 body[data-look=manor] .dlg.grille .dec{width:100%;box-sizing:border-box;padding-inline:8px}
 body[data-look=manor] .slots{padding:14px 10px 18px!important;border-radius:4px}
+
+/* the plate of this story, for the words said in a room */
+body[data-look=manor]{--pl-img:url(img/manor-plate.png) 76 fill stretch}

@@ -117,7 +117,7 @@ const draw=()=>{if(G.at)game();overlay()};
 
 /* overlay: card viewer (V) and dialogs (D) */
 const ov=$('#ov');
-let D0;const SCR='.dlg .names,.dlg .sheet,.dlg .body,.dlg';
+let D0;const SCR='.dlg .tbl-,.dlg .names,.dlg .sheet,.dlg .body,.dlg';
 function overlay(){ov.hidden=!(V&&G.at||D);const y=D&&D===D0?$$(SCR,ov).map(e=>e.scrollTop):[];D0=D;UI.render();if(y.some(Boolean))$$(SCR,ov).forEach((e,i)=>{if(y[i])e.scrollTop=y[i]});if(V&&G.at)bindLens();coach();const m=D&&D.k=='mach'&&MA[C(D.n).mach.k];if(m&&m.bind)m.bind(D)}
 /* a hidden number may stay out of sight until another card has been found: late:{number:card} */
 const shown=c=>(c.hid||[]).filter(k=>!c.late?.[k]||S().seen.includes(c.late[k]));
@@ -253,7 +253,7 @@ const machs=()=>[...S().table,...S().out].filter(n=>C(n).mach&&!S().done.include
 Object.assign(acts2,{
  rules(){D={k:'rules',b:D};overlay()},lang(l){G.lang=l;document.documentElement.lang=l?'fr':'en';save();draw()},settings(){D={k:'settings'};sfx.click();overlay()},pause(){D={k:'pause'};sfx.click();overlay()},snd(){G.snd=!G.snd;save();overlay();sfx.click()},limit(){const s=G.at&&S(),f=s?!s.free:G.mode=='timed';if(s)s.free=f;G.mode=f?'free':'timed';sfx.click();save();overlay()},tidy(){UI.tidy(S());save();sfx.lay();overlay()},put(e){put(+e.dataset.n)},home(){home()},
  dore(){const k=D.id;D=null;anew(k)},tour(){const s=S();s.solo=!s.solo;calmed();sfx.click();save();overlay()},nudge(){const s=S(),x=st().nudge(s);calmed();save();sfx.click();D={k:'nudge',t:L(x)};overlay()},
- closeD(){if(!D)return;if(D.k=='quiz'&&mode()){D.i=null;sfx.click();return overlay()}const b=D.b;D=b||null;overlay();if(G.at)offer()},closeV(){const g=V&&V.g;V=null;if(g&&S().fl?.g.some(x=>x.id==g))D={k:'grp',id:g};draw();if(G.at)offer()},
+ closeD(){if(!D)return;if(D.k=='quiz'&&mode()){D.i=null;sfx.click();return overlay()}const b=D.ret||(typeof D.b=='object'?D.b:null);/* back to the guest whose question was left open */if(D.k=='proof')V={n:D.u};D=b||null;overlay();if(G.at)offer()},closeV(){const g=V&&V.g,r=V&&V.ret;V=null;if(r)D=r;if(g&&S().fl?.g.some(x=>x.id==g))D={k:'grp',id:g};draw();if(G.at)offer()},
  begin(){const s=S();s.run=true;V=null;keepAll();awake();take(10)},reveal(){attempt(V.n)},flip(e){if(+e.dataset.n!=V.n){V.flip2=!V.flip2}else{V.flip=!V.flip;V.lens=null}V.fresh=false;sfx.flip();overlay()},
  lens(){V.lens=V.lens?null:{x:50,y:30};V.fresh=false;sfx.click();overlay()},prev(){step(-1)},next(){step(1)},
  deck(){D={k:'deck',v:''};sfx.click();overlay()},disc(){D={k:'disc'};sfx.click();overlay()},bag(){seenBtn('bag');D={k:'bag'};sfx.click();overlay()},machine(){seenBtn('machine');sfx.click();const m=machs();D=m.length==1?{k:'mach',n:m[0]}:{k:'pick',ns:m};overlay()},hint(){D={k:'hint',n:0,l:0};sfx.click();overlay()},notes(){seenBtn('notes');D={k:'notes'};overlay()},
@@ -263,7 +263,7 @@ Object.assign(acts2,{
  quiz(){const s=S();s.qa=s.qa||C(70).q.map(()=>null);if(SC())V=null;D={k:'quiz',a:s.qa,i:null};overlay()},judge(){const s=S(),q=C(70).q,r=q.filter((x,i)=>x.a==D.a[i]).length;if(r<q.length){s.wrong++;sfx.bad();save();return note(T(q.length>2&&q.length-r<3?'nearly':'notyet'))}
   acts.finish()},finish(){const s=S();s.end=true;s.run=false;const sol=Object.values(s.hints).filter(x=>x>2).length;const soft=Object.values(s.hints).filter(x=>x>0).length+(s.ou||[]).length;const lost=wrongs()+soft*.5+sol*1.5;let k=5-[1,3,6,10].filter(x=>lost>x).length-(!s.free&&s.t>3600?1:0);k=Math.max(1,k);G.best[G.at]=Math.max(G.best[G.at]||0,k);save();sfx.end();V=null;D={k:'end',st:k};overlay()}});
 const seenBtn=b=>{S().nw=S().nw.filter(x=>x!=b);save()};
-const step=d=>{const t=V.g&&S().fl?.g.find(x=>x.id==V.g)?.c||(C(V.n).t=='obj'?inBag():onFloor()),i=t.indexOf(V.n);if(i<0||t.length<2)return;V={n:t[(i+d+t.length)%t.length],g:V.g};sfx.flip();overlay()};
+const step=d=>{const t=V.g&&S().fl?.g.find(x=>x.id==V.g)?.c||(C(V.n).t=='obj'?inBag():onFloor()),i=t.indexOf(V.n);if(i<0||t.length<2)return;V={n:t[(i+d+t.length)%t.length],g:V.g,ret:V.ret};sfx.flip();overlay()};
 const turnW=d=>{D.v=(D.v+d+26)%26;D.err='';sfx.click();overlay()};
 /* a new game: the practice case first asks whether the guide comes along */
 function anew(k){G.s[k]=null;if(STORIES[k].guide){G.at=null;PG=k;V=D=null;save();return overlay()}start(k)}
@@ -273,8 +273,8 @@ document.addEventListener('keydown',e=>{const g=e.target.closest?.('[data-seat],
 document.addEventListener('click',e=>{const g=e.target.closest('[data-seat]');if(g)return seat(+g.dataset.seat);const lp=e.target.closest('[data-lamp]');if(lp)return lampTo(+lp.dataset.lamp);const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.spot){const[k,i]=d.spot.split(',');return note(L(C(+k).spots[i][4]))}
  const M=mode();if(M&&M.k!='hand'&&d.card){if(!M.ok(+d.card))return sfx.no();if(M.k=='acc')return accuse(+d.card)}
  if(HAND){if(d.card){if(C(+d.card).t=='use')return montre(HAND,+d.card);sfx.no();return}if(d.act&&d.act!='lache'&&d.act!='tidy'||d.grp||d.go)HAND=0}
- if(d.sn){if(SC()&&!onFloor(S()).includes(st().says[d.sn].c))return note(nb('Cette carte est dans la défausse. Remettez-la sur le tableau pour confronter ses phrases.'));sfx.click();D={k:'conf',a:+d.sn,c:SC()&&st().says[d.sn].c};return overlay()}if(d.cs){if(!D.a){D.a=+d.cs;sfx.click();return overlay()}D.b=D.b==+d.cs?0:+d.cs;D.err='';D.no=0;sfx.lay();return overlay()}if(d.cle){sfx.click();D={k:'cle',key:d.cle};return overlay()}
- if(d.obj){sfx.flip();D=null;V={n:+d.obj};return overlay()}if(d.prend)return montre(+d.prend,+(d.u||D.u));if(d.pf2){const n=+d.pf2,k=SC().proof[D.o+','+D.u].k;D.err='';D.sel=D.sel.includes(n)?D.sel.filter(x=>x!=n):[...(k>1?D.sel.slice(-(k-1)):[]),n];sfx.click();return overlay()}
+ if(d.sn){if(SC()&&!onFloor(S()).includes(st().says[d.sn].c))return note(nb('Cette carte est dans la défausse. Remettez-la sur le tableau pour confronter ses phrases.'));sfx.click();D={k:'conf',a:+d.sn,c:SC()&&st().says[d.sn].c,ret:D&&D.k=='notes'?D:null};return overlay()}if(d.cs){D.err='';if(D.a==+d.cs){Object.assign(D,{a:0,b:0,no:0});sfx.click();return overlay()}if(!D.a){D.a=+d.cs;sfx.click();return overlay()}D.b=D.b==+d.cs?0:+d.cs;D.err='';D.no=0;sfx.lay();return overlay()}if(d.cle){sfx.click();D={k:'cle',key:d.cle};return overlay()}
+ if(d.obj){sfx.flip();const r=D&&D.k=='sac'?D:null;D=null;V={n:+d.obj,ret:r};return overlay()}if(d.prend)return montre(+d.prend,+(d.u||D.u));if(d.pf2){const n=+d.pf2,k=SC().proof[D.o+','+D.u].k;D.err='';D.sel=D.sel.includes(n)?D.sel.filter(x=>x!=n):[...(k>1?D.sel.slice(-(k-1)):[]),n];sfx.click();return overlay()}
  if(d.x)return DO[d.x](d.a);if(d.act)return acts[d.act](b);if(d.pg){PG=d.pg;sfx.click();scrollTo(0,0);return overlay()}if(d.go)return sfx.click(),start(d.go,d.solo);if(d.re){if(G.s[d.re]?.end)return anew(d.re);D={k:'restart',id:d.re};return overlay()}if(d.lng)return sfx.click(),acts.lang(+d.lng);
  if(d.grp){sfx.flip();D={k:'grp',id:+d.grp};return overlay()}if(d.gc){sfx.flip();V={n:+d.gc,g:D.id};D=null;return overlay()}
  if(d.card){sfx.flip();D=null;V={n:+d.card};return overlay()}if(d.peek){D=null;V={n:+d.peek,peek:true};sfx.lay();return overlay()}
