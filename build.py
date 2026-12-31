@@ -71,7 +71,7 @@ def main():
 <title>Escapade</title>
 <meta name="claude:search" content="Escapade: family escape games in English and French. A snowed-in manor where everyone lies, a night train and its retired gentleman thief, a lamp maker's secret in London. Players share one screen, search an illustrated deck of numbered cards, flip them, work out hidden numbers, look through coloured glasses, work small machines and ask for hints. Inked, hand-coloured scenes. Also: escape room card game, puzzle game, jeu d'évasion.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=La+Belle+Aurore&family=Playwrite+FR+Moderne&family=Archivo:wdth,wght@110..125,900&family=Barlow+Condensed:wght@500;600;700&family=Dela+Gothic+One&family=Bitter:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Caveat:wght@700&family=Playfair+Display:wght@400..900&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=La+Belle+Aurore&family=Playwrite+FR+Moderne&family=Archivo:wdth,wght@110..125,900&family=Barlow+Condensed:wght@500;600;700&family=Dela+Gothic+One&family=Bitter:ital,wght@0,400..800;1,400..700&family=Caveat:wght@700&family=Playfair+Display:wght@400..900&family=Special+Elite&family=Cedarville+Cursive&family=Petit+Formal+Script&family=Cousine&display=swap">
 <style>
 {css}</style>
 </head>
