@@ -126,7 +126,7 @@ export function Floor({Thumb,small,slot:dans}:any){const s=E.S(),{T,L}=E,cards:n
  const fly=(cs:number[])=>{const bs=cs.map(c=>cardBox(f!.xy[c])),b=showing(bs,box,k);f!.cam=b;f!.auto=false;s.flew=1;E.sfx.lay();keep()};
  React.useEffect(()=>{E.coach()},[sel]);
  /* choosing a guest: when some are hidden, by another one or by the edge, the guests move apart until the choice is made; nothing is kept */
- const[bord,sbord]=React.useState([0,0,0,0]);React.useLayoutEffect(()=>{const e=el.current,g=e?.closest('.game-');if(!e||!g||!E.mode)return;const b=e.getBoundingClientRect(),r=(q:string)=>g.querySelector(q)?.getBoundingClientRect(),s=r('.sc2-'),t=r('.ques-'),l=r('.bas2-'),v=[0,0,0,0],cote=!!s&&s.width<b.width*.8;if(s)cote?v[0]=s.right-b.left:v[1]=s.bottom-b.top;if(t)v[1]=t.bottom-b.top;if(l)v[3]=b.bottom-l.top;const n=v.map(x=>Math.max(0,Math.round(x)));if(n.some((x,i)=>Math.abs(x-bord[i])>1))sbord(n)});
+ const[bord,sbord]=React.useState([0,0,0,0]);React.useLayoutEffect(()=>{const e=el.current,g=e?.closest('.game-');if(!e||!g||!E.mode)return;const b=e.getBoundingClientRect(),r=(q:string)=>g.querySelector(q)?.getBoundingClientRect(),s=r('.sc2-'),t=r('.ques-'),l=r('.bas2-'),v=[0,0,0,0],cote=!!s&&s.width<b.width*.8;if(s)cote?v[0]=s.right-b.left:v[1]=s.bottom-b.top;if(t)v[1]=t.bottom-b.top;if(l)v[3]=b.bottom-l.top;if(!t&&!s&&b.height>540)v[1]=56;const n=v.map(x=>Math.max(0,Math.round(x)));if(n.some((x,i)=>Math.abs(x-bord[i])>1))sbord(n)});
  const fan:Record<number,number[]>={},M=E.mode;if(M&&W>0){const acc=M.k=='acc',flat=W>H&&H<500,us=cards.filter(c=>M.ok(c)),at=us.map(place),
   /* room kept for the question above and for the reply below */
 [lf,hi,rg,lo]=bord,HH=H-hi-lo,m=acc?W<600?14:22:W<600?9:14,cap=acc?W<600?40:28:0,
