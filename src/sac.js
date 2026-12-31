@@ -21,7 +21,7 @@ const answer=n=>+Object.entries(SC().show).find(([k])=>k.split(',')[0]==n)[1],us
 const ROOMS={10:{crop:.68,fx:50,z:[[49.5,10.8,20,10,5],[77,56,30,19,4],[25,51.5,32,16,'Une assiette cassée. Personne ne l’a ramassée.'],[95,12,14,24,'Il fait nuit noire dehors.']]},
  81:{crop:.92,fx:52,z:[[49,56.5,36,13,2],[84,55,26,20,'La boîte à couture de Lucie. Elle est vide.'],[13,32,24,30,'Une petite fenêtre, et la lune.']]}},
  /* what the story brings by itself: [card, the button that asks for it]. It never sits as a number on something else */
- SUITE={24:[19,'Réinterroger tout le monde'],57:[8,'Prendre les télégrammes']},
+ SUITE={24:[19,'Réinterroger chacun'],57:[8,'Prendre les télégrammes']},
  /* a sentence that tells of the find is read only once the object is found */
  TARD={81:[2,/ Sous l’oreiller[^<]*/]},lay=(n,h)=>SC()&&TARD[n]&&!S().seen.includes(TARD[n][0])?h.replace(TARD[n][1],''):h,
  suite=n=>{const x=SC()&&SUITE[n];return x&&!S().seen.includes(x[0])&&can(x[0])?x:null},
