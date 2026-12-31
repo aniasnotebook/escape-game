@@ -261,7 +261,7 @@ Object.assign(acts2,{
  tryM(){const m=C(D.n).mach;MA[m.k].ok(D,m)?winM(D.n):fail()},wl(){turnW(1)},wr(){turnW(-1)},quarter(){if(D.fin)return;D.r++;sfx.flip();D.end()},
  async install(){if(ask){const a=ask;ask=null;a.prompt();return}note(T(/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1?'instI':'instO'))},
  quiz(){const s=S();s.qa=s.qa||C(70).q.map(()=>null);if(SC())V=null;D={k:'quiz',a:s.qa,i:null};overlay()},judge(){const s=S(),q=C(70).q,r=q.filter((x,i)=>x.a==D.a[i]).length;if(r<q.length){s.wrong++;sfx.bad();save();return note(T(q.length>2&&q.length-r<3?'nearly':'notyet'))}
-  acts.finish()},finish(){const s=S();s.end=true;s.run=false;const sol=Object.values(s.hints).filter(x=>x>2).length;const soft=Object.values(s.hints).filter(x=>x>0).length;const lost=wrongs()+soft*.5+sol*1.5;let k=5-[1,3,6,10].filter(x=>lost>x).length-(!s.free&&s.t>3600?1:0);k=Math.max(1,k);G.best[G.at]=Math.max(G.best[G.at]||0,k);save();sfx.end();V=null;D={k:'end',st:k};overlay()}});
+  acts.finish()},finish(){const s=S();s.end=true;s.run=false;const sol=Object.values(s.hints).filter(x=>x>2).length;const soft=Object.values(s.hints).filter(x=>x>0).length+(s.ou||[]).length;const lost=wrongs()+soft*.5+sol*1.5;let k=5-[1,3,6,10].filter(x=>lost>x).length-(!s.free&&s.t>3600?1:0);k=Math.max(1,k);G.best[G.at]=Math.max(G.best[G.at]||0,k);save();sfx.end();V=null;D={k:'end',st:k};overlay()}});
 const seenBtn=b=>{S().nw=S().nw.filter(x=>x!=b);save()};
 const step=d=>{const t=V.g&&S().fl?.g.find(x=>x.id==V.g)?.c||(C(V.n).t=='obj'?inBag():onFloor()),i=t.indexOf(V.n);if(i<0||t.length<2)return;V={n:t[(i+d+t.length)%t.length],g:V.g};sfx.flip();overlay()};
 const turnW=d=>{D.v=(D.v+d+26)%26;D.err='';sfx.click();overlay()};
