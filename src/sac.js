@@ -30,13 +30,15 @@ const ROOMS={10:{crop:.68,fx:50,z:[[49.5,10.8,20,10,5],[77,56,30,19,4],[49.5,30,
  81:{crop:.92,fx:52,z:[[49,56.5,36,13,2],[84,55,26,20,'La boîte à couture de Lucie. Elle est vide.'],[13,32,24,30,'Une petite fenêtre, et la lune.']]}},
  /* what the story brings by itself: [card, the button that asks for it]. It never sits as a number on something else */
  SUITE={24:[19,'Réinterroger chacun'],57:[8,'Prendre les télégrammes'],36:[50,'Parler à la gouvernante'],50:[47,'Décrocher les clés'],42:[13,'Prendre la lettre'],68:[29,'Ramasser la dernière lettre'],77:[70,'Descendre dans l’entrée']},
+ /* hints name the cards instead of numbering them */
+ NOMS=['Prenez d’abord la carte 89. Montrez ensuite','Amenez d’abord le major à avouer qu’il a quitté son fauteuil. Montrez ensuite','La carte 19 montre qui','Relisez les témoignages : ils montrent qui',', carte 16.','.',', carte 77.','.',', carte 14.','.',', carte 17.','.','indice de la carte 16','indice du plan de table',', sur la carte 10. Comparez',', dans la salle à manger. Comparez',' : fouillez la carte 10.','.',', carte 13.','.','à la phrase 56, carte 98','à la phrase 56, celle du fil bleu','Relisez la carte 36.','Relisez ce qu’elle dit dans la cuisine.','Gardez la carte 68','Gardez la mallette sur la table','Sur le dessin de la carte 93','Sur le dessin de Mlle Duvernay','le dos du livre d’or, 96. Les preuves : cartes 60 et 93.','le dos du livre d’or. Les preuves : la phrase de maître Corbel et le carnet à dessin.','Avez-vous les cartes 24, 65, 68, 93, 96 et 98 ? Pour la 68,','Avez-vous vu le menu à la loupe, l’écrin sur la cheminée, la mallette du notaire, le carnet à dessin, le livre d’or et le fil bleu ? Pour la mallette,','Lisez ensuite la lettre, carte 29.','Lisez ensuite la lettre d’André.',', carte 10.','.',', carte 93.','.'],
  /* what comes along with a find */
  AVEC={16:[17]},
  /* a sentence that tells of the find is read only once the object is found */
  TARD={81:[2,/ Sous l’oreiller[^<]*/]},lay=(n,h)=>SC()&&TARD[n]&&!S().seen.includes(TARD[n][0])?h.replace(TARD[n][1],''):h,
  suite=n=>{const x=SC()&&SUITE[n];return x&&!S().seen.includes(x[0])&&(can(x[0])||C(x[0]).early)?x:null},
  HX={10:['Lisez d’abord la règle du jeu, carte 14. Interrogez ensuite tout le monde.','Interrogez les convives, et lisez la règle du jeu, carte 14.','Prenez les cartes 14, 16, 20, 30, 40, 60 et 80, et le menu, carte cachée 4.','Interrogez les convives, puis fouillez la pièce : le menu est par terre, l’écrin sur le buffet, et la table vue d’en haut vous donne le plan.'],13:['la carte 7','l’enveloppe'],24:['Prenez les cartes 5 et 19','Réinterrogez tout le monde. L’écrin, lui, est sur le buffet de la salle à manger : fouillez la carte 10'],36:['Prenez les cartes 47 et 50','Parlez à la gouvernante, puis décrochez les clés pendues derrière elle'],42:['Prenez la carte 13','Prenez la lettre que vous tend le major'],57:['Prenez la carte 8','Prenez les télégrammes qu’elle vous tend'],68:['Prenez la carte 29','Ramassez la dernière lettre d’André'],77:['prenez la carte 70','descendez dans l’entrée'],81:['Prenez la carte 2','Prenez la cuillère, devant l’oreiller'],89:['Prenez la carte 77','Fouillez de nouveau la salle à manger, et regardez le lustre de près']},
- aide=n=>{const h=L(C(n).h),r=SC()&&HX[n];return r?h.map(t=>{for(let i=0;i<r.length;i+=2)t=t.replace(r[i],r[i+1]);return t}):h},
+ aide=n=>{const h=L(C(n).h),r=SC()&&[...HX[n]||[],...NOMS];return r?h.map(t=>{for(let i=0;i<r.length;i+=2)t=t.replace(r[i],r[i+1]);return t}):h},
  /* what is still to be picked up in room n */
  reste=n=>(ROOMS[n]?.z||[]).filter(z=>typeof z[4]=='number'&&!z[5]&&!S().seen.includes(z[4])).length;
 /* cards laid on the floor together, without opening each one; POSE: the last ones laid, so that the floor can show them arrive */
@@ -48,7 +50,7 @@ const plain=t=>t.replace(/<i class="nn">/g,'<i>').replace(/<p>/g,'').replace(/<\
 /* show object o to person u */
 let HAND=0;
 function montre(o,u){HAND=0;const X=SC(),s=S(),k=o+','+u,go=X.show[k],dit=x=>{D={k:'rep',o,u,t:nb(x)};return overlay()};V={n:u};if(!go){const n=o+u,r=X.more[k]||(st().replies.find(r=>r[0]==o&&r[1]==u)||[])[2]?.[1]||plain(L(C(n).lay||C(n).x));sfx.no();save();return dit(r)}
- if(s.seen.includes(go)){sfx.click();return dit(`<i>Vous avez déjà montré ${X.what[o]} ${X.to[u]}. Sa réponse est sur la carte ${go}.</i>`)}
+ if(s.seen.includes(go)){sfx.click();return dit(`<i>Vous avez déjà montré ${X.what[o]} ${X.to[u]}. Sa réponse est sur la table : « ${L(C(go).n)} ».</i>`)}
  if(X.proof[k]&&s.pf){D={k:'proof',o,u,sel:[]};sfx.lay();return overlay()}
  if(!can(go)){sfx.no();return dit(X.wait[k])}
  turn(go)}
