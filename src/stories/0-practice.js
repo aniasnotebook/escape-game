@@ -25,7 +25,16 @@ STORIES.p={
  70:{t:'end',img:'p70',need:['done20'],out:[],n:['The badge','L’insigne'],x:['His badge. It is yours now. There is just one question left.','Son insigne. Il est à vous. Il ne reste qu’une question.'],
   h:[['Who does the badge belong to now?','Look around the table.','You.'],['À qui est l’insigne, désormais ?','Regardez autour de la table.','À vous.']],
   q:[{q:['Who is the detective now?','Qui est le détective, maintenant ?'],o:[['The armchair','Le fauteuil'],['Nobody: the uncle has retired','Personne : l’oncle a pris sa retraite'],['All of us','Nous tous']],a:2}],
+  /* said only to those who had the guide */cut:[': there, nobody will tell you what to touch',' : là, personne ne vous dira quoi toucher'],
   end:['On the back of the badge, a few words in his hand: “I always worked better with company.” You know everything you need. And if one day a card shows no number at all, read it again: the number is in the words, in a sum, or in a machine. And touch the drawings: not everything you can pick up wears a number. Three real cases are waiting: there, nobody will tell you what to touch.','Au dos de l’insigne, quelques mots de sa main : « J’ai toujours mieux travaillé en compagnie. » Vous savez tout. Et si un jour une carte ne montre aucun numéro, relisez-la : il est dans les mots, dans un calcul, ou dans une machine. Et touchez les dessins : tout ce qui se ramasse ne porte pas un numéro. Trois vraies enquêtes vous attendent : là, personne ne vous dira quoi toucher.']}},
+ /* without the guide: one push in the right direction, never the answer */
+ nudge(s){const has=n=>s.seen.includes(n);
+  if(!has(8))return['Look at the picture on card 10. A number drawn in it is another card, and you can touch it.','Regardez l’image de la carte 10. Un numéro dessiné dedans est une autre carte, et vous pouvez le toucher.'];
+  if(!has(3))return['Somebody dropped something on the rug of card 10. Go closer: pinch, double tap or turn the mouse wheel.','Quelqu’un a laissé tomber quelque chose sur le tapis de la carte 10. Approchez-vous : pincez, touchez deux fois ou tournez la molette de la souris.'];
+  if(!has(11))return['One card has a gold circle: it is an object. Another has a blue square: it is a place to use one. Numbers can be added together, and the Deck button gives you a card.','Une carte porte un rond doré : c’est un objet. Une autre porte un carré bleu : c’est un endroit où l’utiliser. Les numéros s’additionnent, et le bouton Cartes vous donne une carte.'];
+  if(!has(15)||!has(20))return['You have not taken everything out of the trunk yet. Look at card 11 again.','Vous n’avez pas encore tout sorti de la malle. Regardez encore la carte 11.'];
+  if(!s.done.includes(20))return['The letter hides something, and so does the chest. Think of what is in your bag, and remember that a card has two sides.','La lettre cache quelque chose, et le coffre aussi. Pensez à ce que contient votre sac, et souvenez-vous qu’une carte a deux côtés.'];
+  return['There is one card left to take, and one question to answer.','Il vous reste une carte à prendre, et une question à laquelle répondre.']},
  guide(s,V,D,g){const has=n=>s.seen.includes(n),x='.view .x',act=a=>`#ov [data-act="${a}"]`,dock=a=>`.dock [data-act="${a}"]`,slot=n=>`.slot[data-card="${n}"]`;
   if(D){
    if(D.k=='end')return;
@@ -63,7 +72,7 @@ STORIES.p={
    return[x,['Close the card with the cross to go back to the table.','Fermez la carte avec la croix pour revenir à la table.']]}
   g.tab=1;
   if(!has(3))return[slot(10),['This is your table. Your cards stay here. Touch one to open it: card 10.','Voici votre table. Vos cartes y restent. Touchez-en une pour l’ouvrir : la carte 10.']];
-  if(!s.fl&&!Object.keys(s.pos||{}).length&&!g.drag)return[slot(8),['Drag this card somewhere else: the table is yours.','Faites glisser cette carte ailleurs : la table est à vous.']];g.drag=1;
+  if(!has(11)&&!s.fl&&!Object.keys(s.pos||{}).length&&!g.drag)return[slot(8),['Drag this card somewhere else: the table is yours.','Faites glisser cette carte ailleurs : la table est à vous.']];g.drag=1;
   if(!has(11))return[dock('deck'),['3 + 8 = 11. Ask for card 11.','3 + 8 = 11. Demandez la carte 11.']];
   if(!has(15))return[slot(11),['Open card 11 again.','Rouvrez la carte 11.']];
   if(!g.slid)return[slot(15),['Open the letter again.','Rouvrez la lettre.']];
