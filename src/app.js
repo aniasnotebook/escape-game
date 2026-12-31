@@ -77,7 +77,7 @@ function face(n,o={}){const c=C(n),s=S(),done=s.done.includes(n),lens=o.lens;
  if(c.overlay=='cipher')inner+=cipher(c.mach,lens,done);if(c.overlay=='plates'&&done)inner+=joined(c.mach.a);if(c.overlay=='grille')inner+=done?`<div class="over" style="${c.os}">${L(c.mach.msg)}</div>`:`<div class="grw">${grid(c.mach)}</div>`;if(c.overlay=='round')inner+=`<div class="rdw">${streets(c.mach,s.m[n]||[c.mach.s])}</div>`;if(c.overlay=='fold')inner+=letter(c.mach,done?c.mach.a:[]);if(c.overlay=='seats')inner+=`<div class="seatwrap">${seating(c.mach,done?c.mach.a:s.m[n]||[])}</div>`;
  if(OV[c.overlay])inner+=OV[c.overlay](c,done,s.m[n]);
  if(c.labs)inner+=Object.entries(c.labs).map(([k,v])=>`<${o.thumb?'span':`button data-lab="${v}"`} class="lab" style="${at(pos(c.img,k))}">${v}</${o.thumb?'span':'button'}>`).join('');
- if(c.spots&&!o.thumb&&!lens&&!o.nu)inner+=c.spots.map(([x,y,w,h,q],i)=>`<button class="spot" data-spot="${n},${i}" aria-label="${T('lookS')}" style="left:${x-w/2}%;top:${y-h/2}%;width:${w}%;height:${h}%"></button>`).join('');
+ if(c.spots&&!(SC()&&ROOMS[n])&&!o.thumb&&!lens&&!o.nu)inner+=c.spots.map(([x,y,w,h,q],i)=>`<button class="spot" data-spot="${n},${i}" aria-label="${T('lookS')}" style="left:${x-w/2}%;top:${y-h/2}%;width:${w}%;height:${h}%"></button>`).join('');
  if(c.doc)inner+=`<div class="${c.pap?'pap '+c.pap:'dtxt '+(c.cls||'')}">${L(c.doc)}</div>`;
  if(c.note)inner+=`<div class="cnote">${L(c.note)}</div>`;if(c.raw)inner+=c.raw;
   if(lens)return`${inner}<div class="tint"></div>${c.overlay=='ticket'?ticket(c.tick,1):''}${lensArt(c)}`;
