@@ -65,12 +65,13 @@ function montre(o,u){HAND=0;HV=null;const X=SC(),s=S(),k=o+','+u,go=X.show[k],di
  if(s.seen.includes(go)){sfx.click();return dit(`<i>Vous avez déjà montré ${X.what[o]} ${X.to[u]}. Sa réponse est sur la table : « ${L(C(go).n)} ».</i>`)}
  if(X.proof[k]&&s.pf){V=null;D={k:'proof',o,u,sel:[]};sfx.lay();return overlay()}
  if(!can(go)){sfx.no();return dit(X.wait[k])}
- turn(go)}
+ turn(go,'Nouvelle déposition')}
 STORIES.m.sac.gone=()=>Object.values(st().says).some(q=>S().seen.includes(q.c)&&!onFloor(S()).includes(q.c));
 const haut=()=>{const e=$('.dlg',ov);if(e)e.scrollTop=0};
-const turn=n=>{D=null;take(n);sfx.good()};
-function juge(){const{o,u,sel}=D,p=SC().proof[o+','+u],s=S();if(p.a.every(n=>sel.includes(n))&&can(SC().show[o+','+u]))return turn(SC().show[o+','+u]);const b=blind();D.err=nb(p.no(sel,s))+(b?` <b>${T('lose')} ${T('min1')}.</b>`:'');D.sel=[];sfx.bad();save();overlay();haut()}
-function confronte(b){const a=D.a,s=S(),go=SC().pairs[[a,b].sort((x,y)=>x-y).join()];if(go&&s.seen.includes(go)){D.err='Vous avez déjà relevé cette contradiction.';sfx.click();return overlay()}if(go&&can(go))return turn(go);if([a,b].sort((x,y)=>x-y).join()=='33,41'&&!s.seen.includes(74))return take(74);const l=blind();D.err='Ces deux phrases peuvent être vraies ensemble.'+(l?` <b>${T('lose')} ${T('min1')}.</b>`:'');D.no=b;sfx.no();save();overlay();haut()}
+/* the players were right: the card that turns over carries a stamped slip, and the notebook keeps it */
+const turn=(n,vu)=>{D=null;take(n);if(vu){S().log.at(-1).vu=vu;V.vu=vu;save();overlay();setTimeout(sfx.stamp,calm0()?0:430)}else sfx.good()},calm0=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function juge(){const{o,u,sel}=D,p=SC().proof[o+','+u],s=S();if(p.a.every(n=>sel.includes(n))&&can(SC().show[o+','+u]))return turn(SC().show[o+','+u],'Preuve retenue');const b=blind();D.err=nb(p.no(sel,s))+(b?` <b>${T('lose')} ${T('min1')}.</b>`:'');D.sel=[];sfx.bad();save();overlay();haut()}
+function confronte(b){const a=D.a,s=S(),go=SC().pairs[[a,b].sort((x,y)=>x-y).join()];if(go&&s.seen.includes(go)){D.err='Vous avez déjà relevé cette contradiction.';sfx.click();return overlay()}if(go&&can(go))return turn(go,'Contradiction relevée');if([a,b].sort((x,y)=>x-y).join()=='33,41'&&!s.seen.includes(74))return take(74);const l=blind();D.err='Ces deux phrases peuvent être vraies ensemble.'+(l?` <b>${T('lose')} ${T('min1')}.</b>`:'');D.no=b;sfx.no();save();overlay();haut()}
 /* only the sentences of cards lying on the floor can be set against each other */
 const dites=()=>Object.entries(st().says).filter(([,q])=>onFloor(S()).includes(q.c)).map(([k,q])=>({n:+k,c:q.c,who:L(q.who||C(q.c).n),t:L(q.t).replace(/^./,x=>x.toUpperCase())})).sort((a,b)=>S().seen.indexOf(a.c)-S().seen.indexOf(b.c));
 function essai(pf,scene){G.at='m';G.s.m=fresh();const s=S();s.pf=pf;s.seen=[1];s.table=[1];V={n:1};D=null;
