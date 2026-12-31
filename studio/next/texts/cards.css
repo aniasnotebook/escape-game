@@ -1,0 +1,5 @@
+/* look of the new French texts: append to src/manor.css, then build */
+.front .txt.lay{text-align:left;padding:3cqw 3.6cqw 3.2cqw}.txt.lay h4{font:800 4.9cqw/1.1 'Playfair Display',serif;text-align:center;margin:0 0 1.2cqw}.txt.lay h6{font:600 3.4cqw/1.1 Bitter,serif;text-align:center;color:#6a4f3c;margin:0 0 1.2cqw}
+.txt.lay h4+p,.txt.lay h6+p{border-top:.3cqw solid #0003;padding-top:1.6cqw}.txt.lay p{font-size:4cqw!important;line-height:1.28;margin:0 0 1.5cqw!important}.txt.lay p:last-child{margin:0!important}
+.txt.lay .nn{font-style:italic;color:#6a4f3c}.txt.lay h5{font:800 3.7cqw/1 'Playfair Display',serif;color:#f8edd2;background:var(--e,#444);margin:1.8cqw 0 1.4cqw;padding:1.2cqw 2.6cqw 1.4cqw;display:table}
+.dtxt .ov1{font-weight:700}.dtxt.inks .hand.h2{margin-top:56cqw!important}.dtxt.rail.lamps:not(.book){font-size:4.75cqw}.dtxt.rail.lamps:not(.book) h3{font-size:5.4cqw}.dtxt.inks .hand{margin-top:0}

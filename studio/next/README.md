@@ -5,7 +5,8 @@ Material that is ready but not in the game yet. Nothing here changes the live ga
 - `texts.py`: card texts. `P` = La malle (settled), `L` = Croft (waiting for review), `BK` = card backs, `ORD` = order of play.
 - `hints.py`: three hints a card. `off.py`: words outside the cards, card names, guide messages.
 - `clean.py`: per card, what to remove / correct / keep in the picture; `MODEL` = objects that must look the same on every card.
-- Preview: `python3 studio/next/texts/texts.py` writes `src/stories/9-prop.js` (puts the new French texts over the old ones), then `python3 build.py`, then `cards.js`. Do not commit `9-prop.js`: for the real thing, move the texts into `0-practice.js` / `3-lamps.js`.
+- `cards.css`: look of titles, mission and narration in those texts; append it to `src/manor.css`.
+- Preview: append `cards.css`, `python3 studio/next/texts/texts.py` writes `src/stories/9-prop.js` (puts the new French texts over the old ones), then `python3 build.py`, then `cards.js`. Do not commit `9-prop.js`: for the real thing, move the texts into `0-practice.js` / `3-lamps.js`.
 
 ## malle/
 - `for-gemini/`: the prompt and its two pictures. Panel order, top row: p1, p10, p8, p3, p11, dp15 (card 15's paper). Bottom row: p20, p30, p70, pbag (bag), card back, floor.
