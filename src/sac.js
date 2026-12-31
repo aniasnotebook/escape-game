@@ -31,18 +31,21 @@ const ROOMS={10:{crop:.68,fx:50,z:[[49.5,10.8,20,10,5],[77,56,30,19,4],[25,51.5,
  reste=n=>(ROOMS[n]?.z||[]).filter(z=>typeof z[4]=='number'&&!S().seen.includes(z[4])).length;
 const plain=t=>t.replace(/<i class="nn">/g,'<i>').replace(/<p>/g,'').replace(/<\/p>/g,'<br>').replace(/<br>$/,'').replace(/<br>[^<]*Ce n’est pas le bon témoin\.$/,'').replace(/<i class="sn">\d+<\/i>/g,'');
 /* show object o to person u */
-function montre(o,u){const X=SC(),s=S(),k=o+','+u,go=X.show[k],dit=x=>{D={k:'rep',o,u,t:nb(x)};return overlay()};V={n:u};if(!go){const n=o+u,r=X.more[k]||(st().replies.find(r=>r[0]==o&&r[1]==u)||[])[2]?.[1]||plain(L(C(n).lay||C(n).x));sfx.no();save();return dit(r)}
+let HAND=0;
+function montre(o,u){HAND=0;const X=SC(),s=S(),k=o+','+u,go=X.show[k],dit=x=>{D={k:'rep',o,u,t:nb(x)};return overlay()};V={n:u};if(!go){const n=o+u,r=X.more[k]||(st().replies.find(r=>r[0]==o&&r[1]==u)||[])[2]?.[1]||plain(L(C(n).lay||C(n).x));sfx.no();save();return dit(r)}
  if(s.seen.includes(go)){sfx.click();return dit(`<i>Vous avez déjà montré ${X.what[o]} ${X.to[u]}. Sa réponse est sur la carte ${go}.</i>`)}
  if(X.proof[k]&&s.pf){D={k:'proof',o,u,sel:[]};sfx.lay();return overlay()}
  if(!can(go)){sfx.no();return dit(X.wait[k])}
  turn(go)}
+STORIES.m.sac.gone=()=>Object.values(st().says).some(q=>S().seen.includes(q.c)&&!onFloor(S()).includes(q.c));
 const haut=()=>{const e=$('.dlg',ov);if(e)e.scrollTop=0};
 const turn=n=>{D=null;take(n);sfx.good()};
 function juge(){const{o,u,sel}=D,p=SC().proof[o+','+u],s=S();if(p.a.every(n=>sel.includes(n))&&can(SC().show[o+','+u]))return turn(SC().show[o+','+u]);const b=blind();D.err=nb(p.no(sel,s))+(b?` <b>${T('lose')} ${T('min1')}.</b>`:'');D.sel=[];sfx.bad();save();overlay();haut()}
 function confronte(b){const a=D.a,s=S(),go=SC().pairs[[a,b].sort((x,y)=>x-y).join()];if(go&&s.seen.includes(go)){D.err='Vous avez déjà relevé cette contradiction.';sfx.click();return overlay()}if(go&&can(go))return turn(go);const l=blind();D.err='Ces deux phrases peuvent être vraies ensemble.'+(l?` <b>${T('lose')} ${T('min1')}.</b>`:'');D.no=b;sfx.no();save();overlay();haut()}
-const dites=()=>Object.entries(st().says).filter(([,q])=>S().seen.includes(q.c)).map(([k,q])=>({n:+k,c:q.c,who:L(q.who||C(q.c).n),t:L(q.t).replace(/^./,x=>x.toUpperCase())})).sort((a,b)=>S().seen.indexOf(a.c)-S().seen.indexOf(b.c));
+/* only the sentences of cards lying on the floor can be set against each other */
+const dites=()=>Object.entries(st().says).filter(([,q])=>onFloor(S()).includes(q.c)).map(([k,q])=>({n:+k,c:q.c,who:L(q.who||C(q.c).n),t:L(q.t).replace(/^./,x=>x.toUpperCase())})).sort((a,b)=>S().seen.indexOf(a.c)-S().seen.indexOf(b.c));
 function essai(pf,scene){G.at='m';G.s.m=fresh();const s=S();s.pf=pf;s.seen=[1];s.table=[1];V={n:1};D=null;
  if(scene){Object.assign(s,{seen:[1,10,14,16,17,20,30,40,60,80,36,50,47],table:[10,14,16,17,20,30,40,60,80,36,50,47],out:[1],done:[16],t:900,run:true,btn:['deck','hint','machine','notes'],log:[1,10,14,16,36,47].map(n=>({t:0,n})),offered:false,tip:1,tip2:1});s.m[16]=[...C(16).mach.a];V={n:10};
   D={k:'msg',h:'La salle à manger',t:nb('Vous avez interrogé tout le monde. Le docteur vous a même récité le menu du dîner… Dit-il la vérité ?<br><br>Fouillez la pièce : il y a <b>deux objets à trouver</b>. Montrez-les ensuite aux invités.')};awake()}
  save();draw()}
-Object.assign(acts2,{essai(b){essai(+b.dataset.pf,+b.dataset.sc)},qui(b){D={k:'qui',o:+b.dataset.n};sfx.lay();overlay()},sac(){D={k:'sac'};sfx.lay();overlay()},range(){const f=V.from;V=f?{n:f,cherche:reste(f)>0}:null;sfx.good();draw()},fouille(b){V={n:+b.dataset.n,cherche:true};sfx.lay();overlay()},suite(b){const n=+b.dataset.n,k=suite(n)[0];take(k);if(C(k).t=='obj'){V.from=n;overlay()}},objets(b){D={k:'objets',u:+b.dataset.n};sfx.lay();overlay()},juge,confr(b){const n=+b.dataset.n,m=dites().filter(q=>q.c==n);D={k:'conf',a:m.length==1?m[0].n:0,c:n};sfx.click();overlay()},ouvre(){const n=SC().keys[D.key];D=null;V=null;take(n)}});
+Object.assign(acts2,{essai(b){essai(+b.dataset.pf,+b.dataset.sc)},qui(b){HAND=+b.dataset.n;V=D=null;sfx.lay();overlay()},lache(){HAND=0;sfx.click();overlay()},sac(){D={k:'sac'};sfx.lay();overlay()},range(){const f=V.from;V=f?{n:f,cherche:reste(f)>0}:null;sfx.good();draw()},fouille(b){V={n:+b.dataset.n,cherche:true};sfx.lay();overlay()},suite(b){const n=+b.dataset.n,k=suite(n)[0];take(k);if(C(k).t=='obj'){V.from=n;overlay()}},objets(b){D={k:'objets',u:+b.dataset.n};sfx.lay();overlay()},juge,confr(b){const n=+b.dataset.n,m=dites().filter(q=>q.c==n);D={k:'conf',a:m.length==1?m[0].n:0,c:n};sfx.click();overlay()},ouvre(){const n=SC().keys[D.key];D=null;V=null;take(n)}});
