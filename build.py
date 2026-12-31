@@ -56,7 +56,7 @@ def small(names):
 
 DESC = "Escape games for the family, in English and French: a deck of cards, small machines and hints, all on one screen."
 def main():
-    js, css = script(), '@layer theme,base,game,components,utilities;\n@layer game{\n' + read('src/style.css') + '}\n' + read('src/ui.css')
+    js, css = script(), '@layer theme,base,game,components,utilities;\n@layer game{\n' + read('src/style.css') + '\n' + read('src/manor.css') + '}\n' + read('src/ui.css')
     need = used(js, css); have = {os.path.basename(f)[:-4] for f in glob.glob(f'{D}/img/*.jpg')}; mini = sorted(n for n in need & have if not n.endswith('_x')); small(mini)
     if '--page' in sys.argv:
         out = sys.argv[sys.argv.index('--page') + 1]; os.makedirs(f'{out}/img', exist_ok=True)

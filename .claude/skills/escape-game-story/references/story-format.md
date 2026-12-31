@@ -49,6 +49,10 @@ Also:
 | `cls:'… roomy'` | larger writing for a paper with few words |
 | `<br>` in `end` | cuts the last text into paragraphs |
 | `overlay`, `mach` | the machine opened on the card |
+| `lay`, `bare` | full HTML of the text on the drawing: `<h4>` title, `<h6>` job, `<h5>` label, `<i class="nn">` narration; `bare:1` for a paper or a machine (no plate behind the text). Takes the place of `x` |
+| `pap` | with `doc`: a paper with its own drawing and its own rules in the look's style sheet |
+| `cc`, `raw`, `note` | extra class on the card; small HTML laid on the drawing (a door number); a handwritten remark under a letter |
+| story `look:'manor'` | the cards get their own frame and floor, written in `src/manor.css` for `body[data-look=manor]` only |
 
 ## Machines
 

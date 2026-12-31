@@ -53,7 +53,7 @@ function Big({c,back,peek,lens,fresh,main,step,shut}:any){const el=React.useRef<
   onPointerUp={e=>{if(!p.current.delete(e.pointerId))return;const q=v.current,o=g.current;if(p.current.size)return;if(o.two){g.current.two=false;if(q.k<1.05)v.current={k:1,x:0,y:0};put(true);return}
    if(!o.slid){if(o.tag||still)return;if(e.timeStamp-last.current<320){last.current=0;if(q.k>1)v.current={k:1,x:0,y:0};else{q.x=q.y=0;near(2.5,e.clientX,e.clientY);hold()}put(true)}else last.current=e.timeStamp;return}
    if(q.k>1)return;const sw=q.x,dn=q.y;v.current={k:1,x:0,y:0};if(Math.abs(sw)>60&&step){put();step(sw<0?1:-1)}else if(dn>90&&shut)shut();else put(true)}}
-  onPointerCancel={e=>{p.current.delete(e.pointerId);if(v.current.k==1)v.current={k:1,x:0,y:0};put(true)}}><div className="mover" ref={el}><div className={`card big ${E.C(n).t}${back||peek?' turned':''}`} id={main?'big':undefined}><Raw className="front" html={peek?'':E.front(n,lens)} r={lens?1:0}/><Raw className="rear" html={E.backOf(n)}/></div></div></div>}
+  onPointerCancel={e=>{p.current.delete(e.pointerId);if(v.current.k==1)v.current={k:1,x:0,y:0};put(true)}}><div className="mover" ref={el}><div className={`card big ${E.C(n).t}${E.C(n).cc?' '+E.C(n).cc:''}${back||peek?' turned':''}`} id={main?'big':undefined}><Raw className="front" html={peek?'':E.front(n,lens)} r={lens?1:0}/><Raw className="rear" html={E.backOf(n)}/></div></div></div>}
 
 const wide=()=>innerWidth>=900&&innerWidth>innerHeight;
 const Tool=({i:I,t,act,...p}:any)=><Button variant="ghost" className="tool" data-act={act} {...p}><span><I weight="fill"/></span>{t}</Button>;

@@ -1,0 +1,147 @@
+/* The manor's own cards: drawings by Gemini, words laid on a printed plate. Written for body[data-look=manor], so that no other adventure changes. */
+/* fronts have no border: the drawing goes to the edge */
+body[data-look=manor] .front,body[data-look=manor] .rear{box-shadow:0 1.4cqw 3cqw #0008;border-radius:3cqw}
+body[data-look=manor] .front .medal{background:none!important;border:0!important;box-shadow:none!important;width:18.5cqw!important;height:18.5cqw!important;left:3.2cqw!important;top:3.2cqw!important;display:grid;place-items:center}
+body[data-look=manor] .front .medal:before,body[data-look=manor] .front .medal:after{display:none!important}
+body[data-look=manor] .medal.use{background:url(img/manor-med-use.png) center/100% 100%!important}
+body[data-look=manor] .medal.no{background:url(img/manor-med-no.png) center/100% 100%!important}
+body[data-look=manor] .medal.gear{background:url(img/manor-med-gear.png) center/100% 100%!important}
+body[data-look=manor] .front .medal b{all:unset;font:700 8.6cqw/1 Bitter,serif!important;color:#241a18;letter-spacing:-.02em;transform:translateY(-.3cqw)}
+body[data-look=manor] .front .k,body[data-look=manor] .front .nope{all:unset;position:absolute!important;box-shadow:none!important;border:0!important;border-radius:0!important;right:4cqw!important;top:4.6cqw!important;left:auto!important;width:14cqw!important;height:14cqw!important}
+body[data-look=manor] .front .k *,body[data-look=manor] .front .nope *{display:none!important}
+body[data-look=manor] .front .k.use{background:url(img/manor-ic-use.png) center/100% 100%!important}
+body[data-look=manor] .front .k.gear{background:url(img/manor-ic-gear.png) center/100% 100%!important}
+body[data-look=manor] .front .nope{background:url(img/manor-ic-no.png) center/74% no-repeat,url(img/manor-med-no.png) center/100% 100%!important;width:18.5cqw!important;height:18.5cqw!important;right:3.2cqw!important;top:3.2cqw!important}
+body[data-look=manor] .front .txt{background:none!important;box-shadow:none!important;left:5.4cqw!important;right:5.4cqw!important;bottom:4.6cqw!important;border-style:solid;border-width:5.2cqw;border-image:url(img/manor-plate.png) 76 76 76 76 fill stretch;padding:.2cqw .6cqw .4cqw!important;filter:drop-shadow(.4cqw .7cqw .5cqw #1a0e1270)}
+body[data-look=manor] .front .txt p{color:#241a18;font-size:4.15cqw;line-height:1.3}
+body[data-look=manor] .front .tag{all:unset;position:absolute!important;transform:translate(-50%,-50%);width:14cqw!important;height:14cqw!important;background:url(img/manor-tag.png) center/100% 100%!important;box-shadow:none!important;border:0!important;display:grid!important;place-items:center;font:700 6.2cqw/1 Bitter,serif!important;color:#241a18}
+body[data-look=manor] .front .sn{background:#a93a3c!important;border-radius:.6cqw!important;box-shadow:0 0 0 .25cqw #241a18!important;color:#f8edd2!important}
+body[data-look=manor] .trap16 .ch rect{fill:none!important;stroke:none!important}
+body[data-look=manor] .card.no .front:before{content:'';position:absolute;inset:0;z-index:1;border:4.35cqw solid #c4423c;mix-blend-mode:multiply;pointer-events:none}
+body[data-look=manor] .front>.top,body[data-look=manor] .front>.nope,body[data-look=manor] .front>.txt{z-index:2}
+body[data-look=manor] .front .medal{left:3.2cqw!important;top:1.55cqw!important;width:18.9cqw!important;height:18.9cqw!important}
+body[data-look=manor] .front .nope{right:3.2cqw!important;top:1.55cqw!important;width:18.9cqw!important;height:18.9cqw!important}
+body[data-look=manor] .front .k.gear{right:1.7cqw!important;top:3.25cqw!important;width:14.1cqw!important;height:14.1cqw!important}
+body[data-look=manor] .front .k.use{right:4.6cqw!important;top:4cqw!important}
+body[data-look=manor] .front .medal b{font:800 9.2cqw/1 'Playfair Display',serif!important;font-variant-numeric:lining-nums!important;transform:translateY(-.5cqw)}
+body[data-look=manor] .front .tag{font:800 6.4cqw/1 'Playfair Display',serif!important;font-variant-numeric:lining-nums!important;padding-bottom:.6cqw;box-sizing:border-box}
+body[data-look=manor] .front .sn{margin:0 .9cqw 0 .5cqw!important}
+body[data-look=manor] .card.gear .txt{left:4.5cqw!important;right:1.45cqw!important;bottom:2.95cqw!important;min-height:30.2cqw;box-sizing:border-box;display:grid;place-items:center;filter:none}
+body[data-look=manor] .front .txt.lay{text-align:left!important;padding:.6cqw .4cqw .2cqw!important;border-width:4.6cqw}
+body[data-look=manor] .front .txt.lay h4{font:800 4.7cqw/1.1 'Playfair Display',serif;color:#a5343a;margin:0 0 1.7cqw;padding-bottom:1.4cqw;border-bottom:.3cqw solid #a5343a66;text-align:center}
+body[data-look=manor] .front .txt.lay p{font-size:3.95cqw;line-height:1.28;margin:0 0 1.7cqw;text-wrap:pretty}
+body[data-look=manor] .front .txt.lay p:last-child{margin:0}
+body[data-look=manor] .front .txt.lay .n{font-style:italic;color:#6a4f3c}
+body[data-look=manor] .front .txt.lay .d{padding-left:3.6cqw;text-indent:-3.6cqw}
+body[data-look=manor] .front .txt.lay .sn{text-indent:0}
+body[data-look=manor] .front .medal.place,body[data-look=manor] .front .medal.start{background:url(img/manor-med-no.png) center/100% 100%!important}
+body[data-look=manor] .front .txt.lay h5{font:800 3.7cqw/1 'Playfair Display',serif;color:#f8edd2;background:#a5343a;margin:2cqw 0 1.6cqw;padding:1.2cqw 2.6cqw 1.4cqw;display:table;box-shadow:0 0 0 .25cqw #241a18}
+body[data-look=manor] .card.rule .front .txt.lay{left:4cqw!important;right:4cqw!important;top:4cqw!important;bottom:4cqw!important}
+body[data-look=manor] .card.rule .front .txt.lay h4{font-size:6.6cqw;margin:4cqw 0 2cqw 13cqw}
+body[data-look=manor] .card.rule .front .txt.lay h6{font:italic 600 4.3cqw/1.2 Bitter,serif;color:#6a4f3c;text-align:center;margin:0 0 4cqw}
+body[data-look=manor] .card.rule .front .txt.lay h5{font-size:4.6cqw;margin:4.4cqw 0 2.4cqw}
+body[data-look=manor] .card.rule .front .txt.lay p{font-size:4.15cqw}
+body[data-look=manor] .card.rule .ex{border-left:.7cqw solid #a5343a;padding:.4cqw 0 .4cqw 3cqw;margin:0 0 2cqw 1cqw}
+body[data-look=manor] .card.rule .ex p{margin:0 0 1.3cqw!important}
+body[data-look=manor] .card.rule .front .txt.lay .n{font-size:3.75cqw;margin-top:4cqw}
+body[data-look=manor] .card.rule .front>.top{z-index:5!important}
+body[data-look=manor] .card.rule .front .txt.lay{z-index:2}
+body[data-look=manor] .card.rule .front .txt.lay .ex p{font-size:4cqw}
+body[data-look=manor] .card.place .front .tag{width:12.4cqw!important;height:12.4cqw!important;font-size:5.6cqw!important;z-index:3}
+body[data-look=manor] .card.use:not(.rule) .front .txt.lay p{margin-bottom:1.2cqw;font-size:3.85cqw}
+body[data-look=manor] .card:not(.rule) .front .txt.lay h4{margin-bottom:1cqw;padding-bottom:0;border:0}
+body[data-look=manor] .card:not(.rule) .front .txt.lay h6{font:600 3.3cqw/1.1 Bitter,serif;color:#6a4f3c;text-align:center;margin:0 0 1cqw}
+body[data-look=manor] .card:not(.rule) .front .txt.lay h4+p,body[data-look=manor] .card:not(.rule) .front .txt.lay h6+p{border-top:.3cqw solid #a5343a66;padding-top:1.7cqw}
+body[data-look=manor] .card:not(.rule) .front .txt.lay p{font-size:3.95cqw!important;margin:0 0 1.5cqw!important}
+body[data-look=manor] .card:not(.rule) .front .txt.lay .q{font-weight:800;margin-bottom:.5cqw!important}
+body[data-look=manor] .card:not(.rule) .front .txt.lay p:last-child{margin:0!important}
+body[data-look=manor] .card:not(.rule) .front .txt.lay .sn{margin-left:0!important}
+body[data-look=manor] .front .txt.lay .dn{font:800 .74em/1 Bitter,serif;color:#a5343a;vertical-align:.32em;margin-right:.28em;white-space:nowrap}
+body[data-look=manor] .front .txt.lay .nn{font-style:italic;color:#6a4f3c}
+body[data-look=manor] .card:not(.rule) .front .txt.lay .q2{font-weight:800;margin-bottom:1cqw!important}
+body[data-look=manor] .card.rule .front .txt.lay h4{border:0}
+body[data-look=manor] .card.rule .front .txt.lay p{margin-bottom:1.6cqw}
+body[data-look=manor] .card.rule .front .txt.lay h5{margin:3.2cqw 0 2cqw}
+body[data-look=manor] .card.rule .front .txt.lay h6{margin-bottom:2.6cqw}
+body[data-look=manor] .card.rule .front .txt.lay p{font-size:4cqw!important}
+body[data-look=manor] .card.rule .front .txt.lay h4{margin:3.4cqw 0 1.4cqw 13cqw!important}
+body[data-look=manor] .card:not(.rule) .front .txt.lay .sn{margin:0 .8cqw 0 .2cqw!important;font-style:normal}
+body[data-look=manor] .card.no .front .txt.lay h4,body[data-look=manor] .card.place .front .txt.lay h4{margin-bottom:1cqw}
+body[data-look=manor] .card:not(.rule).gear .front .txt.lay{display:block!important;min-height:0!important}
+body[data-look=manor] .medal.doc,body[data-look=manor] .medal.end,body[data-look=manor] .front .medal.doc,body[data-look=manor] .front .medal.end{background:url(img/manor-med-no.png) center/100% 100%!important}
+body[data-look=manor] .front .medal.obj{background:url(img/manor-med-obj.png) center/100% 100%!important}
+body[data-look=manor] .front .k.obj{right:4.6cqw!important;top:4cqw!important;width:12.6cqw!important;height:12.6cqw!important;border-radius:50%!important;background:radial-gradient(circle at 40% 35%,#eab44c,#d8962c)!important;box-shadow:0 0 0 .7cqw #241a18!important}
+body[data-look=manor] .card:not(.rule) .front .txt.lay.bare{border-image:none!important;border-color:transparent!important;bottom:6cqw!important;left:5.5cqw!important;right:4.5cqw!important}
+body[data-look=manor] .card.rule .front .txt.lay p.maxime{white-space:nowrap;font:italic 700 4.1cqw/1.15 'Playfair Display','Abril Fatface',serif!important;color:#a5343a;text-align:center;border-top:.3cqw solid #a5343a66;padding-top:1.6cqw;margin:1.4cqw 0 0!important}
+body[data-look=manor] .card.rule .front .txt.lay h4{margin-top:2.6cqw!important}
+body[data-look=manor] .card.rule .front .txt.lay h5{margin:2.2cqw 0 1.5cqw!important}
+body[data-look=manor] .card.rule .ex{margin-bottom:1.4cqw!important}
+body[data-look=manor] .card.rule .ex p{margin-bottom:.6cqw!important}
+body[data-look=manor] svg.grid text{font-style:italic!important}
+body[data-look=manor] .over[style*="Aurore"]{font-style:italic!important}
+:is(#app,body)[data-look=manor] .dtxt.keys4 p{font:italic 400 3.75cqw/1.08 'La Belle Aurore',cursive!important;color:#1c2c4e!important;-webkit-text-stroke:.13cqw #1c2c4e;padding-inline:.6cqw!important}
+body[data-look=manor] .card.rule .front .txt.lay img.sy{all:unset;display:inline-block;width:4.4cqw!important;height:4.4cqw!important;position:static!important;vertical-align:-.7cqw}
+body[data-look=manor] .pap{position:absolute;z-index:1;color:#241a18}
+body[data-look=manor] .pap p{margin:0}
+body[data-look=manor] .pap.p17{left:9.5cqw;right:9cqw;top:21cqw;font:400 3.95cqw/1.78 'Playwrite FR Moderne',cursive;color:#1f3f8f}
+body[data-look=manor] .pap.p17 p{margin-bottom:1.5cqw}
+body[data-look=manor] .pap.p17 b{font-weight:400;text-decoration:underline;text-decoration-thickness:.28cqw;text-underline-offset:.9cqw}
+body[data-look=manor] .pap.p19{left:8.5cqw;right:9cqw;top:21cqw;font:400 4.05cqw/1.27 Bitter,serif}
+body[data-look=manor] .pap.p19 h3{font:800 6.2cqw/1.1 'Playfair Display',serif;margin:0 0 2.6cqw 13.5cqw}
+body[data-look=manor] .pap.p19 p{border-top:.25cqw solid #6f93a8aa;padding:1.7cqw 0 1.8cqw}
+body[data-look=manor] .pap.p96{left:10cqw;right:9.5cqw;top:24cqw}
+body[data-look=manor] .pap.p96 h3{font:800 6cqw/1.15 'Playfair Display',serif;margin:0 0 4cqw}
+body[data-look=manor] .pap.p96 p{margin-bottom:5cqw}
+body[data-look=manor] .pap.p96 .h1{font:700 7.4cqw/1.1 Caveat,cursive;color:#1f4a92;letter-spacing:.02em}
+body[data-look=manor] .pap.p96 .h2{font:400 5.2cqw/1.4 'Cedarville Cursive',cursive;color:#1f4a92;-webkit-text-stroke:.1cqw}
+body[data-look=manor] .pap.p96 .h3{font:400 4.5cqw/1.45 'Petit Formal Script',cursive;color:#1b1a24}
+body[data-look=manor] .pap.p8{inset:0}
+body[data-look=manor] .pap.p8 .tl{position:absolute;left:8cqw;right:9.5cqw}
+body[data-look=manor] .pap.p8 .t0{top:22.6cqw}
+body[data-look=manor] .pap.p8 .t1{top:59cqw;left:9.6cqw;right:8cqw}
+body[data-look=manor] .pap.p8 .t2{top:95.5cqw}
+body[data-look=manor] .pap.p8 .hd{display:flex;justify-content:space-between;align-items:baseline;font:italic 500 4.1cqw/1 Bitter,serif;height:5.6cqw;white-space:nowrap}
+body[data-look=manor] .pap.p8 .hd b{font:800 3.6cqw/1 Bitter,serif;letter-spacing:.12em;color:#34568c}
+body[data-look=manor] .pap.p8 p{font:500 4.75cqw/1.3 Cousine,'Courier New',monospace;letter-spacing:-.02em;padding-top:1.6cqw}
+body[data-look=manor] .pap .ti h4{font:800 6.6cqw/1.1 'Playfair Display',serif;color:#a5343a;margin:0 0 1cqw}
+body[data-look=manor] .pap .ti em{display:block;font:italic 500 4cqw/1.25 Bitter,serif;color:#6a4f3c}
+body[data-look=manor] .pap .ti{margin-bottom:4cqw}
+body[data-look=manor] .pap.p17,body[data-look=manor] .pap.p19{top:22cqw}
+body[data-look=manor] .pap.p17{font-size:4.1cqw;line-height:1.75}
+body[data-look=manor] .pap.p19 .ti{margin-bottom:3cqw}
+body[data-look=manor] .pap.p19{font-size:4.35cqw;line-height:1.32}
+body[data-look=manor] .pap.p96{top:22cqw}
+body[data-look=manor] .pap.p96 h3{font-size:5cqw;margin-bottom:5cqw}
+body[data-look=manor] .pap.p96 .ov{font:italic 500 4.3cqw/1.3 Bitter,serif;margin-top:9cqw}
+body[data-look=manor] .pap.p8 .ti{position:absolute;left:22cqw;right:20cqw;top:7.6cqw;text-align:center;margin:0}
+body[data-look=manor] .pap.p8 .ti h4{color:#fbeed2;font-size:5.8cqw;white-space:nowrap}
+body[data-look=manor] .pap.p8 .ft{position:absolute;left:9cqw;right:9cqw;bottom:14cqw;font:500 4.5cqw/1.35 Bitter,serif!important;color:#fbeed2;letter-spacing:0!important;text-align:center}
+:is(#app,body)[data-look=manor] .card .front .txt.lay.bare{border:0!important;border-image:none!important;border-top:.3cqw solid #a5343a88!important;filter:none!important;padding:3cqw 0 0!important;left:9.5cqw!important;right:9.5cqw!important;bottom:7.5cqw!important;min-height:0!important;display:block!important}
+:is(#app,body)[data-look=manor] .card .front .txt.lay.bare p{border:0!important;padding:0!important;font-size:4.15cqw!important}
+:is(#app,body)[data-look=manor] .card:has(img[src*="dv16"]) .front .txt.lay.bare{border:0!important;bottom:9.5cqw!important}
+:is(#app,body)[data-look=manor] .card:has(img[src*="dv16"]) .front .txt.lay.bare p{font-size:4.6cqw!important;line-height:1.35}
+body[data-look=manor] .pap .ti em{text-wrap:balance}
+body[data-look=manor] .cnote{position:absolute;left:34cqw;right:9cqw;top:113cqw;transform:rotate(-3deg);transform-origin:left top;font:400 4.7cqw/1.5 'Petit Formal Script',cursive;color:#1b1a24}
+body[data-look=manor] .cnote b{display:block;text-align:right;font-weight:400;-webkit-text-stroke:.14cqw}
+body[data-look=manor] .pap.p8 .t1{top:70.2cqw}
+body[data-look=manor] .pap.p8 .t2{top:117.9cqw}
+body[data-look=manor] .pap.p8 .tl p{font-size:5.35cqw;line-height:1.38;padding-top:2.6cqw}
+/* sentences and numbers */
+body[data-look=manor] .nw{white-space:nowrap}
+body[data-look=manor] .front .hid{color:#241a18;opacity:.8;text-shadow:0 0 .4cqw #f6e6c4;transform:translate(-50%,-50%) rotate(18deg);font:800 4.6cqw/1 'Playfair Display',serif;font-variant-numeric:lining-nums}
+body[data-look=manor] .front .hid.got{opacity:.35}
+body[data-look=manor] .front{isolation:isolate}body[data-look=manor] .card.no .front{transform-style:flat}
+body[data-look=manor] .front .tag.got{opacity:1;filter:saturate(.35) brightness(.86)}
+body[data-look=manor] .dtxt.keys4 p{font-size:3.5cqw!important;line-height:1.12!important;margin-top:-1cqw!important}
+body[data-look=manor] .scrawl{font-size:5.7cqw;line-height:1.45;white-space:nowrap;left:9cqw;right:9cqw;padding:2.4cqw 1cqw}
+/* the three machines, on the paper of the cards */
+body[data-look=manor] .seatwrap{position:absolute;inset:0}body[data-look=manor] .seatwrap .plan{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0}
+body[data-look=manor] .plan .ch rect,body[data-look=manor] .plan .ch.on rect{fill:transparent;stroke:none}
+body[data-look=manor] .plan .ch text{font:800 60px 'Playfair Display',serif;fill:#241a18}body[data-look=manor] .plan .ch:not(.on) text{font-size:76px}
+body[data-look=manor] .plan .bh{font:italic 600 56px Bitter,serif;fill:#241a18;stroke:#f6e6c4;stroke-width:22px;paint-order:stroke;stroke-linejoin:round}
+body[data-look=manor] .dlg .plan{max-width:none;max-height:min(54dvh,520px)}
+body[data-look=manor] .dlg.grille .grid{background:url(img/m/mpapsq.jpg) center/cover;border:2px solid #241a18}
+body[data-look=manor] .grid .pc path{fill:url(#kr);stroke:#241a18;stroke-width:1.6}body[data-look=manor] .grid .pc .st{display:none}body[data-look=manor] .grid .pc{filter:drop-shadow(0 1.5px 1.5px #0006)}
+body[data-look=manor] .dlg.grille .dec,body[data-look=manor] .slots{background:url(img/m/mpap.jpg) center/cover;border:2px solid #241a18;color:#1c2c4e}
+body[data-look=manor] .dlg.grille .dec{width:100%;box-sizing:border-box;padding-inline:8px}
+body[data-look=manor] .slots{padding:14px 10px 18px!important;border-radius:4px}

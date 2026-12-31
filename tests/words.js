@@ -11,7 +11,7 @@ const BAN={
  death:/\b(murder\w*|kill(s|ed|er|ing)?|corpse\w*|blood\w*|meurtr\w*|assassin\w*|tu(é|ée|er|eur)\b|cadavre\w*|poison\w*|suicid\w*|pendu\w*|knife|dagger\w*|poignard\w*)\b/gi,
  faith:/\b(cross(es)?|croix|church\w*|église\w*|god|gods|dieux?|pray\w*|prièr\w*|priest\w*|prêtre\w*|angels?|anges?|saints?|idols?|idoles?|christmas|noël)\b/gi};
 // said out loud and looked at by a person: words that are fine here, with the reason
-const FINE=[['death',/kill time/i],['faith',/\bto cross\b|cross (under|the)|cross without/i],['romance',/schoolmistress|maîtresse d.école/i]];
+const FINE=[['death',/kill time/i],['faith',/\bto cross\b|cross (under|the)|cross without/i],['romance',/schoolmistress|maîtresse d.école|maîtresse de maison/i]];
 let bad=0;const flat=(o,w,out)=>{if(typeof o=='string')out.push([w,o]);else if(o&&typeof o=='object')for(const k in o)flat(o[k],w+'.'+k,out);return out};
 const X=L.load(),src=fs.readFileSync(__dirname+'/../src/app.js','utf8'),a=src.indexOf('const TXT='),all=[];
 for(const k in X)if(!process.argv[2]||process.argv[2]==k)flat(X[k],k,all);
