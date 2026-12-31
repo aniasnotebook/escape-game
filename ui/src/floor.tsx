@@ -128,8 +128,8 @@ export function Floor({Thumb,small,fil}:any){const s=E.S(),{T,L}=E,cards:number[
  /* choosing a guest: when some are hidden, by another one or by the edge, the guests move apart until the choice is made; nothing is kept */
  const fan:Record<number,number[]>={},M=E.mode;if(M&&W>0){const acc=M.k=='acc',flat=W>H&&H<500,us=cards.filter(c=>M.ok(c)),at=us.map(place),
   /* room kept for the question above and for the reply below */
-  hi=M.k=='hand'||flat?0:Math.max(0,Math.ceil(M.q.length*(W<600?11.5:15)/(Math.min(W,900)-100))*(W<600?27:38)-(W<600?34:52)),lo=M.k=='hand'?0:acc?(flat?22:10):flat?64:W<600?70:60,HH=H-hi-lo,m=acc?W<600?14:22:W<600?9:14,cap=acc?W<600?40:28:0,
-  bad=acc||at.some(([x,y],i)=>x<4||y<4+hi||x+cw>W-4||y+ch>H-lo-4||at.some(([a,b],j)=>j!=i&&Math.max(0,cw-Math.abs(x-a))*Math.max(0,ch-Math.abs(y-b))>cw*ch*.05));
+  hi=M.k=='hand'||flat?0:Math.max(0,Math.ceil(M.q.length*(W<600?11.5:15)/(Math.min(W,900)-100))*(W<600?27:38)-(W<600?34:52)),lo=M.k=='hand'?(flat||W<600?0:56):acc?(flat?22:10):flat?64:W<600?70:60,HH=H-hi-lo,m=acc?W<600?14:22:W<600?9:14,cap=acc?W<600?40:28:0,
+  bad=acc||M.k=='hand'||at.some(([x,y],i)=>x<4||y<4+hi||x+cw>W-4||y+ch>H-lo-4||at.some(([a,b],j)=>j!=i&&Math.max(0,cw-Math.abs(x-a))*Math.max(0,ch-Math.abs(y-b))>cw*ch*.05));
   if(bad){const n=us.length;let best=[0,1];for(let c=1;c<=n;c++){const r=Math.ceil(n/c),w=Math.min((W-m*(c+1))/c,(HH-(m+cap)*r-m)/r/R,190);if(w>best[0]+.5)best=[w,c]}const[w,c]=best,h=w*R,r=Math.ceil(n/c),y0=hi+(HH-r*(h+cap)-(r-1)*m)/2;us.forEach((u,i)=>{const l=i/c|0,q=Math.min(c,n-l*c);fan[u]=[(W-q*w-(q-1)*m)/2+i%c*(w+m),y0+l*(h+m+cap),w,h]})}}
  React.useEffect(()=>{if(E.hand)ssel(null)},[E.hand]);
  const signs=Object.entries(away).map(([d,cs])=>{const mid=cs.map(place).reduce((a,p)=>[a[0]+(p[0]+cw/2)/cs.length,a[1]+(p[1]+ch/2)/cs.length],[0,0]),q=f!.g.find(x=>cs.every(c=>x.c.includes(c))),I=({l:Left,r:Right,t:Up,b:Down} as any)[d],style=d=='l'||d=='r'?{top:amp(mid[1],54,H-54)}:{left:amp(mid[0],96,W-96)};
