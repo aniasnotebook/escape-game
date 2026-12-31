@@ -1024,7 +1024,7 @@ const QUI=[20,30,40,60,50,80,36];
 /* the floor asks for a card: whom to show an object to, which cards prove it, which card answers a line of the report */
 const mode=()=>{if(!G.at||!SC())return null;if(HAND)return{k:'hand',ok:c=>C(c).t=='use',pris:[],q:`À qui montrer ${SC().what[HAND]} ?`,o:HAND};
  if(D&&D.k=='proof'){const p=SC().proof[D.o+','+D.u];return{k:'proof',ok:c=>c!=14&&c!=10&&c!=D.u,pris:D.sel,q:p.q,o:D.o,n:p.k,t:D.err||p.ask}}
- if(D&&D.k=='quiz'&&D.i!=null){const q=C(70).q[D.i],l=D.i==0?QUI:q.pr;if(l)return{k:'acc',l,ok:c=>l.includes(c),pris:D.i==0?(D.a[0]==null?[]:[QUI[D.a[0]]]):(D.a[D.i]||'').split(',').filter(Boolean).map(Number),q:D.i==5?'Quelles sont les deux cartes qui ne peuvent pas être vraies toutes les deux ?':L(q.q),n:D.i==0?1:q.k||2}}
+ if(D&&D.k=='quiz'&&D.i!=null){const q=C(70).q[D.i],l=D.i==0?QUI:q.pr;if(l)return{k:'acc',l,ok:c=>l.includes(c),pris:D.i==0?(D.a[0]==null?[]:[QUI[D.a[0]]]):(D.a[D.i]||'').split(',').filter(Boolean).map(Number),q:D.i==3?'Quelle carte, face ou dos, prouve qui a apporté les trois télégrammes ?':D.i==5?'Quelles sont les deux cartes qui ne peuvent pas être vraies toutes les deux ?':L(q.q),n:D.i==0?1:q.k||2}}
  return null};
 /* a card given as an answer goes into the report by itself */
 function accuse(c){const i=D.i,q=C(70).q[i],k=i==0?1:q.k||2;sfx.lay();if(i==0)D.a[0]=QUI.indexOf(c);else{let v=(D.a[i]||'').split(',').filter(Boolean).map(Number);v=v.includes(c)&&k>1?v.filter(x=>x!=c):k>1?(v.length>=k?[c]:[...v,c]):[c];D.a[i]=v.sort((a,b)=>a-b).join()}save();overlay();if(i==0||D.a[i].split(',').filter(Boolean).length==k){const d=D;setTimeout(()=>{if(D==d&&D.i==i){D.i=null;D.fr=i;overlay()}},420)}}
