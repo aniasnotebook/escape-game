@@ -58,7 +58,7 @@ export const goTo=(id:number)=>{const s=E.S(),f:Fl=s.fl,g=groupOf(id);if(!g)retu
 const pile=()=>document.querySelector('.bin');
 const onPile=(x:number,y:number)=>{const b=pile()?.getBoundingClientRect();return!!b&&x>b.left-16&&x<b.right+16&&y>b.top-16&&y<b.bottom+16};
 const mv=(x:number,y:number)=>`translate(${x}px,${y}px)`;
-export function Floor({Thumb,small}:any){const s=E.S(),{T,L}=E,cards:number[]=s.table,top:number[]=s.top||[],guide=!!E.st().guide&&!s.g?.floor,el=React.useRef<HTMLElement>(null),world=React.useRef<HTMLDivElement>(null),[box,sbox]=React.useState<P>([0,0]),[sel,ssel]=React.useState<number[]|null>(null);
+export function Floor({Thumb,small}:any){const s=E.S(),{T,L}=E,cards:number[]=s.table,top:number[]=s.top||[],guide=!!E.st().guide&&!s.solo&&!s.g?.floor,el=React.useRef<HTMLElement>(null),world=React.useRef<HTMLDivElement>(null),[box,sbox]=React.useState<P>([0,0]),[sel,ssel]=React.useState<number[]|null>(null);
  const g=React.useRef<any>({pts:new Map(),live:null}),moved=React.useRef(false),[W,H]=box;
  React.useLayoutEffect(()=>{const e=el.current!,f=()=>sbox(b=>same(b,[e.clientWidth,e.clientHeight])?b:[e.clientWidth,e.clientHeight]),o=new ResizeObserver(f);o.observe(e);f();return()=>o.disconnect()},[]);
  React.useEffect(()=>{const h=el.current!,f=(e:TouchEvent)=>{if(e.cancelable&&g.current.pts.size)e.preventDefault()};h.addEventListener('touchmove',f,{passive:false});return()=>h.removeEventListener('touchmove',f)},[]);
