@@ -18,6 +18,7 @@ const SC=()=>G.at&&st().sac,onFloor=(s=S())=>SC()?s.table.filter(n=>C(n).t!='obj
 let HAND=0;const plain=t=>t.replace(/<i class="nn">/g,'<i>').replace(/<p>/g,'').replace(/<\/p>/g,'<br>').replace(/<br>$/,'').replace(/<br>[^<]*Ce n’est pas le bon témoin\.$/,'').replace(/<i class="sn">\d+<\/i>/g,'');
 /* show object o to person u */
 function montre(o,u){const X=SC(),s=S(),k=o+','+u,go=X.show[k];HAND=0;if(!go){const n=o+u,r=X.more[k]||(st().replies.find(r=>r[0]==o&&r[1]==u)||[])[2]?.[1]||plain(L(C(n).lay||C(n).x));V=null;sfx.no();save();D={k:'rep',o,u,t:nb(X.more[k]||r)};return overlay()}
+ if(s.seen.includes(go)){V=null;sfx.click();D={k:'rep',o,u,t:nb(`<i>Vous avez déjà montré ${X.what[o]} ${X.to[u]}. Sa réponse est sur la carte ${go}.</i>`)};return overlay()}
  if(X.proof[k]&&s.pf){V=null;D={k:'proof',o,u,sel:[]};sfx.lay();return overlay()}
  if(!can(go)){V=null;sfx.no();D={k:'rep',o,u,t:nb(X.wait[k])};return overlay()}
  turn(go)}
