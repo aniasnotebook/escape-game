@@ -40,7 +40,7 @@ const tour=()=>S()&&!S().solo&&st().guide;
 /* without it, a nudge is offered after a quiet minute, or after two refusals in a row */
 const stuck=()=>{const s=G.at&&S();return!!(s&&s.solo&&s.run&&!s.end&&st().nudge&&(s.t-Math.max(s.log.at(-1)?.t||0,s.nd||0)>=60||(s.no||0)>1))},calmed=()=>{const s=S();s.nd=s.t;s.no=0};let stuck0=false;
 const pen=n=>{const s=S();s.wrong++;if(!s.free){s.t+=n;s.pen+=n;LOST.k++;LOST.t='−'+(n/60|0)+':'+String(n%60).padStart(2,'0')}};
-const save=()=>{try{localStorage.setItem('enquetes-1',JSON.stringify(G))}catch(e){}};
+const save=()=>{try{localStorage.setItem('escapade-essai-sac',JSON.stringify(G))}catch(e){}};
 const fresh=()=>({t:0,pen:0,wrong:0,seen:[],table:[],out:[],bag:[],done:[],m:{},hints:{},log:[],pos:{},top:[],btn:['deck','hint'],nw:[],run:false,over:false,offered:false,end:false,free:G.mode=='free'});
 
 /* sounds */
@@ -85,7 +85,7 @@ function face(n,o={}){const c=C(n),s=S(),done=s.done.includes(n),lens=o.lens;
  inner+=(c.tif&&!s.seen.includes(c.tif)?[]:c.tags||[]).map(k=>tag(k,'tag')).join('')+shown(c).map(k=>tag(k,'hid')).join('');
  const out=(c.out||[]).filter(k=>k!=1);
  inner+=`<div class="top">${medal(c.t=='start'?1:n,c.t)}${out.length?`<span class="struck">${out.map(k=>`<s>${k}</s>`).join('')}</span>`:''}${icon[c.t]||''}</div>`;
- if(c.lay)inner+=`<div class="txt lay${c.bare?' bare':''}">${L(c.lay)}</div>`;
+ if(c.lay)inner+=`<div class="txt lay${c.bare?' bare':''}">${SC()&&!o.thumb&&n!=14?L(c.lay).replace(/<i class="sn">(\d+)<\/i>/g,'<button class="sn" data-sn="$1" aria-label="Confronter la phrase $1">$1</button>'):L(c.lay)}</div>`;if(SC()&&n==47&&!o.thumb)inner+=[[3,16],[9,39.1],[7,61.7],[6,84.5]].map(([k,x])=>`<button class="cle" data-cle="${k}" aria-label="Clé ${k}" style="left:${x-11}%"></button>`).join('');
  if(c.x)inner+=`<div class="txt"><p>${L(done&&c.x2||c.x)}</p></div>`;
  return inner}
 const sundial=(g,w)=>{const t=g*Math.PI/180,x=(25+19*Math.cos(t)).toFixed(1),y=(47-30*Math.sin(t)).toFixed(1);return`<svg viewBox="0 0 50 86" aria-hidden="true"><path class="arc" d="M6 47A19 30 0 0 1 44 47"/>${[...Array(8)].map((_,i)=>`<path class="ray" d="M${(+x+5.6*Math.cos(i*Math.PI/4)).toFixed(1)} ${(+y+5.6*Math.sin(i*Math.PI/4)).toFixed(1)}l${(2.6*Math.cos(i*Math.PI/4)).toFixed(1)} ${(2.6*Math.sin(i*Math.PI/4)).toFixed(1)}"/>`).join('')}<circle cx="${x}" cy="${y}" r="4.2"/><ellipse class="gr" cx="25" cy="61" rx="23" ry="7.500"/><path class="sh" d="M22.600 60H27.400L${25+w+2} ${w?64:67}H${25+w-2}Z"/><path class="po" d="M22.800 60L24.300 41H25.700L27.200 60Z"/><text x="8" y="80">E</text><text x="42" y="80">${L(['W','O'])}</text></svg>`};
@@ -108,10 +108,10 @@ const left=g=>{const t=3600-g.t;return t<0?'+'+fmt(-t):fmt(t).replace(/^0/,'')};
 /* Steps for the phone's back button. A browser only counts steps laid down after a touch, so a few are laid at each touch. */
 const steps=()=>{if(window.claude||!(G.at||PG||D))return;for(let d=history.state?.in||0;d<4;)history.pushState({in:++d},'')};
 document.addEventListener('click',()=>setTimeout(steps));document.addEventListener('pointerup',()=>setTimeout(steps));let away=0;
-function home(){if(history.state?.in&&!window.claude){away=1;history.go(-history.state.in)}if(G.at&&S()){save()}G.at=null;PG=null;cv.hidden=true;V=D=null;save();document.body.style.cssText='';delete document.body.dataset.look;awake();overlay()}
+function home(){if(history.state?.in&&!window.claude){away=1;history.go(-history.state.in)}if(G.at&&S()){save()}G.at=null;PG='m';cv.hidden=true;V=D=null;save();document.body.style.cssText='';delete document.body.dataset.look;awake();overlay()}
 const stars=n=>[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" class="${i<=n?'on':''}"><path d="M5.500 2.500h13v18h-13z"/><path class="sl" d="M2.500 21.500h19"/><circle class="kn" cx="15" cy="12" r="1.300"/></svg>`).join('');
 function game(){document.body.style.cssText=themed(st());if(st().look)document.body.dataset.look=st().look;else delete document.body.dataset.look}
-const deckLeft=()=>Object.keys(st().cards).map(Number).filter(n=>!S().seen.includes(n)&&n!=1);
+const deckLeft=()=>Object.keys(st().cards).map(Number).filter(n=>!S().seen.includes(n)&&n!=1&&!SC()?.off.has(n));
 const draw=()=>{if(G.at)game();overlay()};
 
 /* overlay: card viewer (V) and dialogs (D) */
@@ -151,7 +151,7 @@ const BODY={
  quiz(d){const q=C(70).q;return q.map((x,i)=>`<fieldset><legend>${L(x.q)}</legend>${(x.pr?`<div class="proof">${x.pr.map(n=>`<button data-pr="${i}" data-o="${n}" aria-pressed="${(d.a[i]||'').split(',').includes(''+n)}"><span class="${C(n).img?'':'pp'}">${card(n,{thumb:1})}</span><em><b>${n}</b> ${L(C(n).n)}</em></button>`).join('')}</div>`:x.o.map((o,j)=>`<button data-q="${i}" data-o="${j}" aria-pressed="${d.a[i]==j}">${L(o)}</button>`).join(''))}</fieldset>`).join('')+`<span class="acts"><button class="main" data-act="judge" ${d.a.some((a,i)=>a==null||q[i].pr&&a.split(',').filter(Boolean).length<(q[i].k||2))?'disabled':''}>${st().judge?L(st().judge):T('check')}</button></span>`},
  end(d){const s=S();return `<div class="endpic"><img src="img/${C(70).endpic||C(70).img}.jpg" alt=""></div><div class="tale">${L(C(70).slow&&!s.free&&s.t>C(70).late?C(70).slow:C(70).end).replace(s.solo&&C(70).cut?L(C(70).cut):'','').split('<br>').map(x=>`<p>${x}</p>`).join('')}</div><div class="sum"><span class="stars">${stars(d.st)}</span><dl class="nums"><div><dt>${T('time')}</dt><dd>${fmt(s.t)}</dd></div><div><dt>${T('pens')}</dt><dd>${wrongs()}</dd></div><div><dt>${T('hintsN')}</dt><dd>${Object.values(s.hints).reduce((a,b)=>a+b,0)}</dd></div></dl><span class="acts"><button class="main" data-act="home" data-focus>${T('others')}</button></span></div>`}};
 /* everything the screens may ask for */
-const API={shut:null,STORIES,HI,S,C,L,T,st,card,backOf,stars,left,deckLeft,hasLens,canInst,clock,acts:acts2,lost:LOST,rail:()=>railway(),get G(){return G},get at(){return G.at},get V(){return V},get D(){return D},get PG(){return PG},
+const API={shut:null,onFloor:s=>onFloor(s),inBag:s=>inBag(s),montre:(a,b)=>montre(a,b),dites:()=>dites(),get sac(){return SC()},get hand(){return HAND},STORIES,HI,S,C,L,T,st,card,backOf,stars,left,deckLeft,hasLens,canInst,clock,acts:acts2,lost:LOST,rail:()=>railway(),get G(){return G},get at(){return G.at},get V(){return V},get D(){return D},get PG(){return PG},
  front:(n,lens)=>face(n)+(lens?`<div class="lens ${st().lens}" id="lens">${face(n,{lens:1})}</div><div class="rim" id="rim" tabindex="0" aria-label="${L(st().glass)}"></div>`:''),
  stuck,panel:()=>PN[D.k](D),body:()=>BODY[D.k](D),write(t){S().notes=t;save()},near(on){if(V&&!!V.near!=on){V.near=on;coach()}},
  sfx,floor(){save();overlay()},coach,moved(ns){const s=S();s.top=[...(s.top||[]).filter(x=>!ns.includes(x)),...ns];s.tip=1;save();sfx.lay();overlay()},
@@ -232,10 +232,10 @@ function unlock(b){const s=S();if(!s.btn.includes(b)){s.btn.push(b);s.nw.push(b)
 function put(n){const s=S();s.table=s.table.filter(x=>x!=n);s.out=[...s.out.filter(x=>x!=n),n];if(s.pos)delete s.pos[n];s.tip=1;save();sfx.lay();if(V){if(V.two==n)V.two=0;else if(V.n==n)V=null}draw();offer()}
 function take(n,anim){const s=S(),c=C(n);if(c.t!='no')s.no=0;else s.no=(s.no||0)+1;s.seen.push(n);if(c.t=='no'){s.out.push(n);sfx.bad();blind()}else{s.table.push(n);sfx.flip();(c.out||[]).forEach(k=>{const i=s.table.indexOf(k);if(i>=0){s.table.splice(i,1);s.out.push(k)}})}
  log(n);if(c.bag&&!s.bag.length){s.bag=['on',...st().bag.items.filter(i=>i.n&&!i.later).map(i=>i.n)];unlock('bag')}if(c.t=='gear')unlock('machine');if(s.seen.length>5)unlock('notes');
- save();game();V={n,fresh:!anim};D=null;overlay()}
+ save();game();V={n,fresh:!anim,got:C(n).t=='obj'};D=null;overlay()}
 /* where is something still waiting? the seen card whose own hint leads to a card or a machine that can be reached now */
 function where(){const s=S(),st_=st().cards,on=[...s.table].reverse(),open=Object.keys(st_).map(Number).filter(n=>!s.seen.includes(n)&&st_[n].t!='no'&&n!=1&&can(n)),g=on.filter(n=>st_[n].mach&&!s.done.includes(n)&&(st_[n].mach.after||[]).every(has)),r=[];
- for(const c of open.sort((a,b)=>(a==70)-(b==70)))for(const k of on)if(st_[k].h&&!r.includes(k)&&new RegExp('(^|\\D)'+c+'(\\D|$)').test(st_[k].h[0][2]))r.push(k);
+ for(const c of open.sort((a,b)=>(a==70)-(b==70)))for(const k of on)if(st_[k].h&&!r.includes(k)&&new RegExp('(^|\\D)'+c+'(\\D|$)').test((st_[k].h0||st_[k].h)[0][2]))r.push(k);
  return[...g.filter(n=>st_[n].h),...r][0]||0}
 function offer(){const s=S();if(!s||!tour()&&s.t-(s.log.at(-1)?.t||0)<180)return;/* the app speaks up only after three quiet minutes */const k=s&&!s.end&&!V&&!D&&(s.later||[]).find(n=>!s.seen.includes(n)&&can(n));if(k){s.later=s.later.filter(x=>x!=k);save();return note(T('laterX'))}if(s&&!s.offered&&!s.end&&!V&&!D&&C(70).q&&can(70)){s.offered=true;save();note(st().ready?L(st().ready):T('ready'),{go:70})}}
 /* an honest mistake is free. Three refused cards in two minutes is trying at random, and that costs a minute */
@@ -245,7 +245,7 @@ function attempt(n,seenIt){const s=S();if(C(n).t=='no'||can(n))return take(n,tru
 function fin(n,ms){const s=S();if(s.done.includes(n))return;s.done.push(n);log(n,{m:1});save();setTimeout(()=>D&&D.k=='mach'&&D.n==n&&winM(n),ms)}
 function winM(n){const s=S();s.no=0;const m=C(n).mach;if(!s.done.includes(n)){s.done.push(n);log(n,{m:1})}if(m.bag){s.bag.push(m.bag);if(!s.nw.includes('bag'))s.nw.push('bag')}sfx.lock();save();D={k:'msg',t:L(m.win),go:m.go&&!s.seen.includes(m.go)?m.go:0,h:L(C(n).n)};V={n};game();overlay()}
 function fail(){const s=S();s.tr={...s.tr,[D.n]:(s.tr?.[D.n]||0)+1};s.no=(s.no||0)+1;const free=s.tr[D.n]%3;if(!free)pen(30);sfx.bad();const m_=C(D.n).mach,y_=m_.chk&&m_.chk(s.m[D.n],m_);D.err=`${y_?L(y_):T({wheel:'noread',seats:'seatsNo',plan:'planNo',tint:'tintW'}[m_.k]||'wrong')} ${free?'':s.free?T('wrongT'):`${T('lose')} ${T('secs')}.`}`;save();overlay();const e=$('.sheet',ov);if(e){e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')}}
-function pad(k){D.err='';if(k=='C')D.v=(D.v||'').slice(0,-1);else if(k!='OK'){if((D.v||'').length<2)D.v=(D.v||'')+k}else if(D.v){const n=+D.v,s=S();if(deckLeft().includes(n)){V={n,peek:true};D=null;sfx.lay();return overlay()}const r=(st().replies||[]).find(r=>r[0]+r[1]==n&&has(r[0])&&has(r[1])&&!s.seen.includes(n));if(r){sfx.no();return note(L(r[2]))}D.err=T(s.table.includes(n)?'onFloor':s.out.includes(n)?'inPile':'noCard');D.v='';sfx.no()}sfx.click();overlay()}
+function pad(k){D.err='';if(k=='C')D.v=(D.v||'').slice(0,-1);else if(k!='OK'){if((D.v||'').length<2)D.v=(D.v||'')+k}else if(D.v){const n=+D.v,s=S();if(deckLeft().includes(n)){V={n,peek:true};D=null;sfx.lay();return overlay()}const r=SC()?null:(st().replies||[]).find(r=>r[0]+r[1]==n&&has(r[0])&&has(r[1])&&!s.seen.includes(n));if(r){sfx.no();return note(L(r[2]))}D.err=T(s.table.includes(n)?'onFloor':s.out.includes(n)?'inPile':'noCard');D.v='';sfx.no()}sfx.click();overlay()}
 const machs=()=>[...S().table,...S().out].filter(n=>C(n).mach&&!S().done.includes(n));
 Object.assign(acts2,{
  rules(){D={k:'rules',b:D};overlay()},lang(l){G.lang=l;document.documentElement.lang=l?'fr':'en';save();draw()},settings(){D={k:'settings'};sfx.click();overlay()},pause(){D={k:'pause'};sfx.click();overlay()},snd(){G.snd=!G.snd;save();overlay();sfx.click()},limit(){const s=G.at&&S(),f=s?!s.free:G.mode=='timed';if(s)s.free=f;G.mode=f?'free':'timed';sfx.click();save();overlay()},tidy(){UI.tidy(S());save();sfx.lay();overlay()},put(e){put(+e.dataset.n)},home(){home()},
@@ -260,7 +260,7 @@ Object.assign(acts2,{
  quiz(){const s=S();s.qa=s.qa||C(70).q.map(()=>null);D={k:'quiz',a:s.qa};overlay()},judge(){const s=S(),q=C(70).q,r=q.filter((x,i)=>x.a==D.a[i]).length;if(r<q.length){s.wrong++;sfx.bad();save();return note(T(q.length>2&&q.length-r<3?'nearly':'notyet'))}
   acts.finish()},finish(){const s=S();s.end=true;s.run=false;const sol=Object.values(s.hints).filter(x=>x>2).length;const soft=Object.values(s.hints).filter(x=>x>0).length;const lost=wrongs()+soft*.5+sol*1.5;let k=5-[1,3,6,10].filter(x=>lost>x).length-(!s.free&&s.t>3600?1:0);k=Math.max(1,k);G.best[G.at]=Math.max(G.best[G.at]||0,k);save();sfx.end();V=null;D={k:'end',st:k};overlay()}});
 const seenBtn=b=>{S().nw=S().nw.filter(x=>x!=b);save()};
-const step=d=>{const t=V.g&&S().fl?.g.find(x=>x.id==V.g)?.c||S().table,i=t.indexOf(V.n);if(i<0||t.length<2)return;V={n:t[(i+d+t.length)%t.length],g:V.g};sfx.flip();overlay()};
+const step=d=>{const t=V.g&&S().fl?.g.find(x=>x.id==V.g)?.c||(C(V.n).t=='obj'?inBag():onFloor()),i=t.indexOf(V.n);if(i<0||t.length<2)return;V={n:t[(i+d+t.length)%t.length],g:V.g};sfx.flip();overlay()};
 const turnW=d=>{D.v=(D.v+d+26)%26;D.err='';sfx.click();overlay()};
 /* a new game: the practice case first asks whether the guide comes along */
 function anew(k){G.s[k]=null;if(STORIES[k].guide){G.at=null;PG=k;V=D=null;save();return overlay()}start(k)}
@@ -268,6 +268,9 @@ function start(k,solo){G.at=k;const less=STORIES[k].guide;const g=G.s[k];if(!g||
 const seat=i=>{const v=S().m[D.n];if(D.sel!=null){const o=v.indexOf(D.sel);if(o>=0)v[o]=v[i];v[i]=D.sel;D.sel=null}else{D.sel=v[i];v[i]=null}D.err='';sfx.flip();save();overlay()};
 document.addEventListener('keydown',e=>{const g=e.target.closest?.('[data-seat],[data-lamp]');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();g.dataset.lamp?lampTo(+g.dataset.lamp):seat(+g.dataset.seat)}});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-seat]');if(g)return seat(+g.dataset.seat);const lp=e.target.closest('[data-lamp]');if(lp)return lampTo(+lp.dataset.lamp);const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.spot){const[k,i]=d.spot.split(',');return note(L(C(+k).spots[i][4]))}
+ if(d.sn){sfx.click();D={k:'conf',a:+d.sn,c:SC()&&st().says[d.sn].c};return overlay()}if(d.cs){if(!D.a){D.a=+d.cs;sfx.click();return overlay()}return confronte(+d.cs)}if(d.cle){sfx.click();D={k:'cle',key:d.cle};return overlay()}
+ if(d.obj){sfx.flip();HAND=0;D=null;V={n:+d.obj};return overlay()}if(d.prend)return montre(+d.prend,D.u);if(d.pf2){const n=+d.pf2,k=SC().proof[D.o+','+D.u].k;D.err='';D.sel=D.sel.includes(n)?D.sel.filter(x=>x!=n):[...(k>1?D.sel.slice(-(k-1)):[]),n];sfx.click();return overlay()}
+ if(HAND&&d.card){if(C(+d.card).t=='use')return montre(HAND,+d.card);sfx.no();return}if(HAND&&d.act!='lache'&&d.act!='tidy'){HAND=0}
  if(d.x)return DO[d.x](d.a);if(d.act)return acts[d.act](b);if(d.pg){PG=d.pg;sfx.click();scrollTo(0,0);return overlay()}if(d.go)return sfx.click(),start(d.go,d.solo);if(d.re){if(G.s[d.re]?.end)return anew(d.re);D={k:'restart',id:d.re};return overlay()}if(d.lng)return sfx.click(),acts.lang(+d.lng);
  if(d.grp){sfx.flip();D={k:'grp',id:+d.grp};return overlay()}if(d.gc){sfx.flip();V={n:+d.gc,g:D.id};D=null;return overlay()}
  if(d.card){sfx.flip();D=null;V={n:+d.card};return overlay()}if(d.peek){D=null;V={n:+d.peek,peek:true};sfx.lay();return overlay()}
@@ -302,6 +305,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)G.at&&save(
 const keepAll=()=>{try{if(!window.claude)navigator.storage?.persist?.()}catch(e){}};
 function tick(d=1){if(!G.at)return;const s=S();if(!s.run||s.end)return;if(d&&(D&&['pause','rules','end','restart'].includes(D.k)||document.hidden))return;s.t+=d;const e=$('#time');if(e){$('b',e).textContent=clock();e.classList.toggle('late',!s.free&&s.t>3300)}if(!s.free&&s.t>=3600&&!s.over&&!D&&!V){s.over=true;note(T('over'))}const q=stuck();if(q!=stuck0&&!D){stuck0=q;overlay()}if(s.t%5==0)save()}
 setInterval(tick,1000);
-function boot(d){let g=d&&d.s?d:null;if(!g)try{g=JSON.parse(localStorage.getItem('enquetes-1'))}catch(e){}if(g&&g.s)G={...G,...g};document.documentElement.lang=G.lang?'fr':'en';if(G.at&&S()&&STORIES[G.at]){if(S().seen.length<2)V={n:1};else if(!S().end)D={k:'pause'};draw();awake()}else home()}
+function boot(d){let g=d&&d.s?d:null;if(!g)try{g=JSON.parse(localStorage.getItem('escapade-essai-sac'))}catch(e){}if(g&&g.s)G={...G,...g};G.lang=1;document.documentElement.lang=G.lang?'fr':'en';if(G.at&&S()&&STORIES[G.at]){if(S().seen.length<2)V={n:1};else if(!S().end)D={k:'pause'};draw();awake()}else home()}
 window.claude?.hot?.snapshot?.(()=>G);
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);

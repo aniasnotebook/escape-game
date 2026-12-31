@@ -33,19 +33,19 @@ const rows=(count:number,[W,H]:P)=>{const n=Math.max(count,W<H?4:3),g=Math.min(2
 let E:any;export const connect=(e:any)=>{E=e};
 const keep=()=>E.floor();
 /* every card gets a place of its own, exactly where it lies now */
-const settle=(s:any,box:P):Fl=>{if(s.fl)return s.fl;const l=rows(s.table.length,box),k=l.cw/CW,old=s.pos||{};const xy:any={};s.table.forEach((c:number,i:number)=>{const p=old[c]?[old[c][0]*l.fw,old[c][1]*l.fh]:l.at(i);xy[c]=[(p[0]-box[0]/2)/k,(p[1]-box[1]/2)/k]});s.pos={};return s.fl={xy,cam:[0,0,k],auto:true,g:[],box}};
+const settle=(s:any,box:P):Fl=>{if(s.fl)return s.fl;const l=rows(E.onFloor(s).length,box),k=l.cw/CW,old=s.pos||{};const xy:any={};E.onFloor(s).forEach((c:number,i:number)=>{const p=old[c]?[old[c][0]*l.fw,old[c][1]*l.fh]:l.at(i);xy[c]=[(p[0]-box[0]/2)/k,(p[1]-box[1]/2)/k]});s.pos={};return s.fl={xy,cam:[0,0,k],auto:true,g:[],box}};
 /* cards that have left the table leave their place and their group; new ones look for a free place; the view follows the screen */
-const upkeep=(s:any,box:P)=>{if(!s.fl){if(Object.keys(s.pos||{}).length)settle(s,box);else return null}const f:Fl=s.fl,on:number[]=s.table;let grown=false;
+const upkeep=(s:any,box:P)=>{if(!s.fl){if(Object.keys(s.pos||{}).length)settle(s,box);else return null}const f:Fl=s.fl,on:number[]=E.onFloor(s);let grown=false;
  for(const c of Object.keys(f.xy).map(Number))if(!on.includes(c))delete f.xy[c];f.g=f.g.map(g=>({...g,c:g.c.filter(c=>on.includes(c))})).filter(g=>g.c.length);
  if(!same(f.box,box)){grown=true;f.box=box}
  if(f.g.length&&f.auto&&!f.hand&&on.some(c=>!f.xy[c])){tidy(s);return s.fl}
  for(const c of on)if(!f.xy[c]){const p=f.xy[c]=spot(f,box,CW,CH,[f.cam[0],f.cam[1]]),v=seen(f,box);if(p[0]<v[0]||p[1]<v[1]||p[0]+CW>v[2]||p[1]+CH>v[3])grown=true}
  if(grown&&f.auto&&on.length)f.cam=showing(every(f),box,rows(on.length,box).cw/CW);return f};
 /* tidy up: groups stay together, everything else side by side */
-export const tidy=(s:any)=>{const f:Fl=s.fl;s.pos={};s.top=[];if(!f||!f.g.length){s.fl=null;return}const box=f.box,free=s.table.filter((c:number)=>!f.g.some(g=>g.c.includes(c))),k0=Math.max(.5,Math.min(1.2,box[0]/500)),T=TAB/k0;
+export const tidy=(s:any)=>{const f:Fl=s.fl;s.pos={};s.top=[];if(!f||!f.g.length){s.fl=null;return}const box=f.box,free=E.onFloor(s).filter((c:number)=>!f.g.some(g=>g.c.includes(c))),k0=Math.max(.5,Math.min(1.2,box[0]/500)),T=TAB/k0;
  const bl=[...f.g.map(g=>({cs:g.c,b:block(g.c),p:PAD})),...free.map((c:number)=>({cs:[c],b:block([c]),p:0}))].map(o=>({...o,w:o.b.w+2*o.p,h:o.b.h+2*o.p+(o.p?T:0)}));let best:any=null;
  for(let W=Math.max(...bl.map(b=>b.w));W<=bl.reduce((a,b)=>a+b.w+GAP,0)+1;W+=40){let x=0,y=0,h=0;const at:P[]=[];for(const b of bl){if(x&&x+b.w>W){x=0;y+=h+GAP;h=0}at.push([x,y]);x+=b.w+GAP;h=Math.max(h,b.h)}const k=Math.min(box[0]/W,box[1]/(y+h));if(!best||k>best.k)best={k,at}}
- bl.forEach((o,i)=>o.cs.forEach((c:number,j:number)=>{const q=o.b.at(j);f.xy[c]=[best.at[i][0]+o.p+q[0],best.at[i][1]+o.p+(o.p?T:0)+q[1]]}));f.auto=true;f.hand=false;f.cam=showing(every(f),box,rows(s.table.length,box).cw/CW)};
+ bl.forEach((o,i)=>o.cs.forEach((c:number,j:number)=>{const q=o.b.at(j);f.xy[c]=[best.at[i][0]+o.p+q[0],best.at[i][1]+o.p+(o.p?T:0)+q[1]]}));f.auto=true;f.hand=false;f.cam=showing(every(f),box,rows(E.onFloor(s).length,box).cw/CW)};
 /* put these cards together, side by side, near where they were */
 const gather=(s:any,box:P,cs:number[])=>{const f=settle(s,box);f.g=f.g.map(g=>({...g,c:g.c.filter(c=>!cs.includes(c))})).filter(g=>g.c.length);const b=block(cs),m=around(cs.map(c=>cardBox(f.xy[c]))),t=TAB/f.cam[2],w=b.w+2*PAD,h=b.h+2*PAD+t,p=spot(f,box,w,h,[(m[0]+m[2])/2,(m[1]+m[3])/2],cs);
  cs.forEach((c,i)=>{const q=b.at(i);f.xy[c]=[p[0]+PAD+q[0],p[1]+PAD+t+q[1]]});const id=Math.max(0,...f.g.map(g=>g.id))+1;f.g.push({id,n:'',c:cs});if(f.auto&&!f.hand){tidy(s);return id}
@@ -58,7 +58,7 @@ export const goTo=(id:number)=>{const s=E.S(),f:Fl=s.fl,g=groupOf(id);if(!g)retu
 const pile=()=>document.querySelector('.bin');
 const onPile=(x:number,y:number)=>{const b=pile()?.getBoundingClientRect();return!!b&&x>b.left-16&&x<b.right+16&&y>b.top-16&&y<b.bottom+16};
 const mv=(x:number,y:number)=>`translate(${x}px,${y}px)`;
-export function Floor({Thumb,small}:any){const s=E.S(),{T,L}=E,cards:number[]=s.table,top:number[]=s.top||[],guide=!!E.st().guide&&!s.solo&&!s.g?.floor,el=React.useRef<HTMLElement>(null),world=React.useRef<HTMLDivElement>(null),[box,sbox]=React.useState<P>([0,0]),[sel,ssel]=React.useState<number[]|null>(null);
+export function Floor({Thumb,small}:any){const s=E.S(),{T,L}=E,cards:number[]=E.onFloor(s),top:number[]=s.top||[],guide=!!E.st().guide&&!s.solo&&!s.g?.floor,el=React.useRef<HTMLElement>(null),world=React.useRef<HTMLDivElement>(null),[box,sbox]=React.useState<P>([0,0]),[sel,ssel]=React.useState<number[]|null>(null);
  const g=React.useRef<any>({pts:new Map(),live:null}),moved=React.useRef(false),[W,H]=box;
  React.useLayoutEffect(()=>{const e=el.current!,f=()=>sbox(b=>same(b,[e.clientWidth,e.clientHeight])?b:[e.clientWidth,e.clientHeight]),o=new ResizeObserver(f);o.observe(e);f();return()=>o.disconnect()},[]);
  React.useEffect(()=>{const h=el.current!,f=(e:TouchEvent)=>{if(e.cancelable&&g.current.pts.size)e.preventDefault()};h.addEventListener('touchmove',f,{passive:false});return()=>h.removeEventListener('touchmove',f)},[]);
@@ -131,7 +131,7 @@ export function Floor({Thumb,small}:any){const s=E.S(),{T,L}=E,cards:number[]=s.
  const group=()=>{const cs=cards.filter(c=>sel!.includes(c));ssel(null);const id=gather(s,box,cs);s.tip2=1;E.openG(id,true)};
  return<><main ref={el} className={'table lay'+(sel?' picking':'')} onPointerDown={down} onPointerMove={move} onPointerUp={e=>up(e)} onPointerCancel={e=>up(e,true)} onLostPointerCapture={e=>{if(e.target==el.current)up(e,true)}} onClickCapture={click} onKeyDown={arrows} onFocus={focus}>
   <div className="world" ref={world}>{f&&f.g.map(q=>{const b=frame(f,q),[x,y]=px([b[0],b[1]]);return<div key={'g'+q.id} className={`grp c${(q.id-1)%4}`} data-g={q.id} style={{width:(b[2]-b[0])*k,height:(b[3]-b[1])*k,transform:mv(x,y)}}><button className="gn-" data-grp={q.id} aria-label={`${nameOf(q)}, ${q.c.length} ${T('cardsN')}`}><span>{nameOf(q)}</span><b>{q.c.length}</b></button></div>})}
-  {W>0&&cards.map(c=>{const[x,y]=place(c),on=sel?.includes(c);return<button key={c} className={'slot'+(on?' sel-':'')} data-card={c} aria-pressed={sel?!!on:undefined} aria-label={`${c}. ${L(E.C(c).n)}`} style={{width:cw,height:ch,transform:mv(x,y),zIndex:top.indexOf(c)+2}}><Thumb n={c} html={small(c)}/>{on&&<i className="ok-"><Ok weight="bold"/></i>}</button>})}</div>
+  {W>0&&cards.map(c=>{const[x,y]=place(c),on=sel?.includes(c);return<button key={c} className={'slot'+(on?' sel-':'')+(E.hand?(E.C(c).t=='use'?' ask-':' off-'):'')} data-card={c} data-u={E.C(c).t=='use'?1:undefined} aria-pressed={sel?!!on:undefined} aria-label={`${c}. ${L(E.C(c).n)}`} style={{width:cw,height:ch,transform:mv(x,y),zIndex:top.indexOf(c)+2}}><Thumb n={c} html={small(c)}/>{on&&<i className="ok-"><Ok weight="bold"/></i>}</button>})}</div>
   {signs}{!sel&&tip&&<p className="tip">{T(tip)}</p>}</main>
   <div className={'fbar'+(sel?' ask-':'')}>{sel?<><p aria-live="polite">{T('grpAsk')}</p><span><Button variant="ghost" className="hb" onClick={()=>ssel(null)}>{T('grpNo')}</Button><Button variant="ghost" className="hb yes-" disabled={sel.length<2} onClick={group}><Join weight="bold"/>{T('grp')}{sel.length>0&&<em>{sel.length}</em>}</Button></span></>:
    <><span>{!guide&&cards.length>2&&<Button variant="ghost" className="hb grpb" onClick={()=>{E.sfx.click();ssel([])}}><Join weight="bold"/>{T('grp')}</Button>}</span>

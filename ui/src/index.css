@@ -224,3 +224,29 @@ textarea{width:100%;background:var(--secondary);color:var(--foreground);border-r
 @media(min-width:640px){.view .nudge-.nudge-{left:auto;right:calc(74px + var(--safe-r));transform:none}}
 @media(max-height:540px) and (min-aspect-ratio:1/1){.mid- .nudge-.nudge-{top:auto;bottom:6px}.mid-:has(.nudge-) .tip{display:none}}
 @media(max-width:430px){.hb.nudge-.nudge-{left:55.5%}}
+/* trial: the bag */
+.sac-{flex:none;display:flex;align-items:center;gap:10px;margin:6px 8px 0;padding:7px 10px;border-radius:20px;background:var(--panel);color:var(--foreground);box-shadow:0 3px 10px #0005;font:700 15px/1.1 var(--sans);position:relative;z-index:3;touch-action:none}
+.sac->div{display:flex;gap:8px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}.sn-{display:grid;justify-items:center;gap:3px;color:var(--muted-foreground)}.sn- svg{width:24px;height:24px}
+.sac- button[data-obj]{display:grid;justify-items:center;gap:4px;cursor:grab;touch-action:none;min-width:58px}
+.tl-{position:relative;display:block;width:54px;height:54px;border-radius:14px;overflow:hidden;flex:none;box-shadow:0 0 0 2px #d8962c}.tl- img{position:absolute;max-width:none;height:auto;pointer-events:none}
+.ghost-.ghost-{position:fixed;left:0;top:0;z-index:200;width:86px;height:86px;border-radius:20px;pointer-events:none;box-shadow:0 0 0 3px #d8962c,0 12px 24px #0008}
+.hand-.hand-{background:#111417;color:#fff}.hand- p{flex:1;font:600 19px/1.15 var(--sans);text-wrap:balance}.hand- .hb.hb{position:static;color:var(--foreground);box-shadow:none}
+.slot.ask- .thumb{box-shadow:0 0 0 4px #ffc93c;border-radius:10px}.slot.off-{opacity:.38}.showing- .slot{transition:opacity .15s}.showing- .slot.drop- .thumb,.slot.drop- .thumb{box-shadow:0 0 0 5px #ffc93c;border-radius:10px;scale:1.05}
+.duo-{display:flex;align-items:center;gap:14px}.duo- .tl-{width:92px;height:92px;border-radius:18px}.duo- .who-{width:74px;container-type:inline-size}
+.rep- .say- i,.proof- .say- i{color:var(--muted-foreground)}.proof- h3{font:700 20px/1.2 var(--sans)}.stick-.stick-{position:sticky;bottom:0;font-size:23px;z-index:3}.stick-:disabled{opacity:1;background:#8b8f94}
+.ol-{display:grid;gap:10px}.ol- button{display:flex;align-items:center;gap:14px;text-align:left;font:700 20px/1.2 var(--sans);padding:8px;border-radius:18px;background:var(--secondary)}
+.dl-{display:grid;gap:8px}.dl- button{text-align:left;background:var(--secondary);border-radius:16px;padding:11px 12px}.dl- .no-{opacity:.5}.moi-{border-left:5px solid #a93a3c;padding-left:12px}
+.dit-{display:flex;gap:10px;font:500 17px/1.3 var(--sans)}.dit->i{flex:none;display:grid;place-items:center;height:26px;min-width:30px;border-radius:6px;background:#a93a3c;color:#f8edd2;font:700 16px/1 var(--sans)}.dit- b{display:block;font-weight:700}
+.big .front button.sn{position:relative;border:0;cursor:pointer;z-index:4}.big .front button.sn::after{content:'';position:absolute;inset:-12px -14px}
+.big .front .cle{position:absolute;top:13%;height:50%;width:22%;z-index:4;background:none;cursor:pointer;border-radius:2cqw}.big .front .cle:hover{box-shadow:0 0 0 .5cqw #ffc93c88}
+@media(min-width:700px) and (min-height:541px){.sac-{align-self:center;padding:9px 16px;gap:16px}.sac->div{gap:14px}.tl-{width:68px;height:68px}.sac- button[data-obj]{min-width:78px;font-size:17px}}
+@media(max-height:540px) and (min-aspect-ratio:1/1){.mid-:has(.sac-){flex-direction:row}.sac-{flex-direction:column;margin:6px 0 6px 6px;padding:7px;min-height:0}.sac->div{flex-direction:column;overflow:hidden auto}.tl-{width:46px;height:46px}.sac- button[data-obj]{font-size:13px}.hand- p{flex:none;font-size:15px;width:84px}}
+
+.showing- .slot[data-u],.slot.ask-{z-index:60!important}.showing- .slot:not([data-u]){opacity:.38}
+.essai- .rows label{display:flex;align-items:center;justify-content:space-between;gap:16px;font:700 20px/1.2 var(--sans)}.essai- .rows{margin:4px 0}
+.proof-.proof-,.conf-.conf-{grid-auto-rows:max-content}.proof- .pick{max-height:none;overflow:visible}
+
+.proof-.proof-,.conf-.conf-,.rep-.rep-,.objs-.objs-{display:flex;flex-direction:column}.proof->*,.conf->*,.rep->*,.objs->*{flex:none}
+.proof- .pick.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 10px;padding:4px}.proof- .pick button{width:auto;border-radius:9px}.proof- .pick .on{box-shadow:0 0 0 4px var(--cp)}
+.essai- .main- svg{display:none}
+@media(max-height:540px) and (min-aspect-ratio:1/1){.proof- .pick.pick{grid-template-columns:repeat(7,minmax(0,1fr))}.stick-.stick-{height:44px;font-size:19px}}
