@@ -1,1 +1,0 @@
-const{chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch();for(const[n,w,h]of[['a',900,1260],['b',1560,460]]){const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:2});await p.setContent('<body style="margin:0">'+fs.readFileSync(n+'.svg'));await p.screenshot({path:n+'.png'})}await b.close()})()

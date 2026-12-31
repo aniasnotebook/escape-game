@@ -431,7 +431,6 @@ body.enq-{--plate:#fbfaf6;--ink2:#1c1b1a;--rule:#1c1b1a24;--snb:#a93a3c;--snc:#f
 .scn- .dk-{flex:none;margin-top:8px}.dit2-{position:absolute;z-index:6;left:12px;right:12px;bottom:calc(128px + var(--safe-b));display:grid;justify-items:center;pointer-events:none}
 @media(min-width:700px) and (min-height:541px){.dk-.dk-{width:480px;margin-bottom:calc(16px + var(--safe-b))}.mural- .view .dk-{width:480px}.base-{height:64px}.it-.it-{font-size:15px}.plq-{width:min(100%,540px)}.pl- :is(p,.dite-){font-size:20px}.pl- h4{font-size:25px}.sc->.pr-{width:140px}.main2->.pr-{width:116px}.ques- h2{font-size:28px}.mural- .view:not(.scn-){--foot:74px}.enq- .main-.main-.main-{font-size:19px;height:48px}.sur-{font-size:21px}.gens- .ph-{font-size:19px}}
 /* a computer: everything on one line, the basics in the middle */
-@media(min-width:1060px) and (min-height:541px){.dk-.dk-:has(>.outils-){flex-direction:row;width:900px}.outils-{display:contents}.outils->span{flex:1 1 0;order:0;padding:0 10px}.outils->span+span{order:2;justify-content:flex-end}.dk->.outils-~.base-{order:1;width:460px;border-inline:1px solid var(--rule)}.outils->.ask-{order:0;flex:1 1 0;flex-wrap:wrap;align-content:center;justify-content:flex-end;padding:6px 10px;box-shadow:2px 0 0 #0000}.dk-:has(.ask-).dk-:has(>.outils-){width:auto;max-width:1000px}.outils->.ask- p{flex:1 0 230px}.outils->.ask-{flex-wrap:nowrap}}
 /* wide screens: the place on the left, the table on the right */
 @media(min-width:760px) and (min-aspect-ratio:1/1){.face2-.duo2-{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,46%) minmax(0,1fr)}.duo2- .sc-{grid-row:1/3;overflow:auto}.duo2- .tbl-{max-height:none;box-shadow:none;display:flex;flex-direction:column;padding:64px 28px 16px}.duo2- .tbl->*{flex:none}.duo2- .tbl->.ps-{margin:auto}.duo2-:not(.conf-) .tbl-{grid-row:1/3}.duo2->.act-{width:min(430px,100% - 40px)}.sc2-.sc2-{right:auto;width:42%;height:100%}.act-.bas2-{left:42%;width:min(430px,56%)}
  .face2-:not(.duo2-) .plq-{width:min(60vw,620px)}.gens-{columns:1}}
@@ -550,10 +549,8 @@ mark.su-{background:var(--fluo);color:inherit;box-decoration-break:clone;-webkit
 @media(max-height:540px) and (min-aspect-ratio:1/1){.fl-{flex-wrap:wrap;width:85px}.fl- .comp-.comp-{width:100%;height:36px;padding:0!important;font-size:13px;gap:5px;border-left:0!important}.fl- .arw+.comp-{border-top:1px solid var(--rule)}.fl- .comp- svg{width:15px!important}.mural- .view.duo-v .dk-.dk-{width:auto}}
 
 /* the wall of the story: cards are pinned to it, and nothing ever leaves it. Whatever opens comes forward, over the same wall in the shade */
-.zoom- .fd-mur .fond-{background-color:#2f5f55;background-size:auto,176px 372px;background-position:0 0,var(--gx,0) var(--gy,0)}
-.lamb-{position:absolute;left:0;right:0;bottom:0;height:calc(128px + var(--safe-b));background-size:auto,300px auto;background-position:0 0,50% 0;background-repeat:no-repeat,repeat-x;box-shadow:0 -5px 10px #0003}
 .zoom- .fd-mur .slot .thumb{box-shadow:0 1px 2px #0007,0 7px 16px #0007}
-.zoom- .fd-mur .grp{border-color:#fff7e2b0;background:#fff7e21f}.zoom- .fd-mur .dock::before{display:none}.zoom- .fd-mur .far-,.zoom- .tip{text-shadow:none}
+.zoom- .fd-mur .dock::before{display:none}.zoom- .fd-mur .far-,.zoom- .tip{text-shadow:none}
 .zoom-.zoom- .ques- h2{color:#fff8ea;text-shadow:0 1px 5px #000}
 .zoom-.zoom- :is(.view,.view.scn-,.view.duo-v.duo-v,.view:not(.scn-),.tray-,.duo2-,.face2-.face2-){--ink:#fbf5e6;background:#140d08bd}
 .zoom-.zoom- .view.bye{background:#0000}.zoom- .tray- .lieu-{display:none}.zoom- .tray-{animation:in .2s}
@@ -566,8 +563,7 @@ mark.su-{background:var(--fluo);color:inherit;box-decoration-break:clone;-webkit
 .zoom- .face2- .sc->:is(.plq-,.ct-,.perd-){z-index:4}
 .zoom- .scn- .cam-{box-shadow:0 10px 40px #000b}
 .fd2-{display:flex;align-items:center;gap:8px;font:400 17px/1.2 var(--type)}.fd2- span{margin-right:auto}.fd2- button{min-height:40px;padding:0 11px;font:400 14.5px/1 var(--type);box-shadow:0 0 0 1px #1c1b1a59 inset;border-radius:2px;cursor:pointer}.fd2- [aria-pressed=true]{box-shadow:0 0 0 2.5px var(--sel) inset}
-@media(min-width:700px) and (min-height:541px){.lamb-{height:150px;background-size:auto,380px auto}}
-@media(max-height:540px) and (min-aspect-ratio:1/1){.lamb-{height:54px;background-size:auto,220px auto}.zoom- .face2- .piece-{width:calc((100dvh - 16px)*.597);left:32%;top:50%}.zoom- .face2-:not(.duo2-) .plq-{width:min(46vw,420px)}}
+@media(max-height:540px) and (min-aspect-ratio:1/1){.zoom- .face2- .piece-{width:calc((100dvh - 16px)*.597);left:32%;top:50%}.zoom- .face2-:not(.duo2-) .plq-{width:min(46vw,420px)}}
 
 /* behind whatever is open, only the cards stay in sight: no second bar, no clock under a title */
 .zoom-:has(.view:not(.bye),.tray-,.montre-) .game-:not(.montre-)>.dk-,.zoom-:has(.tray-:not(.part-),.view:not(.bye)) .game- .hud{opacity:0;transition:opacity .15s}
@@ -606,8 +602,23 @@ mark.su-{background:var(--fluo);color:inherit;box-decoration-break:clone;-webkit
 @media(max-width:480px){.ong2-{justify-content:space-between}.ong2- button{padding:0 7px;font-size:15px}.ong2- [aria-selected=true]::after{left:7px;right:7px}:is(.k-b,.k-c) .ong2-{width:100%}}
 @media(min-width:760px) and (min-height:541px){.dbl-{min-height:min(620px,58dvh)}}
 @media(max-height:540px) and (min-aspect-ratio:1/1){:is(.k-b,.k-c) :is(.ong2-,.tri-){margin-bottom:10px}.dbl- .txt-{padding:10px 14px}}
-.zoom- .fd-mur .fond-.neuf-{background-color:#2c5d51;background-size:auto,168px 235px}.lamb-.neuf-{background-size:auto,250px auto}
-@media(min-width:700px) and (min-height:541px){.zoom- .fd-mur .fond-.neuf-{background-size:auto,216px 302px}.lamb-.neuf-{background-size:auto,330px auto}}
-@media(max-height:540px) and (min-aspect-ratio:1/1){.lamb-.neuf-{background-size:auto,200px auto}}
 .fd2-{flex-wrap:wrap}
 .fd2-{flex-wrap:nowrap;gap:6px}.fd2- button{padding:0 9px}
+/* the study: --in is what is seen of the room on each side, --bk the height of the desk */
+.zoom- .fd-mur .fond-{--in:0px;--bk:118px;background:#38443f}.fond- i{position:absolute;display:block;background-repeat:no-repeat}
+.s-livres{left:0;top:0;bottom:0;width:36vh;translate:-3.5vh 0;background-size:auto 100%}.s-fenetre{right:0;top:0;bottom:0;width:36vh;translate:5vh 0;background-size:auto 100%}
+.s-nuit{inset:0;background:radial-gradient(330px 300px at calc(100% - 66px) calc(100% - var(--bk) - 60px),#ffd48a4d,#0000 72%),linear-gradient(#0b100e73,#0b100e52)}
+.s-ardoise{left:var(--in);right:var(--in);top:-12px;bottom:calc(var(--bk) - 14px);background-size:900px;background-position:var(--gx,0) var(--gy,0);background-repeat:repeat!important;border:11px solid;border-image:linear-gradient(#5d4431,#3a2a1e) 1;box-shadow:0 0 0 2px #15100d,inset 0 0 0 2px #15100d,inset 0 5px 14px #0007,inset 0 0 120px #0004,0 14px 34px #000a}
+.s-craies{left:calc(var(--in) + 40px);bottom:calc(var(--bk) - 14px);width:260px;height:21px;background-size:100%}
+.s-bureau{left:0;right:0;bottom:0;height:calc(var(--bk) + 16px);background-size:auto 100%;background-repeat:repeat-x!important;background-position:50% 0}
+.s-lampe{right:6px;bottom:calc(var(--bk) - 4px);width:150px;height:215px;background-size:contain}.s-objets{left:4px;bottom:calc(var(--bk) - 4px);width:150px;height:90px;background-size:contain;background-position:0 100%}
+.zoom- .fd-mur .slot::after{background:radial-gradient(circle at 40% 35%,#e9e7df 0 12%,#b9b8b1 45%,#85857f 60%,#55564f 64%)!important}
+.zoom- .game-:not(.moving) .mid-{clip-path:inset(0)}
+/* a group is ringed and named in chalk */
+.zoom- .fd-mur .grp{background:none;border:0}.zoom- .fd-mur .grp::before{content:"";position:absolute;inset:-2px;border:3.5px solid #efeee6;border-radius:26px 18px 30px 16px/18px 30px 16px 28px;filter:url(#craie);opacity:.85;pointer-events:none}
+.zoom-.enq- .gn-.gn-{background:none;box-shadow:none;color:#f3f2ea;font:700 clamp(25px,2.6vw,36px)/1 Caveat,cursive;padding:0 8px;left:4px;bottom:calc(100% + 1px);height:36px;filter:url(#craie);max-width:max(100%,150px)}.zoom-.enq- .gn- b{display:none}
+@media(min-width:1000px) and (min-height:541px){.zoom- .mid-{margin-inline:128px}.zoom- .fd-mur .fond-{--in:122px}}
+@media(min-width:700px) and (max-width:999px) and (min-height:541px){.zoom- .mid-{margin-inline:54px}.zoom- .fd-mur .fond-{--in:46px}}
+/* a phone: a shelf of books above the slate, the desk under it */
+@media(max-width:699px) and (min-height:541px){.zoom- .fd-mur .fond-{--bk:106px}.s-livres{right:0;bottom:auto;width:auto;height:calc(60px + var(--safe-t));translate:0;background-size:168px auto;background-repeat:repeat-x!important;background-position:-6px calc(-77px + var(--safe-t))}.s-fenetre,.s-lampe,.s-objets{display:none!important}.s-ardoise{border-width:7px 0;top:calc(54px + var(--safe-t))}.s-craies{left:20px;width:190px;height:16px}}
+@media(max-height:540px) and (min-aspect-ratio:1/1){.zoom- .mid-{margin-left:40px}.zoom- .fd-mur .fond-{--in:34px;--bk:22px}.s-ardoise{right:0;border-width:7px;bottom:10px}.s-livres{width:80px;translate:-16px 0}.s-fenetre,.s-lampe,.s-objets,.s-craies{display:none!important}}
