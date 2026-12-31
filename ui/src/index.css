@@ -466,3 +466,5 @@ body.enq-{--plate:#fbfaf6;--ink2:#1c1b1a;--rule:#1c1b1a24;--snb:#a93a3c;--snc:#f
 @media(min-width:760px) and (min-aspect-ratio:1/1){.piece- .grand-{top:43%;translate:-50% -43%}}
 @media(max-height:540px) and (min-aspect-ratio:1/1){.mural- .scn- .dk-.dk-{width:auto;margin:8px calc(8px + var(--safe-r)) 8px 6px}.scn- .haut-.haut-{width:104px}}
 .enq- :is(.cx,.x):focus-visible{outline-color:var(--sel)!important}
+/* a group's name: the small paper label, its colour on the edge */
+.enq- .gn-.gn-{background:linear-gradient(90deg,var(--gt) 7px,#fbfaf6 7px);color:#1c1b1a;border-radius:3px;padding-left:16px;box-shadow:0 2px 4px #0004;bottom:calc(100% - 8px);left:8px;font:400 17px/1 var(--type)}.enq- .gn- b{background:none;color:#5d5850;font-family:var(--sans)}
