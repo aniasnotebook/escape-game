@@ -200,3 +200,10 @@
   font-display: swap;
   src: url(fonts/petitformal-latin.woff2) format('woff2');
 }
+@font-face {
+  font-family: 'Cousine';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/cousine-latin.woff2) format('woff2');
+}
