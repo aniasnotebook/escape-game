@@ -19,7 +19,7 @@ const begin=async k=>{K=k;await cl(`[data-pg="${k}"]`);await shot(k+'0');await c
 const pos=(i,t)=>p.evaluate(([i,t])=>0,[i,t]);
 const act2=async s=>{if(process.env.PF=='0')await p.click('.essai- [role=switch]');await cl(s)};
 const montre=async(o,u,pr)=>{if(o%2){await idle();await cl('.dock [data-act=sac]');await cl(`[data-obj="${o}"]`);await cl('[data-act=qui]');await p.waitForTimeout(300);await shot(K+'who'+o);await cl(`.table .slot.choix-[data-card="${u}"]`)}else{await open(u);await cl('.view [data-act=objets]');await cl(`.tray- [data-prend="${o}"]`)}if(process.env.PF!='0'&&pr.length){for(const n of pr)await cl(`[data-pf2="${n}"]`);await act('juge')}await p.waitForTimeout(300);await shot(K+'s'+(o+u));const l=await p.locator('.view').getAttribute('data-v');if(!l.startsWith(''+(o+u)))er.push('ERR shown '+l)};
-const confr=async(a,b,c,n)=>{await open(c);await cl(`.view [data-sn="${a}"]`);await cl(`[data-cs="${b}"]`);await act('tranche');await p.waitForTimeout(200);const l=await p.locator('.view').getAttribute('data-v');if(!l.startsWith(''+n))er.push('ERR pair '+l)};
+const confr=async(a,b,c,n)=>{await open(c);await cl(`.view [data-sn="${a}"]`);await cl(`[data-dit~="${b}"]`);await cl(`.c2- [data-cs="${b}"]`);await act('tranche');await p.waitForTimeout(200);const l=await p.locator('.view').getAttribute('data-v');if(!l.startsWith(''+n))er.push('ERR pair '+l)};
 const cle=async k=>{await open(47);await cl(`#big [data-cle="${k}"]`);await act('ouvre')};
 const J=f=>JSON.parse(require('fs').readFileSync(__dirname+'/../src/positions.json'))[f];
 const R={
