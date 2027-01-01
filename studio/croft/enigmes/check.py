@@ -10,7 +10,7 @@ ST=['HALL STREET','MALT LANE','EARL LANE','COAL YARD','PARK LANE','MARL LANE','M
 print('street',[s for s in ST if pat(s)==pat('MARL LANE') and [i for i,c in enumerate(s) if c=='A']==[1,6]])
 M='ADA MARL LANE TRENTE ET UN TOURNE LA LANTERNE';print('letters',len(set(M)-{' '}),sorted(set(M)-{' '}))
 # 2b. the lantern: one evening, four moments (oil, soot, lit, smoke). Oil never rises, soot never falls
-E={'croix':(2,2),'triangle':(3,0),'carre':(1,3),'rond':(2,1)}
+E={'vague':(2,2),'triangle':(3,0),'carre':(1,3),'rond':(2,1)}
 good=lambda o,f:all(f(E[a],E[b]) for a,b in zip(o,o[1:]))
 print('lantern',[o for o in I.permutations(E) if good(o,lambda a,b:a[0]>=b[0] and a[1]<=b[1])],'oil alone:',sum(good(o,lambda a,b:a[0]>=b[0]) for o in I.permutations(E)))
 # 3. the street: seven houses, a height and a number of chimneys each; the moon rises on the left, the clock stands on the right

@@ -71,7 +71,7 @@ class Game:
         if i=='A4':return ['Compris : ils sont deux.'] if d else ['Énigme : ranger les huit maisons sur sept nuits, de la première à la dernière, puis conclure. "resoudre A4 : 15, 23, 38 49, 51, 67, 76, 94 ; b" (une virgule entre deux nuits). Conclusions : a) le voleur court très vite  b) une horloge est en retard  c) ils sont deux  d) un témoin ment']
         if i=='A10':return ['L’ordre trouvé : 2 (en haut à droite), 4 (en bas à gauche), 1 (en haut), 5 (en haut à gauche), 3 (en bas à droite).'] if d else ['Une seule coulée de cire va de la vis 2 à la vis 4. La pointe du tournevis a un petit éclat en son milieu.']+SCREW+['Énigme : "resoudre A10 : 1 2 3 4 5" (l’ordre des vis)']
         if i=='B1':return ['Lu : « Ada. Marl Lane, trente et un. Tourne la lanterne. »'] if d else ['La bande (un numéro par dessin de lampe) : '+' / '.join('-'.join(str(SG[c]) for c in w) for w in MSG.split()),'Les dessins : '+' ; '.join(f'{SG[c]} = {SHAPE[c]}' for c in SG),'Énigme : "resoudre B1 : le texte en clair"']
-        if i=='B5' and not d:return ['Les quatre boutons : triangle, rond, croix, carré. Énigme : "resoudre B5 : tourner lentement" ou "tourner vite", puis "resoudre B5 : boutons rond croix carré triangle"']
+        if i=='B5' and not d:return ['Les quatre boutons : triangle, rond, vague, carré. Énigme : "resoudre B5 : tourner lentement" ou "tourner vite", puis "resoudre B5 : boutons rond vague carré triangle"']
         if i=='B7':return ['La lettre, avec ses cinq plis, notés ici | et numérotés de 1 à 5 de gauche à droite :']+['|'.join(x) for x in ROWS]+['Énigme : toucher deux plis fait disparaître ce qui est entre eux. "resoudre B7 : 1 2"']
         if i=='B8':return ['Rapport fait : Ned Webb, droitier, porte de la soupe dans une cave, avec la clé 72.'] if d else ['Le rapport à compléter :']+rep('B8')+['"resoudre B8 : a a a a a a" (une lettre par ligne)']
         if i=='C2':
@@ -201,9 +201,9 @@ class Game:
                 if 'lent' in r:return ['Un petit trait de lumière passe, puis un autre, ailleurs, puis un autre. Cela ne ressemble à rien.']
                 if 'vit' in r:
                     g.blink['img']=1
-                    return ['Les traits se rejoignent, et quatre lampes apparaissent côte à côte, chacune avec un signe dessous.','Croix : huile aux deux tiers, éteinte, un filet de fumée, le verre noirci à mi-hauteur. Triangle : pleine d’huile, éteinte, le verre propre. Carré : presque vide, allumée, la flamme bien trop haute, le verre très noir. Rond : huile aux deux tiers, allumée, petite flamme, le verre à peine noirci.']
-                k=[x for x in re.findall(r'triangle|rond|croix|carr',r)]
-                if k==['triangle','rond','croix','carr']:return win()
+                    return ['Les traits se rejoignent, et quatre lampes apparaissent côte à côte, chacune avec un signe dessous.','Vague : huile aux deux tiers, éteinte, un filet de fumée, le verre noirci à mi-hauteur. Triangle : pleine d’huile, éteinte, le verre propre. Carré : presque vide, allumée, la flamme bien trop haute, le verre très noir. Rond : huile aux deux tiers, allumée, petite flamme, le verre à peine noirci.']
+                k=[x for x in re.findall(r'triangle|rond|vague|carr',r)]
+                if k==['triangle','rond','vague','carr']:return win()
                 if len(k)==4:g.err+=1;return [ROW('B5','Mauvais ordre')]
                 return ['"tourner lentement", "tourner vite", ou "boutons ..."']
             if i=='B8' or i=='F3' and 'F3a' in g.ok:

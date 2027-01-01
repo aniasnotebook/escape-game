@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Demandes de dessins Clearwell</title>
+<meta name="claude:search" content="Une page de travail en français pour faire refaire les dessins d’un jeu d’enquête par un générateur d’images. Chaque demande a ses images à joindre, sa consigne à copier d’un geste, et une case à cocher une fois envoyée. Fond bleu émail, papier clair, lettres de machine à écrire.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Playfair+Display:wght@800&family=Bitter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--blue:#2c4a74;--ink:#1c1b1a;--paper:#fbfaf6;--pick:#8b6cf6}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--blue);color:var(--ink);font:17px/1.5 Bitter,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:800;line-height:1.1;margin:0}h1{font-size:clamp(32px,5vw,46px)}h2{font-size:28px;color:var(--blue)}h3{font-size:19px}
+header,main{max-width:1120px;margin:auto;padding:26px 16px}header{color:#fff;padding-bottom:10px}header p{max-width:64ch;color:#e3ebf6}ol{margin:14px 0 0;padding-left:24px;color:#fff;max-width:66ch}li{margin:5px 0}
+section{background:var(--paper);padding:24px clamp(16px,3vw,32px) 28px;margin:0 0 22px}section.fait{opacity:.62}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px}.hd label{display:flex;gap:10px;align-items:center;min-height:44px;font-family:'Special Elite',monospace;cursor:pointer}input{width:24px;height:24px;accent-color:var(--pick)}
+.im{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start;margin:14px 0}.im.g{grid-template-columns:minmax(0,1fr)}figure{margin:0}figcaption{font-family:'Special Elite',monospace;margin:0 0 6px}img{display:block;max-width:100%;max-height:430px;width:auto;height:auto;border:1px solid #0003}
+button{font:400 17px/1.2 'Special Elite',monospace;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:0;min-height:46px;padding:11px 14px 8px;cursor:pointer;margin:8px 8px 0 0}button.main{background:var(--ink);color:#fff}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--pick);outline-offset:2px}[hidden]{display:none!important}
+.what{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px 26px;margin:16px 0 8px}.what p{margin:2px 0 0;font-size:16px}
+details{margin-top:12px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-family:'Special Elite',monospace}textarea{width:100%;height:300px;padding:12px;font:16px/1.45 system-ui,sans-serif;border:1px solid #0005;background:#fff;color:var(--ink)}
+#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:13px 20px 10px;font-family:'Special Elite',monospace;opacity:0;pointer-events:none;max-width:92vw}#msg.on{opacity:1}#n{font-family:'Special Elite',monospace;font-size:20px;color:#fff}
+@media(max-width:640px){.im{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><h1>Les dessins à demander</h1><ol><li>Ouvre une nouvelle conversation Gemini pour chaque demande.</li><li>Joins les images dans l’ordre : 1, 2, puis 3 quand il y en a une.</li><li>Colle la consigne, et demande la plus grande taille possible.</li><li>Renvoie-moi le résultat tel quel, dans notre conversation, avec son numéro.</li></ol><p>Les demandes sont par ordre d’importance. Les numéros, les lettres et les traces sont laissés vides exprès : je les ajoute après.</p><p id="n"></p></header>
+<main><section><h2>Les deux images qui reviennent</h2><p>Enregistre-les une seule fois.</p><div class="im g"><figure><figcaption>Image 2, le style, dans toutes les demandes</figcaption><img src="img/style.jpg" width="2390" height="1008" alt="Quatre cartes terminées du manoir"><button data-img="style" hidden>Enregistrer le style</button></figure><figure><figcaption>Image 3, les objets, dans presque toutes les demandes</figcaption><img src="img/modeles.jpg" width="2400" height="1240" alt="Huit objets : deux lampes, une valve, un tournevis, une manivelle, deux vitres et une lanterne"><button data-img="modeles" hidden>Enregistrer les objets</button></figure></div></section><div id="L">@BODY@</div></main><div id="msg" role="status"></div>
+<script>{
+const $=s=>document.querySelector(s),A=s=>[...document.querySelectorAll(s)],m=$('#msg');let t,D=null;const say=s=>{m.textContent=s;m.classList.add('on');clearTimeout(t);t=setTimeout(()=>m.classList.remove('on'),2400)};
+let F=[];try{F=JSON.parse(localStorage.getItem('clearwell-demandes'))||[]}catch{}
+const show=()=>{for(const c of A('input[type=checkbox]')){c.checked=F.includes(c.id);c.closest('section').classList.toggle('fait',c.checked)}$('#n').textContent=F.length+' sur '+A('input[type=checkbox]').length+' envoyées'};
+document.addEventListener('change',e=>{if(e.target.type!='checkbox')return;F=F.filter(x=>x!=e.target.id);if(e.target.checked)F.push(e.target.id);try{localStorage.setItem('clearwell-demandes',JSON.stringify(F))}catch{}show()});show();
+document.addEventListener('click',async e=>{const c=e.target.closest('[data-c]'),i=e.target.closest('[data-img]')?.dataset.img;
+if(c){const x=$('#t'+c.dataset.c);let ok=false;try{await navigator.clipboard.writeText(x.value);ok=true}catch{}if(!ok){x.closest('details').open=true;x.focus({preventScroll:true});x.setSelectionRange(0,x.value.length);try{ok=document.execCommand('copy')}catch{}}say(ok?'Consigne '+(+c.dataset.c)+' copiée':'Copie bloquée ici : le texte est sélectionné, copie-le à la main')}
+if(i&&D)try{await D.save({filename:'clearwell-'+i+'.jpg',data:await(await fetch('img/'+i+'.jpg')).blob()});say('Image enregistrée')}catch{say('Pas enregistrée : reste appuyé sur l’image pour la garder')}});
+(async()=>{try{D=await window.claude?.use?.('downloads')}catch{}if(D)for(const e of A('[data-img]'))e.hidden=false})();
+}</script></body></html>
