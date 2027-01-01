@@ -321,7 +321,7 @@ STORIES.m.replies=[
 [4, 40, ["The Major praises the apple tart, at length. He remembers every course perfectly.", "Le major rend hommage à la tarte aux pommes, longuement. Il se souvient parfaitement de chaque plat."]],
 [4, 50, ["“Lucie writes them. I have too much to do.” She puts the menu back in your hand a little too quickly.", "« C’est Lucie qui les écrit. Moi, j’ai trop à faire. » Elle vous remet le menu dans la main un peu vite."]],
 [4, 80, ["“That girl writes better than my notary,” says the Baroness, and at once she seems to regret it.", "« Cette petite écrit mieux que mon notaire », dit la baronne, qui semble aussitôt le regretter."]],
-[5, 50, ["“When I came in with the coffee, it was already closed. I saw nothing else.”", "« Je l’ai vu fermé, comme tout le monde. Je l’époussette chaque matin, et je ne l’ouvre jamais. »"]],
+[5, 50, ["“I saw it closed, like everybody else. I dust it every morning, and I never open it.”", "« Je l’ai vu fermé, comme tout le monde. Je l’époussette chaque matin, et je ne l’ouvre jamais. »"]],
 [7, 20, ["The doctor holds the envelope at arm’s length, then a little further. “Remarkable,” he says, and changes the subject.", "Le docteur tient l’enveloppe à bout de bras, puis plus loin. « Remarquable », dit-il, et il change de sujet."]],
 [7, 30, ["“Handwriting in a hurry,” says Mademoiselle Duvernay. “But I am not the one who sorts the letters.”", "« Une écriture pressée, dit Mlle Duvernay. Mais ce n’est pas moi qui trie le courrier. »"]],
 [7, 60, ["“The said envelope is not addressed to me.” He looks at it for a second longer than he needs to.", "« Ladite enveloppe ne m’est pas adressée. » Il la regarde une seconde de plus que nécessaire."]],

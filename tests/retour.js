@@ -1,0 +1,16 @@
+// After a mistake, « D'accord » goes back to where the players tried, never to the board: node tests/retour.js
+const {chromium}=require('playwright'),{serve}=require('./lib'),O=process.env.OUT;
+(async()=>{const s=await serve(),b=await chromium.launch(),U=`http://localhost:${s.address().port}/`;let bad=0;
+await Promise.all([['p',390,844,'fr-FR'],['d',1280,800,'en-GB'],['l',844,390,'fr-FR']].map(async([k,w,h,l])=>{const p=await b.newPage({locale:l,viewport:{width:w,height:h},hasTouch:k!='d'});p.setDefaultTimeout(5000);let i=0;const ok=(c,m)=>{if(!c){bad++;console.log(k,'FAIL',m)}};p.on('pageerror',e=>ok(0,e.message));
+const shot=async()=>{await p.waitForTimeout(600);if(O)await p.screenshot({path:`${O}/r${k}-${String(i++).padStart(2,'0')}.png`})},c=async q=>{await p.locator(q).last().click();await p.waitForTimeout(450)},card=async n=>{await p.click(`.table [data-card="${n}"]`,{position:{x:16,y:14}});await p.waitForTimeout(450)},vis=q=>p.locator(q).last().isVisible().catch(()=>false),name=async()=>(await p.locator('.view').getAttribute('data-v').catch(()=>''))||'',shut=()=>c('.view .cx, .view .x');
+const start=sc=>p.evaluate(sc=>{const b=document.createElement('button');b.dataset.act='essai';b.dataset.sc=sc;document.body.append(b);b.click();b.remove()},sc);
+try{await p.goto(U);await start(1);await c('.pop .main-, .mom- .main-');
+/* a wrong key */await shut();await card(47);await c('[data-act=essaie]');await c('[data-cle="3"]');await c('[data-act=ouvre]');ok(await vis('.view .main-.bad'),'red card of the key');await shot();await c('.view .main-');ok((await name()).startsWith('47')&&await p.locator('[data-cle]').count()==4,'back to the keys: '+await name());await shot();
+/* the same wrong key again */await c('[data-cle="3"]');await c('[data-act=ouvre]');await c('.view .main-');ok((await name()).startsWith('47')&&await p.locator('[data-cle]').count()==4,'back to the keys again');await shut();
+/* two sentences */await card(40);await c('[data-act=confr]');await shot();
+await p.goto(U+'?');await p.evaluate(()=>0);
+}catch(e){ok(0,e.message.slice(0,400));await shot()}
+/* objects: from the guest's card, then from the bag */try{await start(1);await c('.pop .main-, .mom- .main-');await c('#ov [data-act=fouille]');await p.waitForTimeout(500);await p.locator('[data-tag2="4"]').click({force:true});await p.waitForTimeout(900);await c('.view .main-');await p.waitForTimeout(900);if(await vis('.scn-'))await c('.scn- .cx, .scn- .x, .cx');await shut().catch(()=>0);
+for(const u of[30,40,60,80]){await card(u);await c('[data-act=objets]');await c('.tray- [data-prend="4"]');const red=await vis('.view .main-.bad');await shot();await c(red?'.view .main-.bad':'.tray- .main-');ok(await vis('.tray- [data-prend="4"]'),`back to the objects of ${u} (${red?'red card':'an answer'})`);if(u==30)await shot();await p.locator('.tray- .cx').last().click();await p.waitForTimeout(400);await shut()}
+await c('.dock [data-act=sac]');await c('[data-obj="4"]');await c('[data-act=qui]');await c('.slot.choix-[data-card="30"]');await shot();await c('.tray- .main-, .view .main-.bad');ok(await p.locator('.slot.choix-').count()>1,'back to the board that asks whom');await shot()}catch(e){ok(0,e.message.slice(0,400));await shot()}
+console.log(k,'done')}));await b.close();s.close();console.log(bad?bad+' to fix':'ok');process.exit(bad?1:0)})()

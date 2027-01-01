@@ -4,7 +4,7 @@ const {chromium}=require('playwright'),L=require('./lib'),path=require('path');
 (async()=>{const s=await L.serve(),b=await chromium.launch(),out=n=>path.join(__dirname,'../docs/guide',n),u='http://localhost:'+s.address().port+'/';
 const h=await b.newPage({locale:'en-GB',viewport:{width:1180,height:800},deviceScaleFactor:2,serviceWorkers:'block'});await h.goto(u);await h.waitForTimeout(700);await h.screenshot({path:out('home.jpg'),quality:82,type:'jpeg'});
 const p=await b.newPage({viewport:{width:430,height:860},deviceScaleFactor:2,serviceWorkers:'block'});await p.goto(u);
-await p.evaluate(()=>localStorage.setItem('enquetes-1',JSON.stringify({lang:0,snd:false,at:'p',mode:'free',best:{},s:{p:{t:0,pen:0,wrong:0,seen:[1,10,8],table:[10,8],out:[],bag:[],done:[],m:{},hints:{},log:[],btn:['deck','bag','machine','hint','notes'],nw:[],run:true,over:false}}})));
+await p.evaluate(()=>localStorage.setItem('escapade-essai-sac',JSON.stringify({lang:0,snd:false,at:'p',mode:'free',best:{},s:{p:{t:0,pen:0,wrong:0,seen:[1,10,8],table:[10,8],out:[],bag:[],done:[],m:{},hints:{},log:[],btn:['deck','bag','machine','hint','notes'],nw:[],run:true,over:false}}})));
 await p.reload();await L.resume(p);await p.waitForTimeout(500);await p.addStyleTag({content:'#coach{display:none!important}'});const table=(await p.screenshot()).toString('base64');
 await p.click('.table [data-card="10"]');await p.waitForTimeout(900);const card=(await p.screenshot()).toString('base64');
 const box=async(q)=>{const e=await p.$(q);const r=e&&await e.boundingBox();return r&&(r.width>70?[r.x+12,r.y+10]:[r.x+r.width/2,r.y+r.height/2])};
