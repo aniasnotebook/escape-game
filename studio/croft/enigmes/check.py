@@ -1,14 +1,18 @@
 """SPOILERS. Proofs that the new puzzles of Les lampes have one answer and need every clue."""
 import itertools as I,random
-# 1. traces on the five screws of lamp 38. Soot fades from 4 to 1 to 5; the wax on 2 is whole and on 4 it is broken; only 3 has the double scratch of the chipped blade
+# 1. traces on the five screws of lamp 38. Soot fades from 4 to 1 to 5; the wax ran only once, over 2 and 4: whole on 2 (turned before), broken on 4 (turned after); only 3 has the double scratch of the chipped blade
 T=[('soot',lambda p:p[4]<p[1]<p[5]),('wax',lambda p:p[2]<p[4]),('chip',lambda p:all(p[3]>p[k] for k in(1,2,4,5)))]
 def orders(cl):return [o for o in I.permutations((1,2,3,4,5)) if all(f({s:i for i,s in enumerate(o)}) for _,f in cl)]
 print('traces',orders(T),{n:len(orders([c for c in T if c[0]!=n])) for n,_ in T})
 # 2. cipher: ADA is known, then the street, among the lanes of the plan
 pat=lambda w:tuple(w.index(c) for c in w)
-ST=['MARL LANE','HALL LANE','EARL LANE','MALT LANE','MILL LANE','PARK LANE','COAL LANE']
+ST=['HALL STREET','MALT LANE','EARL LANE','COAL YARD','PARK LANE','MARL LANE','MILL ROW']
 print('street',[s for s in ST if pat(s)==pat('MARL LANE') and [i for i,c in enumerate(s) if c=='A']==[1,6]])
 M='ADA MARL LANE TRENTE ET UN TOURNE LA LANTERNE';print('letters',len(set(M)-{' '}),sorted(set(M)-{' '}))
+# 2b. the lantern: one evening, four moments (oil, soot, lit, smoke). Oil never rises, soot never falls
+E={'croix':(2,2),'triangle':(3,0),'carre':(1,3),'rond':(2,1)}
+good=lambda o,f:all(f(E[a],E[b]) for a,b in zip(o,o[1:]))
+print('lantern',[o for o in I.permutations(E) if good(o,lambda a,b:a[0]>=b[0] and a[1]<=b[1])],'oil alone:',sum(good(o,lambda a,b:a[0]>=b[0]) for o in I.permutations(E)))
 # 3. the street: seven houses, a height and a number of chimneys each; the moon rises on the left, the clock stands on the right
 NUM=[41,43,45,47,49,51,53]
 CL={'r1':('une maison plus haute me cache l’horloge',lambda h,c,i:any(x>h[i] for x in h[i+1:])),
@@ -26,4 +30,4 @@ def street():
             q=(min(w),sum(w)+a+b)
             if not best or q>best[0]:best=(q,h,c,w,a,b)
     return best
-if __name__=='__main__':print('street of houses',street())
+if __name__=='__main__':print('street of houses',who([3,3,2,3,4,4,5],[4,3,2,1,2,4,1],CL))

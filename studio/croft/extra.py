@@ -35,7 +35,7 @@ def puzzles(b):
     """What happens to each puzzle, in the order of play."""
     Q=[('A10','Les cinq barres','Remplacée','<b>Les traces du voleur.</b> Retrouver l’ordre de ses gestes grâce à la suie, à la cire et au tournevis ébréché.','Observer'),
 ('B1','La bande frisée','Remplacée','<b>Les petites lampes.</b> Un message chiffré. On part du prénom Ada, et on remonte lettre par lettre.','Déchiffrer'),
-('B5','Les roues','Remplacée','<b>La lanterne du marchand.</b> Des traits sans aucun sens, sauf si l’on tourne assez vite pour les voir tous ensemble.','Lumière et mécanique'),
+('B5','Les roues','Remplacée','<b>La lanterne du marchand.</b> Tourner assez vite pour voir l’image, puis remettre quatre moments d’une nuit dans l’ordre, d’après l’huile et la suie.','Lumière et mécanique'),
 ('B7','La lettre pliée','Gardée','Plus de plis, pour ne plus trouver par hasard.','Lire autrement'),
 ('B8','L’ombre des tiges','Gardée','Rien à changer pour l’instant.','Ombre'),
 ('C2 et C3','Les trois encres, puis le plan','Remplacées','<b>La feuille à deux encres.</b> Deux textes l’un sur l’autre, une vitre pour chacun, et une seule maison qui va avec les quatre phrases.','Logique, à deux'),
