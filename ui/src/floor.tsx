@@ -17,12 +17,12 @@ const frame=(f:Fl,g:Group)=>grow(around(g.c.map(c=>cardBox(f.xy[c]))),PAD);
 export const ROOM:any={large:{w:2880,h:1620,s:[490,170,2390,1170]},haut:{w:1400,h:2100,s:[202,156,1200,1660]}};
 let rim4=[0,0,0,0];                                                                       /* what the screen shows around the table: left, top, right, bottom */
 const kind=([W,H]:P)=>W+rim4[0]+rim4[2]>1.12*(H+rim4[1]+rim4[3])?'large':'haut';
-/* at rest the slate fills the screen from side to side, its frame just in view, and runs on behind the dock.
+/* at rest the slate fills the whole screen, behind the dock too: of the room, at most its frame shows. The rest appears when zooming out or sliding.
    ox oy: from the middle of the table to the middle of the slate; ax ay w h: the part of it where cards can be seen, its middle and its size */
-const rest0=(box:P)=>{const o=kind(box),q=ROOM[o],sw=q.s[2]-q.s[0],sh=q.s[3]-q.s[1],[W,H]=box,[l,t,r,b]=rim4,GW=W+l+r,GH=H+t+b,z=Math.max(GW/q.w,GH/q.h,Math.min(GW*(o=='haut'&&GW<520?1.3:1)/(sw+70),GH*1.04/sh));
+const rest0=(box:P)=>{const o=kind(box),q=ROOM[o],sw=q.s[2]-q.s[0],sh=q.s[3]-q.s[1],[W,H]=box,[l,t,r,b]=rim4,GW=W+l+r,GH=H+t+b,z=Math.max(GW/q.w,GH/q.h,GW/(sw+70),GH/(sh+60));
  const mx=(q.s[0]+q.s[2])/2*z,my=(q.s[1]+q.s[3])/2*z,X=sw*z/2,Y=sh*z/2;   /* the walls always reach the edges of the screen */
  const ox=amp((r-l)/2,W/2+r-q.w*z+mx,mx-W/2-l),oy=amp(2*Y>GH-26?(b-t)/2:Y-H/2-t+26,H/2+b-q.h*z+my,my-H/2-t);
- const x0=Math.max(-W/2,ox-X)+10,x1=Math.min(W/2,ox+X)-10,y0=Math.max(-H/2,oy-Y)+12,y1=Math.min(H/2,oy+Y)-10;
+ const x0=Math.max(-W/2,ox-X)+6,x1=Math.min(W/2,ox+X)-6,y0=Math.max(-H/2,oy-Y)+5,y1=Math.min(H/2,oy+Y)-3;
  return{o,z,sw,sh,ox,oy,ax:(x0+x1)/2,ay:(y0+y1)/2,w:x1-x0,h:y1-y0}};
 /* the view that shows the slate whole */
 const home=(f:Fl,box:P):Fl['cam']=>{const r=rest0(box),k=r.z/f.sl!.z;return inRoom([f.sl!.x-r.ox/k,f.sl!.y-r.oy/k,k],f.sl!,box)};
@@ -47,7 +47,7 @@ const every=(f:Fl)=>[...Object.values(f.xy).map(cardBox),...f.g.map(g=>grow(fram
 /* a block of cards, n across */
 const block=(cs:number[])=>{const n=Math.min(cs.length,Math.ceil(Math.sqrt(cs.length*1.4))),rows=Math.ceil(cs.length/n);return{w:n*(CW+GAP)-GAP,h:rows*(CH+GAP)-GAP,at:(i:number):P=>[(i%n)*(CW+GAP),Math.floor(i/n)*(CH+GAP)]}};
 /* side by side while the cards stay large enough to be told apart; after that the rows overlap, as on a real table: a number and its picture always show */
-const rows=(count:number,[W,H]:P,wall=false)=>{const n=Math.max(count,W<H?4:3),g=wall?Math.min(40,Math.max(8,Math.min(W,H*1.3)*.045-8)):Math.min(28,Math.max(8,W*.02)),good=wall?Math.min(100,W/6.5,H/4.8):Math.min(126,W/3.9);let cols=1,cw=0,lap=1;
+const rows=(count:number,[W,H]:P,wall=false)=>{const n=Math.max(count,W<H?4:3),g=wall?Math.min(20,Math.max(7,Math.min(W,H*1.3)*.02)):Math.min(28,Math.max(8,W*.02)),good=wall?Math.min(100,W/6.5,H/4.8):Math.min(126,W/3.9);let cols=1,cw=0,lap=1;
  for(const o of[1,.85,.7,.58,.46,.36]){cols=1;cw=0;for(let c=1;c<=n;c++){const q=Math.ceil(n/c),w=Math.min((W-g*(c+1))/c,(H-g*(o<1?2:q+1))/((1+(q-1)*o)*R),wall?Math.min(420,H*.8/R):420);if(w>cw+1){cw=w;cols=c}}lap=o;if(cw>=good)break}
  cw=Math.floor(cw);const ch=cw*R,fw=Math.max(1,W-cw),fh=Math.max(1,H-ch),r=Math.ceil(count/cols),sx=wall?Math.max(cw+g,Math.min(cw*1.34,(W-cw-g)/Math.max(1,cols-1))):cw+g,sy=Math.min(wall?ch*1.16+g:ch+g,(H-(wall?g:2*g)-ch)/Math.max(1,r-1));
  return{cw,fw,fh,at:(i:number):P=>{const y=Math.floor(i/cols),k=lap<1?cols:Math.min(cols,count-y*cols);return[amp(fw/2+(i%cols-(k-1)/2)*sx,0,fw),amp(fh/2+(y-(r-1)/2)*sy,0,fh)]}}};
