@@ -15,6 +15,7 @@ await enigme('aiguilleur',async()=>{for(let i=0;i<7;i++)await dit('1');await dit
 await enigme('retour',()=>dit('p|67'));await enigme('chambre',()=>dit('g|0'));await suite('boite','cacher');
 await enigme('cacher',async()=>{for(const k of[0,1,2,3,4,5])await dit(k)});
 await enigme('delmas',async()=>{await dit('q0|1');await dit('q1|3');await dit('q2|0')});await suite('montre','salon');
+await ouvre('salon');await clic('.view [data-x=tmot]',600);await shot('tmot');
 await enigme('mot',async()=>{await dit('a|2');await dit('b|3')});await clic('.main-',700);
 await enigme('salon',async()=>{await dit('t|veste');await dit('m|compote de pommes froide, sans sucre')});await suite('basile','neuf');
 await enigme('neuf',async()=>{for(const k of[4,8,2,6,1,9,3,7,0])await clic(`.tr [data-x=tg][data-a="${k}"]`,300)});

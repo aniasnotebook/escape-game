@@ -15,7 +15,7 @@ for(const i of ids){const c=C[i],o={t:c.t=='debut'?'start':c.t=='fin'?'end':['te
  if(CLOCK[i])o.raw=horloge(...CLOCK[i]);cards[nb[i]]=o}
 for(const r in R)cards[nb[r]]={t:'no',img:IM[r],n:two(R[r][0]),lay:two(`<p>${R[r][1]}</p>`)};
 /* who leaves the board when a card comes */
-const OUT={c67:['debut'],quai:['couloir','armoire'],valise:['quai'],porte66:['valise'],c66:['porte66'],resto:['c66','demandes'],cuisine:['resto'],fourgon:['cuisine'],six:['fourgon'],dedans:['six'],retour:['aiguilleur','dedans','ordre'],chambre:['retour','c67'],boite:['chambre','rapport'],cacher:['boite'],delmas:['cacher'],montre:['delmas'],basile:['salon','commandes','mot','montre'],lettre:['neuf','basile']};
+const OUT={c67:['debut'],quai:['couloir','armoire'],valise:['quai'],c66:['porte66'],resto:['c66','demandes'],cuisine:['resto'],six:['fourgon'],dedans:['six'],retour:['aiguilleur','dedans','valise','cuisine'],chambre:['retour','c67'],boite:['chambre','rapport'],cacher:['boite'],delmas:['cacher'],montre:['delmas'],basile:['salon','commandes','mot','montre'],lettre:['neuf','basile']};
 for(const i in OUT)cards[nb[i]].out=OUT[i].map(x=>nb[x]);
 const ser=(v,c='C')=>typeof v=='function'?v.toString().replace(/\bC\.neuf\b/g,'this'):Array.isArray(v)?'['+v.map(x=>ser(x)).join(',')+']':v&&typeof v=='object'?'{'+Object.entries(v).map(([a,b])=>JSON.stringify(a)+':'+ser(b)).join(',')+'}':JSON.stringify(v);
 /* only what the riddles need goes in `jeu`: the texts are already on the cards */

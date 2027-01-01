@@ -12,13 +12,15 @@
  rend=(i,r)=>{if(!r)return juste(i);if(r.startsWith('r_'))return rouge(r,i);D.err=r;sfx.bad();blind();save();overlay()};
  const rooms={};for(const i in X.zones){const q=X.zones[i];rooms[N[i]]={crop:q.crop,fx:50,z:Object.entries(J[i].fouille).map(([k,v])=>[...q.z[k],v[0]=='-'?two(nb(v.slice(1))):N[v]])}}
  const aller=(i,t,k)=>!vu(i)&&[nb(t),{'data-x':'tva','data-a':i}];
- Object.assign(X,{sac:{rooms,what:{},show:{},more:{},wait:{},faux:{},porte:1,cibles:()=>[],fini:Object.fromEntries(['blouse','gilet','veste','manteau','draps','plateau','recu','poincon'].map(i=>[N[i],0])),dit:{deja:two('A servi'),que:()=>two('')},aller:Object.fromEntries(Object.values(J).filter(c=>c.va).map(c=>[N[c.va],two('Continuer')])),
+ Object.assign(X,{sac:{rooms,what:{},show:{},more:{},wait:{},faux:{},porte:1,cibles:()=>[],fini:Object.fromEntries(['blouse','gilet','veste','manteau','draps','plateau','recu','poincon'].map(i=>[N[i],0])),dit:{deja:two('A servi'),que:()=>two('')},aller:Object.fromEntries(Object.values(J).filter(c=>c.va).map(c=>[N[c.va],two(c.va=='retour'?'Rentrer au wagon-lits':'Continuer')])),
+   /* cards that a riddle needs again come back from the discard by themselves, once the shared code knows `rend` */
+   rend:Object.fromEntries(Object.entries({quai:['demandes','plan'],porte66:['demandes'],resto:['plan','consignes'],fourgon:['consignes'],aiguilleur:['valise','cuisine','deposition'],salon:['mot','service'],neuf:['plan'],lettre:['caisse','deposition','journal','page','ordre']}).map(([i,l])=>[N[i],l.map(x=>N[x])])),
    avec:Object.fromEntries(Object.entries(J).filter(([,c])=>c.avec).map(([i,c])=>[N[i],c.avec.map(x=>N[x])])),lieux:{},
    mur:{large:{w:1920,h:1080,s:[200,90,1720,960],i:'trwall'},haut:{w:1000,h:1500,s:[70,80,930,1420],i:'trwallt'}},
    servi:{[N.manteau]:()=>!sert('manteau'),[N.poincon]:()=>!sert('poincon')},
    boutons(n){const i=nomDe[n],c=J[i],o=[];if(!c)return o;
     if(rooms[n])o.push([nb(reste(n)?'Fouiller':'Regarder encore'),{'data-act':'fouille','data-n':n}]);
-    if(c.bouton&&!vu(i+'!'))o.push([nb(c.bouton),i=='salon'&&!vu('mot!')?{'data-x':'ttot','data-a':i}:{'data-act':'openM','data-n':n}]);
+    if(c.bouton&&!vu(i+'!'))o.push(i=='salon'&&!vu('mot!')?['Relire le mot de la valise',{'data-x':'tmot'}]:[nb(c.bouton),{'data-act':'openM','data-n':n}]);
     if(c.apres){const a=!vu('armoire')?aller('armoire',c.apres.armoire):aller('couloir',c.apres.couloir);if(a)o.push(a)}
     if(i=='armoire'&&vu('blouse&gilet&veste&demandes')){const a=aller('couloir',J.c67.apres.couloir);if(a)o.push(a)}
     if(c.suite){const a=aller(c.suite[0],c.suite[1]);if(a)o.push(a)}return o},
@@ -48,7 +50,7 @@
  MA.train={html:d=>{const i=nomDe[d.n];return`<div class="tr ec-${i}">${ECR[i](d,J[i])}</div>`}};
  const set=f=>{f(S().m[D.n]);D.err='';sfx.click();save();overlay()};
  const bascule=(l,k)=>{const j=l.indexOf(k);j<0?l.push(k):l.splice(j,1)};
- Object.assign(DO,{tva:va,ttot(i){V={n:N[i]};D={k:'msg',j:1,t:nb(J[i].tot)};sfx.click();overlay()},
+ Object.assign(DO,{tva:va,tmot(){const s=S();if(s.out.includes(N.mot)){s.out=s.out.filter(x=>x!=N.mot);s.table.push(N.mot)}V={n:N.mot};D=null;sfx.flip();save();overlay()},
   tc(a){const[k,x]=a.split('|');set(v=>v[k]=x);if(k[0]=='l'&&D?.o!=null){D.o=null;overlay()}},td(a){set(v=>{bascule(v.dt,+a);if(v.dt.length>2)v.dt.shift()})},tl(a){set(v=>bascule(v.c,+a))},
   th(a){set(v=>v.h=String(Math.max(0,Math.min(30,+(v.h||0)+ +a))))},tm(a){set(v=>v.mi=String(Math.max(0,Math.min(30,+(v.mi||0)+ +a))))},
   ts(a){const d=D,v=S().m[d.n];a=+a;if(d.o!=null&&d.o!=a){[v.s[d.o],v.s[a]]=[v.s[a],v.s[d.o]];d.o=null}else if(d.o==a){v.s[a]=null;d.o=null}else d.o=a;d.err='';sfx.click();save();overlay()},
