@@ -11,14 +11,14 @@ DEFS='''<defs><filter id="w" x="-3%" y="-3%" width="106%" height="106%"><feTurbu
 <radialGradient id="h"><stop offset="0" stop-color="#ffd98a" stop-opacity=".62"/><stop offset=".45" stop-color="#ffc766" stop-opacity=".22"/><stop offset="1" stop-color="#ffc766" stop-opacity="0"/></radialGradient>
 <linearGradient id="wd" x2="0" y2="1"><stop offset="0" stop-color="#8a613c"/><stop offset="1" stop-color="#6b4829"/></linearGradient></defs>'''
 def st(d,w,c,o=5):return f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="{w+o*2}" stroke-linecap="round"/><path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round"/>'
-def lamp(x,y,h,n='',lit=False,red=False,halo=True):
+def lamp(x,y,h,n='',lit=False,red=False,halo=True,bare=False):
     """the lamp of the story, as on its cards: wooden grip, brass cap, glass belly, brass bars, painted foot with its number. Drawn in a 460 x 1130 box"""
     k=h/1130;G='url(#g)';o=f'stroke="{INK}" stroke-width="6" stroke-linejoin="round"'
     s=''
     if lit and halo:s+='<ellipse cx="238" cy="620" rx="760" ry="820" fill="url(#h)"/>'
     s+='<ellipse cx="240" cy="1105" rx="235" ry="30" fill="#000" opacity=".3"/>'
     s+=st('M122 300Q118 110 205 62',15,'#c39a45')+st('M356 300Q360 110 265 62',15,'#c39a45')+f'<rect x="183" y="30" width="104" height="40" rx="7" fill="#8f6350" {o}/><path d="M196 42H270" stroke="#c79a82" stroke-width="5"/>'
-    for a in(('M112 345Q-34 620 62 905'),('M372 345Q560 620 440 870')):s+=st(a,13,'#a67b33')
+    for a in(() if bare else ('M112 345Q-34 620 62 905','M372 345Q560 620 440 870')):s+=st(a,13,'#a67b33')
     s+=f'<path d="M105 360C20 540 30 720 110 845Q235 890 352 845C445 720 450 540 365 360z" fill="url(#{"l" if lit else "v"})" {o}/>'
     if lit:s+='<path d="M208 815C165 745 205 700 222 625C262 690 268 760 240 815z" fill="#fff6cf"/><path d="M215 815C196 770 214 742 224 705C243 745 245 780 234 815z" fill="#f0a742"/>'
     else:s+=f'<path d="M186 790Q186 715 208 712Q230 715 238 790z" fill="#eee9dd" {o}/><path d="M92 560L112 772" stroke="#f3f4ee" stroke-width="12"/><path d="M118 612L130 725" stroke="#f3f4ee" stroke-width="7"/>'
@@ -26,10 +26,10 @@ def lamp(x,y,h,n='',lit=False,red=False,halo=True):
     s+=st('M372 852H455',14,'#c39a45')+f'<rect x="450" y="818" width="18" height="74" rx="7" fill="{G}" {o}/>'
     s+=f'<path d="M110 842Q235 895 360 842V872Q388 880 386 905Q238 985 90 905Q88 880 110 872z" fill="{G}" {o}/>'
     s+=f'<path d="M78 905Q240 985 398 905Q404 950 440 990Q470 1030 452 1060Q240 1165 24 1060Q8 1030 40 990Q74 950 78 905z" fill="url(#{"o" if red else "t"})" {o}/><path d="M50 990Q240 1085 430 990M24 1046Q240 1150 452 1046" fill="none" stroke="#d8ab4c" stroke-width="8"/>'
-    for a in('M108 345Q10 620 62 905','M292 345Q375 620 326 925'):s+=st(a,20,'#cfa048')+f'<path d="{a}" fill="none" stroke="#f0d083" stroke-width="5" transform="translate(-4 0)"/>'
+    for a in(() if bare else ('M108 345Q10 620 62 905','M292 345Q375 620 326 925')):s+=st(a,20,'#cfa048')+f'<path d="{a}" fill="none" stroke="#f0d083" stroke-width="5" transform="translate(-4 0)"/>'
     s+=f'<path d="M105 352Q112 262 180 226Q238 206 294 226Q356 262 366 352Q238 390 105 352z" fill="{G}" {o}/><path d="M206 226L222 190L205 165L214 152H262L270 165L254 190L270 226z" fill="{G}" {o}/><path d="M118 318Q238 352 354 318" fill="none" stroke="#7a5420" stroke-width="5"/>'
-    for cx,cy in((96,346),(295,352),(402,335)):s+=f'<circle cx="{cx}" cy="{cy}" r="17" fill="{G}" {o}/>'
-    for cx,cy in((42,905),(328,938)):s+=f'<circle cx="{cx}" cy="{cy}" r="19" fill="#b9bcb8" {o}/><path d="M{cx-13} {cy+4}L{cx+13} {cy-5}" stroke="{INK}" stroke-width="6"/>'
+    for cx,cy in(() if bare else ((96,346),(295,352),(402,335))):s+=f'<circle cx="{cx}" cy="{cy}" r="17" fill="{G}" {o}/>'
+    for cx,cy in(() if bare else ((42,905),(328,938))):s+=f'<circle cx="{cx}" cy="{cy}" r="19" fill="#b9bcb8" {o}/><path d="M{cx-13} {cy+4}L{cx+13} {cy-5}" stroke="{INK}" stroke-width="6"/>'
     s+=f'<path d="M132 988L288 1002V1086L134 1076z" fill="{G}" {o}/><path d="M146 1002L274 1014V1072L147 1063z" fill="#efe7d3" stroke="{INK}" stroke-width="4"/><text x="211" y="1057" text-anchor="middle" font-family="Playfair Display" font-weight="800" font-size="52" fill="{INK}" transform="rotate(4 211 1040)" style="font-variant-numeric:lining-nums">{n}</text>'
     return f'<g transform="translate({x} {y}) scale({k:.4f})">{s}</g>'
 def wood(x,y,w,h,c='#7a5433',d='#4d331d',v=False,n=None,o=5):
@@ -75,11 +75,14 @@ def board(x,y,w,h,kind,f=26,close=False):
     if kind==2:
         s+=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#4a5357" stroke="{INK}" stroke-width="5"/>'
         s+=wood(x-f*.3,y-f*.5,w+f*.6,f)+wood(x-f*.3,y+h-f*.5,w+f*.6,f)+wood(x-f*.5,y-f*.5,f,h+f,v=True)+wood(x+w-f*.5,y-f*.5,f,h+f,v=True)
-    if kind in(3,4,5):   # 3: with the lamps drawn on it; 4: only its squares; 5: bare paper
-        s+=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#5d6669" stroke="{INK}" stroke-width="6"/><path d="M{x+f*.8} {y+f*.9}Q{x+w*.5} {y+f*.6} {x+w-f*.8} {y+f}L{x+w-f} {y+h-f*.8}Q{x+w*.5} {y+h-f*1.1} {x+f} {y+h-f*.8}z" fill="#3b566c" stroke="{INK}" stroke-width="4"/>'
-        g=''.join(f'<path d="M{x+f*1.6+i*64:.0f} {y+f*1.6}V{y+h-f*1.6}"/>' for i in range(int((w-f*3)/64)+1))+''.join(f'<path d="M{x+f*1.6} {y+f*1.6+i*64:.0f}H{x+w-f*1.6}"/>' for i in range(int((h-f*3)/64)+1))
-        s+=f'<g stroke="#a9c3d4" stroke-width="1.5" opacity=".2">{g if kind!=5 else ""}</g><g transform="translate(0 {y+h*.1:.0f})">'+''.join(plan(x+w*q-h*.16,h*.8,.17) for q in(() if kind!=3 else (.5,) if w<h else (.2,.5,.8)))+'</g>'
-        for a,b in((x+w*.06,y),(x+w*.94,y),(x+w*.06,y+h),(x+w*.94,y+h)):s+=f'<rect x="{a-30}" y="{b-f*.9}" width="60" height="{f*1.8}" rx="5" fill="url(#g)" stroke="{INK}" stroke-width="4"/>'
+    if kind in(3,4,5):   # the plan under the same screwed blue plate as the backs of the cards. 3: with the lamps drawn on it; 4: only its squares; 5: bare paper
+        c=f*1.05;ch=lambda a,k:f'M{x+a+k} {y+a}H{x+w-a-k}L{x+w-a} {y+a+k}V{y+h-a-k}L{x+w-a-k} {y+h-a}H{x+a+k}L{x+a} {y+h-a-k}V{y+a+k}z'
+        s+=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{f*.25}" fill="#34517f" stroke="{INK}" stroke-width="6"/><path d="{ch(f*1.15,c)}" fill="#3a5a70" stroke="{INK}" stroke-width="5"/><path d="{ch(f*.82,c)}" fill="none" stroke="#f3e9d2" stroke-width="{max(4,f*.13):.1f}"/>'
+        q=64;nx=int((w-f*3.4)/q);ny=int((h-f*3.4)/q);ox=x+(w-nx*q)/2;oy=y+(h-ny*q)/2;a=f*1.3
+        g=''.join(f'<path d="M{ox+i*q:.0f} {y+a+(c if i in(0,nx) else 0):.0f}V{y+h-a-(c if i in(0,nx) else 0):.0f}"/>' for i in range(nx+1))+''.join(f'<path d="M{x+a+(c if i in(0,ny) else 0):.0f} {oy+i*q:.0f}H{x+w-a-(c if i in(0,ny) else 0):.0f}"/>' for i in range(ny+1))
+        s+=f'<g stroke="#a9c3d4" stroke-width="1.5" opacity=".2">{g if kind!=5 else ""}</g><g transform="translate(0 {y+h*.1:.0f})">'+''.join(plan(x+w*t-h*.16,h*.8,.17) for t in(() if kind!=3 else (.5,) if w<h else (.2,.5,.8)))+'</g>'
+        for a,b,t in((x+f*.72,y+f*.72,20),(x+w-f*.72,y+f*.72,70),(x+f*.72,y+h-f*.72,115),(x+w-f*.72,y+h-f*.72,-28)):
+            k=f*.36;s+=f'<g transform="translate({a} {b}) rotate({t})"><circle r="{k+2}" cx="2" cy="3" fill="#000" opacity=".35"/><circle r="{k}" fill="url(#g)" stroke="{INK}" stroke-width="3.5"/><path d="M{-k*.8} 0H{k*.8}" stroke="{INK}" stroke-width="{k*.3:.1f}"/></g>'
     return s
 def scene(w,h,kind):
     tall=h>w;s=bricks(w,h);by=int(h*(.845 if tall else .80))
@@ -108,9 +111,9 @@ def scene(w,h,kind):
     s+=vice(w*.13 if tall else w*.245,by+16,.72 if tall else .8)+jar(w*(.3 if tall else .345),by+10,'#b9a46c',.9)+paper(int(w*.5),by-34,150,46,-2,True)+paper(int(w*.58 if not tall else w*.56),by-22,130,40,3)+f'<path d="M{w*.42:.0f} {by+8}l92 -14" stroke="{INK}" stroke-width="16" stroke-linecap="round"/><path d="M{w*.42:.0f} {by+8}l34 -5" stroke="#b5793f" stroke-width="10" stroke-linecap="round"/><path d="M{w*.42+40:.0f} {by+2}l50 -8" stroke="#a3aaa9" stroke-width="6"/>'
     s+=lamp(w-(190 if tall else 225),by-L+22,L,'38',True)
     return s
-def close(w,h,kind):
+def close(w,h,kind,f=46):
     """the same board once the game has moved near it: it fills the screen, its edge shows a little"""
-    f=30;s=bricks(w,h);m=12;return s+board(m,m-4,w-2*m,h-2*m+10,kind,f,True)
+    return board(0,0,w,h,kind,f,True)
 ST='#c9bfa8';o5=f'stroke="{INK}" stroke-width="5" stroke-linejoin="round"'
 def stone(x,y,w,h,c=ST,n=14):
     s=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{c}" {o5}/>'
@@ -192,10 +195,45 @@ def seuil(k):
     s+=umb(646,868,420,6)+news(505,965,-5,1.15)
     s+=f'<ellipse cx="420" cy="700" rx="420" ry="460" fill="url(#h)"/>'+lamp(288,912-640,640,'38',True,False,False)
     return W,H,s+fog(W,((60,1090,230,44,.55),(560,1200,300,36,.35)))
+
+# the puzzle of the five bars, on the wooden bench. Same five bars as in the game (src/stories/3-lamps.js, card 26)
+BARS=[[128,40,136,264],[32,98,230,84],[66,46,60,258],[34,206,228,216],[196,40,202,262]]
+def strip(x0,y0,x1,y1,w=1,sel=False,notch=False,sc=True):
+    l=math.hypot(x1-x0,y1-y0);a=math.degrees(math.atan2(y1-y0,x1-x0));q=f'<rect x="{-11*w}" y="{-11*w}" width="{l+22*w}" height="{22*w}" rx="{11*w}"'
+    s=f'<g transform="translate({x0} {y0}) rotate({a:.1f})">'+(f'<rect x="{-20*w}" y="{-20*w}" width="{l+40*w}" height="{40*w}" rx="{20*w}" fill="#8b6cf6"/>' if sel else '')+q+f' fill="#000" opacity=".3" transform="translate({3*w} {5*w})"/>'+q+f' fill="#cfa048" stroke="{INK}" stroke-width="{2.6*w}"/><path d="M{20*w} {-5*w}H{l-16*w}" stroke="#f0d083" stroke-width="{2.4*w}"/><rect x="{l*.25}" y="{-3*w}" width="{l*.5}" height="{6*w}" rx="{3*w}" fill="#8c6425" stroke="{INK}" stroke-width="{1.6*w}"/><circle cx="{l}" r="{6*w}" fill="#8c6425" stroke="{INK}" stroke-width="{2*w}"/></g>'
+    return s+(screw1(x0,y0,w,a+40,notch) if sc else '')
+def screw1(x,y,w,a,notch=False):return f'<g transform="translate({x} {y}) rotate({a:.0f})"><circle r="{9.5*w}" fill="#c3c7c4" stroke="{INK}" stroke-width="{2.4*w}"/><path d="M{-7*w} 0H{7*w}" stroke="{INK}" stroke-width="{3*w}"/>'+(f'<path d="M{-3*w} {-10*w}L0 {-5*w}L{3*w} {-10*w}z" fill="{INK}"/>' if notch else '')+'</g>'
+def driver(x,y,k,a,sel=False):
+    b='<path d="M0 -13Q-20 -18 -62 -16Q-96 -14 -96 0Q-96 14 -62 16Q-20 18 0 13L18 7H118L132 11V-11L118 -7H18z"';g=f'<g transform="translate({x} {y}) rotate({a}) scale({k})">'
+    return g+(b+' fill="#8b6cf6" stroke="#8b6cf6" stroke-width="22" stroke-linejoin="round"/>' if sel else '')+f'<ellipse cx="20" cy="18" rx="110" ry="8" fill="#000" opacity=".3"/><path d="M14 -7H118L132 -11V11L118 7H14z" fill="#a9b0ae" stroke="{INK}" stroke-width="4"/><path d="M0 -13Q-20 -18 -62 -16Q-96 -14 -96 0Q-96 14 -62 16Q-20 18 0 13L16 8V-8z" fill="#cf9a55" stroke="{INK}" stroke-width="4"/><path d="M-84 -5H-16M-80 4H-20" stroke="#8a5f2c" stroke-width="3"/><rect x="0" y="-12" width="15" height="24" fill="url(#g)" stroke="{INK}" stroke-width="3.5"/></g>'
+def pane(x,y,k,a,sel=False):return f'<g transform="translate({x} {y}) rotate({a}) scale({k})"><rect x="-46" y="-40" width="100" height="92" fill="#000" opacity=".28"/>'+(f'<rect x="-64" y="-58" width="128" height="116" rx="12" fill="#8b6cf6"/>' if sel else '')+f'<rect x="-50" y="-46" width="100" height="92" rx="4" fill="url(#g)" stroke="{INK}" stroke-width="4"/><rect x="-36" y="-32" width="72" height="64" fill="#b8453b" stroke="{INK}" stroke-width="3.5"/><path d="M-20 18L2 -20M-6 20L10 -8" stroke="#eab3a6" stroke-width="5"/></g>'
+def dish(x,y,k,n):return f'<g transform="translate({x} {y}) scale({k})"><ellipse cx="4" cy="10" rx="62" ry="30" fill="#000" opacity=".3"/><ellipse rx="60" ry="29" fill="#9aa19e" stroke="{INK}" stroke-width="4"/><ellipse cy="-4" rx="46" ry="19" fill="#6b7371" stroke="{INK}" stroke-width="3"/>'+''.join(screw1(-24+i*12,-6+(i%2)*7,.95,i*50) for i in range(n))+'</g>'
+def bench(w,h,off,sel=None,tool=True,choose=False):
+    """the camera comes down from the board to the bench: its wooden top, the lamp on its green cloth, the tools lying beside it"""
+    tall=h>w;top=int(h*(.155 if tall else .2));end=int(h*(.80 if tall else .86))
+    s=bricks(w,top+20,36,98)+board(14 if tall else w*.1,-h*.5,w-28 if tall else w*.8,h*.5+top*.5,4,40)
+    s+=f'<rect y="{top-16}" width="{w}" height="22" fill="#000" opacity=".3"/>';y=top;k=(end-top)/5;c=['#9a6d43','#a3754a','#956840','#a07146','#986b42']
+    for i in range(5):s+=wood(-8,int(y),w+16,int(k)+1,c[i],'#6b4828',n=11,o=4);y+=k
+    s+=wood(-8,end,w+16,30,'#b2834f','#6b4828',n=4)+f'<rect y="{end+30}" width="{w}" height="26" fill="#000" opacity=".35"/>'+wood(-8,end+30,w+16,h-end,'#6e4a2c','#452e1a',n=12)
+    K=(w*.0029 if tall else h*.00245);cx=w*.5;ly=top-(h*.045 if tall else h*.1);ox=cx-130*K;oy=ly+14*K   # K: one unit of the puzzle
+    cw,chh=(w*.82 if tall else h*.95),(h*.17 if tall else h*.2);cy=oy+226*K
+    s+=f'<path d="M{cx-cw/2+20} {cy+6}L{cx+cw/2-14} {cy-4}L{cx+cw/2+12} {cy+chh}Q{cx} {cy+chh+20} {cx-cw/2-16} {cy+chh-6}z" fill="#3d6f58" stroke="{INK}" stroke-width="5"/><path d="M{cx-cw/2+34} {cy+18}L{cx+cw/2-26} {cy+9}L{cx+cw/2-6} {cy+chh-14}Q{cx} {cy+chh+4} {cx-cw/2+2} {cy+chh-20}z" fill="none" stroke="#c9b98a" stroke-width="3.5"/>'
+    H=322*K;s+=lamp(cx-H*.212,oy-26*K,H,'38',bare=True)
+    tr=lambda b:(ox+b[0]*K,oy+b[1]*K,ox+b[2]*K,oy+b[3]*K)
+    for i in reversed(range(5)):
+        if i not in off:s+=strip(*tr(BARS[i]),K*.92,i==sel,i==2)
+    bx,by=(w*.07,end-h*.088) if tall else (w*.1,end-h*.3)
+    for n,i in enumerate(off):L=(w*.4 if tall else w*.17);s+=strip(bx+n*6,by+n*(h*.0165 if tall else h*.045),bx+L+n*6,by+n*(h*.0165 if tall else h*.045)-6,K*.62,sc=False)
+    if off:s+=dish(*((w*.6,end-h*.045,.8*w/520) if tall else (w*.2,end-h*.37,1.1)),len(off))
+    if choose:s+=driver(w*.27,end-h*.043,.95*w/520,-6,True)+pane(w*.72,end-h*.045,.62*w/520,5)
+    elif tall:s+=driver(w*.845,end-h*.05,.62*w/520,-62,tool)
+    else:s+=driver(w*.845,h*.6,1.5,-32,tool)+pane(w*.9,h*.36,1.15,9)+jar(w*.09,h*.41,'#6d8a7f',1.7)+jar(w*.165,h*.4,'#b9a46c',1.4)
+    return s
 def doc(w,h,s):return f'<svg xmlns="http://www.w3.org/2000/svg" id="s" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{DEFS}<g filter="url(#w)">{s}</g></svg>'
 if __name__=='__main__':
     O=sys.argv[1]+'/art/'
     for n,(w,h) in(('large',(1920,1080)),('haut',(1000,1500))):open(f'{O}sc3-{n}.svg','w').write(doc(w,h,scene(w,h,3)))
-    for k in(3,4,5):
-        for n,(w,h) in(('pc',(1440,900)),('tel',(460,960))):open(f'{O}cl{k}-{n}.svg','w').write(doc(w,h,close(w,h,k)))
+    for n,(w,h,f) in(('pc',(1440,900,46)),('tel',(460,960,26))):open(f'{O}cl4-{n}.svg','w').write(doc(w,h,close(w,h,4,f)))
+    for n,(off,sel,ch) in enumerate((([],None,True),([0,1],2,False),([0,1,2,3,4],None,False))):open(f'{O}be{n}-tel.svg','w').write(doc(1040,2020,bench(1040,2020,off,sel,sel is not None,ch)))
+    open(f'{O}be1-pc.svg','w').write(doc(1440,900,bench(1440,900,[0,1],2)))
     for k in(1,2):open(f'{O}bks{k}.svg','w').write(doc(*seuil(k)))
