@@ -75,10 +75,10 @@ def board(x,y,w,h,kind,f=26,close=False):
     if kind==2:
         s+=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#4a5357" stroke="{INK}" stroke-width="5"/>'
         s+=wood(x-f*.3,y-f*.5,w+f*.6,f)+wood(x-f*.3,y+h-f*.5,w+f*.6,f)+wood(x-f*.5,y-f*.5,f,h+f,v=True)+wood(x+w-f*.5,y-f*.5,f,h+f,v=True)
-    if kind==3:
+    if kind in(3,4,5):   # 3: with the lamps drawn on it; 4: only its squares; 5: bare paper
         s+=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#5d6669" stroke="{INK}" stroke-width="6"/><path d="M{x+f*.8} {y+f*.9}Q{x+w*.5} {y+f*.6} {x+w-f*.8} {y+f}L{x+w-f} {y+h-f*.8}Q{x+w*.5} {y+h-f*1.1} {x+f} {y+h-f*.8}z" fill="#3b566c" stroke="{INK}" stroke-width="4"/>'
         g=''.join(f'<path d="M{x+f*1.6+i*64:.0f} {y+f*1.6}V{y+h-f*1.6}"/>' for i in range(int((w-f*3)/64)+1))+''.join(f'<path d="M{x+f*1.6} {y+f*1.6+i*64:.0f}H{x+w-f*1.6}"/>' for i in range(int((h-f*3)/64)+1))
-        s+=f'<g stroke="#a9c3d4" stroke-width="1.5" opacity=".2">{g}</g><g transform="translate(0 {y+h*.1:.0f})">'+''.join(plan(x+w*q-h*.16,h*.8,.17) for q in((.5,) if w<h else (.2,.5,.8)))+'</g>'
+        s+=f'<g stroke="#a9c3d4" stroke-width="1.5" opacity=".2">{g if kind!=5 else ""}</g><g transform="translate(0 {y+h*.1:.0f})">'+''.join(plan(x+w*q-h*.16,h*.8,.17) for q in(() if kind!=3 else (.5,) if w<h else (.2,.5,.8)))+'</g>'
         for a,b in((x+w*.06,y),(x+w*.94,y),(x+w*.06,y+h),(x+w*.94,y+h)):s+=f'<rect x="{a-30}" y="{b-f*.9}" width="60" height="{f*1.8}" rx="5" fill="url(#g)" stroke="{INK}" stroke-width="4"/>'
     return s
 def scene(w,h,kind):
@@ -111,20 +111,6 @@ def scene(w,h,kind):
 def close(w,h,kind):
     """the same board once the game has moved near it: it fills the screen, its edge shows a little"""
     f=30;s=bricks(w,h);m=12;return s+board(m,m-4,w-2*m,h-2*m+10,kind,f,True)
-def back(k):
-    W,H=712,1252
-    if k==1:
-        s=f'<rect width="{W}" height="{H}" fill="#54402f"/>'+wood(0,0,W,H,'#5d452f','#3c2a1a',True,120);nums=['15','23','38','49','1','51','67','76','94'];hh=345
-        for r in range(3):
-            y=60+(r+1)*380
-            for c in range(3):n=nums[r*3+c];s+=lamp(40+c*224,y-hh,hh,n,n!='1',n=='1',False)
-            s+=wood(0,y,W,30,'#946a42')+f'<rect y="{y+30}" width="{W}" height="26" fill="#000" opacity=".28"/>'
-        return W,H,s
-    if k==2:
-        s=bricks(W,H,44,118,(120,84,68))+f'<ellipse cx="356" cy="600" rx="620" ry="700" fill="url(#h)"/>'
-        by=1010;s+=wood(0,by,W,54,'#96693f','#5c3d22',n=14)+wood(0,by+54,W,H-by-54,'#6e4a2c','#452e1a',n=26)
-        return W,H,s+lamp(-8,by-610,650,'15')+lamp(456,by-610,650,'1',False,True)+lamp(165,by-880,960,'38',True,False,False)
-
 ST='#c9bfa8';o5=f'stroke="{INK}" stroke-width="5" stroke-linejoin="round"'
 def stone(x,y,w,h,c=ST,n=14):
     s=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{c}" {o5}/>'
@@ -209,8 +195,7 @@ def seuil(k):
 def doc(w,h,s):return f'<svg xmlns="http://www.w3.org/2000/svg" id="s" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{DEFS}<g filter="url(#w)">{s}</g></svg>'
 if __name__=='__main__':
     O=sys.argv[1]+'/art/'
-    for k in(1,2,3):
-        for n,(w,h) in(('large',(1920,1080)),('haut',(1000,1500))):open(f'{O}sc{k}-{n}.svg','w').write(doc(w,h,scene(w,h,k)))
+    for n,(w,h) in(('large',(1920,1080)),('haut',(1000,1500))):open(f'{O}sc3-{n}.svg','w').write(doc(w,h,scene(w,h,3)))
+    for k in(3,4,5):
         for n,(w,h) in(('pc',(1440,900)),('tel',(460,960))):open(f'{O}cl{k}-{n}.svg','w').write(doc(w,h,close(w,h,k)))
     for k in(1,2):open(f'{O}bks{k}.svg','w').write(doc(*seuil(k)))
-    for k in(1,2):open(f'{O}bk{k}.svg','w').write(doc(*back(k)))
