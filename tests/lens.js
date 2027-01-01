@@ -3,7 +3,7 @@
 const {chromium}=require('playwright'),L=require('./lib');const [,,k='t',l='en',...cs]=process.argv;
 (async()=>{const s=await L.serve(),b=await chromium.launch(),cards=L.load()[k].cards,ns=Object.keys(cards).map(Number),shots=[];
 await Promise.all(cs.map(async(x,i)=>{const[n,lens]=x.split(':'),p=await b.newPage({viewport:{width:430,height:860},serviceWorkers:'block'});await p.goto('http://localhost:'+s.address().port+'/');
-await p.evaluate(([k,l,ns])=>localStorage.setItem('enquetes-1',JSON.stringify({lang:l=='fr'?1:0,snd:false,at:k,mode:'free',best:{},s:{[k]:{t:0,pen:0,wrong:0,seen:ns,table:ns.filter(n=>n!=1),out:[],bag:['on',...ns],done:[],m:{},hints:{},log:[],btn:['deck','bag','machine','hint','notes'],nw:[],run:true,over:false}}})),[k,l,ns]);
+await p.evaluate(([k,l,ns])=>localStorage.setItem('escapade-essai-sac',JSON.stringify({lang:l=='fr'?1:0,snd:false,at:k,mode:'free',best:{},s:{[k]:{t:0,pen:0,wrong:0,seen:ns,table:ns.filter(n=>n!=1),out:[],bag:['on',...ns],done:[],m:{},hints:{},log:[],btn:['deck','bag','machine','hint','notes'],nw:[],run:true,over:false}}})),[k,l,ns]);
 await p.reload();await L.resume(p);await p.addStyleTag({content:'.lens{clip-path:none!important}.rim,#coach{display:none!important}'});
 await p.evaluate(n=>document.querySelector(`.slot[data-card="${n}"]`)?.click(),n);await p.waitForTimeout(900);
 if(lens){await p.evaluate(()=>document.querySelector('[data-act=lens]')?.click());await p.waitForTimeout(500)}

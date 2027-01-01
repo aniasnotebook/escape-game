@@ -37,3 +37,10 @@ The home page now introduces the app. Compared first with Golden Idol, inkle, Mo
 - The posters are the only drawings. A second drawing above them clashed and was turned down; so was a Play button.
 - Letters: Anton for the title and Barlow Condensed for the sentence, as on the posters. The logo alone keeps its own letters. Purple, the accent, stays on the door of the logo.
 - The posters share their rows (CSS subgrid), so titles and lines are level in both languages. The manor and the train have the same night sky, so another poster stands between them (`ORDER` in `main.tsx`).
+
+## Round 5: the pages before a story, as a mission (trial of the manor, `claude/objects-proto`)
+Chosen by the user after three looks: the white investigation form with typewriter letters, few separating lines. It replaces the posters in the trial.
+- Home: white page, the big logo, two short sentences, the four **card backs** held by one magnet each. Under each: case number and place, name, one line that says what the mission is. Turned down on the way: coloured posters with big titles, one big poster, posters hung at different heights.
+- A case opens on its **order of mission**: facts, mission, time allowed, then « Accepter la mission » or « Sans chrono ». In progress: « Reprendre la mission ». Finished: a red stamp « Affaire classée » on the card, « Revoir le rapport » and « Rejouer ».
+- Words of all cases: `src/affaires.js`. Screens: `Home`, `Case`, `Dos`, `Tampon` in `ui/src/main.tsx`; styles at the end of `ui/src/index.css`.
+- Still to do: the backs of the trunk, London and the train are old drawings and must be redone.

@@ -168,3 +168,21 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 - Train, story: who came into the compartment, when, and from where now agrees with the night round; the marker no longer leaves the station before the players do; the card of the meeting no longer speaks of a stop already behind them; the slip is no longer said to be handwritten.
 - London, story: the first valve comes back out of the lock; the door's note no longer speaks as its owner; the crank is taken off the wall; "say it back" has one meaning only.
 - Not solved: walks and the last steps still keep one player busy and the others watching; the regular finds London too easy (strip, inks, rods and letter can be found by trying everything); pictures "stiffer" than the published cards.
+
+## Trial of the manor without sums: five testers (1 January 2027)
+Two players who did not know the answers finished alone, without hints: 22:11 on a phone, 22:44 on a computer. Marks out of 10:
+
+| | fun | clarity | story | pictures | interface |
+|---|---|---|---|---|---|
+| phone | 8 | 6 | 9 | 8 | 7 |
+| computer | 9 | 8 | 8 | 7 | 7 |
+| pictures and interface | 7 | 6 | 8 | 7 | 6 |
+| the one who tries to break it, tablet | 8 | 7 | 9 | 8 | 6 |
+
+One more went through every possible outcome: the story holds together. Fixed after them: the envelope of the letter could be lost for good; names under the suspects were unreadable; the report opened half way down without its close button; cut buttons; hints that spoke of things not found yet; the same wrong key counted twice; « − 1 min » shown without a timer; chairs of the table plan did not answer a tap.
+
+### Does playing without numbers guide more? Measured again on 1 January 2027
+Every object shown to every guest and every pair of sentences, tried in both versions at four moments. Showing an object: same right guests, same red cards. Confronting: with numbers, 31 of 36 pairs at the start lead to no card and cost nothing; without them 35 of 36 are a mistake, so it is harder. The case and the spoon have to be looked for, the notary has to be given proof: harder. The magnifier on rooms: a little more help, kept on purpose. One fault, mended: the case could be taken before the doctor owned up, and showing it to the notary gave him away at once. It is now handed over with the testimonies, as in the version with numbers: nobody would think of searching that room again for it.
+Rule kept from this: the same action is never a mistake once and the right answer later.
+
+Last tester (tablet, trying to break it), fixed after the report: the ending was lost when the page was reloaded; a lost minute was not always shown; the lines noted from the major's letter were lost on closing; a double tap pressed the button that had just appeared; the same card was written twice in the notebook; cards to choose as proof had no purple border. The magnifier now comes back on the dining room once the major has owned up (asked for by the user). The sewing box stays as drawn: the user finds it clear that the diamond is not in it.
