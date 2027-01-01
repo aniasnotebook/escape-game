@@ -29,6 +29,13 @@ CSS='''body{margin:0}
 .info{flex:1;min-width:470px;background:#fff;border-radius:12px;padding:24px 28px}.info h2,.sec{font-size:26px;line-height:34px;font-weight:700;margin:0 0 10px}.info p{margin:0 0 12px}
 .sec{margin:30px 0 10px}table.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;background:#fff;border-radius:12px}.t th,.t td{text-align:left;vertical-align:top;padding:12px 18px;border-bottom:1px solid #DCDCE4;font-size:24px;line-height:32px;font-weight:400}.t thead th{font-weight:700;background:#E4E4EB}.t tbody th{font-weight:600;color:#44444E}.t td.a{color:#5A5A64}.t tbody tr:last-child>*{border-bottom:0}
 .dr{margin:24px 0 0;background:#E2EAF7;border-radius:12px;padding:14px 20px}.dr.q{background:#FFE9C4}
+.ps{position:absolute;left:38px;right:38px;top:84px;font-size:19.5px;line-height:26px}.ps p{margin:0 0 12px;font-size:inherit;line-height:inherit}.ps h3{font:800 29px/33px 'Playfair Display',serif;color:#2c477a;margin:0 0 4px}.ps h6{font:italic 500 18px/23px Bitter,serif;color:#5f5344;margin:0 0 12px}
+.ps .ada,.ps .ada *{font-family:'Playwrite FR Moderne',cursive;color:#28407a}.ps .eli{font-family:'La Belle Aurore',cursive;color:#1d2f57}
+.ps .mast{font:800 31px/36px 'Playfair Display',serif;text-align:center;letter-spacing:.2px;border-bottom:4px double #2b2724;padding:0 0 5px;color:#211c1a}.ps .dl{display:flex;justify-content:space-between;font:500 14px/22px Bitter,serif!important;border-bottom:1.5px solid #2b2724;margin:0 0 12px!important;color:#3b3430!important}.ps .hl{font:800 33px/36px 'Playfair Display',serif;color:#211c1a;text-align:center;margin:0 0 10px}.ps .cols{column-count:2;column-gap:20px;column-rule:1.5px solid #8c8478;font-size:19.4px;line-height:26px;hyphens:auto}.ps .cols p{margin:0 0 9px;text-indent:12px}
+.ps .ln{display:flex;gap:12px;border-top:1.5px solid #8fa3bf;padding:6px 0 5px;font-size:15.5px;line-height:24px}.ps .ln b{flex:none;width:34px;font-weight:400}
+.ps .ord{border-top:1.5px solid #b59d6a;padding:9px 0 10px;font-size:23px;line-height:28px}.ps .ord b{display:block;font:700 17px/23px Bitter,serif;color:#5c3a1c}
+.pb{position:absolute;left:38px;right:38px;bottom:44px;border-top:1.5px solid #34517f99;padding-top:10px;font-size:18px;line-height:24px}.pb p{margin:0;font-size:inherit;line-height:inherit}
+.lt{display:grid;grid-template-columns:78px 95px 100px 1fr;font-family:'La Belle Aurore',cursive;color:#1d2f57;font-size:15.6px;line-height:43px;white-space:nowrap}.lt span{border-right:1.5px dashed #b9ab90;padding:0 3px}.lt span:nth-child(odd){text-align:right}.lt span:nth-child(4n){border:0}
 .none{width:440px;height:737px;box-sizing:border-box;border:3px dashed #B9B9C6;border-radius:13px;padding:32px;color:#5A5A64;flex:none}'''
 def fill(s):return re.sub(r'@([\w.-]+)@',lambda m:pic(m[1]),s)
 def para(x):
@@ -61,7 +68,24 @@ def oldcard(n,t=None,red=False):
         if n==50:d=d.replace('<p class="hand">','<div style="height:340px"></div><p class="hand">')
         return card(c['img'],f'<div class="odoc" style="{st}">{amp(d)}</div>{num}')
     return card(c['img'],f'<div class="o">{amp(c["x"])}</div>{num}')
+LET=[['Je n’ai ja','mais écrit :','tu n’as ja','mais quitté'],['Lon','dres. Il pleut','sur tout Lon','dres. Je répare'],['mes l','ainages et','quelques l','ampes :'],['elles ne s','e vendent pas,','et elles ne s','ont'],['pas s','i vieilles. Mes','affaires sont s','ûres.'],['Cherche m','oins loin :','je soigne m','a'],['f','ièvre près','de la f','enêtre :'],['elle n','e ferme pas,','et le froid n','e change jamais.']]
+def paper(s):
+    i=s['id'];sh=lambda n,x:card('pn_'+n,x)
+    if i=='A3':
+        t,d,b,_=s['doc'];return sh('news',f'<div class="ps" style="top:78px"><div class="mast">Le Courrier de Londres</div><p class="dl"><span>{d}</span><span>Un penny</span></p><div class="hl">{amp(t)}</div><div class="cols" lang="fr">'+''.join(f'<p>{amp(x)}</p>' for x in b)+'</div></div>')
+    if i=='A4':
+        t,d,b,k=s['doc'];return sh('note',f'<div class="ps" style="top:92px"><h3 style="font-size:26px;white-space:nowrap">{amp(t)}</h3><h6>{amp(d)}</h6><div class="ada">'+''.join(f'<div class="ln"><b>{a}</b><span>{amp(x)}</span></div>' for a,x in b)+f'<div class="ln"><span>{amp(k)}</span></div></div></div>')
+    if i=='D4':
+        t,d,b,k=s['doc'];return sh('book',f'<div class="ps" style="top:96px"><h3>{amp(t)}</h3>'+''.join(f'<div class="ord eli"><b>{amp(a)}</b>{amp(x)}</div>' for a,x in b)+f'<div class="ord eli">{amp(k)}</div></div>')
+    if i=='D2':
+        b=s['doc'][2];return sh('blue',f'<div class="ps" style="top:92px;left:48px;right:46px"><h3>{amp(s["doc"][0])}</h3><p class="eli" style="font-size:24px;line-height:30px;margin-top:8px">{amp(b[0])}</p></div><img src="{pic("pn_valve.png")}" alt="" style="inset:auto;left:120px;top:372px;width:200px;height:auto"><div class="ps" style="top:632px;left:48px;right:46px"><p class="eli" style="font-size:23px;line-height:28px">{amp(b[2])}</p></div>')
+    if i=='B7':
+        return sh('fold','<div class="ps" style="top:88px;left:30px;right:24px"><div class="lt">'+''.join(f'<span>{amp(c)}</span>' for r in LET for c in r)+'</div></div><div class="pb">'+''.join(para(x) for x in s['new'][2])+'</div>')
+    if i in('A9','C3'):
+        return sh('sheet',f'<div class="ps" style="top:80px"><h3>{amp(s["new"][0])}</h3></div><img src="{pic("pn_map.jpg")}" alt="" style="inset:auto;left:32px;top:132px;width:376px;height:374px"><div class="pb">'+''.join(para(x) for x in s['new'][2])+'</div>')
 def newcard(s,o=1):
+    p=paper(s)
+    if p:return p
     c=OC.get(str(s['card']),{});return card(c.get('img','k71'),newdoc(s['doc']) if 'doc' in s else plate(s['new'],o))
 def table(head,rows,ws):
     g=''.join(f'<th scope="col" style="width:{w}%">{h}</th>' for h,w in zip(head,ws));b=''
@@ -105,7 +129,7 @@ def page_html(title,w,h,body):
     css=CSS;n=[0]
     def bg(m):n[0]+=1;nonlocal css;css+='\n.u%d{background:url(%s)%s}'%(n[0],m[2],m[3]);return f'<{m[1]} class="u{n[0]}" style="{m[4]}{m[5]}"'
     body=re.sub(r'<(\w+) style="([^"]*?)background:url\(([^)]*)\)([^;"]*);?([^"]*)"',lambda m:bg([m[0],m[1],m[3],m[4],m[2],m[5]]),body)
-    f='https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:wght@800&family=Caveat:wght@700&family=Special+Elite&display=swap'.replace('&','&amp;')
+    f='https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:wght@800&family=Caveat:wght@700&family=Special+Elite&family=La+Belle+Aurore&family=Playwrite+FR+Moderne:wght@400&display=swap'.replace('&','&amp;')
     return f'''<!doctype html>
 <html lang="fr">
 <head>
@@ -135,20 +159,20 @@ renderVals() {{ return {{}}; }}
 '''
 def main():
     import extra
-    P=[('go','Commencer ici'),('ch','Dos, tableau, établi')]+[(c[0].lower(),f'{c[0]}. {c[1]}') for c in T.CH]+[('r','Cartes rouges'),('z','Dessins d’énigmes')]
+    P=[('go','Commencer ici'),('ch','Dos, tableau, établi')]+[(c[0].lower(),f'{c[0]}. {c[1]}') for c in T.CH]+[('r','Cartes rouges'),('z','Énigmes')]
     BO=[]   # path, page, title, w, body
     BO.append(('Main','go','Commencer ici',*extra.start(sys.modules[__name__])));BO+=extra.choices(sys.modules[__name__])
     BO.append(('A0','a','A0 · L’ordre de mission',*extra.order(sys.modules[__name__])))
     for s in T.S:b,w=step(s);BO.append((s['id'],s['id'][0].lower(),f'{s["id"]} · {s["name"]}',b,w))
     for r in T.R:b,w=red(r);BO.append((r[0],'r',f'{r[0]} · {r[4]}',b,w))
-    BO.append(('Z1','z','Z1 · Dessins d’énigmes à refaire',*extra.parts(sys.modules[__name__])))
+    BO.append(('P1','z','P1 · Les énigmes, une par une',*extra.puzzles(sys.modules[__name__])));BO.append(('Z1','z','Z1 · Dessins d’énigmes à refaire',*extra.parts(sys.modules[__name__])))
     out=W+'/out/project';os.makedirs(out,exist_ok=True)
     for f in os.listdir(out):os.remove(out+'/'+f)
     boards={};pos={};notes={};order=[]
     per={'go':1,'ch':3,'r':4,'z':1}
     for pid,_ in P:
         mine=[b for b in BO if b[1]==pid];y=0
-        ttl={'go':f'Les lampes {T.NOM}, à relire','ch':'Le dos, le tableau et l’établi','r':'Les cartes rouges : tous les essais ratés','z':'Dessins d’énigmes'}.get(pid) or next(f'Chapitre {c[0]}. {c[1]}. {c[2]}' for c in T.CH if c[0].lower()==pid)
+        ttl={'go':f'Les lampes {T.NOM}, à relire','ch':'Le dos, le tableau et l’établi','r':'Les cartes rouges : tous les essais ratés','z':'Les énigmes'}.get(pid) or next(f'Chapitre {c[0]}. {c[1]}. {c[2]}' for c in T.CH if c[0].lower()==pid)
         k=per.get(pid,3);rows=[mine[i:i+k] for i in range(0,len(mine),k)];wmax=max(sum(b[4]+80 for b in r)-80 for r in rows)
         notes['t-'+pid]=dict(kind='title1',x=0,y=-240,w=240,maxW=max(wmax,1500),text=ttl,page=pid)
         for r in rows:

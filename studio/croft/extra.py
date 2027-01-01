@@ -30,3 +30,21 @@ def order(b):
     return f'<div class="hd"><span class="id">A0</span><h1>L’ordre de mission</h1><span class="tg">avant la première carte</span></div><div style="display:flex;gap:28px"><div><p class="cap n">Nouveau</p>{im("om_l1",1100,700)}</div><div><p class="cap">Le manoir, pour comparer</p>{im("om_m",1100,700)}</div></div><div style="display:flex;gap:28px;margin-top:28px"><div><p class="cap n">Sur la page d’accueil</p>{im("om_h",600,1000)}</div><div><p class="cap">L’ancien ordre de mission</p>{im("om_l0",1100,700)}</div></div>',2308
 def parts(b):
     return '<div class="hd"><span class="id">Z1</span><h1>Dessins d’énigmes à refaire avec Gemini</h1></div><p style="margin-bottom:20px">Ce sont encore mes anciens dessins. Ils doivent être refaits dans le même style que les cartes.</p>'+b.table(['Étape','Ce qu’on y voit','Fichiers'],T.PARTS,[14,52,34]),1560
+
+def puzzles(b):
+    """What happens to each puzzle, in the order of play."""
+    Q=[('A10','Les cinq barres','Remplacée','<b>Les traces du voleur.</b> Retrouver l’ordre de ses gestes grâce à la suie, à la cire et au tournevis ébréché.','Observer'),
+('B1','La bande frisée','Remplacée','<b>Les petites lampes.</b> Un message chiffré. On part du prénom Ada, et on remonte lettre par lettre.','Déchiffrer'),
+('B5','Les roues','Remplacée','<b>La lanterne du marchand.</b> Des traits sans aucun sens, sauf si l’on tourne assez vite pour les voir tous ensemble.','Lumière et mécanique'),
+('B7','La lettre pliée','Gardée','Plus de plis, pour ne plus trouver par hasard.','Lire autrement'),
+('B8','L’ombre des tiges','Gardée','Rien à changer pour l’instant.','Ombre'),
+('C2 et C3','Les trois encres, puis le plan','Remplacées','<b>La feuille à deux encres.</b> Deux textes l’un sur l’autre, une vitre pour chacun, et une seule maison qui va avec les quatre phrases.','Logique, à deux'),
+('C5','Les fenêtres','Gardée, plus dure','Une seconde fenêtre semble répéter toujours la même chose. Seule la lettre pliée permet de l’écarter.','Signal'),
+('D3','Le tri des valves','Plus dure','À l’œil, trois valves sont parfaites. Il faut les peser, puis les plonger dans l’eau : le zinc est plus léger que le laiton.','Science'),
+('D4','Le plan et la maison 63','Gardée','C’est maintenant la seule fois où l’on se sert du plan pour tracer des lignes.','Géométrie'),
+('E1 et E3','La bague, puis la serrure','Gardées','Les tours notés sur la bague se refont à l’envers, vus de l’autre côté de la porte.','Espace'),
+('F3','Les trois questions','Plus dure','Il faut prouver qui est derrière la porte. Le voleur est gaucher : la liste des victimes, l’établi et le marteau le montrent.','Preuve')]
+    col={'R':'#F6D9D5','G':'#DCEBDD','P':'#FFE9C4'}
+    h='<div class="hd"><span class="id">P1</span><h1>Les énigmes, une par une</h1><span class="tg par">proposition</span></div><table class="t"><thead><tr><th>Carte</th><th>Aujourd’hui</th><th>Décision</th><th>Ensuite</th><th>Ce qu’on fait</th></tr></thead><tbody>'
+    for a,c,d,e,f in Q:h+=f'<tr><th style="width:10%">{a}</th><td style="width:20%">{b.amp(c)}</td><td style="width:15%"><span style="background:{col[d[0]]};border-radius:8px;padding:3px 10px">{d}</span></td><td style="width:40%">{b.amp(e)}</td><td style="width:15%">{f}</td></tr>'
+    return h+'</tbody></table><p style="margin-top:24px">Les quatre énigmes en gras se jouent déjà, en croquis, dans une page à part.</p>',1560
