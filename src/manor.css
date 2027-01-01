@@ -191,3 +191,7 @@ body[data-ton=malle] .puz-.dials .wheels{gap:min(2vw,10px);margin:6px auto 22px}
 .sept-{position:absolute;left:50%;top:52%;translate:-50% -50%;font:400 62cqw/1 'Playfair Display',Georgia,serif;font-variant-numeric:lining-nums;color:#2b2018}
 /* the drawer of the small table: the five letters lie flat on their drawn wheels */
 .coff-.let5- .wh.wh b{rotate:0deg!important;width:108%!important;aspect-ratio:.72!important;font:700 min(32px,8vw)/1 'Playfair Display',Georgia,serif!important}
+/* the red filter is the magnifier of the drawings; the rim is its glass, the picture carries its frame and its handle */
+body[data-ton=malle] .rim{width:52cqw;height:40.2cqw;box-shadow:none}body[data-ton=malle] .rim::before{content:"";position:absolute;width:107.8cqw;aspect-ratio:843/725;left:26cqw;top:20.1cqw;translate:-70.500% -29.800%;background:url(img/loupe-rouge.png) center/100% 100%;filter:drop-shadow(0 1.5cqw 2cqw #0007);cursor:grab}
+body[data-ton=malle] .rim:focus-visible{outline-offset:2cqw}
+body[data-ton=malle] .lens .tint{z-index:5}

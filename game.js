@@ -64,7 +64,7 @@ STORIES.p={
  poster:{bg:'#e9a23b',ink:'#1c130a',at:'35% 42%'},look:'manor',ton:'malle',tagline:['He left you a trunk. Now open it!','Il vous a légué une malle. À vous de l’ouvrir !'],
  name:['The attic trunk','La malle du grenier'],when:['First time? Start here','Première fois ? Par ici'],
  pitch:['Your uncle, an old detective, has left you his trunk. Open it, and learn to play along the way.','Votre oncle, un vieux détective, vous a légué sa malle. Ouvrez-la, et apprenez à jouer en chemin.'],
- theme:{e:'#4f6b3f',d:'#3b2619',d2:'#573a26'},back:'bp',table:'zm',cover:'p1',ink:'#e0a63a',glass:['Red filter','Filtre rouge'],lens:'red',bag:{items:[]},
+ theme:{e:'#4f6b3f',d:'#3b2619',d2:'#573a26'},back:'bp',table:'zm',cover:'p1',ink:'#e0a63a',glass:['Red filter','Filtre rouge'],lens:'red',/* the glass of the drawn magnifier, seen at an angle */verre:'ellipse(26.400cqw 20.500cqw',bag:{items:[]},
  cards:{
  1:{t:'start',img:'p1',n:['The attic trunk','La malle du grenier'],lay:['<h4>The attic trunk</h4><p><i class="nn">Your uncle, an old detective, has left you his trunk. There is a note on the lid.</i></p><p>“Take my lamp, and look in every corner. This trunk is yours… if you can open it!”</p><h5>Your mission</h5><p>Open the trunk, and learn to play along the way.</p>','<h4>La malle du grenier</h4><p><i class="nn">Votre oncle, un vieux détective, vous a légué sa malle. Il a laissé un mot sur le couvercle.</i></p><p>« Prenez ma lampe, et inspectez tous les recoins. Cette malle est à vous… si vous savez l’ouvrir ! »</p><h5>Votre mission</h5><p>Ouvrez la malle, et apprenez à jouer en chemin.</p>']},
  10:{t:'place',img:'p10',n:['The attic','Le grenier'],out:[1],lay:['<h4>The attic</h4><p>An armchair, a great many books, and the famous trunk, deep in dust. Somebody has dropped something on the rug.</p>','<h4>Le grenier</h4><p>Un fauteuil, beaucoup de livres, et la fameuse malle, au milieu de la poussière. Quelqu’un a laissé tomber quelque chose sur le tapis.</p>'],
@@ -930,8 +930,10 @@ const shown=c=>(c.hid||[]).filter(k=>!c.late?.[k]||S().seen.includes(c.late[k]))
 const hasLens=()=>st().glass&&S().bag.length>0;
 /* the practice case points at the next thing to touch */
 const cv=$('#coach');let ct;
-function coach(){clearTimeout(ct);ct=setTimeout(point,0)}
-function point(){const g=G.at&&tour(),r=g&&g(S(),V,D,S().g=S().g||{});if(!r){cv.hidden=true;return}
+/* the frame is shown where its target has come to rest, never while it is still sliding in; then it follows it */
+let cle='';function coach(){clearTimeout(ct);ct=setTimeout(point,0)}
+function point(){const g=G.at&&tour(),r=g&&g(S(),V,D,S().g=S().g||{});if(!r){cle='';cv.hidden=true;return}
+ const moi=r[0]+L(r[1]);if(moi!=cle){cle=moi;cv.hidden=true}
  const put=()=>{const t=$(r[0]);if(!t){cv.hidden=true;return}const b=t.getBoundingClientRect(),W=innerWidth,H=innerHeight;if(b.bottom<0||b.top>H-20){t.scrollIntoView({block:'center'});return put.n=(put.n||0)+1,put.n<3&&put()}const p=6,top=b.top+b.height/2>H*.5,big=b.height>H*.4;cv.hidden=false;
   cv.innerHTML=`<i style="left:${b.left-p}px;top:${b.top-p}px;width:${b.width+2*p}px;height:${b.height+2*p}px"></i><p>${L(r[1])}</p>`;const q=$('p',cv),h=q.offsetHeight,w=q.offsetWidth,x=Math.max(10,Math.min(W-w-10,b.left+b.width/2-w/2));
   /* try several heights and keep the one that hides the least text, and never what has to be touched */
@@ -939,12 +941,13 @@ function point(){const g=G.at&&tour(),r=g&&g(S(),V,D,S().g=S().g||{});if(!r){cv.
   if(mid&&!C(V.n).doc)see.push({left:mid.left,right:mid.right,top:mid.top+mid.height*.24,bottom:mid.top+mid.height*.66,k:1});
   const near=[b.bottom+24,b.top-h-24],ys=[...near,8,H-h-8,...[.15,.3,.45,.6,.75].map(k=>k*H)].filter(y=>y>=4&&y+h<=H-4),cost=y=>see.reduce((s,r)=>s+hit(y,r)*r.k,0)+(big?0:hit(y,b,8)*60)+(near.includes(y)?0:w*h*.25),y=ys.sort((m,n)=>cost(m)-cost(n))[0]??8;
   q.style.top=y+'px';q.style.left=x+'px';q.className=y==near[0]?'up':y==near[1]?'dn':'';q.style.setProperty('--x',Math.max(18,Math.min(q.offsetWidth-18,b.left+b.width/2-q.offsetLeft))+'px')};
- put();ct=setTimeout(put,680)}
+ let vu='',calme=0,t0=performance.now();put.n=0;const suis=()=>{clearTimeout(ct);const t=$(r[0]),b=t&&t.getBoundingClientRect(),p=b?[b.left,b.top,b.width,b.height].map(x=>Math.round(x*2)).join():'',age=performance.now()-t0;if(p!=vu){vu=p;calme=age;if(!cv.hidden)put()}else if(cv.hidden&&b&&age-calme>=60&&(age>1500||!document.getAnimations().some(a=>a.playState=='running'&&a.effect?.getTiming().iterations!=1/0&&a.effect?.target?.contains?.(t))))put();if(age<2600)ct=setTimeout(suis,age<1200?16:60)};suis()}
+/* an object that is touched comes closer: the frame has done its work */document.addEventListener('click',e=>{if(!cv.hidden&&e.target.closest?.('.scn- .zo-')){cv.hidden=true;coach()}},true);
 addEventListener('resize',()=>coach());addEventListener('scroll',()=>!cv.hidden&&coach(),true);
 function bindLens(){
- /* something the filter had to show has been read */const lue=()=>{const q=SC()?.lire?.[V?.n],s=S();if(q&&V.lens&&!s.done.includes(V.n)&&Math.hypot(V.lens.x-q[0],(V.lens.y-q[1])*1.6)<q[2]){s.done.push(V.n);s.no=0;save();sfx.good();overlay()}};const f=$('#big .front'),l=$('#lens'),r=$('#rim');if(!l)return;const set=()=>{l.style.clipPath=`circle(${22}cqw at ${V.lens.x}% ${V.lens.y}%)`;r.style.left=V.lens.x+'%';r.style.top=V.lens.y+'%'};set();
- const mv=e=>{const b=f.getBoundingClientRect();V.lens={x:Math.max(3,Math.min(97,(e.clientX-b.left)/b.width*100)),y:Math.max(3,Math.min(97,(e.clientY-b.top)/b.height*100))};set()};
- f.onpointerdown=e=>{e.preventDefault();f.setPointerCapture(e.pointerId);f.at=[e.clientX,e.clientY];mv(e);f.onpointermove=mv};f.onpointercancel=()=>{f.onpointermove=null;coach()};
+ /* something the filter had to show has been read */const lue=()=>{const q=SC()?.lire?.[V?.n],s=S();if(q&&V.lens&&!s.done.includes(V.n)&&Math.hypot(V.lens.x-q[0],(V.lens.y-q[1])*1.6)<q[2]){s.done.push(V.n);s.no=0;save();sfx.good();overlay()}};const f=$('#big .front'),l=$('#lens'),r=$('#rim');if(!l)return;const set=()=>{l.style.clipPath=`${st().verre||'circle(22cqw'} at ${V.lens.x}% ${V.lens.y}%)`;r.style.left=V.lens.x+'%';r.style.top=V.lens.y+'%'};set();
+ /* held by its rim or its handle, it does not jump under the finger */let dx=0,dy=0;const mv=e=>{const b=f.getBoundingClientRect();V.lens={x:Math.max(3,Math.min(97,(e.clientX+dx-b.left)/b.width*100)),y:Math.max(3,Math.min(97,(e.clientY+dy-b.top)/b.height*100))};set()};
+ f.onpointerdown=e=>{e.preventDefault();f.setPointerCapture(e.pointerId);f.at=[e.clientX,e.clientY];dx=dy=0;if(st().verre&&e.target==r){const b=f.getBoundingClientRect();dx=b.left+b.width*V.lens.x/100-e.clientX;dy=b.top+b.height*V.lens.y/100-e.clientY}mv(e);f.onpointermove=mv};f.onpointercancel=()=>{f.onpointermove=null;coach()};
  /* a short tap on a number takes the card, with the filter on or off */
  f.onpointerup=e=>{f.onpointermove=null;lue();const t=f.at&&Math.hypot(e.clientX-f.at[0],e.clientY-f.at[1])<8&&document.elementsFromPoint(e.clientX,e.clientY).find(q=>q.dataset?.tag);if(t){V.lens=null;return t.click()}coach()};
  r.onkeydown=e=>{const d={ArrowLeft:[-3,0],ArrowRight:[3,0],ArrowUp:[0,-2],ArrowDown:[0,2]}[e.key];if(d){setTimeout(lue);e.preventDefault();e.stopPropagation();V.lens.x=Math.max(3,Math.min(97,V.lens.x+d[0]));V.lens.y=Math.max(3,Math.min(97,V.lens.y+d[1]));set()}}}
