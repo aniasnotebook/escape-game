@@ -154,11 +154,11 @@ st('B5',37,'La lanterne du marchand',[EN],
  draw='Nouveau dessin : la lanterne ouverte, son tambour derrière une fente, et quatre boutons de laiton sur le socle. L’image du tambour est dessinée par le jeu.')
 
 st('B6',45,'La pièce derrière le mur',[LI],
- new=('La pièce derrière le mur','',['Un lit de camp, une marmite, des bottes près de la porte : quelqu’un vit ici. Il est parti avant que la lanterne ait fini de tourner.','Il n’a rien eu le temps de ranger : sa soupe est encore tiède.']),
+ new=('La pièce derrière le mur','',['Un lit de camp, une marmite, des bottes sous la table : quelqu’un vit ici. Il est parti avant que la lanterne ait fini de tourner.','Il n’a rien eu le temps de ranger : sa soupe est encore tiède.']),
  flow=['Bouton 1 : « Fouiller la pièce ». Chaque objet touché dit une chose, et une seule. On y trouve aussi la lettre B7.','Bouton 2 : « Dire qui vit ici ». Il ouvre B8.','B7 et B8 se jouent en même temps.'],
  rows=[('Si on touche le lit','','Il n’y a qu’un seul lit, et un seul oreiller.'),
   ('Si on touche le marteau','','Deux lettres sont gravées dans le manche : « N. W. »'),
-  ('Si on touche la veste','','Le coude droit est usé jusqu’à la trame. Le gauche est comme neuf.'),
+  ('Si on touche la veste','','On a cousu une pièce à chaque coude. Celle du bras droit est déjà usée jusqu’à la trame. Celle du bras gauche est comme neuve.'),
   ('Si on touche la marmite','','Il reste un fond de soupe tiède. Sur l’étagère, deux ronds sans poussière marquent la place de deux bols.'),
   ('Si on touche les bottes','','Les semelles sont blanches de chaux, avec des gouttes de cire sur le dessus.'),
   ('Si on touche le seau','','Un reste de chaux. Sur l’étiquette : « Pour blanchir les murs des caves ».'),
