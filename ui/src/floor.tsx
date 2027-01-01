@@ -91,7 +91,7 @@ export function Floor({Thumb,small,slot:dans}:any){ROOM=E.sac?.mur||MANOIR;const
  const g=React.useRef<any>({pts:new Map(),live:null}),moved=React.useRef(false),[W,H]=box;
  React.useLayoutEffect(()=>{const e=el.current!,f=()=>{const G=e.closest('.game-');if(G){const a=e.getBoundingClientRect(),b=G.getBoundingClientRect(),n=[a.left-b.left,a.top-b.top,b.right-a.right,b.bottom-a.bottom];if(n.some((v,i)=>Math.abs(v-rim4[i])>.5)){rim4=n;srim(x=>x+1)}}return sbox(b=>same(b,[e.clientWidth,e.clientHeight])?b:[e.clientWidth,e.clientHeight])},o=new ResizeObserver(f);o.observe(e);f();return()=>o.disconnect()},[]);
  React.useEffect(()=>{const h=el.current!,f=(e:TouchEvent)=>{if(e.cancelable&&g.current.pts.size)e.preventDefault()};h.addEventListener('touchmove',f,{passive:false});return()=>h.removeEventListener('touchmove',f)},[]);
- const f:Fl|null=W>0?upkeep(s,box):null,flow=f?null:lay(cards.length,W?box:[300,500]),cam=f?f.cam:[0,0,flow!.cw/CW] as Fl['cam'],k=cam[2],px=(p:P):P=>[(p[0]-cam[0])*k+W/2,(p[1]-cam[1])*k+H/2];
+ const f:Fl|null=W>0?upkeep(s,box):null,flow=f?null:lay(cards.length,W?box:[300,500]),/* while a card is being chosen, the board is shown whole, wherever the players had left it */cam=f?(E.mode&&f.sl?home(f,box):f.cam):[0,0,flow!.cw/CW] as Fl['cam'],k=cam[2],px=(p:P):P=>[(p[0]-cam[0])*k+W/2,(p[1]-cam[1])*k+H/2];
  const sl:Slate|null=E.sac&&W>0?f?.sl||slate0(box,k):null;
  const place=(c:number):P=>f?px(f.xy[c]):flow!.at(cards.indexOf(c)),cw=CW*k,ch=CH*k;
  /* while the floor moves, only one element is moved, without drawing the page again; the page follows when it stops */
@@ -108,9 +108,9 @@ export function Floor({Thumb,small,slot:dans}:any){ROOM=E.sac?.mur||MANOIR;const
  const all=()=>{const fl=settle(s,box);fl.auto=true;fl.cam=fl.sl?home(fl,box):showing(every(fl),box,rows(cards.length,box).cw/CW);E.sfx.click();keep()};
  /* a mouse wheel or two fingers on a trackpad */
  const now=React.useRef<any>({});now.current={live,rest,zoom,stay,cam,local,step};
- React.useEffect(()=>{const h=el.current!;let t:any;const w=(e:WheelEvent)=>{e.preventDefault();const n=now.current,G=g.current;if(G.pts.size)return;const c=G.live||n.cam,wheel=e.ctrlKey||e.deltaMode>0||!e.deltaX&&Math.abs(e.deltaY)>=50;
+ React.useEffect(()=>{const h=el.current!;let t:any;const w=(e:WheelEvent)=>{e.preventDefault();if(E.hand)return;const n=now.current,G=g.current;if(G.pts.size)return;const c=G.live||n.cam,wheel=e.ctrlKey||e.deltaMode>0||!e.deltaX&&Math.abs(e.deltaY)>=50;
    if(wheel){const[x,y]=n.local(e);n.live(n.zoom(c[2]*Math.exp(-amp(e.deltaY*(e.deltaMode?30:1),-120,120)*(e.ctrlKey&&Math.abs(e.deltaY)<50?.01:.0018)),x,y))}else n.live(n.stay([c[0]+e.deltaX/c[2],c[1]+e.deltaY/c[2],c[2]]));clearTimeout(t);t=setTimeout(()=>now.current.rest(),130)};
-  const key=(e:KeyboardEvent)=>{if(E.V||E.D||(e.target as Element).matches?.('input,textarea')||e.ctrlKey||e.metaKey)return;if(e.key=='+'||e.key=='=')now.current.step(1.25);if(e.key=='-')now.current.step(.8);if(e.key=='Escape')ssel(null)};
+  const key=(e:KeyboardEvent)=>{if(E.V||E.D||E.hand||(e.target as Element).matches?.('input,textarea')||e.ctrlKey||e.metaKey)return;if(e.key=='+'||e.key=='=')now.current.step(1.25);if(e.key=='-')now.current.step(.8);if(e.key=='Escape')ssel(null)};
   h.addEventListener('wheel',w,{passive:false});addEventListener('keydown',key);return()=>{clearTimeout(t);h.removeEventListener('wheel',w);removeEventListener('keydown',key)}},[]);
 
  /* the group a card would belong to if it were let go here: a card dropped in a frame joins it, one pulled well away from its group leaves it */
@@ -162,9 +162,9 @@ export function Floor({Thumb,small,slot:dans}:any){ROOM=E.sac?.mur||MANOIR;const
  const[bord,sbord]=React.useState([0,0,0,0]);React.useLayoutEffect(()=>{const e=el.current,g=e?.closest('.game-');if(!e||!g||!E.mode)return;const b=e.getBoundingClientRect(),r=(q:string)=>g.querySelector(q)?.getBoundingClientRect(),s=r('.sc2-'),t=r('.ques-'),l=r('.bas2-'),v=[0,0,0,0],cote=!!s&&s.width<b.width*.8;if(s)cote?v[0]=s.right-b.left:v[1]=s.bottom-b.top;if(t)v[1]=t.bottom-b.top;if(l)v[3]=b.bottom-l.top;if(!t&&!s&&b.height>540)v[1]=56;const n=v.map(x=>Math.max(0,Math.round(x)));if(n.some((x,i)=>Math.abs(x-bord[i])>1))sbord(n)});
  const fan:Record<number,number[]>={},M=E.mode;if(M&&W>0){const acc=M.k=='acc',flat=W>H&&H<500,us=cards.filter(c=>M.ok(c)),at=us.map(place),
   /* room kept for the question above and for the reply below */
-[lf,hi,rg,lo]=bord,HH=H-hi-lo,m=acc?W<600?14:22:W<600?9:14,cap=acc?W<600?40:28:0,
-  bad=acc||M.k=='hand'||at.some(([x,y],i)=>x<4+lf||y<4+hi||x+cw>W-4-rg||y+ch>H-lo-4||at.some(([a,b],j)=>j!=i&&Math.max(0,cw-Math.abs(x-a))*Math.max(0,ch-Math.abs(y-b))>cw*ch*.05));
-  if(bad){const n=us.length;let best=[0,1];for(let c=1;c<=n;c++){const r=Math.ceil(n/c),w=Math.min((W-lf-rg-m*(c+1))/c,(HH-(m+cap)*r-m)/r/R,190);if(w>best[0]+.5)best=[w,c]}const[w,c]=best,h=w*R,r=Math.ceil(n/c),y0=hi+(HH-r*(h+cap)-(r-1)*m)/2;us.forEach((u,i)=>{const l=i/c|0,q=Math.min(c,n-l*c);fan[u]=[lf+(W-lf-rg-q*w-(q-1)*m)/2+i%c*(w+m),y0+l*(h+m+cap),w,h]})}}
+B=sl&&slateBox(sl),q0=B?px([B[0],B[1]]):[0,0],q1=B?px([B[2],B[3]]):[W,H],/* and never outside the board */air=M.k!='acc'&&W>=600?Math.round(W*.04):0,lf=Math.max(bord[0],q0[0])+air,hi=Math.max(bord[1],q0[1]),rg=Math.max(bord[2],W-q1[0])+air,lo=Math.max(bord[3],H-q1[1]),HH=H-hi-lo,m=acc?W<600?14:22:W<600?9:14,cap=acc?W<600?40:28:0,
+  bad=acc||M.k=='hand'||M.k=='cmp'||at.some(([x,y],i)=>x<4+lf||y<4+hi||x+cw>W-4-rg||y+ch>H-lo-4||at.some(([a,b],j)=>j!=i&&Math.max(0,cw-Math.abs(x-a))*Math.max(0,ch-Math.abs(y-b))>cw*ch*.05));
+  if(bad){const n=us.length;let best=[0,1];for(let c=1;c<=n;c++){const r=Math.ceil(n/c),w=Math.min((W-lf-rg-m*(c+1))/c,(HH-(m+cap)*r-m)/r/R,190);if(w>best[0]+.5)best=[w,c]}const[w,c]=best,h=w*R,r=Math.ceil(n/c),yy=(t:number)=>t+(H-lo-t-r*(h+cap)-(r-1)*m)/2,/* in the middle of the board, unless the cross is in the way */mid=yy(Math.max(0,q0[1])),y0=bord[1]==56&&mid>=60?mid:yy(hi);us.forEach((u,i)=>{const l=i/c|0,q=Math.min(c,n-l*c);fan[u]=[lf+(W-lf-rg-q*w-(q-1)*m)/2+i%c*(w+m),y0+l*(h+m+cap),w,h]})}}
  React.useEffect(()=>{if(E.hand)ssel(null)},[E.hand]);
  const signs=Object.entries(away).map(([d,cs])=>{const mid=cs.map(place).reduce((a,p)=>[a[0]+(p[0]+cw/2)/cs.length,a[1]+(p[1]+ch/2)/cs.length],[0,0]),q=f!.g.find(x=>cs.every(c=>x.c.includes(c))),I=({l:Left,r:Right,t:Up,b:Down} as any)[d],style=d=='l'||d=='r'?{top:amp(mid[1],54,H-54)}:{left:amp(mid[0],96,W-96)};
   return<button key={d} className={'far- '+d} style={style} aria-label={`${cs.length} ${T('farN')}`} onClick={()=>fly(cs)}><I weight="bold"/><b>{cs.length}</b>{q&&<span>{nameOf(q)}</span>}</button>});

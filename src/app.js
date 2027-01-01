@@ -235,7 +235,8 @@ const can=n=>(C(n).need||[]).every(has);
 const log=(n,x)=>S().log.push({t:S().t,n,...x});
 function unlock(b){const s=S();if(!s.btn.includes(b)){s.btn.push(b);s.nw.push(b)}}
 function put(n){const s=S();s.table=s.table.filter(x=>x!=n);s.out=[...s.out.filter(x=>x!=n),n];if(s.pos)delete s.pos[n];s.tip=1;save();sfx.lay();if(V){if(V.two==n)V.two=0;else if(V.n==n)V=null}draw();offer()}
-function take(n,anim){const s=S(),c=C(n);let perdu=0;if(c.t!='no')s.no=0;else s.no=(s.no||0)+1;s.seen.push(n);if(c.t=='no'){s.out.push(n);sfx.bad();perdu=blind()}else{s.table.push(n);sfx.flip();(c.out||[]).filter(k=>!(SC()&&C(k).t=='obj')).forEach(k=>{const i=s.table.indexOf(k);if(i>=0){s.table.splice(i,1);s.out.push(k)}})}
+/* a card put away too early comes back with the one that needs it, once */const rend=(s,n,r=SC()?.rend)=>{for(const k of r?.[n]||[]){s.rendu=s.rendu||[];if(s.rendu.includes(k))continue;s.rendu.push(k);if(s.out.includes(k)){s.out=s.out.filter(x=>x!=k);s.table.push(k)}}};
+function take(n,anim){const s=S(),c=C(n);let perdu=0;if(c.t!='no')s.no=0;else s.no=(s.no||0)+1;s.seen.push(n);if(c.t=='no'){s.out.push(n);sfx.bad();perdu=blind()}else{s.table.push(n);sfx.flip();(c.out||[]).filter(k=>!(SC()&&C(k).t=='obj')).forEach(k=>{const i=s.table.indexOf(k);if(i>=0){s.table.splice(i,1);s.out.push(k)}});rend(s,n)}
  log(n);if(c.bag&&!s.bag.length){s.bag=['on',...st().bag.items.filter(i=>i.n&&!i.later).map(i=>i.n)];unlock('bag')}if(c.t=='gear')unlock('machine');if(s.seen.length>5)unlock('notes');
  save();game();V={n,fresh:!anim,got:C(n).t=='obj',perdu};D=null;overlay()}
 /* where is something still waiting? the seen card whose own hint leads to a card or a machine that can be reached now */
@@ -281,7 +282,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-seat]');if
  if(d.obj){sfx.flip();const r=D&&D.k=='sac'?D:null;D=null;V={n:+d.obj,ret:r};return overlay()}if(d.prend)return montre(+d.prend,+(d.u||D.u));if(d.pf2){const n=+d.pf2,k=SC().proof[D.o+','+D.u].k;D.err='';D.sel=D.sel.includes(n)?D.sel.filter(x=>x!=n):[...(k>1?D.sel.slice(-(k-1)):[]),n];sfx.click();return overlay()}
  if(d.x)return DO[d.x](d.a);if(d.act)return acts[d.act](b);if(d.pg){PG=d.pg;RE=null;sfx.click();scrollTo(0,0);return overlay()}if(d.go)return sfx.click(),start(d.go);if(d.re){if(G.s[d.re]?.end)return anew(d.re);D={k:'restart',id:d.re};return overlay()}if(d.lng)return sfx.click(),acts.lang(+d.lng);
  if(d.grp){sfx.flip();D={k:'grp',id:+d.grp};return overlay()}if(d.gc){sfx.flip();V={n:+d.gc,g:D.id};D=null;return overlay()}
- if(d.card){sfx.flip();D=null;V={n:+d.card};return overlay()}if(d.peek){D=null;V={n:+d.peek,peek:true};sfx.lay();return overlay()}
+ if(d.card){sfx.flip();D=null;V={n:+d.card};const q=d.revu&&SC()?.revu?.[d.card];if(q)V.lens={x:q[0],y:q[1]};return overlay()}if(d.peek){D=null;V={n:+d.peek,peek:true};sfx.lay();return overlay()}
  if(d.back){const n=+d.back,s=S();s.out=s.out.filter(x=>x!=n);s.table.push(n);save();sfx.lay();return overlay()}
  if(d.two){V.two=+d.two;V.flip2=false;V.fresh=false;sfx.flip();return overlay()}
  if(d.pick){const n=+d.pick;sfx.click();D=D.k=='hint'?{k:'hint',n,l:lit(n)}:{k:'mach',n};return overlay()}
@@ -315,6 +316,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)G.at&&save(
 const keepAll=()=>{try{if(!window.claude)navigator.storage?.persist?.()}catch(e){}};
 function tick(d=1){if(!G.at)return;const s=S();if(!s.run||s.end)return;if(d&&(D&&['pause','rules','end','restart'].includes(D.k)||document.hidden))return;s.t+=d;const e=$('#time');if(e){$('b',e).textContent=clock();e.classList.toggle('late',!s.free&&s.t>3300)}if(!s.free&&s.t>=3600&&!s.over&&!D&&!V){s.over=true;note(T('over'))}if(s.t%5==0)save()}
 setInterval(tick,1000);
-function boot(d){let g=d&&d.s?d:null;if(!g)try{g=JSON.parse(localStorage.getItem('escapade-essai-sac'))}catch(e){}if(g&&g.s)G={...G,...g};for(const k in STORIES){const r=STORIES[k].sac?.regle,s=G.s[k];if(r&&s)for(const q of['seen','table','out','log'])s[q]=s[q].filter(x=>(x.n??x)!=r)}for(const k in STORIES)if(G.s[k])G.s[k].out=G.s[k].out.filter(n=>STORIES[k].cards[n].t!='obj');document.documentElement.lang=G.lang?'fr':'en';if(G.at&&S()&&STORIES[G.at]){if(S().seen.length<2)V={n:1};else D=S().end?{k:'end',st:G.best[G.at]||1}:{k:'pause'};draw();awake()}else home()}
+function boot(d){let g=d&&d.s?d:null;if(!g)try{g=JSON.parse(localStorage.getItem('escapade-essai-sac'))}catch(e){}if(g&&g.s)G={...G,...g};for(const k in STORIES){const r=STORIES[k].sac?.regle,s=G.s[k];if(r&&s)for(const q of['seen','table','out','log'])s[q]=s[q].filter(x=>(x.n??x)!=r)}/* games begun before the trunk came back by itself */{const s=G.s.p;if(s?.seen.includes(23)&&!s.seen.includes(27))rend(s,23,STORIES.p.sac.rend)}for(const k in STORIES)if(G.s[k])G.s[k].out=G.s[k].out.filter(n=>STORIES[k].cards[n].t!='obj');document.documentElement.lang=G.lang?'fr':'en';if(G.at&&S()&&STORIES[G.at]){if(S().seen.length<2)V={n:1};else D=S().end?{k:'end',st:G.best[G.at]||1}:{k:'pause'};draw();awake()}else home()}
 window.claude?.hot?.snapshot?.(()=>G);
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
