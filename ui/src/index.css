@@ -679,3 +679,5 @@ body:has(.face2-,.duo2-,.tray-) .view{visibility:hidden}
 @media(min-width:700px) and (max-aspect-ratio:1/1){.home- main{justify-content:space-between}.home- header p{font-size:25px}.home- main small{font-size:18px}.home- main b{font-size:29px}.home- main>button{font-size:20px}.ordre- :is(p,dt,dd){font-size:21px}}
 .enq- .ordre- dt{font-size:inherit}
 .enq- .endd .nums dt{font:400 15px/1.2 var(--type)}.enq- .endd .nums dd{font:400 27px/1.15 var(--type)}.enq- .endd .stars{color:#1c1b1a}
+.perdu-{position:relative;height:0;z-index:6;width:max-content;margin-inline:auto}.perdu- .perd-{position:absolute;right:auto;left:50%;top:auto;bottom:14px;translate:-50%;white-space:nowrap;width:max-content}
+.enq- .slot.pf-:not(.pris-){box-shadow:0 0 0 2px var(--sel),0 4px 12px #0008}
