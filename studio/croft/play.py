@@ -156,7 +156,8 @@ class Game:
             n=re.sub(r'\D','',a);d=g.has('D4')
             if n=='31':return g.add('B2')
             if n=='47':return ['« Le 47 de quelle rue ? » demande le cocher.']
-            if n=='63':return g.add('F1') if g.has('E4') else [ROW('F1','Le 63, sans la dernière valve')] if d else [ROW('F1','Le 63, avant d’avoir vu le registre')]
+            if d and not g.has('E4') and n in('33','41','58','63','73'):return [ROW('F1','Une maison du registre, sans la dernière valve')]
+            if n=='63':return g.add('F1') if g.has('E4') else [ROW('F1','Une maison du registre, sans la dernière valve')] if d else [ROW('F1','Le 63, avant d’avoir vu le registre')]
             if n in('38','72'):return [ROW('C3',f'Le {n}, donné au cocher')]
             if g.blink.get('r15') and not(n in('73',) or d and n in('33','41','58') or n and int(n) in HS):g.err+=1;return ['CARTE ROUGE',ROW('C3','Une deuxième mauvaise maison')]
             if not(n=='73' or d and n in('33','41','58') or n and int(n) in HS):g.blink['r15']=1
@@ -227,7 +228,7 @@ class Game:
             if i=='B7':
                 f=sorted(set(x for x in num if 1<=x<=5))
                 if len(f)!=2:return ['Il faut deux plis différents.']
-                o=['Pliée, la lettre dit : '+' '.join(''.join(x[:f[0]]+x[f[1]:]) for x in ROWS)];return o+win() if f==[1,5] else o+['Cela ne veut pas dire grand-chose.']
+                o=['Pliée, la lettre dit : '+' '.join(''.join(x[:f[0]]+x[f[1]:]) for x in ROWS)];return o+win()+([ROW('B7','Ensuite, si sa fenêtre a déjà répondu')] if 'C5!' in g.ok else []) if f==[1,5] else o+['Cela ne veut pas dire grand-chose.']
             if i=='A9':
                 if not g.has('D4'):return [ROW('A9','Avant d’avoir vu le registre')]
                 P={**{str(k):v for k,v in {**HS,**BL}.items()},**LM};r=r.replace('’',"'");f=sorted((r.find(k),k) for k in P if k in r);f=[k for _,k in f]
