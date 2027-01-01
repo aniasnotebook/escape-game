@@ -27,13 +27,13 @@ def story_files():
     """the stories; with DRAFT=1, a story in src/drafts takes the place of the one with the same first number"""
     at = {os.path.basename(f)[0]: f for f in glob.glob(f'{D}/src/stories/*.js')}
     if os.environ.get('DRAFT'): at |= {os.path.basename(f)[0]: f for f in glob.glob(f'{D}/src/drafts/*.js')}
-    return [at[k] for k in sorted(at) if '--page' not in sys.argv or k in '01']  # the trial page carries the practice case and the manor
+    return [at[k] for k in sorted(at) if '--page' not in sys.argv or k in '013']  # the trial page carries the practice case and the manor
 
 def script():
     stories = '\n'.join(open(f, encoding='utf8').read() for f in story_files())
     pos = json.dumps(json.loads(read('src/positions.json')), separators=(',', ':'))
     hi = json.dumps([os.path.basename(f)[:-6] for f in sorted(glob.glob(f'{D}/img/*_x.jpg'))])
-    return read('src/ui.js') + f"\n{{\nconst POS={pos},HI={hi};\n{read('src/helpers.js')}\n{stories}\n{read('src/affaires.js')}\n{read('src/patrol.js')}\n{read('src/app.js').replace('//MOVES',read('src/sac.js')+read('src/moves.js')+read('src/lamps.js'))}}}\n"
+    return read('src/ui.js') + f"\n{{\nconst POS={pos},HI={hi};\n{read('src/helpers.js')}\n{stories}\n{read('src/affaires.js')}\n{read('src/patrol.js')}\n{read('src/app.js').replace('//MOVES',read('src/sac.js')+read('src/moves.js')+read('src/lamps.js')+read('src/lampes.js'))}}}\n"
 
 def used(js, css):
     """every picture the stories and the style ask for"""
@@ -56,14 +56,26 @@ def small(names):
 
 DESC = "Escape games for the family, in English and French: a deck of cards, small machines and hints, all on one screen."
 def main():
-    js, css = script(), '@layer theme,base,game,components,utilities;\n@layer game{\n' + read('src/style.css') + '\n' + read('src/manor.css') + '}\n' + read('src/ui.css')
+    js, css = script(), '@layer theme,base,game,components,utilities;\n@layer game{\n' + read('src/style.css') + '\n' + read('src/manor.css') + '\n' + read('src/lampes.css') + '}\n' + read('src/ui.css')
     need = used(js, css); have = {os.path.basename(f)[:-4] for f in glob.glob(f'{D}/img/*.jpg')}; mini = sorted(n for n in need & have if not n.endswith('_x')); small(mini)
     if '--page' in sys.argv:
         out = sys.argv[sys.argv.index('--page') + 1]; os.makedirs(f'{out}/img', exist_ok=True)
         for n in used(js, css): shutil.copy(f'{D}/img/{n}.jpg', f'{out}/img/')
         for f in glob.glob(f'{D}/img/*.png'): shutil.copy(f, f'{out}/img/')
+        seul = os.environ.get('SEUL')  # SEUL=l: one adventure alone on the trial page, with only the pictures it needs
+        if seul:
+            js = js.replace('window.claude?.hot?.snapshot', f"for(const k in STORIES)if(k!='{seul}')delete STORIES[k];\nwindow.claude?.hot?.snapshot", 1)
+            t = read(os.path.relpath([f for f in story_files() if f"STORIES.{seul}=" in read(os.path.relpath(f, D))][0], D)) + read('src/lampes.js') + read('src/lampes.css') + read('src/affaires.js')
+            keep = set(re.findall(r"img/([\w-]+)\.(?:jpg|png)", t + css)) | set(re.findall(r"\b(?:img|endpic|cover|back|i):'(\w+)'", t))
+            for f in glob.glob(f'{out}/img/*.*'):
+                if os.path.splitext(os.path.basename(f))[0] not in keep: os.remove(f)
         js = js.replace('img/s/', 'img/')  # one size of picture is enough there: fewer files to send
         shutil.copytree(f'{D}/img/m', f'{out}/img/m', dirs_exist_ok=True)  # the parts of the machines
+        if seul:
+            used_m = set(re.findall(r"[\w-]+\.(?:webp|jpg)", js + css)) | {f'm{k}.webp' for k in ('tower', 'chimney', 'bridge', 'clock', 'gas', 'house', 'block')} | {f'v{k}.webp' for k in (0, 2, 3, 4, 5, 'ok', 'plan')} | {'lwall.jpg', 'lwallt.jpg', 's0.webp', 'disc.webp'}
+            drop = re.compile(r'^(b\d|hat|l\d|la|lb|w[A-Z]|rod|pt\d|g\d|gc|go|case|box|wd|mur-|sc-|mseat|mkraft|pdrum|pplate|pyard|plock|plamp|v1|v6|v7|s1|s2|s3|glim)')
+            for f in glob.glob(f'{out}/img/m/*'):
+                if drop.match(os.path.basename(f)): os.remove(f)
         write(f'{out}/index.html', f'''<!DOCTYPE html>
 <html lang="en">
 <head>
