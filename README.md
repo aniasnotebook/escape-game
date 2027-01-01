@@ -30,7 +30,7 @@ For 1 to 6 players, adults and older teenagers, up to 60 minutes each. A tablet 
 
 After the first visit it also plays without a connection. It remembers where you stopped, on that device.
 
-**3. Play the practice case first.** *The attic trunk* takes five minutes. Choose *With the guide* and the game points at what to touch, or *Without the guide* to work it out yourselves, with a nudge if you are stuck.
+**3. Play the practice case first.** *The attic trunk* shows you what to touch during its first, easy part. Then the guide leaves, and the rest of the case is yours, with a nudge if you are stuck.
 
 ## How to play
 
