@@ -168,3 +168,14 @@ Goal: 8 everywhere, no riddle under 7, "we would pay" at 7 or more, two rounds i
 - Train, story: who came into the compartment, when, and from where now agrees with the night round; the marker no longer leaves the station before the players do; the card of the meeting no longer speaks of a stop already behind them; the slip is no longer said to be handwritten.
 - London, story: the first valve comes back out of the lock; the door's note no longer speaks as its owner; the crank is taken off the wall; "say it back" has one meaning only.
 - Not solved: walks and the last steps still keep one player busy and the others watching; the regular finds London too easy (strip, inks, rods and letter can be found by trying everything); pictures "stiffer" than the published cards.
+
+## Trial of the manor without sums: five testers (1 January 2027)
+Two players who did not know the answers finished alone, without hints: 22:11 on a phone, 22:44 on a computer. Marks out of 10:
+
+| | fun | clarity | story | pictures | interface |
+|---|---|---|---|---|---|
+| phone | 8 | 6 | 9 | 8 | 7 |
+| computer | 9 | 8 | 8 | 7 | 7 |
+| pictures and interface | 7 | 6 | 8 | 7 | 6 |
+
+One more went through every possible outcome: the story holds together. Fixed after them: the envelope of the letter could be lost for good; names under the suspects were unreadable; the report opened half way down without its close button; cut buttons; hints that spoke of things not found yet; the same wrong key counted twice; « − 1 min » shown without a timer; chairs of the table plan did not answer a tap.

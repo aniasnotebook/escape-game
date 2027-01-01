@@ -33,7 +33,7 @@ def script():
     stories = '\n'.join(open(f, encoding='utf8').read() for f in story_files())
     pos = json.dumps(json.loads(read('src/positions.json')), separators=(',', ':'))
     hi = json.dumps([os.path.basename(f)[:-6] for f in sorted(glob.glob(f'{D}/img/*_x.jpg'))])
-    return read('src/ui.js') + f"\n{{\nconst POS={pos},HI={hi};\n{read('src/helpers.js')}\n{stories}\n{read('src/patrol.js')}\n{read('src/app.js').replace('//MOVES',read('src/sac.js')+read('src/moves.js')+read('src/lamps.js'))}}}\n"
+    return read('src/ui.js') + f"\n{{\nconst POS={pos},HI={hi};\n{read('src/helpers.js')}\n{stories}\n{read('src/affaires.js')}\n{read('src/patrol.js')}\n{read('src/app.js').replace('//MOVES',read('src/sac.js')+read('src/moves.js')+read('src/lamps.js'))}}}\n"
 
 def used(js, css):
     """every picture the stories and the style ask for"""
