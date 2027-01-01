@@ -44,12 +44,13 @@ def body(i):
 class Game:
     def __init__(g):g.s=['A1'];g.ok=set();g.hint={};g.err=0;g.n=0;g.end=False;g.turnerr=0;g.blink={}
     has=lambda g,i:i in g.s
-    bag=lambda g:[i for i in g.s if i in OBJ and C.TOOLS[OBJ[i]][1] not in g.s]
+    bag=lambda g:[i for i in g.s if i in OBJ and C.TOOLS[OBJ[i]][1] not in set(g.s)|g.ok]
     def add(g,i):
         if g.has(i):return ['Vous avez déjà cette carte : '+i]
         g.s.append(i);return g.show(i)
     def show(g,i):
         o=body(i)
+        if i=='A8' and 'D3!' in g.ok:o=[o[0],ROW('A8','Texte de la carte, après D3')]
         if 'back' in ST[i]:o.append('(Cette carte a un dos : "dos '+i+'")')
         if i in ROOM:o.append('À voir ici : '+' ; '.join(ROOM[i]))
         o+=g.extra(i);return o
@@ -108,7 +109,8 @@ class Game:
         if c=='bouton':
             b=dict(g.buttons())
             if up not in b:return ['Pas de bouton sur cette carte pour l’instant.']
-            return g.add({'A1':'A2','A8':'A3','A10':'A11','B5':'B6','D3':'E1','E1':'E2','E3':'E4','C4':'C5','F2':'F3'}[up])
+            z=[x for x in('A8','A3') if up=='A10' and not g.has(x)]
+            return sum([['Mlle Clearwell vous montre :']*(j==0)+g.add(x) for j,x in enumerate(z)],[])+g.add({'A1':'A2','A8':'A3','A10':'A11','B5':'B6','D3':'E1','E1':'E2','E3':'E4','C4':'C5','F2':'F3'}[up])
         if c=='toucher':
             m=re.match(r'(\w+)\s*:?\s*(.+)',a)
             if not m or m[1].upper() not in ROOM or not g.has(m[1].upper()):return ['On touche une chose dans un lieu que vous avez : "toucher A2 : tiroirs".']
@@ -136,15 +138,17 @@ class Game:
             n=re.sub(r'\D','',a);d=g.has('D4')
             if n=='31':return g.add('B2')
             if n=='47':return g.add('C4')
-            if n=='63':return g.add('F1') if d else [ROW('F1','Le 63, avant d’avoir vu le registre')]
+            if n=='63':return g.add('F1') if d or g.has('E4') else [ROW('F1','Le 63, avant d’avoir vu le registre')]
             if n in('38','72'):return [ROW('C3',f'Le {n}, donné au cocher')]
+            if g.blink.get('r15') and not(n in('73',) or d and n in('33','41','58') or n and int(n) in HS):g.err+=1;return ['CARTE ROUGE',ROW('C3','Une deuxième mauvaise maison')]
+            if not(n=='73' or d and n in('33','41','58') or n and int(n) in HS):g.blink['r15']=1
             return g.red('R19' if n=='73' else 'R16' if n=='33' and d else 'R17' if n=='41' and d else 'R18' if n=='58' and d else 'R21' if n and int(n) in HS else 'R15')
         if c=='porte':
             if not g.door():return ['Aucune porte à choisir pour l’instant.']
-            return g.add('D1') if re.sub(r'\D','',a)=='72' else g.red('R20')
+            return g.add('D1') if re.sub(r'\D','',a)=='72' else (g.red('R20') if not g.blink.get('r20') and not g.blink.update(r20=1) else ['CARTE ROUGE',ROW('C5','Une deuxième mauvaise porte')])
         if c=='indice':
             if not g.has(up):return ['Vous n’avez pas cette carte.']
-            if {'A5':'A10','A10':'A11','B1':'B2','B3':'B5','B5':'B6','C4':'C5','D5':'E3','E1':'E2','E3':'E4','F1':'F2','F2':'F3'}.get(up) in g.s or up in('B7','B8','C2') and up+'!' in g.ok:return ['C’est déjà fait.']
+            if {'A2':'A11','A6':'A10','B2':'B5','A11':'C2' if all(map(g.has,('A12','B1','C1'))) else '','B6':'B8' if g.has('B7') else '','C5':'D1','D3':'E1','D4':'F1','E2':'F3' if 0 else '','A5':'A10','A10':'A11','B1':'B2','B3':'B5','B5':'B6','C4':'C5','D5':'E3','E1':'E2','E3':'E4','F1':'F2','F2':'F3'}.get(up) in g.s or up in('B7','B8','C2') and up+'!' in g.ok or up in('A7','C1') and 'C2!' in g.ok or up=='A4' and 'C3!' in g.ok or up=='A9' and g.has('C4') and not g.has('D4'):return ['C’est déjà fait.']
             s=ST[up];sg=s.get('stages',[]);h=s.get('hints')
             if up=='A2':h=sg[0][1] if any(x not in g.s for x in('A4','A5','A6','A7','A8','A9')) else sg[1][1]
             elif up=='C5':h=sg[2 if 'C5!' in g.ok else 1 if 'B7!' in g.ok else 0][1]
@@ -189,14 +193,15 @@ class Game:
                         q=(4,6) if k==3 else (rd.randint(2,6),rd.randint(2,6))
                         if k!=3 and (q==(4,6) or q==prev):continue
                         o+=[q,q] if k==1 else [q];prev=q
+                    g.blink.setdefault('vu',set()).update(o[:8])
                     return [f'Fenêtre {n[0]} : '+' / '.join(f'{x} éclats, pause, {y} éclats' for x,y in o[:8])]
                 if 'envo' in r:
                     if n==[4,6]:return win()
-                    g.err+=1;return [ROW('C5','Aucune réponse')]
+                    g.err+=1;return [ROW('C5','Réponse d’une autre fenêtre' if tuple(n) in g.blink.get('vu',()) else 'Aucune réponse')]
                 return ['"suivre 3" ou "envoyer 2 5"']
             if i=='D3':
                 if not g.has('D2'):return [ROW('D3','Sans le dessin')]
-                if 'aucun' in r:return win()+['Mlle Clearwell : '+ROW('D3','Mlle Clearwell, ensuite')]
+                if 'aucun' in r:return win()+[ROW('D3','Mlle Clearwell, ensuite')]
                 g.err+=1;return [ROW('D3','Erreur')]
             if i=='E3':
                 n=''.join(re.findall(r'[gd]',r))
@@ -210,7 +215,7 @@ class Game:
                 q=set(p[0].upper().split());e=[]
                 if q!={'D3','E2'}:e.append(ROW('F3','Erreur, un papier' if q&{'A3','A4','A9','B1','B7','C2','D2','D4'} else 'Erreur, une seule des deux pièces' if q&{'D3','E2'} else 'Erreur, d’autres objets'))
                 elif p[1]!='b':e.append(ROW('F3','Erreur, question 2'))
-                elif p[2]!='c':e.append(ROW('F3','Erreur, question 3'))
+                elif p[2]!='c':e.append(ROW('F3','Erreur, question 3, mais le bon nom' if p[2]=='b' else 'Erreur, question 3'))
                 if e:g.err+=1;return e
                 g.end=True;g.s.append('F4');return ['FIN']+[strip(x) for x in ST['F4']['end']]
             return ['Rien à résoudre sur cette carte.']
