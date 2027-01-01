@@ -148,3 +148,13 @@ body[data-look=manor] .slots{padding:14px 10px 18px!important;border-radius:4px}
 
 /* the plate of this story, for the words said in a room */
 body[data-look=manor]{--pl-img:url(img/manor-plate.png) 76 fill stretch}
+/* La malle: the same cards, in the green of the trunk. Red is kept for the ink */
+body[data-ton=malle]{--pl-img:url(img/malle-plate.png) 76 fill stretch}
+body[data-ton=malle] .front .txt{border-image:url(img/malle-plate.png) 76 76 76 76 fill stretch!important}
+body[data-ton=malle] .front .txt.lay h4{color:#47603a;border-color:#47603a66}body[data-ton=malle] .front .txt.lay h5{background:#47603a}body[data-ton=malle] .card:not(.rule) .front .txt.lay h4+p{border-color:#47603a66}
+body[data-ton=malle] .pap.p15{left:12cqw;right:11cqw;top:20cqw;font:400 5.1cqw/1.5 'Petit Formal Script',cursive;color:#1d2433}
+body[data-ton=malle] .pap.p15 p{margin:0 0 4cqw}body[data-ton=malle] .pap.p15 .av{font-size:6.6cqw}
+body[data-ton=malle] .pap.p15 .ed{position:relative;text-align:center;margin:5cqw 0 11cqw;line-height:1.3}body[data-ton=malle] .pap.p15 .ed b{display:block;font:700 13cqw/1.25 Caveat,cursive;letter-spacing:.02em}
+body[data-ton=malle] .pap.p15 .redx{position:absolute;left:8cqw;right:6cqw;top:6.2cqw;height:auto;aspect-ratio:2/.86;background:url(img/encre.png) center/100% 100% no-repeat;inset-block-end:auto}
+body[data-ton=malle] .lens .pap.p15 .redx{display:none}body[data-ton=malle] .lens .pap{color:#3a0d10}
+body[data-ton=malle] .front>.lens{z-index:2}body[data-ton=malle] .front>.rim{z-index:3}body[data-ton=malle]{--pl-t:#47603a}

@@ -27,7 +27,7 @@ def story_files():
     """the stories; with DRAFT=1, a story in src/drafts takes the place of the one with the same first number"""
     at = {os.path.basename(f)[0]: f for f in glob.glob(f'{D}/src/stories/*.js')}
     if os.environ.get('DRAFT'): at |= {os.path.basename(f)[0]: f for f in glob.glob(f'{D}/src/drafts/*.js')}
-    return [at[k] for k in sorted(at) if '--page' not in sys.argv or k == '1']  # the trial page carries the manor only
+    return [at[k] for k in sorted(at) if '--page' not in sys.argv or k in '01']  # the trial page carries the practice case and the manor
 
 def script():
     stories = '\n'.join(open(f, encoding='utf8').read() for f in story_files())

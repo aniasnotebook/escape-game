@@ -1,7 +1,7 @@
 /* the trial: search a room, pick up, show, prove, confront, open, at three sizes; pictures in $OUT */
 const {chromium}=require('playwright'),{serve}=require('./lib'),O=process.env.OUT;
 (async()=>{const s=await serve(),b=await chromium.launch(),U=`http://localhost:${s.address().port}/`;
-await Promise.all([[390,844,'p'],[1280,800,'d'],[844,390,'l']].map(async([w,h,k])=>{const p=await b.newPage({viewport:{width:w,height:h},hasTouch:k!='d'}),E=[];p.on('pageerror',e=>E.push(e.message));p.setDefaultTimeout(5000);let i=0;const shot=(n,t=650)=>p.waitForTimeout(t).then(()=>p.screenshot({path:`${O}/${k}-${String(i++).padStart(2,'0')}${n}.png`})),ok=(c,m)=>{if(!c)E.push('FAIL '+m)},name=async()=>(await p.locator('.view').getAttribute('data-v')).split('.')[0];
+await Promise.all([[390,844,'p'],[1280,800,'d'],[844,390,'l']].map(async([w,h,k])=>{const p=await b.newPage({locale:'fr-FR',viewport:{width:w,height:h},hasTouch:k!='d'}),E=[];p.on('pageerror',e=>E.push(e.message));p.setDefaultTimeout(5000);let i=0;const shot=(n,t=650)=>p.waitForTimeout(t).then(()=>p.screenshot({path:`${O}/${k}-${String(i++).padStart(2,'0')}${n}.png`})),ok=(c,m)=>{if(!c)E.push('FAIL '+m)},name=async()=>(await p.locator('.view').getAttribute('data-v')).split('.')[0];
  const card=async n=>p.click(`.table [data-card="${n}"]`,{position:{x:16,y:14}}),shut=async()=>{await p.click('.view .cx');await p.waitForTimeout(450)},main='.view .main-';
  /* what is looked at must be well inside the picture */
  const seen=([x,y],n)=>{const v=p.viewportSize(),a=x/v.width,b=y/v.height;ok(a>.04&&a<.96&&b>.04&&b<.93,n+' out of the picture '+a.toFixed(2)+' '+b.toFixed(2))},mid=async(z,n)=>{const r=await z.boundingBox();seen([Math.min(r.x+r.width/2,p.viewportSize().width*.9),r.y+r.height/2],n)};
