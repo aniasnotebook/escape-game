@@ -754,7 +754,7 @@ body[data-ton=lampe].play .zoom- .fd-mur .fond-,body[data-ton=lampe] .fond-{back
 .front>.lc-plan{position:absolute;left:7.3cqw;top:31cqw;width:85.4cqw;height:85.4cqw;z-index:1}.lc-plan svg{width:100%;height:100%}.lc-rn{font:600 9.5px 'La Belle Aurore',cursive;fill:#28407a;stroke:#f6efdc;stroke-width:2.6px;paint-order:stroke;text-anchor:start}
 .front>.lc-pts{position:absolute!important;left:7.7cqw!important;top:43cqw!important;width:84.6cqw!important;height:44.7cqw!important;inset-inline-end:auto;z-index:1}
 .front>.lc-faits{position:absolute;left:9cqw;right:9cqw;top:44cqw;z-index:1;font:700 6cqw/1.2 Caveat,cursive;color:#1c2c6e}.lc-faits p{margin:0 0 4cqw;padding-bottom:3cqw;border-bottom:.3cqw dashed #1c2c6e66}
-.front>.lc-bande{position:absolute;left:8cqw;top:12cqw;width:84cqw;height:118cqw;z-index:1}.lc-bande text{font:400 34px 'Special Elite',monospace;fill:#1c1b1a}
+.front>.lc-bande{position:absolute;left:10cqw;top:29cqw;width:66cqw;height:90cqw;z-index:1}.lc-bande text{font:400 34px 'Special Elite',monospace;fill:#1c1b1a}
 /* the letter: six strips, five creases */
 .lc-let{position:relative;display:grid;grid-template-columns:repeat(6,auto);width:fit-content;font-family:'La Belle Aurore',cursive;color:#1d2f57;white-space:nowrap}.lc-let>div{border-right:1px dashed #b9ab90;overflow:hidden}.lc-let>div:nth-of-type(6){border:0}.lc-let p{margin:0;line-height:2.1}.lc-let .c0,.lc-let .c3{text-align:right}.lc-let .c1,.lc-let .c4{text-align:left}
 .lc-let .cache{display:none}.front>.lc-let{position:absolute;z-index:1;left:8.4cqw;top:17cqw;font-size:3.3cqw}.front>.lc-let p{line-height:2.9;padding:0 .3cqw}.front>.lc-let.pliee{font-size:5.4cqw;left:14cqw}.front>.lc-let.pliee p{line-height:1.7}

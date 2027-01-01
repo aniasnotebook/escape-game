@@ -63,7 +63,17 @@ msg('Les derniers',[('R19','Un entrepôt vide',K(74),'An empty warehouse at nigh
 ('R10','Trop fort',K(30),'Lamp number one on the window sill of the parlour, seen from close, with one tiny crack in its glass, and the crank lying next to it.','Le socle rouge, et une petite fêlure.'),
 ('C1','La vitre bleue',K(8),'The blue glass, large, lying on the green cloth. Remove the hook, the books and the small lamp.','Posée sur le tissu vert.')],['une','mani','bleue','salon','drap'],'3',2)
 # a correction: the received picture goes back alone, and only what breaks the story changes
-FIX={'08':dict(img='recus/08-A6-A7-A11.webp',fr='Deux détails contredisent l’énigme des vis : la pointe du tournevis doit être ébréchée, et il faut cinq vis, pas six.',c='''IMAGE ATTACHED
+FIX={'11':dict(img='recus/11-B1-B3-B4.webp',fr='Le bout de la manivelle est creux. Il doit être plein et carré, pour entrer dans le trou carré de l’enseigne.',c='''IMAGE ATTACHED
+One finished illustration, made of three separate portrait panels side by side.
+
+TASK
+Give back exactly the same picture: same drawing, same colors, same light, same objects in the same places, same ink and watercolor technique. Change only this one thing:
+In the right panel, the steel end of the crank is hollow. Replace this hollow hexagonal block by a solid, straight, square steel bar, like a thick square peg, as wide as the rod and about three times as long as it is wide. Its flat end face is a full, plain square of steel. There is no hole anywhere in the crank: this peg goes into the square hole of the wooden base of the middle panel.
+Everything else stays the same, in all three panels: the unrolled paper, the green lantern and its base, the floor, the shelves, the counter, the wooden grip and the bent rod of the crank.
+
+FORMAT
+One single image, aspect ratio 16:9, landscape, in 4K (highest resolution available), with the same three panels separated by the same thin plain white vertical lines. No border, no frame, no writing, no people, no animals.'''),
+'08':dict(img='recus/08-A6-A7-A11.webp',fr='Deux détails contredisent l’énigme des vis : la pointe du tournevis doit être ébréchée, et il faut cinq vis, pas six.',c='''IMAGE ATTACHED
 One finished illustration, made of three separate portrait panels side by side.
 
 TASK
