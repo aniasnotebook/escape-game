@@ -88,7 +88,7 @@ def step(s):
     if 'back' in s:rows.insert(0,('Le dos de la carte',c['back'],s['back']))
     if 'end' in s:
         o=OC['70']['end'].split('<br>');rows=[('La fin, '+str(i+1),o[i],x) for i,x in enumerate(s['end'])]
-    if rows:h+='<div class="sec">Textes autour de la carte</div>'+table(['','Avant','Après'],rows,[18,41,41])
+    if rows:h+='<div class="sec">Petits textes affichés pendant le jeu</div>'+table(['','Avant','Après'],rows,[18,41,41])
     oh=(c or {}).get('h') or ['','','']
     if 'hints' in s:h+='<div class="sec">Indices</div>'+table(['','Avant','Après'],[(LV[i],oh[i],x) for i,x in enumerate(s['hints'])],[18,41,41])
     for k,(when,hs) in enumerate(s.get('stages',[])):
@@ -138,6 +138,7 @@ def main():
     P=[('go','Commencer ici'),('ch','Dos, tableau, établi')]+[(c[0].lower(),f'{c[0]}. {c[1]}') for c in T.CH]+[('r','Cartes rouges'),('z','Dessins d’énigmes')]
     BO=[]   # path, page, title, w, body
     BO.append(('Main','go','Commencer ici',*extra.start(sys.modules[__name__])));BO+=extra.choices(sys.modules[__name__])
+    BO.append(('A0','a','A0 · L’ordre de mission',*extra.order(sys.modules[__name__])))
     for s in T.S:b,w=step(s);BO.append((s['id'],s['id'][0].lower(),f'{s["id"]} · {s["name"]}',b,w))
     for r in T.R:b,w=red(r);BO.append((r[0],'r',f'{r[0]} · {r[4]}',b,w))
     BO.append(('Z1','z','Z1 · Dessins d’énigmes à refaire',*extra.parts(sys.modules[__name__])))

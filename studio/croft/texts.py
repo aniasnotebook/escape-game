@@ -13,26 +13,29 @@ CH=[('A','Le salon','Le début. On ne peut ouvrir que la lampe 38.',''),
 ('E','La première lampe','S’ouvre avec D3. La maison F1 peut se visiter avant ou après.',''),
 ('F','La dernière nuit','F1 s’ouvre avec D4. F2 demande aussi la valve de E4.','')]
 
+# the two screens read before the first card, written like the manor's in src/affaires.js
+AFF=dict(n='Les lampes Croft',but='Trouver qui vole les lampes.',
+ x='Londres, novembre 1895. Huit lampes ont été volées. Chacune est revenue le lendemain devant la porte de son propriétaire, réparée. L’homme qui les a fabriquées a disparu depuis dix ans.',
+ m='Trouver le voleur, et comprendre pourquoi il répare.',d='Une heure, avant le prochain vol.')
+
 S=[]
 def st(id,card,name,tags,**k):S.append(dict(id=id,card=card,name=name,tags=tags,**k))
 
 # ---------------------------------------------------------------- A
 st('A1',1,'Les lampes Croft',['début'],
- new=('Les lampes Croft','Londres, novembre 1895',[N('Un mot vous attend sous la porte.'),'« À Londres, huit personnes se sont fait voler une lampe. Le lendemain matin, chacune l’a retrouvée devant sa porte, réparée ! Notre nom est gravé dessus. Cela fait rire la police. Pas moi. Venez, je vous prie.<br>Ada Croft, fille du lampiste »']),
+ new=('Les lampes Croft','Londres, novembre 1895',[N('Un soir de brouillard. Ada Croft, la fille d’un lampiste, vous ouvre avant même que vous ne frappiez.'),'« Entrez, détectives, je vous attendais ! Huit personnes se sont fait voler une lampe. Le lendemain matin, chacune l’a retrouvée devant sa porte… réparée ! Notre nom est gravé dessus. La police trouve cela très drôle. Pas moi ! »']),
  flow=['Première carte. Le temps ne tourne pas encore.','Bouton : « Commencer ». Il ouvre A2.'],
- rows=[('Accueil, accroche','Qui vole une lampe pour la réparer ?','Qui vole une lampe pour la réparer ?'),
-  ('Accueil, résumé','Quelqu’un vole des lampes laides et sans valeur dans tout Londres, puis les rapporte réparées. Toutes ont été faites par un homme disparu depuis dix ans.','Dans tout Londres, quelqu’un vole des lampes laides et sans valeur, puis les rapporte réparées. Le même homme les a toutes fabriquées, et il a disparu depuis dix ans.')],
- draw='Rien à changer : la lampe sur le seuil, et le mot posé à côté.')
+ draw='À refaire : la porte de Mlle Croft, entrouverte, et le salon éclairé derrière. Enlever le mot, et la lampe 38 : elle est déjà sur la table du salon.')
 
 st('A2',10,'Le salon de Mlle Croft',[LI],
- new=('Le salon de Mlle Croft','',['« Un voleur qui répare ! dit Mlle Croft. On m’a ri au nez… Mon père a fait toutes ces lampes, et il a disparu depuis dix ans. »',N('Sur la table, une des huit lampes, revenue ce matin. L’autre, près de la fenêtre, est celle de Mlle Croft. Par terre, un tournevis qui n’est à personne.'),M('Trouvez le voleur, et pourquoi il répare.')]),
- flow=['Bouton 1 : « Prendre les deux papiers ». Mlle Croft donne A3 et A4.','Bouton 2 : « Fouiller le salon ». On y trouve A5 sur la table, A6 par terre, A7 et A8 près de la fenêtre, A9 au mur.','A6 et A7 vont dans le sac.','Ensuite : essayer un outil du sac sur une lampe.'],
+ new=('Le salon de Mlle Croft','',['« Un voleur qui répare ! dit Mlle Croft. Et mon père, qui a fait toutes ces lampes, a disparu depuis dix ans. »',N('Sur la table, une des huit lampes, revenue ce matin. À côté, un tournevis, que le voleur a oublié en la rapportant. L’autre lampe, près de la fenêtre, est celle de Mlle Croft.'),M('Trouvez le voleur, et comprenez pourquoi il répare.')]),
+ flow=['Bouton 1 : « Prendre les deux papiers ». Mlle Croft donne A3 et A4.','Bouton 2 : « Fouiller le salon ». On y trouve A5 et A6 sur la table, A7 et A8 près de la fenêtre, A9 au mur.','A6 et A7 vont dans le sac.','Ensuite : essayer un outil du sac sur une lampe.'],
  rows=[('Si on touche le fauteuil','','Un bon fauteuil. Ce soir, personne n’a envie de s’asseoir.'),
   ('Si on touche les tiroirs','','Des factures de lampes, rangées par année. Les dernières ont dix ans.'),
   ('Si on touche la fenêtre','','Londres, le soir. Beaucoup de fenêtres, et beaucoup de lampes.')],
- stages=[('Tant qu’il reste quelque chose à trouver',['Que vous montre Mlle Croft, et qu’a-t-elle oublié de ramasser ?','Regardez la table, la fenêtre, le mur et le tapis.','Il y a cinq choses à trouver : les deux lampes, le plan, la vitre rouge et le tournevis.']),
+ stages=[('Tant qu’il reste quelque chose à trouver',['Que vous montre Mlle Croft, et que voyez-vous d’autre dans son salon ?','Regardez la table, la fenêtre et le mur.','Il y a cinq choses à trouver : les deux lampes, le plan, la vitre rouge et le tournevis.']),
   ('Ensuite',['Que peut-on faire avec ce que vous avez dans votre sac ?','Le voleur a ouvert une lampe avant vous. Faites comme lui.','Utilisez le tournevis sur la lampe réparée.'])],
- draw='Enlever les dossiers rouges sur le fauteuil : on croit que c’est un indice.')
+ draw='Enlever les dossiers rouges sur le fauteuil : on croit que c’est un indice. Poser le tournevis sur la table, à côté de la lampe 38.')
 
 st('A3',13,'La coupure de journal',[PA],
  doc=('Incendie chez un chapelier','12 novembre 1885',['Hier soir, quarante chapeaux et un comptoir ont brûlé dans Orchard Street. Aucun blessé. Une lampe Croft a cédé.','« Chaque pièce a été choisie dans son atelier, pas chez nous », déclare la société Sterne & Cie, qui vend ces lampes.','Le lampiste, M. Elias Croft, et son apprenti, Ned Webb, 19 ans, sont introuvables.'],''),
@@ -53,10 +56,9 @@ st('A5',21,'La lampe réparée',['on y essaie un outil'],
  draw='Enlever le papier sur la table. C’est le modèle de toutes les lampes Croft.')
 
 st('A6',5,'Un tournevis',[OB],
- new=('Un tournevis','',['Un vieux tournevis au manche de buis. Il a tourné bien des vis, et il n’a pas fini.']),
- flow=['Trouvé par terre, dans le salon. Il va dans le sac.','Il reste dans le sac jusqu’à E1.','Il sert sur A5, puis sur la lampe de Mlle Croft, quand elle le demande.'],
+ new=('Un tournevis','',['Un vieux tournevis au manche de buis. Le voleur l’a oublié en rapportant la lampe 38. Il a tourné bien des vis, et il n’a pas fini.']),
+ flow=['Trouvé sur la table du salon, à côté de la lampe réparée. Il va dans le sac.','Il reste dans le sac jusqu’à E1.','Il sert sur A5, puis sur la lampe de Mlle Croft, quand elle le demande.'],
  hints=['Qu’est-ce qui tient avec des vis, dans ce salon ?','Le voleur a ouvert une lampe avant vous. Faites comme lui.','Utilisez le tournevis sur la lampe réparée.'],
- note='À décider : Le tournevis « n’est à personne », mais le voleur n’est jamais venu chez Mlle Croft. Je propose : « On l’a trouvé devant la porte, à côté de la lampe 38. »',
  draw='Enlever les trois vis et les dossiers : on croit que ce sont des indices.')
 
 st('A7',4,'La vitre rouge',[OB],
@@ -372,4 +374,4 @@ for s in S:
     for k in s:
         if k=='rows':s[k]=[(nom(a),o,nom(n)) for a,o,n in s[k]]
         elif k!='id':s[k]=nom(s[k])
-R=[(i,nom(t),n,im,nom(a),o,nom(x)) for i,t,n,im,a,o,x in R];RDRAW={k:nom(v) for k,v in RDRAW.items()};CH=nom(CH);PARTS=nom(PARTS)
+R=[(i,nom(t),n,im,nom(a),o,nom(x)) for i,t,n,im,a,o,x in R];RDRAW={k:nom(v) for k,v in RDRAW.items()};CH=nom(CH);PARTS=nom(PARTS);AFF={k:nom(v) for k,v in AFF.items()}
