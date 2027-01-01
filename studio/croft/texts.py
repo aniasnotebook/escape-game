@@ -213,7 +213,7 @@ st('C3',48,'Tanner Street',[EN],
  draw='Nouveau dessin : sept maisons vues de face, la nuit, aux numéros 39, 43, 45, 47, 53, 55 et 59. Hauteurs et cheminées exactes, lune à gauche, horloge à droite.')
 
 st('C4',47,'Le toit du 47',[LI],
- new=('Le toit du 47','',['Le toit sort du brouillard comme une île. Il n’y a personne, seulement une chaise de fer, et une lampe à volet tournée vers les maisons d’en face.','Sur le volet, on a écrit à la craie : « Répondez-moi comme je vous parle, et je saurai que c’est un ami. »']),
+ new=('Le toit du 47','',['Ici, vous êtes au-dessus du brouillard, sous les étoiles. Il n’y a personne, seulement une chaise de fer, et une lampe à volet tournée vers les maisons d’en face.','Sur le volet, on a écrit à la craie : « Répondez-moi comme je vous parle, et je saurai que c’est un ami. »']),
  flow=['S’ouvre avec le numéro 47.','Bouton : « Observer les fenêtres ». Il ouvre C5.'],
  rows=[('Trop tôt, sans la lettre B7','Tant de fenêtres, et toutes clignotent. Vous pourriez rester là jusqu’au matin. Quelque chose, quelque part, doit dire quoi chercher.','Supprimé. On peut observer tout de suite : ce n’est jamais une erreur.')],
  hints=['Qui peut parler à quelqu’un, d’un toit à une fenêtre, en pleine nuit ?','Sa lampe éclaire les maisons d’en face. Quelqu’un, là-bas, doit pouvoir la voir.','Observez les fenêtres d’en face.'],

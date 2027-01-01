@@ -1,5 +1,6 @@
 // node numero.js <picture.jpg> <out.jpg> <text,x,y,size,angle> …: engraves numbers on the plates left blank in a received picture (the page on localhost:8790 gives the font)
 // the text "poincons" strikes the two marks of the first valve instead (card E2)
+// F1: 63,579,959,50,3   F2: 63,740,766,50,-13
 // A1: 38,561,100,54,-2   A11: 38,394,622,52,2   E2: 1,170,577,50,-9 poincons,351,785,1,0
 const {chromium}=require('playwright'),fs=require('fs'),[,,i,o,...L]=process.argv;
 const P=`<g transform="rotate(-24) scale(.62 1.55)"><defs><path id="h" d="M-72 0A72 72 0 0 1 72 0"/><path id="b" d="M-88 0A88 88 0 0 0 88 0"/></defs>`+[['#f9dc8f',1.6],['#3a1f08',0]].map(([c,d])=>`<g transform="translate(${d} ${d})" fill="${c}"><text style="font:800 27px 'Playfair Display',serif;font-variant-numeric:lining-nums"><textPath href="#h" startOffset="50%" text-anchor="middle">E. C. 1884</textPath></text><path d="M-15 64l-4-15 9 6 10-10 10 10 9-6-4 15z M-15 66h30v5h-30z"/><text style="font:800 12px 'Playfair Display',serif"><textPath href="#b" startOffset="50%" text-anchor="middle">VU ET APPROUVÉ · STERNE &amp; CIE</textPath></text></g>`).join('')+'</g>';
