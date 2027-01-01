@@ -80,13 +80,19 @@ def paper(s):
     if i=='D2':
         b=s['doc'][2];return sh('blue',f'<div class="ps" style="top:92px;left:48px;right:46px"><h3>{amp(s["doc"][0])}</h3><p class="eli" style="font-size:24px;line-height:30px;margin-top:8px">{amp(b[0])}</p></div><img src="{pic("pn_valve.png")}" alt="" style="inset:auto;left:120px;top:372px;width:200px;height:auto"><div class="ps" style="top:632px;left:48px;right:46px"><p class="eli" style="font-size:23px;line-height:28px">{amp(b[2])}</p></div>')
     if i=='B7':
-        return sh('fold','<div class="ps" style="top:88px;left:30px;right:24px"><div class="lt">'+''.join(f'<span>{amp(c)}</span>' for r in LET for c in r)+'</div></div><div class="pb">'+''.join(para(x) for x in s['new'][2])+'</div>')
-    if i in('A9','C3'):
+        return sh('fold','<div class="ps" style="top:88px;left:30px;right:24px"><div class="lt">'+''.join(f'<span>{amp(c)}</span>' for r in LET for c in r)+'</div><i style="position:absolute;left:124px;top:0;height:344px;border-left:1.5px dashed #b9ab90"></i><i style="position:absolute;left:222px;top:0;height:344px;border-left:1.5px dashed #b9ab90"></i></div><div class="pb">'+''.join(para(x) for x in s['new'][2])+'</div>')
+    if i=='C2':
+        t,d,b,k=s['doc'];return sh('sheet',f'<div class="ps" style="top:92px"><p class="eli" style="font-size:25px;line-height:31px">{amp(b[0])}</p></div><img src="{pic("pn_dots.png")}" alt="" style="inset:auto;left:34px;top:190px;width:372px;height:197px">')
+    if i=='F3b':
+        L=next(r[2] for r in s['rows'] if r[0]=='Le bon de commande').split(' / ');h,d=L[0].split('. ',1)
+        return sh('book',f'<div class="ps" style="top:96px"><h3>{amp(h)}</h3><p style="font-size:17px;line-height:24px;margin:4px 0 8px">{amp(d)}</p>'+''.join(f'<div class="ord" style="font-size:18px;line-height:26px">{amp(x)}</div>' for x in L[1:4])+f'<p class="eli" style="font-size:27px;line-height:34px;margin-top:16px">{amp(L[4])}</p></div>')
+    if i=='A9':
         return sh('sheet',f'<div class="ps" style="top:80px"><h3>{amp(s["new"][0])}</h3></div><img src="{pic("pn_map.jpg")}" alt="" style="inset:auto;left:32px;top:132px;width:376px;height:374px"><div class="pb">'+''.join(para(x) for x in s['new'][2])+'</div>')
 def newcard(s,o=1):
     p=paper(s)
     if p:return p
-    c=OC.get(str(s['card']),{});return card(c.get('img','k71'),newdoc(s['doc']) if 'doc' in s else plate(s['new'],o))
+    c=OC.get(str(s['card']),{});im=f'sk_{s["id"]}' if s['id'] in('A10','E1','B5','B8','C3') else c.get('img','k71')
+    return card(im,newdoc(s['doc']) if 'doc' in s else plate(s['new'],o))
 def table(head,rows,ws):
     g=''.join(f'<th scope="col" style="width:{w}%">{h}</th>' for h,w in zip(head,ws));b=''
     for r in rows:
@@ -101,11 +107,12 @@ def step(s):
         h+=f'<div><p class="cap n">Dernière image</p>{card("k71","")}</div>';w+=468
     else:
         h+=f'<div><p class="cap">Avant</p>{oldcard(n)}</div><div><p class="cap n">Après</p>{newcard(s)}</div>';w+=936
+        if s['id']=='F3':h+=f'<div><p class="cap n">Le faux papier</p>{paper({**s,"id":"F3b"})}</div>';w+=468
         if 'back' in s:h+=f'<div><p class="cap n">Le dos, après</p>{card("nback3a",plate(("","",[s["back"]]),1,"bk"))}</div>';w+=468
         m={17:17,19:19,26:26,35:35,37:37,39:39,48:48,52:52,61:61,64:64,67:67}.get(n)
         if m and 'énigme' in s['tags']:
             from PIL import Image
-            iw,ih=Image.open(f'{W}/pics/m{m}.jpg').size;h+=f'<div><p class="cap">L’énigme, dessins actuels</p><img src="{pic(f"m{m}.jpg")}" alt="" style="width:400px;height:{round(400*ih/iw)}px;display:block;border-radius:22px"></div>';w+=428
+            iw,ih=Image.open(f'{W}/pics/m{m}.jpg').size;h+=f'<div><p class="cap">L’ancienne énigme</p><img src="{pic(f"m{m}.jpg")}" alt="" style="width:400px;height:{round(400*ih/iw)}px;display:block;border-radius:22px"></div>';w+=428
     h+='<div class="info"><h2>Ce qui se passe</h2>'+''.join(f'<p>{amp(x)}</p>' for x in s['flow'])+'</div></div>';w+=520
     if 'note' in s:h+=f'<div class="dr q"><b>{"Question" if s["note"][0]=="À" else "Note"}.</b> {amp(re.sub(r"^À décider : ","",s["note"]))}</div>'
     rows=list(s.get('rows',[]))
