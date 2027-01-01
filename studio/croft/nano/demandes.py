@@ -63,49 +63,7 @@ msg('Les derniers',[('R19','Un entrepôt vide',K(74),'An empty warehouse at nigh
 ('R10','Trop fort',K(30),'Lamp number one on the window sill of the parlour, seen from close, with one tiny crack in its glass, and the crank lying next to it.','Le socle rouge, et une petite fêlure.'),
 ('C1','La vitre bleue',K(8),'The blue glass, large, lying on the green cloth. Remove the hook, the books and the small lamp.','Posée sur le tissu vert.')],['une','mani','bleue','salon','drap'],'3',2)
 # a correction: the received picture goes back alone, and only what breaks the story changes
-FIX={'11':dict(img='recus/11-B1-B3-B4.webp',fr='Le bout de la manivelle est creux. Il doit être plein et carré, pour entrer dans le trou carré de l’enseigne.',c='''IMAGE ATTACHED
-One finished illustration, made of three separate portrait panels side by side.
-
-TASK
-Give back exactly the same picture: same drawing, same colors, same light, same objects in the same places, same ink and watercolor technique. Change only this one thing:
-In the right panel, the steel end of the crank is hollow. Replace this hollow hexagonal block by a solid, straight, square steel bar, like a thick square peg, as wide as the rod and about three times as long as it is wide. Its flat end face is a full, plain square of steel. There is no hole anywhere in the crank: this peg goes into the square hole of the wooden base of the middle panel.
-Everything else stays the same, in all three panels: the unrolled paper, the green lantern and its base, the floor, the shelves, the counter, the wooden grip and the bent rod of the crank.
-
-FORMAT
-One single image, aspect ratio 16:9, landscape, in 4K (highest resolution available), with the same three panels separated by the same thin plain white vertical lines. No border, no frame, no writing, no people, no animals.'''),
-'08':dict(img='recus/08-A6-A7-A11.webp',fr='Deux détails contredisent l’énigme des vis : la pointe du tournevis doit être ébréchée, et il faut cinq vis, pas six.',c='''IMAGE ATTACHED
-One finished illustration, made of three separate portrait panels side by side.
-
-TASK
-Give back exactly the same picture: same drawing, same colors, same light, same objects in the same places, same ink and watercolor technique. Change only these two things:
-1. Left panel: the flat tip of the screwdriver blade is chipped. One small, clearly visible triangular notch is missing from the middle of its straight end, outlined in the same dark ink, and the wood of the table shows through it.
-2. Right panel: in the row of small screws on the green cloth there are exactly five screws. Remove the one at the far right, and show the plain green cloth there.
-Everything else stays the same, in all three panels: the handle of the screwdriver, the red glass and its blank papers, the lamp, its glass, the blue glass, the brass valve, the folded paper and the curled strip.
-
-FORMAT
-One single image, aspect ratio 16:9, landscape, in 4K (highest resolution available), with the same three panels separated by the same thin plain white vertical lines. No border, no frame, no writing, no people, no animals.'''),
-'04':dict(img='recus/04-B6.webp',fr='Les clés ressemblent trop à l’énigme du manoir. Une petite lanterne les remplace, et les bottes portent un nouvel indice : des copeaux de laiton.',c='''IMAGE ATTACHED
-One finished illustration.
-
-TASK
-Give back exactly the same picture: same drawing, same colors, same light, same objects in the same places, same ink and watercolor technique. Change only these two things:
-1. On the brick wall, remove the wooden rail and its five keys. In their place, one small old metal lantern with glass sides hangs from a single hook. Inside it, a short unlit candle stub, and white wax that has run down the glass.
-2. Of the two boots under the table, the left one stays as it is. The right one now lies on its side, so that its whole sole faces us: the sole is white with lime, and a few tiny golden curls of brass shine between its nails.
-There is no key anywhere. Everything else stays the same: the jacket and its two elbow patches, the shelf, the stove and its pot, the camp bed, the letter, the hammer, the bucket, the ladder and the skylight.
-
-FORMAT
-One single portrait image, aspect ratio 9:16, in 4K (highest resolution available). No border, no frame, no writing, no people, no animals.'''),
-'01':dict(img='recus/01-A2-v1.webp',fr='Il reste deux détails qui contredisent l’histoire : Mlle Clearwell n’allume plus la lampe numéro 1, et il n’y a qu’une feuille sur la table.',c='''IMAGE ATTACHED
-One finished illustration.
-
-TASK
-Give back exactly the same picture: same drawing, same colors, same light, same objects in the same places, same ink and watercolor technique. Change only these two things:
-1. Both oil lamps are unlit. No flame and no glow inside the glass: clear pale blue glass, with only the small wick visible. The room itself stays as bright as it is now.
-2. On the round table there is only one sheet of paper: the larger one, in front. Remove the smaller one behind it and show the wood of the table there.
-Everything else stays the same, including the screwdriver, the red glass, the street plan, the window and the night outside.
-
-FORMAT
-One single portrait image, aspect ratio 9:16, in 4K (highest resolution available). No border, no frame, no writing, no people, no animals.''')}
+FIX={}   # the corrections of 01, 04, 08 and 11 were made by hand: see retouches.py
 FM={'3':'One single image, aspect ratio 16:9, landscape, in 4K (highest resolution available). It contains three separate portrait panels side by side, all the same width and the full height of the image, separated only by a thin plain white vertical line, exactly like Image 1. Each panel is its own scene: nothing crosses from one panel to the next. Keep the order.',
 '1':'One single portrait image, aspect ratio 9:16, in 4K (highest resolution available). One scene only.','23':'One single portrait image, aspect ratio 2:3, in 4K (highest resolution available). One scene only.','W':'One single landscape image, aspect ratio 16:9, in 4K (highest resolution available). One scene only.'}
 def text(m):
