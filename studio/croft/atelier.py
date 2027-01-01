@@ -232,7 +232,7 @@ def bench(w,h,off,sel=None,tool=True,choose=False):
 def doc(w,h,s):return f'<svg xmlns="http://www.w3.org/2000/svg" id="s" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{DEFS}<g filter="url(#w)">{s}</g></svg>'
 if __name__=='__main__':
     O=sys.argv[1]+'/art/'
-    for n,(w,h) in(('large',(1920,1080)),('haut',(1000,1500))):open(f'{O}sc3-{n}.svg','w').write(doc(w,h,scene(w,h,3)))
+    for n,(w,h) in(('large',(1920,1080)),('haut',(1000,1500))):open(f'{O}sc3-{n}.svg','w').write(doc(w,h,scene(w,h,4)))
     for n,(w,h,f) in(('pc',(1440,900,46)),('tel',(460,960,26))):open(f'{O}cl4-{n}.svg','w').write(doc(w,h,close(w,h,4,f)))
     for n,(off,sel,ch) in enumerate((([],None,True),([0,1],2,False),([0,1,2,3,4],None,False))):open(f'{O}be{n}-tel.svg','w').write(doc(1040,2020,bench(1040,2020,off,sel,sel is not None,ch)))
     open(f'{O}be1-pc.svg','w').write(doc(1440,900,bench(1440,900,[0,1],2)))
