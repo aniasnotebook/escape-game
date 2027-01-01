@@ -12,7 +12,7 @@ NAME={i:s['name'] for i,s in ST.items()}
 ROOM={'A2':{'lampe sur la table':'A5','tournevis':'A6','feuille sur la table':'A4','petite vitre rouge, près de la fenêtre':'A7','lampe près de la fenêtre':'A8','plan au mur':'A9','fauteuil':'-Si on touche le fauteuil','tiroirs':'-Si on touche les tiroirs','vitres de la fenêtre':'-Si on touche la fenêtre'},
 'A11':{'pièce brillante':'A12','bande de papier frisée':'B1','vitre bleue':'C1','feuille pliée':'C2','vis':'-Si on touche les vis','socle de la lampe':'-Si on touche le socle'},
 'B2':{'grande lanterne, au fond':'B3','manivelle au mur':'B4','caisse':'-Si on touche la caisse','étagères':'-Si on touche les étagères'},
-'B6':{'lettre sur la table':'B7','lit de camp':'-Si on touche le lit','marteau':'-Si on touche le marteau','veste pendue':'-Si on touche la veste','marmite et étagère':'-Si on touche la marmite','bottes':'-Si on touche les bottes','seau':'-Si on touche le seau','anneau avec cinq clés':'-Si on touche les clés','échelle':'-Si on touche l’échelle'},
+'B6':{'lettre sur la table':'B7','lit de camp':'-Si on touche le lit','marteau':'-Si on touche le marteau','veste pendue':'-Si on touche la veste','marmite et étagère':'-Si on touche la marmite','bottes':'-Si on touche les bottes','seau':'-Si on touche le seau','lanterne pendue au mur':'-Si on touche la lanterne','échelle':'-Si on touche l’échelle'},
 'D1':{'papier sur l’établi':'D2','plateau sur l’établi':'D3','registre ouvert sur une caisse':'D4','porte de fer au fond':'D5','étau':'-Si on touche l’étau','lampe allumée':'-Si on touche la lampe'}}
 OBJ={'A6':'tournevis','A7':'rouge','C1':'bleue','B4':'manivelle','E2':'valve1','E4':'valve2'};ON=dict(C.ON)
 HS={15:[38,258],23:[120,280],38:[282,282],49:[282,118],51:[272,250],67:[252,28],76:[176,262],94:[24,208]}
@@ -28,7 +28,7 @@ MSG='ADA MARL LANE TRENTE ET UN TOURNE LA LANTERNE';SG={};[SG.setdefault(c,len(S
 SHAPE={k:('ronde','carrée')[i%2]+', '+('sans flamme','petite flamme','grande flamme','flamme penchée à gauche','flamme penchée à droite')[i//2] for i,k in enumerate(SG)}
 SCREW=['vis 1 (en haut) : une éraflure simple, une trace de doigt noire, assez pâle','vis 2 (en haut à droite) : recouverte d’une goutte de cire entière et lisse, une éraflure simple qui dépasse','vis 3 (en bas à droite) : une double éraflure, deux traits parallèles','vis 4 (en bas à gauche) : des morceaux de cire cassée tout autour, une trace de doigt très noire par-dessus, une éraflure simple','vis 5 (en haut à gauche) : une trace de doigt presque effacée, une éraflure simple']
 STREET=dict(zip((39,43,45,47,53,55,59),zip((3,3,2,3,4,4,5),(4,3,2,1,2,4,1))))
-REP={'B8':[('nom',['Elias Clearwell','Ned Webb','M. Sterne'],1),('dort',['seul','avec un autre homme'],0),('main',['droitier','gaucher'],0),('porte',['du courrier','de la soupe','des lampes'],1),('où',['sur un toit','dans une cave','dans une autre boutique'],1),('clé',['27','31','57','72','75'],3)],
+REP={'B8':[('nom',['Elias Clearwell','Ned Webb','M. Sterne'],1),('dort',['seul','avec un autre homme'],0),('main',['droitier','gaucher'],0),('porte',['du courrier','de la soupe','des lampes'],1),('où',['sur un toit','dans une cave','dans une autre boutique'],1),('chercher, sur le seuil',['de la sciure','du charbon','de la farine','des copeaux de laiton'],3)],
 'F3':[('derrière la porte',['Elias Clearwell','Ned Webb'],0),('main',['droitier','gaucher'],1),('montré par',['la veste de la pièce cachée','l’établi de l’atelier','le marteau'],1),('pas pris la numéro 1 car',['elle était trop bien gardée','il la savait sûre','il ne l’a pas vue'],1),('pas frappé car',['il la croyait absente','il n’osait pas se montrer','il voulait être payé'],1)]}
 rep=lambda i:['  '+str(k+1)+'. '+n+' : '+' / '.join(f'{chr(97+j)}) {x}' for j,x in enumerate(o)) for k,(n,o,_) in enumerate(REP[i])]
 VAL=[(7,3,'carré','larges',12),(9,3,'carré','larges',12),(9,3,'rond','larges',12),(9,3,'carré','aucune épaule',11),(9,3,'carré','larges',13),(9,3,'triangulaire','larges',12),(9,3,'carré','larges',12),(9,4,'carré','larges',13)]
@@ -73,7 +73,7 @@ class Game:
         if i=='B1':return ['Lu : « Ada. Marl Lane, trente et un. Tourne la lanterne. »'] if d else ['La bande (un numéro par dessin de lampe) : '+' / '.join('-'.join(str(SG[c]) for c in w) for w in MSG.split()),'Les dessins : '+' ; '.join(f'{SG[c]} = {SHAPE[c]}' for c in SG),'Énigme : "resoudre B1 : le texte en clair"']
         if i=='B5' and not d:return ['Les quatre boutons : triangle, rond, vague, carré. Énigme : "resoudre B5 : tourner lentement" ou "tourner vite", puis "resoudre B5 : boutons rond vague carré triangle"']
         if i=='B7':return ['La lettre, avec ses cinq plis, notés ici | et numérotés de 1 à 5 de gauche à droite :']+['|'.join(x) for x in ROWS]+['Énigme : toucher deux plis fait disparaître ce qui est entre eux. "resoudre B7 : 1 2"']
-        if i=='B8':return ['Rapport fait : Ned Webb, droitier, porte de la soupe dans une cave, avec la clé 72.'] if d else ['Le rapport à compléter :']+rep('B8')+['"resoudre B8 : a a a a a a" (une lettre par ligne)']
+        if i=='B8':return ['Rapport fait : Ned Webb, droitier, porte de la soupe dans une cave, et rapporte des copeaux de laiton sous ses semelles.'] if d else ['Le rapport à compléter :']+rep('B8')+['"resoudre B8 : a a a a a a" (une lettre par ligne)']
         if i=='C2':
             o=[ROW('C2','Sans vitre')]
             for k,n in(('rouge','Avec la vitre rouge'),('bleue','Avec la vitre bleue')):
@@ -100,7 +100,7 @@ class Game:
             if a in g.ok and not g.has(b):o.append((a[:-1],n))
         if g.has('B6') and not g.has('B8'):o.append(('B6','Dire qui vit ici'))
         if 'C2!' in g.ok and not g.has('C3'):o.append(('C2','Aller dans Tanner Street'))
-        if g.door() and 'B8!' in g.ok:o.append(('C5','Ouvrir la porte 72 avec la clé'))
+        if g.door() and 'B8!' in g.ok:o.append(('C5','Chercher les copeaux de laiton'))
         if g.has('C4') and not g.has('C5'):o.append(('C4','Observer les fenêtres'))
         if g.has('F2') and not g.has('F3'):o.append(('F2','Lui parler'))
         return o
@@ -113,7 +113,7 @@ class Game:
         t=[p for p,(a,z) in ON.items() if a in g.s and z not in g.s and z not in g.ok and p!='A9']
         if t:o.append('ON PEUT ESSAYER UN OBJET SUR : '+', '.join(p+' '+NAME[p] for p in t))
         if g.cab():o.append('Le cocher attend une adresse : "adresse N"')
-        if g.door() and 'B8!' not in g.ok:o.append('Le couloir des caves : '+ROW('C5','Sans la clé 72'))
+        if g.door() and 'B8!' not in g.ok:o.append('Le couloir des caves : '+ROW('C5','Sans le rapport B8'))
         return o+[f'Erreurs : {g.err}. Indices demandés : {sum(g.hint.values())}.']
     def red(g,i):g.err+=1;return [f'CARTE ROUGE : {RD[i][4]}',strip(RD[i][6])]
     def do(g,l):
@@ -128,7 +128,7 @@ class Game:
             if up not in b:return ['Pas de bouton sur cette carte pour l’instant.']
             if up=='C2' and 'A4!' not in g.ok:return [ROW('A4','Partir avant d’avoir compris la liste')]
             z=[x for x in('A8',) if up=='A10' and not g.has(x)]
-            return sum([['Mlle Clearwell vous montre :']*(j==0)+g.add(x) for j,x in enumerate(z)],[])+g.add({'A1':'A2','C2':'C3','C5':'D1','B6':'B8','A10':'A11','B5':'B6','D3':'E1','E1':'E2','E3':'E4','C4':'C5','F2':'F3'}[up])
+            return ([ROW('C5','Avec le rapport B8')] if up=='C5' else [])+sum([['Mlle Clearwell vous montre :']*(j==0)+g.add(x) for j,x in enumerate(z)],[])+g.add({'A1':'A2','C2':'C3','C5':'D1','B6':'B8','A10':'A11','B5':'B6','D3':'E1','E1':'E2','E3':'E4','C4':'C5','F2':'F3'}[up])
         if c=='toucher':
             m=re.match(r'(\w+)\s*:?\s*(.+)',a)
             if not m or m[1].upper() not in ROOM or not g.has(m[1].upper()):return ['On touche une chose dans un lieu que vous avez : "toucher A2 : tiroirs".']
@@ -158,7 +158,7 @@ class Game:
             if n=='47':return ['« Le 47 de quelle rue ? » demande le cocher.']
             if d and not g.has('E4') and n in('33','41','58','63','73'):return [ROW('F1','Une maison du registre, sans la dernière valve')]
             if n=='63':return g.add('F1') if g.has('E4') else [ROW('F1','Une maison du registre, sans la dernière valve')] if d else [ROW('F1','Le 63, avant d’avoir vu le registre')]
-            if n in('38','72'):return [ROW('C3',f'Le {n}, donné au cocher')]
+            if n=='38':return [ROW('C3',f'Le {n}, donné au cocher')]
             if g.blink.get('r15') and not(n in('73',) or d and n in('33','41','58') or n and int(n) in HS):g.err+=1;return ['CARTE ROUGE',ROW('C3','Une deuxième mauvaise maison')]
             if not(n=='73' or d and n in('33','41','58') or n and int(n) in HS):g.blink['r15']=1
             return g.red('R19' if n=='73' else 'R16' if n=='33' and d else 'R17' if n=='41' and d else 'R18' if n=='58' and d else 'R21' if n and int(n) in HS else 'R15')

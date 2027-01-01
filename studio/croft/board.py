@@ -91,7 +91,7 @@ def paper(s):
 def newcard(s,o=1):
     p=paper(s)
     if p:return p
-    c=OC.get(str(s['card']),{});im=f'sk_{s["id"]}' if s['id'] in('A10','E1','B5','B8','C3') else c.get('img','k71')
+    c=OC.get(str(s['card']),{});im='nv_'+s['id'] if s['id'] in('A5','A8','A10','B2') else 'sk_B8b' if s['id']=='B8' else f'sk_{s["id"]}' if s['id'] in('E1','B5','C3') else c.get('img','k71')
     return card(im,newdoc(s['doc']) if 'doc' in s else plate(s['new'],o))
 def table(head,rows,ws):
     g=''.join(f'<th scope="col" style="width:{w}%">{h}</th>' for h,w in zip(head,ws));b=''
