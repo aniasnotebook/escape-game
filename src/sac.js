@@ -68,7 +68,7 @@
  c[14].h[1][1]='Montrez un objet à un invité, ou confrontez deux phrases qui se contredisent.';c[19].h[1][0]='Personne ne dit avoir vu l’écrin vide. Alors, qui répète qui ?';c[20].h[1][1]=c[20].h[1][1].replace('sous la table','par terre, près de la table');c[10].h[1][1]='Quelque chose traîne par terre, près de la table. Regardez de plus près.';
  c[70].early=[c[70].early[0],c[70].early[1].replace('Il vous faut l’Étoile, la raison du vol, de quoi prouver l’heure, et la vérité sur Lucie.','Vous avez l’Étoile. Il vous manque encore la raison du vol, de quoi prouver l’heure, ou la vérité sur Lucie.')];
  TXT.over=['The hour is up. Keep going: the case still needs you.','L’heure est passée. Continuez : l’enquête a encore besoin de vous.'];
- for(const k in STORIES)if(!'pml'.includes(k))delete STORIES[k]}
+ for(const k in STORIES)if(!'pmt'.includes(k))delete STORIES[k]}
 /* too early for the hall: says what is still missing without naming it */
 const tot=()=>{const t=L(C(70).early),f=L(['Show what you have in hand once more: things have changed.','Montrez de nouveau ce que vous avez en main : la situation a changé.']);return has(8)?t:t.replace(f,L(['There is still one place to search, and some people to question.','Il reste un endroit à fouiller, et des gens à faire parler.']))};
 const SC=()=>G.at&&st().sac,onFloor=(s=S())=>SC()?s.table.filter(n=>C(n).t!='obj'):s.table,inBag=(s=S())=>SC()?s.seen.filter(n=>C(n).t=='obj'):[];
@@ -168,7 +168,7 @@ STORIES.p.sac.ordre=[[3,10],[8,10],[11,3],[15,11],[20,11],[4,11],['done20',20],[
 const etape=n=>{const e=SC()?.etapes?.(n);return e===0?0:e?e[0]:'x'},
  /* hints already read, as long as they still speak of the same thing */
  lit=n=>{const h=S().hs?.[n];return h?h.e===etape(n)?h.l:0:SC()?.etapes?0:S().hints[n]||0},
- ou=()=>{const s=S(),x=SC().ordre.find(([k,h])=>!has(k)&&has(h)&&(typeof k=='string'||can(k)));return x?x[1]:0};
+ ou=()=>{if(SC().ou)return SC().ou();const s=S(),x=SC().ordre.find(([k,h])=>!has(k)&&has(h)&&(typeof k=='string'||can(k)));return x?x[1]:0};
 /* in the manor, every wrong witness turns over a red card. Where the deck has no drawing for it, the guest's own card answers, in the red frame */
 {const M=STORIES.m,c=M.cards,X=M.sac;X.faux={};for(const o in X.what)for(const u in X.to){const k=o+','+u;if(X.show[k])continue;if(c[+o + +u]?.t=='no'){X.faux[k]=+o + +u;continue}const r=X.more[k]||M.replies.find(r=>r[0]==o&&r[1]==u)[2],n=1000+o*100+ +u;X.faux[k]=n;c[n]={t:'no',img:c[u].img,n:['The wrong witness','Le mauvais témoin'],lay:r.map((t,i)=>`<p>${t.replace(/<i>/g,'<i class="nn">')}</p><p>${i?'Ce n’est pas le bon témoin.':'This is not the right witness.'}</p>`)}}}
 /* words of a story: one string, or [English, French] */
