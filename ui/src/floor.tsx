@@ -14,7 +14,7 @@ const frame=(f:Fl,g:Group)=>grow(around(g.c.map(c=>cardBox(f.xy[c]))),PAD);
 /* A drawn room with a slate in it, for the games that have one. The room, the slate and the cards are one thing: the view slides and
    zooms over all of it together. w h: the size of the drawing; s: the writing surface of the slate in it (left, top, right, bottom).
    sl: where the slate is among the cards: x y its centre, z units per pixel of the drawing. */
-export const ROOM:any={large:{w:2880,h:1620,s:[490,170,2390,1170]},haut:{w:1400,h:2100,s:[200,270,1200,1660]}};
+export const ROOM:any={large:{w:2880,h:1620,s:[490,170,2390,1170]},haut:{w:1400,h:2100,s:[202,156,1200,1660]}};
 let rim4=[0,0,0,0];                                                                       /* what the screen shows around the table: left, top, right, bottom */
 const kind=([W,H]:P)=>W+rim4[0]+rim4[2]>1.12*(H+rim4[1]+rim4[3])?'large':'haut';
 /* at rest the whole slate shows; ox oy: from the middle of the table to the middle of the slate; w h: the part of it on the screen */
