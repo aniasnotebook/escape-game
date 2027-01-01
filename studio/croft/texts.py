@@ -55,7 +55,7 @@ st('A4',14,'Les huit vols',[EN],
  draw='Un simple papier, écrit de la main de Mlle Croft.')
 
 st('A5',21,'La lampe réparée',['on y essaie un outil'],
- new=('La lampe réparée','',['C’est une vieille lampe au gros ventre de verre, avec cinq vis de laiton sur le dessus, rangées en couronne. Sur le socle, on lit le numéro de la maison : 38. Derrière le verre, une petite pièce brille comme un sou neuf.']),
+ new=('La lampe réparée','',['C’est une vieille lampe au gros ventre de verre, avec cinq vis sur le dessus, rangées en couronne. Sur le socle, on lit le numéro de la maison : 38. Derrière le verre, une petite pièce brille comme un sou neuf.']),
  flow=['Trouvée sur la table du salon.','Bouton : « Essayer un objet ».','Tournevis : ouvre A10. Vitre rouge : carte rouge R5.'],
  hints=['Qu’est-ce qui peut briller, dans une si vieille lampe ?','Le verre est retenu par les cinq vis du dessus.','Utilisez le tournevis sur la lampe réparée.'],
  draw='Enlever le papier sur la table. C’est le modèle de toutes les lampes Croft.')

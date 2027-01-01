@@ -96,10 +96,11 @@ def fit(f,w,h):
     im=Image.open(f).convert('RGB');s=max(w/im.width,h/im.height);im=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS);x=(im.width-w)//2;y=min((im.height-h)//2,(im.height-h)) ;return im.crop((x,y,x+w,y+h))
 def main():
     Image.open(W+'/style.jpg').convert('RGB').resize((2390,1008)).save(O+'/img/style.jpg',quality=90)
-    C=[(21,(250,150,800,1100)),(34,(330,200,800,1040)),(11,(100,440,870,1060)),(5,(130,760,800,1190)),(9,(60,640,880,1010)),(4,(320,500,800,840)),(8,(270,90,870,1150)),(28,(260,100,850,1290))]
+    L2=os.path.dirname(os.path.abspath(__file__))+'/recus/02-A5-A8-A10.webp'   # the two lamps as Gemini drew them: every later picture follows them
+    C=[(L2,(110,70,320,460)),(L2,(570,90,770,430)),(11,(100,440,870,1060)),(5,(130,760,800,1190)),(9,(60,640,880,1010)),(4,(320,500,800,840)),(8,(270,90,870,1150)),(28,(260,100,850,1290))]
     M=Image.new('RGB',(2400,1240),'white')
     for i,(n,b) in enumerate(C):
-        im=Image.open(K(n)).convert('RGB').crop(b);s=min(570/im.width,590/im.height);im=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS);M.paste(im,(i%4*600+(600-im.width)//2,i//4*620+(620-im.height)//2))
+        im=Image.open(K(n) if isinstance(n,int) else n).convert('RGB').crop(b);s=min(570/im.width,590/im.height);im=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS);M.paste(im,(i%4*600+(600-im.width)//2,i//4*620+(620-im.height)//2))
     M.save(O+'/img/modeles.jpg',quality=90);ob=Image.open(Q('B6-objets')).convert('RGB').resize((2000,1120),Image.LANCZOS);ob.save(O+'/img/objets.jpg',quality=90)
     D=[]
     for i,m in enumerate(S,1):
