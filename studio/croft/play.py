@@ -68,7 +68,7 @@ class Game:
         if i=='C5':return ['Six fenêtres éclairées, numérotées ici de gauche à droite : 1 à 6. "resoudre C5 : suivre 1" regarde une fenêtre un moment. Avec la lampe du toit, "resoudre C5 : envoyer 2 5" envoie deux éclats, une pause, cinq éclats.'] if not d else ['Le passage est ouvert. "porte N" pour choisir une porte.']
         if i=='D2':return ['Le dessin montre : 9 encoches, 3 anneaux, un trou carré, des épaules larges.']
         if i=='D3':
-            if d:return ['Huit valves de zinc, marquées Sterne & Cie.']
+            if d:return ['Huit valves de zinc, sans aucun nom.']
             if not g.has('D2'):return [ROW('D3','Sans le dessin')]
             return [f'Valve {n+1} : {a} encoches, {b} anneaux, trou {c}, épaules : {e}' for n,(a,b,c,e) in enumerate(VAL)]+['Énigme : dites lesquelles sont de M. Clearwell. "resoudre D3 : garder 1 4" ou "resoudre D3 : garder aucune"']
         if i=='E1':return ['L’ergot a fait, depuis le haut : gauche, droite, droite, gauche, droite, gauche, gauche.'] if d else ['Énigme de gestes : "resoudre E1 : manipuler"']
@@ -129,7 +129,7 @@ class Game:
             if ON[p][1] in g.s or ON[p][1] in g.ok:return ['C’est déjà fait.']
             if p=='C2':return g.red(C.BAD.get((t,p),'R22'))
             r=C.USE.get((t,p))
-            if r=='free':return [ROW('A8','Tournevis sur cette lampe')]
+            if r=='free':return g.add('E1') if 'D3!' in g.ok else [ROW('A8','Tournevis sur cette lampe')]
             return g.add(r) if r else g.red(C.BAD.get((t,p),'R22'))
         if c=='adresse':
             if not g.cab():return ['Vous n’avez pas encore d’adresse à donner.']
@@ -137,15 +137,20 @@ class Game:
             if n=='31':return g.add('B2')
             if n=='47':return g.add('C4')
             if n=='63':return g.add('F1') if d else [ROW('F1','Le 63, avant d’avoir vu le registre')]
+            if n in('38','72'):return [ROW('C3',f'Le {n}, donné au cocher')]
             return g.red('R19' if n=='73' else 'R16' if n=='33' and d else 'R17' if n=='41' and d else 'R18' if n=='58' and d else 'R21' if n and int(n) in HS else 'R15')
         if c=='porte':
             if not g.door():return ['Aucune porte à choisir pour l’instant.']
             return g.add('D1') if re.sub(r'\D','',a)=='72' else g.red('R20')
         if c=='indice':
             if not g.has(up):return ['Vous n’avez pas cette carte.']
+            if {'A5':'A10','A10':'A11','B1':'B2','B3':'B5','B5':'B6','C4':'C5','D5':'E3','E1':'E2','E3':'E4','F1':'F2','F2':'F3'}.get(up) in g.s or up in('B7','B8','C2') and up+'!' in g.ok:return ['C’est déjà fait.']
             s=ST[up];sg=s.get('stages',[]);h=s.get('hints')
             if up=='A2':h=sg[0][1] if any(x not in g.s for x in('A4','A5','A6','A7','A8','A9')) else sg[1][1]
-            elif up=='C5':h=sg['C5!' in g.ok][1]
+            elif up=='C5':h=sg[2 if 'C5!' in g.ok else 1 if 'B7!' in g.ok else 0][1]
+            elif up=='A8' and g.has('E1'):return ['C’est déjà fait.']
+            elif up=='A8' and 'D3!' in g.ok:h=sg[0][1]
+            elif up=='F1' and g.has('E4'):h=sg[0][1]
             elif up=='D3':h=sg['D3!' in g.ok][1]
             elif up=='E2':h=sg['E3!' in g.ok][1]
             elif up=='B4' and 'B5!' in g.ok:h=sg[0][1]
@@ -202,11 +207,11 @@ class Game:
             if i=='F3':
                 p=[x.strip() for x in r.split(';')]
                 if len(p)!=3:return ['"CARTE CARTE ; a ; b"']
-                bad=[]
-                if set(p[0].upper().split())!={'D3','E2'}:bad.append('1')
-                if p[1]!='b':bad.append('2')
-                if p[2]!='c':bad.append('3')
-                if bad:g.err+=1;return ['La voix ne répond pas. Quelque chose ne va pas dans la réponse : '+', '.join(bad)]
+                q=set(p[0].upper().split());e=[]
+                if q!={'D3','E2'}:e.append(ROW('F3','Erreur, un papier' if q&{'A3','A4','A9','B1','B7','C2','D2','D4'} else 'Erreur, une seule des deux pièces' if q&{'D3','E2'} else 'Erreur, d’autres objets'))
+                elif p[1]!='b':e.append(ROW('F3','Erreur, question 2'))
+                elif p[2]!='c':e.append(ROW('F3','Erreur, question 3'))
+                if e:g.err+=1;return e
                 g.end=True;g.s.append('F4');return ['FIN']+[strip(x) for x in ST['F4']['end']]
             return ['Rien à résoudre sur cette carte.']
         return ['Commande inconnue. "aide" pour la liste.']
