@@ -19,14 +19,14 @@ def choices(b):
     out=[];tag=lambda y:'<span class="tg par">Mon conseil</span>' if y else ''
     for i,(t,d,why) in enumerate(K,1):
         out.append((f'K{i}','ch',f'K{i} · Dos : {t}',f'<div class="hd"><span class="id">K{i}</span><h1>{t}</h1>{tag(i==1)}</div><div class="cards"><div>{b.card(f"nback{i}","")}</div><div style="width:400px"><p>{b.amp(d)}</p><p style="margin-top:14px;font-weight:600">{b.amp(why)}</p></div></div>',950))
+    SS={s['id']:s for s in T.S}
+    out.append(('V1','ch','V1 · Étiquette choisie',f'<div class="hd"><span class="id">V1</span><h1>Bleu émaillé : choisi</h1></div>{b.card("k10",b.plate(SS["A2"]["new"],1))}<p style="margin-top:20px">L’étiquette et le bord du dos sont décidés.</p>',640))
     im=lambda n,w,h,r=12:f'<img src="@{n}.jpg@" alt="" style="width:{w}px;height:{h}px;display:block;border-radius:{r}px">'
     for i,(t,d,g,why) in enumerate(B,1):
         h=f'<div class="hd"><span class="id">T{i}</span><h1>{t}</h1>{tag(i==2)}</div><div style="display:flex;gap:28px"><div><p class="cap n">L’atelier, quand on ouvre l’enquête</p>{im(f"scene{i}",1400,788)}</div><div><p class="cap n">Sur téléphone</p>{im(f"scenet{i}",525,788)}</div></div><div style="display:flex;gap:28px;margin-top:28px"><div><p class="cap n">Pendant le jeu, avec deux groupes</p>{im(f"mk_pc{i}",1400,875)}</div><div><p class="cap n">Sur téléphone</p>{im(f"mk_tel{i}",419,875,24)}</div></div><p style="margin-top:22px">{b.amp(d)}</p><p style="margin-top:8px">{b.amp(g)}</p><p style="margin-top:8px;font-weight:600">{b.amp(why)}</p>'
         out.append((f'T{i}','ch',f'T{i} · Fond et groupes : {t}',h,2034))
     h='<div class="hd"><span class="id">G1</span><h1>Grouper des cartes, en trois temps</h1></div><div class="cards" style="gap:40px">'+''.join(f'<div><p class="cap n">{c}</p>{im("mk_s%d"%k,460,960,24)}</div>' for k,c in((1,'1. On touche les cartes'),(2,'2. On donne un nom, ou pas'),(3,'3. Le groupe a son cadre')))+'</div><p style="margin-top:22px">Ici avec le tableau d’acier. Les gestes sont ceux du manoir : seul le cadre change. On fait glisser le cadre pour déplacer tout le groupe.</p>'
     out.append(('G1','ch','G1 · Grouper des cartes',h,1540))
-    SS={s['id']:s for s in T.S}
-    out.append(('V1','ch','V1 · Étiquette choisie',f'<div class="hd"><span class="id">V1</span><h1>Bleu émaillé : choisi</h1></div>{b.card("k10",b.plate(SS["A2"]["new"],1))}<p style="margin-top:20px">L’étiquette et le bord du dos sont décidés.</p>',640))
     M='<i style="position:absolute;left:18px;top:-9px;width:18px;height:18px;border-radius:50%;background:#33383b"></i><i style="position:absolute;right:18px;top:-9px;width:18px;height:18px;border-radius:50%;background:#33383b"></i>'
     SE="font-family:'Special Elite',monospace;color:#111"
     def btn(t,main=0,sel=0):return f'<button type="button" style="font-family:\'Special Elite\',monospace;flex:1;text-align:center;font-size:20px;line-height:26px;padding:13px 8px 11px;{"background:#111;color:#fff;border:2px solid #111" if main else "background:#fff;color:#111;border:2px solid #111"}{";outline:4px solid #8b6cf6;outline-offset:2px" if sel else ""}">{t}</button>'
