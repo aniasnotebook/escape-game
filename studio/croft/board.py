@@ -1,0 +1,160 @@
+"""Builds the review board of Les lampes Croft: one file per step (.dc.html) and the index of the canvas.
+python3 board.py <work folder>   the folder holds old.json (today's texts) and pics/ ; assets.json (picture -> address) gives the final addresses."""
+import json,os,re,sys,html
+import texts as T
+W=sys.argv[1].rstrip('/');OLD=json.load(open(W+'/old.json'));OC=OLD['cards'];AS=json.load(open(W+'/assets.json')) if os.path.exists(W+'/assets.json') else {}
+LOCAL='--local' in sys.argv;H=json.load(open(W+'/heights.json')) if os.path.exists(W+'/heights.json') else {}
+def pic(n):return f'file://{W}/pics/{n}' if LOCAL else AS.get(n,n)
+def nb(s):
+    s=s.replace('« ','«\u00a0').replace(' »','\u00a0»');return re.sub(r' ([:;?!])','\u00a0\\1',s).replace('Mlle ','Mlle\u00a0').replace('M. ','M.\u00a0').replace('& Cie','&\u00a0Cie')
+amp=lambda s:re.sub(r'&(?!\w+;|#)','&amp;',nb(s))
+CSS='''body{margin:0}
+.b{box-sizing:border-box;padding:40px;background:#F1F1F3;color:#17171C;font-family:'Barlow Semi Condensed',system-ui,sans-serif;font-size:24px;line-height:32px}
+.b p{margin:0}.hd{display:flex;align-items:center;gap:20px;margin:0 0 28px;flex-wrap:wrap}.id{background:#17171C;color:#fff;font-size:44px;font-weight:700;line-height:64px;padding:0 20px;border-radius:10px}.hd h1{margin:0;font-size:44px;line-height:60px;font-weight:700}
+.tg{font-size:22px;line-height:36px;padding:0 14px;border-radius:18px;background:#DEDEE6;color:#33333D;font-weight:600}.tg.par{background:#FFE2B0;color:#5C3A00}
+.cards{display:flex;gap:28px;align-items:flex-start}.cap{font-size:24px;font-weight:600;line-height:36px;margin:0 0 8px;color:#55555F}.cap.n{color:#17171C}
+.c{position:relative;width:440px;height:737px;border-radius:13px;overflow:hidden;box-shadow:0 6px 14px #0004;background:#333;flex:none}.c>img{position:absolute;inset:0;width:440px;height:737px;display:block}
+.c,.c p{font-family:Bitter,serif;color:#241a18;font-variant-numeric:lining-nums}
+.o{position:absolute;left:18px;right:18px;bottom:19px;background:#f7ecd6;border:4px solid #4f8069;padding:12px 16px 13px;text-align:center;font-size:17.4px;line-height:23px}.num{position:absolute;left:13px;top:13px;min-width:62px;height:62px;border-radius:50%;background:#f7ecd6;border:5px solid #2f5f4c;font:800 32px/62px 'Playfair Display',serif;text-align:center}.num.no{background:#c4423c;color:#fff;border-color:#241a18}
+.odoc{position:absolute;left:38px;right:36px;top:92px;font-size:22.5px;line-height:30px}.odoc h3{font:800 30px/34px 'Playfair Display',serif;margin:0 0 8px}.odoc p{margin:0 0 13px;font-size:inherit;line-height:inherit}.odoc .hand{font:700 25px/30px Caveat,cursive;color:#1f3f8f}
+.pl{position:absolute;left:20px;right:20px;bottom:18px;border-style:solid;border-width:21px;padding:1px 3px 2px;filter:drop-shadow(2px 3px 2px #1a0e1270)}
+.pl h4{font:800 21px/24px 'Playfair Display',serif;text-align:center;margin:0 0 5px}.pl h6{font:600 15px/18px Bitter,serif;text-align:center;color:#5f5344;margin:0 0 5px}.pl p{font-size:17.2px;line-height:22px;margin:0 0 7px;text-wrap:pretty}.pl p:last-child{margin:0}.pl .r{border-top:1.5px solid;padding-top:7px}.pl i{color:#5f4f3c}.pl h5{font:800 16px/16px 'Playfair Display',serif;color:#f8f1de;display:table;margin:8px 0 6px;padding:5px 11px 6px}
+.p1{border-image:url(@plate1.webp@) 88 fill stretch}.p2{border-image:url(@plate2.webp@) 88 fill stretch}.p3{border-image:url(@plate3.webp@) 88 fill stretch}
+.p1 h4{color:#2c477a}.p1 h5{background:#34517f}.p1 .r{border-color:#34517f77}.p2 h4{color:#8d4520}.p2 h5{background:#96502a}.p2 .r{border-color:#a65a3077}.p3 h4{color:#6d3b5e}.p3 h5{background:#6d3b5e}.p3 .r{border-color:#6d3b5e77}
+.nd{position:absolute;left:36px;right:36px;top:78px;font-size:20.5px;line-height:27px}.nd h3{font:800 29px/33px 'Playfair Display',serif;color:#2c477a;margin:0 0 4px}.nd h6{font:italic 500 19px/24px Bitter,serif;color:#5f5344;margin:0 0 14px}.nd p{margin:0 0 13px;font-size:inherit;line-height:inherit}.nd .hand{font:700 26px/31px Caveat,cursive;color:#1f3f8f}
+.rw{display:flex;gap:14px;border-top:1.5px solid #0003;padding:7px 0;font-size:18.6px;line-height:24px}.rw b{flex:none;width:44px;font-weight:700}.rw.w b{width:98px}
+.num,.odoc h3,.nd h3,.pl h4{font-variant-numeric:lining-nums!important}
+.red:after{content:'';position:absolute;inset:0;border:19px solid #c4423c;mix-blend-mode:multiply;pointer-events:none}.red .pl{bottom:28px;left:28px;right:28px;z-index:2}
+.pl.bk{left:58px;right:58px;top:50%;bottom:auto;transform:translateY(-50%)}
+.info{flex:1;min-width:470px;background:#fff;border-radius:12px;padding:24px 28px}.info h2,.sec{font-size:26px;line-height:34px;font-weight:700;margin:0 0 10px}.info p{margin:0 0 12px}
+.sec{margin:30px 0 10px}table.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;background:#fff;border-radius:12px}.t th,.t td{text-align:left;vertical-align:top;padding:12px 18px;border-bottom:1px solid #DCDCE4;font-size:24px;line-height:32px;font-weight:400}.t thead th{font-weight:700;background:#E4E4EB}.t tbody th{font-weight:600;color:#44444E}.t td.a{color:#5A5A64}.t tbody tr:last-child>*{border-bottom:0}
+.dr{margin:24px 0 0;background:#E2EAF7;border-radius:12px;padding:14px 20px}.dr.q{background:#FFE9C4}
+.none{width:440px;height:737px;box-sizing:border-box;border:3px dashed #B9B9C6;border-radius:13px;padding:32px;color:#5A5A64;flex:none}'''
+def fill(s):return re.sub(r'@([\w.-]+)@',lambda m:pic(m[1]),s)
+def para(x):
+    return f'<h5>Votre mission</h5><p>{amp(x[1])}</p>' if isinstance(x,tuple) else f'<p>{amp(x)}</p>'
+def plate(new,o=1,cls=''):
+    t,s,b=new;h=(f'<h4>{amp(t)}</h4>' if t else '')+(f'<h6>{amp(s)}</h6>' if s else '');first=True
+    for x in b:
+        q=para(x)
+        if first and h:q=q.replace('<p>','<p class="r">',1)
+        first=False;h+=q
+    return f'<div class="pl p{o} {cls}">{h}</div>'
+def newdoc(d,extra=''):
+    t,s,b,k=d;h=f'<h3>{amp(t)}</h3>'+(f'<h6>{amp(s)}</h6>' if s else '')
+    if b and isinstance(b[0],tuple):
+        w=' w' if len(b[0][0])>2 else '';h+=''.join(f'<div class="rw{w}"><b>{amp(a)}</b><span>{amp(x)}</span></div>' for a,x in b);h+=f'<p class="hand" style="margin-top:14px">{amp(k)}</p>'
+    else:
+        gap={'(Ici, les':252,'(Ici, le d':330}
+        for x in b:
+            g=next((v for q,v in gap.items() if x.startswith(q)),0)
+            h+=f'<div style="height:{g}px"></div>' if g else f'<p class="{"hand" if x.startswith(("Du rouge","E. Croft")) else ""}">{amp(x)}</p>'
+    return f'<div class="nd">{h}</div>'
+def card(img,inner,cls=''):return f'<div class="c {cls}"><img src="{pic(img+".jpg")}" alt="">{inner}</div>'
+def oldcard(n,t=None,red=False):
+    c=OC[str(n)];num=f'<div class="num{" no" if red else ""}">{n}</div>'
+    if c.get('doc'):
+        d=c['doc'];d=re.sub(r'<div class="r"[^>]*>|<div>','<div>',d)
+        st='top:84px;font-size:18.5px;line-height:24px' if n in(14,75,35) else ''
+        if n==50:st='font-size:19px;line-height:25px'
+        if n==35:d=d.replace('<p class="hand">','<div style="height:246px"></div><p class="hand">')
+        if n==50:d=d.replace('<p class="hand">','<div style="height:340px"></div><p class="hand">')
+        return card(c['img'],f'<div class="odoc" style="{st}">{amp(d)}</div>{num}')
+    return card(c['img'],f'<div class="o">{amp(c["x"])}</div>{num}')
+def newcard(s,o=1):
+    c=OC.get(str(s['card']),{});return card(c.get('img','k71'),newdoc(s['doc']) if 'doc' in s else plate(s['new'],o))
+def table(head,rows,ws):
+    g=''.join(f'<th scope="col" style="width:{w}%">{h}</th>' for h,w in zip(head,ws));b=''
+    for r in rows:
+        b+='<tr>'+f'<th scope="row">{amp(r[0])}</th>'+''.join(f'<td class="{"a" if i==0 and len(r)>2 else ""}">{amp(x) if x else "Rien"}</td>' for i,x in enumerate(r[1:]))+'</tr>'
+    return f'<table class="t"><thead><tr>{g}</tr></thead><tbody>{b}</tbody></table>'
+LV=['1. La question','2. La piste','3. La réponse']
+def step(s):
+    par=next(c[3] for c in T.CH if c[0]==s['id'][0]);n=s['card'];c=OC.get(str(n))
+    h=f'<div class="hd"><span class="id">{s["id"]}</span><h1>{amp(s["name"])}</h1>'+''.join(f'<span class="tg">{t}</span>' for t in s['tags'])+(f'<span class="tg par">{par}</span>' if par else '')+'</div><div class="cards">'
+    w=80
+    if s['id']=='F4':
+        h+=f'<div><p class="cap n">Dernière image</p>{card("k71","")}</div>';w+=468
+    else:
+        h+=f'<div><p class="cap">Avant</p>{oldcard(n)}</div><div><p class="cap n">Après</p>{newcard(s)}</div>';w+=936
+        if 'back' in s:h+=f'<div><p class="cap n">Le dos, après</p>{card("back1",plate(("","",[s["back"]]),1,"bk"))}</div>';w+=468
+        m={17:17,19:19,26:26,35:35,37:37,39:39,48:48,52:52,61:61,64:64,67:67}.get(n)
+        if m and 'énigme' in s['tags']:
+            from PIL import Image
+            iw,ih=Image.open(f'{W}/pics/m{m}.jpg').size;h+=f'<div><p class="cap">L’énigme, dessins actuels</p><img src="{pic(f"m{m}.jpg")}" alt="" style="width:400px;height:{round(400*ih/iw)}px;display:block;border-radius:22px"></div>';w+=428
+    h+='<div class="info"><h2>Ce qui se passe</h2>'+''.join(f'<p>{amp(x)}</p>' for x in s['flow'])+'</div></div>';w+=520
+    if 'note' in s:h+=f'<div class="dr q"><b>{"Question" if s["note"][0]=="À" else "Note"}.</b> {amp(re.sub(r"^À décider : ","",s["note"]))}</div>'
+    rows=list(s.get('rows',[]))
+    if 'back' in s:rows.insert(0,('Le dos de la carte',c['back'],s['back']))
+    if 'end' in s:
+        o=OC['70']['end'].split('<br>');rows=[('La fin, '+str(i+1),o[i],x) for i,x in enumerate(s['end'])]
+    if rows:h+='<div class="sec">Textes autour de la carte</div>'+table(['','Avant','Après'],rows,[18,41,41])
+    oh=(c or {}).get('h') or ['','','']
+    if 'hints' in s:h+='<div class="sec">Indices</div>'+table(['','Avant','Après'],[(LV[i],oh[i],x) for i,x in enumerate(s['hints'])],[18,41,41])
+    for k,(when,hs) in enumerate(s.get('stages',[])):
+        h+=f'<div class="sec">Indices. {amp(when)}</div>'+table(['','Avant','Après'],[(LV[i],oh[i] if k==0 and 'hints' not in s else '',x) for i,x in enumerate(hs)],[18,41,41])
+    h+=f'<div class="dr"><b>Dessin.</b> {amp(s["draw"])}</div>'
+    return h,max(w,1560)
+def red(r):
+    i,tr,n,im,t,o,new=r;h=f'<div class="hd"><span class="id">{i}</span><h1 style="font-size:32px;line-height:40px;flex:1">{amp(tr)}</h1></div><div class="cards">'
+    h+='<div><p class="cap">Avant</p>'+(oldcard(n,red=True) if n else f'<div class="none">{("<b>Une simple réponse, sans carte</b><br>"+amp(o)) if o else "Rien n’était prévu. Texte nouveau."}</div>')+'</div>'
+    h+=f'<div><p class="cap n">Après, carte rouge</p>{card(im,plate((t,"",[new])),"red")}</div></div>'
+    if n and o:h+=f'<p style="margin-top:20px"><b>Avant, les deux textes réunis :</b> {amp(o)}</p>'
+    h+=f'<div class="dr"><b>Dessin.</b> {amp(T.RDRAW.get(i,"Rien à changer."))}</div>';return h,988
+def page_html(title,w,h,body):
+    css=CSS;n=[0]
+    def bg(m):n[0]+=1;nonlocal css;css+='\n.u%d{background:url(%s)%s}'%(n[0],m[2],m[3]);return f'<{m[1]} class="u{n[0]}" style="{m[4]}{m[5]}"'
+    body=re.sub(r'<(\w+) style="([^"]*?)background:url\(([^)]*)\)([^;"]*);?([^"]*)"',lambda m:bg([m[0],m[1],m[3],m[4],m[2],m[5]]),body)
+    f='https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:wght@800&family=Caveat:wght@700&family=Special+Elite&display=swap'.replace('&','&amp;')
+    return f'''<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>{html.escape(title)}</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="{f}">
+<style>
+{fill(css)}
+</style>
+</helmet>
+<div class="b" style="width: {w}px; {"" if LOCAL and not h else f"height: {h}px"}">
+{fill(body)}
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":{w},"height":{h or 800}}}}}'>
+class Component extends DCLogic {{
+renderVals() {{ return {{}}; }}
+}}
+</script>
+</body>
+</html>
+'''
+def main():
+    import extra
+    P=[('go','Commencer ici'),('ch','Trois choix')]+[(c[0].lower(),f'{c[0]}. {c[1]}') for c in T.CH]+[('r','Cartes rouges'),('z','Dessins d’énigmes')]
+    BO=[]   # path, page, title, w, body
+    BO.append(('Main','go','Commencer ici',*extra.start(sys.modules[__name__])));BO+=extra.choices(sys.modules[__name__])
+    for s in T.S:b,w=step(s);BO.append((s['id'],s['id'][0].lower(),f'{s["id"]} · {s["name"]}',b,w))
+    for r in T.R:b,w=red(r);BO.append((r[0],'r',f'{r[0]} · {r[4]}',b,w))
+    BO.append(('Z1','z','Z1 · Dessins d’énigmes à refaire',*extra.parts(sys.modules[__name__])))
+    out=W+'/out/project';os.makedirs(out,exist_ok=True)
+    for f in os.listdir(out):os.remove(out+'/'+f)
+    boards={};pos={};notes={};order=[]
+    per={'go':1,'ch':3,'r':4,'z':1}
+    for pid,_ in P:
+        mine=[b for b in BO if b[1]==pid];y=0
+        ttl={'go':'Les lampes Croft, à relire','ch':'Trois choix à faire','r':'Les cartes rouges : tous les essais ratés','z':'Dessins d’énigmes'}.get(pid) or next(f'Chapitre {c[0]}. {c[1]}. {c[2]}' for c in T.CH if c[0].lower()==pid)
+        k=per.get(pid,3);rows=[mine[i:i+k] for i in range(0,len(mine),k)];wmax=max(sum(b[4]+80 for b in r)-80 for r in rows)
+        notes['t-'+pid]=dict(kind='title1',x=0,y=-240,w=240,maxW=max(wmax,1500),text=ttl,page=pid)
+        for r in rows:
+            x=0
+            for p,_,t,b,w in r:
+                h=H.get(p,0);f=p+'.dc.html';boards[f]=dict(x=x,y=y,w=w,h=h or 800,title=t,page=pid);order.append(f);open(f'{out}/{f}','w').write(page_html(t,w,h,b));x+=w+80
+            y+=max(H.get(b[0],800) for b in r)+130
+    json.dump(dict(v=3,createdOnFiles=dict(v=1,at='2027-01-01T12:00:00Z'),title='Les lampes Croft : cartes et textes',launch=dict(view='canvas',page='go'),pages=[dict(id=i,name=n) for i,n in P],boards=boards,order=order,notes=notes,designSystems=[]),open(out+'/canvas.json','w'),ensure_ascii=False)
+    print(len(BO),'boards')
+if __name__=='__main__':main()
