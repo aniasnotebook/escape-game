@@ -16,7 +16,7 @@ bleue='The blue glass: a small square pane of clear blue glass in a flat brass f
 salon='The parlour: ochre wallpaper with thin green stripes, warm wooden panelling, a green carpet with a small gold pattern and a red and green border, a herringbone wooden floor, sage green armchairs with carved wood, dark green curtains. Outside the window it is always night: dark blue-grey fog, black roofs and a few small lit windows, never a yellow sky.',
 boutique='The lantern shop: red brick walls, wooden shelves full of small dusty lamps, a floor of cream and green square tiles with a small orange square in the middle of each.',
 cave='The cellar workshop: whitewashed brick walls, a floor of large pale stone slabs, strong wooden furniture.',
-porte='The iron door: a grey-blue iron door with rows of rivets and no handle, in a wooden frame. In its middle, a round brass plate with a hollow that has nine square notches, and five small round brass studs set in a circle around the hollow.',
+porte='The iron door: a grey-blue iron door with rows of rivets and no handle, in a wooden frame. In its middle, a round brass plate with a hollow that has nine square notches, and five small round brass studs set in a circle around the hollow. Exactly the door of Image 3.',
 toits='London at night: terraced brick houses with slate roofs and chimney pots, a clear deep blue sky with a few stars, and soft fog in the streets below.',
 drap='The green cloth: a dark green cloth with a thin double gold line along its edge.')
 S=[]
@@ -109,10 +109,10 @@ def main():
     Image.open(W+'/style.jpg').convert('RGB').resize((2390,1008)).save(O+'/img/style.jpg',quality=90)
     L2=os.path.dirname(os.path.abspath(__file__))+'/recus/02-A5-A8-A10.webp'   # the two lamps as Gemini drew them: every later picture follows them
     L3=L2.replace('02-A5-A8-A10','03-B2')
-    C=[(L2,(110,70,320,460)),(L2,(570,90,770,430)),(11,(100,440,870,1060)),(5,(130,760,800,1190)),(9,(60,640,880,1010)),(4,(320,500,800,840)),(8,(270,90,870,1150)),(L3,(345,335,540,750))]
-    M=Image.new('RGB',(2400,1240),'white')
+    C=[(L2,(110,70,320,460)),(L2,(570,90,770,430)),(11,(100,440,870,1060)),(5,(130,760,800,1190)),(9,(60,640,880,1010)),(4,(320,500,800,840)),(8,(270,90,870,1150)),(L3,(345,335,540,750)),(L2.replace('02-A5-A8-A10','05-D1'),(510,150,756,690)),(L2.replace('02-A5-A8-A10','05-D1'),(0,300,470,620))]
+    M=Image.new('RGB',(3000,1240),'white')
     for i,(n,b) in enumerate(C):
-        im=Image.open(K(n) if isinstance(n,int) else n).convert('RGB').crop(b);s=min(570/im.width,590/im.height);im=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS);M.paste(im,(i%4*600+(600-im.width)//2,i//4*620+(620-im.height)//2))
+        im=Image.open(K(n) if isinstance(n,int) else n).convert('RGB').crop(b);s=min(570/im.width,590/im.height);im=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS);M.paste(im,(i%5*600+(600-im.width)//2,i//5*620+(620-im.height)//2))
     M.save(O+'/img/modeles.jpg',quality=90);ob=Image.open(Q('B6-objets')).convert('RGB').resize((2000,1120),Image.LANCZOS);ob.save(O+'/img/objets.jpg',quality=90)
     D=[]
     for i,m in enumerate(S,1):
