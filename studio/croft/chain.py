@@ -3,7 +3,7 @@ Checks: no dead end, an action is never wrong first and right later, every try h
 import texts as T
 STEP={s['id']:s for s in T.S};RED={r[0] for r in T.R}
 # what each place gives when searched, or by its button
-GIVE={'A2':['A3','A4','A5','A6','A7','A8','A9'],'A11':['A12','B1','C1','C2'],'B2':['B3','B4'],'B6':['B7','B8'],'D1':['D2','D3','D4','D5']}
+GIVE={'A2':['A4','A5','A6','A7','A8','A9'],'A8':['A3'],'A11':['A3','A12','B1','C1','C2'],'B2':['B3','B4'],'B6':['B7','B8'],'D1':['D2','D3','D4','D5']}
 # puzzles: what has to be in hand to solve them (facts the players need), 'x!' = solved
 NEED={'A10':['A10'],'B1':['B1'],'B5':['B5'],'B7':['B7'],'B8':['B8'],'C2':['C2','A7','C1'],'C3':['C2!','A9','A4'],'C5':['C5','B7!'],'D3':['D3','D2'],'E1':['E1'],'E3':['E3','E1!','D2']}
 OPEN={'A10!':'A11','B5!':'B6','D3!':'E1','E1!':'E2','E3!':'E4'}              # the button after a puzzle
