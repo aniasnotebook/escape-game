@@ -62,22 +62,22 @@ st('A6',5,'Un tournevis',[OB],
  draw='Enlever les trois vis et les dossiers : on croit que ce sont des indices.')
 
 st('A7',4,'La vitre rouge',[OB],
- new=('La vitre rouge','',['Une petite vitre rouge, dans un cadre de laiton. C’est un cadeau du père de Mlle Croft. Elle s’en sert de presse-papiers, et n’a jamais compris à quoi sert le petit crochet, sur le côté. Quand on regarde à travers, tout ce qui est rouge disparaît.']),
+ new=('La vitre rouge','',['Une petite vitre rouge, dans un cadre de laiton. C’est un cadeau du père de Mlle Croft. Elle s’en sert de presse-papiers, et n’a jamais compris à quoi sert son petit crochet. Quand on regarde à travers, tout ce qui est rouge disparaît.']),
  flow=['Trouvée près de la fenêtre du salon. Elle va dans le sac, et en sort quand la feuille C2 est lue.','Sert en C2, avec la vitre bleue.'],
  hints=['Cette vitre efface le rouge. Qu’y aurait-il à lire dessous ?','Cherchez un papier écrit en plusieurs couleurs. Une seule vitre ne suffira peut-être pas.','Gardez-la pour la feuille à trois encres, cachée dans la lampe réparée. Il vous faudra aussi la vitre bleue.'],
- draw='Enlever le crayon.')
+ draw='Enlever le crayon. Ajouter le même petit crochet que sur la vitre bleue.')
 
 st('A8',34,'La lampe numéro 1',['on y essaie un outil'],
- new=('La lampe numéro 1','',['« C’est la numéro 1, dit Mlle Croft. Mon père, Elias Croft, a fait toutes ces lampes, et il a commencé par celle-ci, dans notre cuisine. Il l’a prêtée à la société Sterne, comme modèle, puis me l’a offerte. Après un incendie, des gens sont venus casser nos vitres. Une nuit, il a disparu. Voilà dix ans que je ne l’allume plus, et personne n’a le droit de l’ouvrir ! »',N('Elle sort d’un tiroir une vieille coupure de journal. Le voleur est passé à côté de la numéro 1 sans y toucher, et elle en est presque vexée.')]),
+ new=('La lampe numéro 1','',['« C’est la numéro 1, dit Mlle Croft. Mon père, Elias Croft, l’a faite dans notre cuisine, avant toutes les autres. Il l’a prêtée à la société Sterne, comme modèle, puis me l’a offerte. Après un incendie, on est venu casser nos vitres, et il a disparu. Voilà dix ans que je ne l’allume plus. Et personne n’a le droit de l’ouvrir ! »',N('Le voleur n’y a pas touché. Presque vexée, elle vous tend une vieille coupure de journal.')]),
  flow=['Trouvée près de la fenêtre du salon.','Bouton : « Prendre la coupure de journal ». Mlle Croft donne A3.','Tournevis : réponse gratuite de Mlle Croft, sans carte rouge. Ce n’est donc plus une erreur.','Vitres : R6 et R9. Manivelle : R10.','Plus tard, en D3, c’est elle qui vous demande de l’ouvrir. Le tournevis ouvre alors E1, sans passer par le bouton.'],
  rows=[('Tournevis sur cette lampe','Mlle Croft pose la main sur sa lampe. « Pas celle-ci. Pas sans une très bonne raison. »','Mlle Croft pose la main sur sa lampe. « Rangez ce tournevis ! Le jour où il faudra l’ouvrir, je vous le demanderai moi-même. »'),
   ('Texte de la carte, après D3','','« Allez-y, dit Mlle Croft. Ouvrez la numéro 1. » Elle a déjà débarrassé la table.')],
  hints=['Le voleur avait deux lampes sous la main. Pourquoi a-t-il laissé celle-ci ?','Il ne prend que les lampes qu’il veut réparer. La numéro 1 n’a peut-être pas besoin de lui.','Prenez la coupure de journal, et laissez la lampe pour l’instant. Mlle Croft vous demandera elle-même de l’ouvrir.'],
  stages=[('Quand Mlle Croft a demandé de l’ouvrir',['Qu’y a-t-il dans la toute première lampe ?','Personne ne l’a ouverte depuis dix ans, et Mlle Croft vous le demande elle-même.','Utilisez le tournevis sur la lampe numéro 1.'])],
- draw='Enlever le papier, à droite. Garder le socle rouge et la plaque 1.')
+ draw='Enlever le papier, à droite. Garder le socle rouge et la plaque 1, et remonter la lampe : l’étiquette ne doit pas les cacher.')
 
 st('A9',48,'Le plan de Mlle Croft',[PA],
- new=('Le plan de Mlle Croft','',['Mlle Croft a dessiné ce plan elle-même, rue par rue. Elle y a mis les maisons avec leur numéro, et tout ce qui se voit de loin. « La police s’en est servie pour poser ses tasses ! »']),
+ new=('Le plan de Mlle Croft','',['Mlle Croft a dessiné ce plan elle-même, rue par rue. Les huit maisons volées y sont en rouge, et elle a ajouté tout ce qui se voit de loin. « La police s’en est servie pour poser ses tasses ! »']),
  flow=['Trouvé au mur du salon.','Sert en C3, puis en D4.','Trop tôt, le bouton « Tendre les fils » répond sans rien coûter.'],
  rows=[('Avant d’avoir lu la feuille C2','','Six personnes ont vu une lumière, et leurs lignes partent dans tous les sens. Vous ne savez pas encore lesquelles suivre.')],
  hints=['Six personnes ont vu la lumière du voleur. D’où venait-elle ?','Partez d’une maison, passez par ce qui cachait la lumière, et continuez tout droit. Il faut deux lampes réparées au même endroit.','La feuille à trois encres, cachée dans la lampe réparée, dit quelles lampes choisir.'],
@@ -161,20 +161,20 @@ st('B7',19,'La lettre jamais postée',[EN],
   ('La lettre, pliée','Je n’ai jamais quitté Londres. Je répare mes lampes : elles ne sont pas sûres. Cherche ma fenêtre : elle ne change jamais.','Je n’ai jamais quitté Londres. Je répare mes lampes : elles ne sont pas sûres. Cherche ma fenêtre : elle ne change jamais.'),
   ('Réussi','Mlle Croft la relit deux fois, pliée. « Mon père écrivait ainsi. Mais c’est lui qui a appris à écrire à Ned, lettre après lettre : je n’ai jamais su les distinguer. » Deux hommes ont quitté Londres, cet hiver-là. L’un des deux n’est donc jamais parti.','Mlle Croft relit deux fois la lettre pliée, et doit s’asseoir sur le lit de camp. « On dirait l’écriture de mon père… Mais c’est lui qui a appris à écrire à Ned Webb, son apprenti, et je n’ai jamais su les distinguer. Dix ans ! Et pas un mot. »')],
  hints=['Pourquoi plier cent fois une lettre qui ne dit rien ?','Ce sont les plis qui parlent, pas les phrases.','Pliez selon le premier et le dernier pli : « Je n’ai jamais quitté Londres. Je répare mes lampes : elles ne sont pas sûres. Cherche ma fenêtre : elle ne change jamais. »'],
- draw='Enlever la vis, à gauche. Sur l’enveloppe, écrire « Miss A. Croft ».')
+ draw='Dans la lettre, « laides » devient « vieilles ». Enlever la vis, à gauche. Sur l’enveloppe, écrire « Miss A. Croft ».')
 
 st('B8',64,'L’établi',[EN],
  new=('L’établi','',['Sur cet établi, chaque vis est rangée par taille, et chaque outil a sa place. Seules quelques tiges partent dans tous les sens, tordues, devant une petite lampe posée sur un rail.']),
  flow=['Trouvé en B6.','Le nombre 72 reste écrit sur la carte. Il sert en C5, pour choisir la porte.'],
  rows=[('Bouton','Déplacer la lampe','Déplacer la lampe'),('Consigne','La lampe est allumée. Déplacez-la sur l’établi jusqu’à ce que l’ombre au mur ait un sens.','La lampe est allumée. Déplacez-la sur l’établi jusqu’à ce que l’ombre, au mur, ait un sens.'),('Presque','Les traits se rejoignent presque. Encore un peu.','Les traits se rejoignent presque. Encore un peu.'),
-  ('Réussi','Chaque tige a trouvé sa place sur le mur. Un nombre : il a noté une porte, pour quelqu’un qui penserait à déplacer la lampe.','Sur le mur, l’ombre des tiges dessine un nombre. Quelqu’un a noté une porte, sans l’écrire.'),
+  ('Réussi','Chaque tige a trouvé sa place sur le mur. Un nombre : il a noté une porte, pour quelqu’un qui penserait à déplacer la lampe.','Sur le mur, l’ombre des tiges dessine un nombre. Quelqu’un a caché là un numéro de porte.'),
   ('Texte de la carte, ensuite','Des tiges tordues, et une lampe. Depuis un seul endroit, elles ont un sens.','Quand la lampe est au bon endroit, l’ombre des tiges dessine un nombre sur le mur.')],
  hints=['Pourquoi poser une lampe devant des tiges tordues ?','Déplacez doucement la lampe, et regardez le mur, pas les tiges.','Quand la lampe est vers la droite, l’ombre dessine 72. C’est le numéro d’une porte, pas celui d’une maison.'],
  draw='Enlever la roue rouge sur les tuyaux. Les tiges et la lampe restent au même endroit.')
 
 # ---------------------------------------------------------------- C
 st('C1',8,'La vitre bleue',[OB],
- new=('La vitre bleue','',['Une petite vitre bleue, dans un cadre de laiton, avec un petit crochet sur le côté. Quand on regarde à travers, tout ce qui est bleu disparaît.']),
+ new=('La vitre bleue','',['Une petite vitre bleue, dans un cadre de laiton, avec un petit crochet au bord. Quand on regarde à travers, tout ce qui est bleu disparaît.']),
  flow=['Trouvée dans la lampe, en A11. Elle va dans le sac, et en sort quand la feuille C2 est lue.','Sert en C2, avec la vitre rouge (A7).'],
  hints=['Pourquoi le voleur a-t-il laissé une vitre dans cette lampe ?','Mlle Croft en a une toute pareille dans son salon, mais d’une autre couleur.','Utilisez-la sur la feuille à trois encres, en même temps que la vitre rouge.'],
  draw='La poser sur le tissu vert de A11 : c’est là qu’on la trouve. Garder le crochet.')
@@ -188,7 +188,7 @@ st('C2',35,'La feuille à trois encres',[EN],
  draw='Ajouter des traces de plis : cette feuille était pliée dans la lampe. Enlever les punaises.')
 
 st('C3',48,'Le plan, et les deux fils',[EN],
- new=('Le plan de Mlle Croft','',['Mlle Croft a dessiné ce plan elle-même, rue par rue. Elle y a mis les maisons avec leur numéro, et tout ce qui se voit de loin. « La police s’en est servie pour poser ses tasses ! »']),
+ new=('Le plan de Mlle Croft','',['Mlle Croft a dessiné ce plan elle-même, rue par rue. Les huit maisons volées y sont en rouge, et elle a ajouté tout ce qui se voit de loin. « La police s’en est servie pour poser ses tasses ! »']),
  flow=['C’est la carte A9. Le bouton « Tendre les fils » marche dès que C2 est réussie.','Avec A4 : la lampe 15 par le château d’eau, la lampe 51 par la grande cheminée.','Ensuite : bouton « Donner l’adresse au cocher ». 47 ouvre C4. 57 ou un autre numéro : R15. 73 : R19. Une des huit maisons : R21. Le 38 et le 72 ont une réponse gratuite.'],
  rows=[('Bouton','Tendre les fils','Tendre les fils'),('Consigne','Vous avez deux fils. Touchez une maison, puis un repère : le fil part de l’une, passe par l’autre, et continue.','Vous avez deux fils. Touchez une maison, puis un repère : le fil part de l’une, passe par l’autre, et continue.'),
   ('Réussi','Les deux fils se croisent sur une seule maison. Voilà son toit.','Les deux fils se croisent sur une seule maison. C’est sur ce toit que le voleur travaille.'),
@@ -203,7 +203,7 @@ st('C4',47,'Le toit du 47',[LI],
  flow=['S’ouvre avec le numéro 47.','Bouton : « Observer les fenêtres ». Il ouvre C5.'],
  rows=[('Trop tôt, sans la lettre B7','Tant de fenêtres, et toutes clignotent. Vous pourriez rester là jusqu’au matin. Quelque chose, quelque part, doit dire quoi chercher.','Supprimé. On peut observer tout de suite : ce n’est jamais une erreur.')],
  hints=['Que regarde le voleur, quand il s’assoit sur cette chaise ?','Sa lampe éclaire les maisons d’en face. Quelqu’un, là-bas, doit pouvoir la voir.','Observez les fenêtres d’en face.'],
- draw='Un vrai toit plat, sans planches. Ajouter des traces de craie sur le volet.')
+ draw='Un vrai toit plat, sans planches, qui sort du brouillard : les rues sont cachées, les fenêtres d’en face restent nettes. Ajouter des traces de craie sur le volet.')
 
 st('C5',52,'Les fenêtres',[EN],
  new=('Les fenêtres','',['Derrière les vitres, les lumières s’allument et s’éteignent : les gens vont de pièce en pièce avec leur lampe. Vous vous asseyez à tour de rôle sur la chaise de fer, et vous prenez des notes.']),
@@ -243,11 +243,11 @@ st('D3',61,'Le plateau de valves',[EN],
   ('Consigne','Touchez une valve pour la tenir à côté du dessin, touchez-la encore pour l’écarter. Ne gardez que les siennes.','Touchez une valve pour la tenir à côté du dessin, touchez-la encore pour l’écarter. Ne gardez que celles de M. Croft.'),
   ('Boutons','Mettre de côté, La remettre, J’ai fini de trier','Mettre de côté, La remettre, J’ai fini de trier'),
   ('Erreur','Regardez mieux. Au moins une de celles que vous gardez est différente aussi.','Regardez mieux : ce que vous gardez n’est pas comme le dessin.'),
-  ('Réussi','Aucune n’est de lui. Vous en pesez une dans la main : légère comme un bouton. Sous la dorure, on trouve du zinc, et un nom : Sterne & Cie. Et pas deux pareilles : on les a fait couler là où c’était le moins cher. C’est un début, pas une preuve. Il vous faut, à côté, une pièce plus vieille que l’incendie.','Aucune de ces valves n’est de M. Croft. Vous en pesez une dans la main : elle est légère comme un bouton. Sous la dorure, vous trouvez du zinc, et aucun nom. Elles sont toutes différentes : quelqu’un les a achetées là où c’était le moins cher.'),
+  ('Réussi','Aucune n’est de lui. Vous en pesez une dans la main : légère comme un bouton. Sous la dorure, on trouve du zinc, et un nom : Sterne & Cie. Et pas deux pareilles : on les a fait couler là où c’était le moins cher. C’est un début, pas une preuve. Il vous faut, à côté, une pièce plus vieille que l’incendie.','Aucune de ces valves n’est de M. Croft. Vous en pesez une dans la main : elle est légère comme un bouton. Sous la dorure, vous trouvez du zinc, et un minuscule poinçon : une couronne. Elles sont toutes différentes : quelqu’un les a achetées là où c’était le moins cher.'),
   ('Mlle Croft, ensuite','','« Les siennes étaient en laiton, je le sais ! dit Mlle Croft. Mais qui nous croira ? » Elle réfléchit. « La numéro 1… Personne ne l’a jamais ouverte. Rentrons ! Cette fois, c’est moi qui vous le demande. »')],
  stages=[('Pendant le tri',['M. Croft a-t-il fabriqué une seule de ces valves ?','Comparez chacune avec le dessin de 1884. Une seule différence suffit.','Aucune n’est de lui : elles ont toutes un défaut. Mettez-les toutes de côté.']),
   ('Après le tri',['Où trouver une vraie valve de M. Croft ?','M. Croft a fait une lampe avant toutes les autres, et le voleur l’a laissée à sa place.','Rentrez au salon avec Mlle Croft, et ouvrez la lampe numéro 1.'])],
- draw='Les huit valves restent au même endroit, chacune avec son défaut : l’énigme s’en sert.')
+ draw='Ajouter une minuscule couronne sous une valve retournée. Les huit valves restent au même endroit, chacune avec son défaut : l’énigme s’en sert.')
 
 st('D4',75,'Le registre de commandes',[PA],
  doc=('Dernière page','',row([('1884','Un boulanger, à côté du four. Le château d’eau cache le pont.'),('Janv. 1885','Un chapelier, Orchard Street. L’horloge cache le château d’eau.'),('Oct. 1885','Une institutrice, qui lit tard. L’horloge cache le gazomètre.'),('Oct. 1885','Une vitrine, pour décorer, jamais allumée. Le gazomètre cache le pont.')]),'Vu de la porte de chacun. L’une des quatre ne passera pas la nuit.'),
@@ -277,11 +277,11 @@ st('E1',39,'La première lampe',[EN],
  draw='La bague et ses rainures restent au même endroit. Garder le socle rouge.')
 
 st('E2',11,'La première valve',[OB],
- new=('La première valve','',['La valve est en laiton massif, avec neuf encoches, trois anneaux et un trou carré. Vous la retournez. Sous le pied, il y a deux poinçons : « E. C. 1884 », et « Vu et approuvé, Sterne & Cie ».']),
+ new=('La première valve','',['La valve est en laiton massif, avec neuf encoches, trois anneaux et un trou carré. Vous la retournez. Sous le pied, il y a deux poinçons : « E. C. 1884 », et une petite couronne, avec ces mots : « Vu et approuvé, Sterne & Cie ».']),
  flow=['Trouvée dans la lampe numéro 1. Elle va dans le sac, et y reste jusqu’à la fin.','Sur D5 : ouvre E3. Sur F1 : R14.'],
  stages=[('Avant d’ouvrir la porte',['Que prouve cette valve ? Et que peut-elle ouvrir ?','Dans l’atelier, une porte n’a pas de serrure, seulement un creux à neuf encoches.','Utilisez la première valve sur la dernière porte.']),
-  ('Après',['Que prouve cette valve ?','La société Sterne jure qu’elle n’a choisi aucune pièce. Lisez les deux poinçons.','Gardez-la pour l’homme derrière la porte : c’est une de vos deux preuves.'])],
- draw='Rien à changer. C’est le modèle de la valve.')
+  ('Après',['Que prouve cette valve ?','La société Sterne jure qu’elle n’a choisi aucune pièce. Regardez bien les deux poinçons.','Gardez-la pour l’homme derrière la porte : c’est une de vos deux preuves.'])],
+ draw='C’est le modèle de la valve. Les poinçons, avec la petite couronne, doivent se voir quand on la retourne.')
 
 st('E3',67,'La serrure',[EN],
  new=('La serrure','',['La valve entre sans un bruit, jusqu’aux épaules, et tourne comme une clé. De l’autre côté, une chaise grince, puis plus rien.']),
@@ -290,7 +290,7 @@ st('E3',67,'La serrure',[EN],
   ('Trop tôt','Elle ouvrirait. Mais pour dire quoi ? Vous ne savez pas encore ce que viennent faire là les vieilles valves de son plateau (carte 61).','Supprimé. On n’a la première valve qu’après avoir trié le plateau.'),
   ('Erreur','Elle revient au départ d’un coup.','Elle revient au départ d’un coup.'),('Les tours de la lampe, à l’endroit','Exactement les tours de la lampe. Elle va jusqu’au bout, et revient d’un coup.','Exactement les tours de la lampe. Elle va jusqu’au bout, et revient d’un coup.'),
   ('La même erreur, encore','Exactement les tours de la lampe, et pourtant elle revient au départ. Où était-il assis, quand il a écrit cela ?','Exactement les tours de la lampe, et pourtant elle revient au départ. Où était-il assis, quand il a écrit cela ?'),
-  ('Réussi','La porte s’ouvre de la largeur d’une main, et vous reprenez la valve. Il y a une chaîne. « Allez-vous-en », dit une voix. « Non. Attendez. Il reste une lampe à réparer, cette nuit, et la moitié de la rue est réveillée à cause de vous. Vous avez mon carnet. Vous savez laquelle. » Un objet lourd, dans un chiffon, passe par la fente.','La porte s’ouvre de la largeur d’une main, retenue par une chaîne. Vous reprenez la valve. « Allez-vous-en ! » dit une voix. « Non… Attendez. Il reste une lampe à réparer cette nuit. Là-bas, on m’a vu, et je ne peux pas y retourner. Vous avez mon registre : vous savez laquelle. » Il vous passe un objet lourd, enveloppé dans un chiffon.')],
+  ('Réussi','La porte s’ouvre de la largeur d’une main, et vous reprenez la valve. Il y a une chaîne. « Allez-vous-en », dit une voix. « Non. Attendez. Il reste une lampe à réparer, cette nuit, et la moitié de la rue est réveillée à cause de vous. Vous avez mon carnet. Vous savez laquelle. » Un objet lourd, dans un chiffon, passe par la fente.','La porte s’ouvre de la largeur d’une main, retenue par une chaîne. Vous reprenez la valve. « Allez-vous-en ! » dit une voix. Mlle Croft a pâli, mais elle ne dit rien. « Non… Attendez. Il reste une lampe à réparer cette nuit. Là-bas, on m’a vu, et je ne peux pas y retourner. Vous avez mon registre : vous savez laquelle. » Il vous passe un objet lourd, enveloppé dans un chiffon.')],
  hints=['Dans quel sens tourner la valve, et combien de fois ?','Lisez le dos du dessin de 1884. Ces tours, vous les avez déjà faits, sur la lampe numéro 1. Mais la chaise est de l’autre côté de la porte.','De l’autre côté, la gauche devient la droite. Tournez à droite, gauche, gauche, droite, gauche, droite, droite.'],
  draw='La valve reste au même endroit : l’énigme s’en sert.')
 
@@ -337,14 +337,14 @@ st('F3',70,'La largeur d’une main',['rapport'],
   ('Erreur, question 2','','« Non, dit la voix. Sterne n’a prévenu personne. On allumait bien ces lampes, et jusqu’au printemps, personne n’y a touché. »'),
   ('Erreur, question 3','','Un long silence. Vous n’avez pas encore compris qui vous écoute.'),
   ('Erreur, question 3, mais le bon nom','','« Vous savez qui je suis, dit la voix. Mais vous n’avez pas compris pourquoi. »')],
- hints=['L’homme derrière la porte sait ce qu’il a dessiné. Que ne sait-il pas ?','Il faut deux objets, côte à côte : la pièce qui était dans les lampes, et celle qui aurait dû y être.','Donnez-lui le plateau de valves et la première valve, que la société a approuvée en 1884. Le zinc tient plus longtemps dans une maison calme. Et l’homme derrière la porte est M. Croft : il savait la numéro 1 sûre, mais n’osait pas se montrer à sa fille.'],
+ hints=['L’homme derrière la porte sait ce qu’il a dessiné. Que ne sait-il pas ?','Il faut deux objets, côte à côte : la pièce qui était dans les lampes, et celle qui aurait dû y être. Retournez-les.','Donnez-lui le plateau de valves et la première valve : elles portent la même couronne, celle de Sterne. Le zinc tient plus longtemps dans une maison calme. Et l’homme derrière la porte est M. Croft : il savait la numéro 1 sûre, mais n’osait pas se montrer à sa fille.'],
  draw='Rien à changer : la même porte qu’en D5, à peine ouverte, avec la chaîne.')
 
 st('F4',71,'La fin',['fin'],
  flow=['S’affiche quand le rapport est juste.','Dernière image : le salon, et la lampe numéro 1 près de la fenêtre.'],
- end=['Vous glissez les deux objets dans la fente. Pendant un long moment, il ne se passe rien. Puis vous entendez le petit bruit d’une valve en laiton que l’on retourne, encore et encore. « Approuvée… dit la voix. Ils l’avaient approuvée ! Elle est revenue de leur bureau le jour où je t’ai donné la lampe, Ada. J’étais si fier que je n’ai même pas regardé sous le pied. »',
+ end=['Vous glissez les deux objets dans la fente. Pendant un long moment, il ne se passe rien. Puis vous entendez le petit bruit d’une valve en laiton que l’on retourne, encore et encore. « La même couronne… dit la voix. Celle de Sterne ! Et ils avaient approuvé la mienne. Elle est revenue de leur bureau le jour où je t’ai donné la lampe, Ada. J’étais si fier que je n’ai même pas regardé sous le pied. »',
   'La chaîne tombe. « Dix ans, papa ! dit Mlle Croft. Tu aurais pu frapper. » Il avait disparu pour qu’on la laisse tranquille. La nuit dernière, il n’a pas osé la réveiller, mais il a laissé dans sa lampe de quoi le retrouver. Et le tournevis, il l’a oublié exprès. Ce soir, quand il l’a vue descendre l’escalier, il a eu peur, et il s’est enfermé.',
-  'Au printemps, Elias Croft a ouvert une de ses vieilles lampes. Sterne lui avait promis du laiton. Sous la dorure, il a trouvé du zinc, gris et mince comme du papier, et il a compté les années sur ses doigts. Alors il est sorti, nuit après nuit, remettre une vraie valve dans chaque lampe. Ned Webb, qui n’a jamais cessé de le croire, a loué la boutique, monté la garde, apporté la soupe, et gardé la lettre que M. Croft n’osait pas poster.',
+  'Au printemps, Elias Croft a ouvert une de ses vieilles lampes. Sterne lui avait promis du laiton. Sous la dorure, il a trouvé du zinc, gris et mince comme du papier, et il a compté les années sur ses doigts. Alors il est sorti, nuit après nuit, remettre une vraie valve dans chaque lampe. Ned Webb, qui n’a jamais cessé de le croire, a loué la boutique, monté la garde à sa fenêtre, apporté la soupe, et gardé la lettre que M. Croft n’osait pas poster.',
   'Le lendemain, le journal imprime deux valves en première page, côte à côte. M. Sterne quitte Londres si vite qu’il en oublie son chapeau.',
   'Ce soir-là, près de la fenêtre du salon, un père et sa fille allument la lampe numéro 1, et Ned Webb apporte trois bols. C’est une bien vieille lampe, et elle donne une lumière merveilleuse.'],
  draw='La lampe numéro 1 doit être allumée, et on doit voir son socle rouge : c’est la dernière phrase de l’histoire.')

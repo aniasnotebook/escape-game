@@ -69,7 +69,7 @@ class Game:
         if i=='C5':return ['Six fenêtres éclairées, numérotées ici de gauche à droite : 1 à 6. "resoudre C5 : suivre 1" regarde une fenêtre un moment. Avec la lampe du toit, "resoudre C5 : envoyer 2 5" envoie deux éclats, une pause, cinq éclats.'] if not d else ['Le passage est ouvert. "porte N" pour choisir une porte.']
         if i=='D2':return ['Le dessin montre : 9 encoches, 3 anneaux, un trou carré, des épaules larges.']
         if i=='D3':
-            if d:return ['Huit valves de zinc, sans aucun nom.']
+            if d:return ['Huit valves de zinc, avec un minuscule poinçon : une couronne.']
             if not g.has('D2'):return [ROW('D3','Sans le dessin')]
             return [f'Valve {n+1} : {a} encoches, {b} anneaux, trou {c}, épaules : {e}' for n,(a,b,c,e) in enumerate(VAL)]+['Énigme : dites lesquelles sont de M. Clearwell. "resoudre D3 : garder 1 4" ou "resoudre D3 : garder aucune"']
         if i=='E1':return ['L’ergot a fait, depuis le haut : gauche, droite, droite, gauche, droite, gauche, gauche.'] if d else ['Énigme de gestes : "resoudre E1 : manipuler"']
