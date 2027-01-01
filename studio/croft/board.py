@@ -76,7 +76,7 @@ def paper(s):
     if i=='A4':
         t,d,b,k=s['doc'];return sh('note',f'<div class="ps" style="top:92px"><h3 style="font-size:26px;white-space:nowrap">{amp(t)}</h3><h6>{amp(d)}</h6><div class="ada">'+''.join(f'<div class="ln"><b>{a}</b><span>{amp(x)}</span></div>' for a,x in b)+f'<div class="ln"><span>{amp(k)}</span></div></div></div>')
     if i=='D4':
-        t,d,b,k=s['doc'];return sh('book',f'<div class="ps" style="top:96px"><h3>{amp(t)}</h3>'+''.join(f'<div class="ord eli"><b>{amp(a)}</b>{amp(x)}</div>' for a,x in b)+f'<div class="ord eli">{amp(k)}</div></div>')
+        t,d,b,k=s['doc'];return sh('book',f'<div class="ps" style="top:96px"><h3>{amp(t)}</h3>'+''.join(f'<div class="ord eli"><b>{amp(a)}</b>{amp(x)}</div>' for a,x in b)+f'<div class="ord eli">{amp(k.split("|")[0])}<span style="display:block;margin-top:10px;font-size:29px;color:#1f4fb0;transform:rotate(-2deg)">{amp(k.split("|")[1])}</span></div></div>')
     if i=='D2':
         b=s['doc'][2];return sh('blue',f'<div class="ps" style="top:92px;left:48px;right:46px"><h3>{amp(s["doc"][0])}</h3><p class="eli" style="font-size:24px;line-height:30px;margin-top:8px">{amp(b[0])}</p></div><img src="{pic("pn_valve.png")}" alt="" style="inset:auto;left:120px;top:372px;width:200px;height:auto"><div class="ps" style="top:632px;left:48px;right:46px"><p class="eli" style="font-size:23px;line-height:28px">{amp(b[2])}</p></div>')
     if i=='B7':

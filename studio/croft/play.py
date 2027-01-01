@@ -12,7 +12,7 @@ NAME={i:s['name'] for i,s in ST.items()}
 ROOM={'A2':{'lampe sur la table':'A5','tournevis':'A6','feuille sur la table':'A4','petite vitre rouge, près de la fenêtre':'A7','lampe près de la fenêtre':'A8','plan au mur':'A9','fauteuil':'-Si on touche le fauteuil','tiroirs':'-Si on touche les tiroirs','vitres de la fenêtre':'-Si on touche la fenêtre'},
 'A11':{'pièce brillante':'A12','bande de papier frisée':'B1','vitre bleue':'C1','feuille pliée':'C2','vis':'-Si on touche les vis','socle de la lampe':'-Si on touche le socle'},
 'B2':{'grande lanterne, au fond':'B3','manivelle au mur':'B4','caisse':'-Si on touche la caisse','étagères':'-Si on touche les étagères'},
-'B6':{'lettre sur la table':'B7','lit de camp':'-Si on touche le lit','marteau':'-Si on touche le marteau','veste pendue':'-Si on touche la veste','marmite et étagère':'-Si on touche la marmite','bottes':'-Si on touche les bottes','seau':'-Si on touche le seau','trousseau de clés':'-Si on touche les clés','échelle':'-Si on touche l’échelle'},
+'B6':{'lettre sur la table':'B7','lit de camp':'-Si on touche le lit','marteau':'-Si on touche le marteau','veste pendue':'-Si on touche la veste','marmite et étagère':'-Si on touche la marmite','bottes':'-Si on touche les bottes','seau':'-Si on touche le seau','anneau avec cinq clés':'-Si on touche les clés','échelle':'-Si on touche l’échelle'},
 'D1':{'papier sur l’établi':'D2','plateau sur l’établi':'D3','registre ouvert sur une caisse':'D4','porte de fer au fond':'D5','étau':'-Si on touche l’étau','lampe allumée':'-Si on touche la lampe'}}
 OBJ={'A6':'tournevis','A7':'rouge','C1':'bleue','B4':'manivelle','E2':'valve1','E4':'valve2'};ON=dict(C.ON)
 HS={15:[38,258],23:[120,280],38:[282,282],49:[282,118],51:[272,250],67:[252,28],76:[176,262],94:[24,208]}
@@ -40,7 +40,6 @@ HELP='''COMMANDES
  bouton X                 le bouton d'une carte, quand "etat" en montre un
  resoudre X : REPONSE     donner une réponse à une énigme (la carte dit comment répondre)
  adresse N                donner un numéro au cocher, quand il attend
- porte N                  choisir une porte, quand la question se pose
  indice X                 demander un indice sur une carte : le premier, puis le deuxième, puis la réponse'''
 def body(i):
     s=ST[i];o=[f'[{i}] {s["name"]}'+(' (objet du sac)' if i in OBJ else '')]
@@ -49,7 +48,7 @@ def body(i):
     if 'doc' in s:
         t,b,x,f=(list(s['doc'])+[''])[:4]
         o+=[t,b]+[(f'  {y[0]} : {y[1]}' if isinstance(y,tuple) else y) for y in x if 'Ici, ' not in y]+([f] if f and f!='hand' else [])
-    return [x for x in o if x]
+    return [x.replace('|','\nEn marge, à l’encre fraîche : ') for x in o if x]
 class Game:
     def __init__(g):g.s=['A1'];g.ok=set();g.hint={};g.err=0;g.n=0;g.end=False;g.turnerr=0;g.blink={}
     has=lambda g,i:i in g.s
@@ -81,7 +80,7 @@ class Game:
                 if k in g.blink:o.append(n+' : « '+ROW('C2',n)+' »')
             return o+([] if d else ['"essayer OBJET sur C2"'])
         if i=='C3':return ['De gauche à droite : '+' ; '.join(f'numéro {n}, {h} étages, {c} cheminée'+('s' if c>1 else '') for n,(h,c) in STREET.items())]+([] if d else ['"resoudre C3 : 39"'])
-        if i=='C5':return ['Six fenêtres éclairées, numérotées ici de gauche à droite : 1 à 6. "resoudre C5 : suivre 1" regarde une fenêtre un moment. Avec la lampe du toit, "resoudre C5 : envoyer 2 5" envoie deux éclats, une pause, cinq éclats.'] if not d else ['Le passage est ouvert. "porte N" pour choisir une porte.']
+        if i=='C5':return ['Six fenêtres éclairées, numérotées ici de gauche à droite : 1 à 6. "resoudre C5 : suivre 1" regarde une fenêtre un moment. Avec la lampe du toit, "resoudre C5 : envoyer 2 5" envoie deux éclats, une pause, cinq éclats.'] if not d else ['Le passage est ouvert.']
         if i=='D2':return ['Le dessin montre : 9 encoches, 3 anneaux, un trou carré, des épaules larges.']
         if i=='D3':
             if d:return ['Huit valves de zinc, avec un minuscule poinçon : une couronne.']
@@ -91,7 +90,7 @@ class Game:
         if i=='E3' and not d:return ['Les cinq points, vus de votre côté : haut, haut-droite, bas-droite, bas-gauche, haut-gauche. "resoudre E3 : haut, bas-droite, ..." (les cinq, dans l’ordre)']
         if i=='F3' and not d:
             o=['LE BON DE COMMANDE']+ROW('F3','Le bon de commande').split(' / ')
-            if 'F3a' not in g.ok:return o+['"resoudre F3 : CARTE CARTE CARTE" : la carte qui prouve le mensonge de la ligne 1, puis 2, puis 3.']
+            if 'F3a' not in g.ok:return o+['"resoudre F3 : CARTE CARTE CARTE" : la carte qui prouve le mensonge de la ligne 1, puis 2, puis 3 (une même carte peut servir deux fois).']
             return [ROW('F3','Les trois lignes tombent')]+rep('F3')+['"resoudre F3 : a a a a a"']
         return []
     def buttons(g):
@@ -101,6 +100,7 @@ class Game:
             if a in g.ok and not g.has(b):o.append((a[:-1],n))
         if g.has('B6') and not g.has('B8'):o.append(('B6','Dire qui vit ici'))
         if 'C2!' in g.ok and not g.has('C3'):o.append(('C2','Aller dans Tanner Street'))
+        if g.door() and 'B8!' in g.ok:o.append(('C5','Ouvrir la porte 72 avec la clé'))
         if g.has('C4') and not g.has('C5'):o.append(('C4','Observer les fenêtres'))
         if g.has('F2') and not g.has('F3'):o.append(('F2','Lui parler'))
         return o
@@ -113,7 +113,7 @@ class Game:
         t=[p for p,(a,z) in ON.items() if a in g.s and z not in g.s and z not in g.ok and p!='A9']
         if t:o.append('ON PEUT ESSAYER UN OBJET SUR : '+', '.join(p+' '+NAME[p] for p in t))
         if g.cab():o.append('Le cocher attend une adresse : "adresse N"')
-        if g.door():o.append(ROW('C5','Question au sous-sol')+' "porte N"')
+        if g.door() and 'B8!' not in g.ok:o.append('Le couloir des caves : '+ROW('C5','Sans la clé 72'))
         return o+[f'Erreurs : {g.err}. Indices demandés : {sum(g.hint.values())}.']
     def red(g,i):g.err+=1;return [f'CARTE ROUGE : {RD[i][4]}',strip(RD[i][6])]
     def do(g,l):
@@ -126,8 +126,9 @@ class Game:
         if c=='bouton':
             b=dict(g.buttons())
             if up not in b:return ['Pas de bouton sur cette carte pour l’instant.']
+            if up=='C2' and 'A4!' not in g.ok:return [ROW('A4','Partir avant d’avoir compris la liste')]
             z=[x for x in('A8',) if up=='A10' and not g.has(x)]
-            return sum([['Mlle Clearwell vous montre :']*(j==0)+g.add(x) for j,x in enumerate(z)],[])+g.add({'A1':'A2','C2':'C3','B6':'B8','A10':'A11','B5':'B6','D3':'E1','E1':'E2','E3':'E4','C4':'C5','F2':'F3'}[up])
+            return sum([['Mlle Clearwell vous montre :']*(j==0)+g.add(x) for j,x in enumerate(z)],[])+g.add({'A1':'A2','C2':'C3','C5':'D1','B6':'B8','A10':'A11','B5':'B6','D3':'E1','E1':'E2','E3':'E4','C4':'C5','F2':'F3'}[up])
         if c=='toucher':
             m=re.match(r'(\w+)\s*:?\s*(.+)',a)
             if not m or m[1].upper() not in ROOM or not g.has(m[1].upper()):return ['On touche une chose dans un lieu que vous avez : "toucher A2 : tiroirs".']
@@ -151,17 +152,15 @@ class Game:
             return g.add(r) if r else g.red(C.BAD.get((t,p),'R22'))
         if c=='adresse':
             if not g.cab():return ['Vous n’avez pas encore d’adresse à donner.']
+            if 'A4!' not in g.ok:return [ROW('A4','Partir avant d’avoir compris la liste')]
             n=re.sub(r'\D','',a);d=g.has('D4')
             if n=='31':return g.add('B2')
             if n=='47':return ['« Le 47 de quelle rue ? » demande le cocher.']
-            if n=='63':return g.add('F1') if d or g.has('E4') else [ROW('F1','Le 63, avant d’avoir vu le registre')]
+            if n=='63':return g.add('F1') if g.has('E4') else [ROW('F1','Le 63, sans la dernière valve')] if d else [ROW('F1','Le 63, avant d’avoir vu le registre')]
             if n in('38','72'):return [ROW('C3',f'Le {n}, donné au cocher')]
             if g.blink.get('r15') and not(n in('73',) or d and n in('33','41','58') or n and int(n) in HS):g.err+=1;return ['CARTE ROUGE',ROW('C3','Une deuxième mauvaise maison')]
             if not(n=='73' or d and n in('33','41','58') or n and int(n) in HS):g.blink['r15']=1
             return g.red('R19' if n=='73' else 'R16' if n=='33' and d else 'R17' if n=='41' and d else 'R18' if n=='58' and d else 'R21' if n and int(n) in HS else 'R15')
-        if c=='porte':
-            if not g.door():return ['Aucune porte à choisir pour l’instant.']
-            return g.add('D1') if re.sub(r'\D','',a)=='72' else (g.red('R20') if not g.blink.get('r20') and not g.blink.update(r20=1) else ['CARTE ROUGE',ROW('C5','Une deuxième mauvaise porte')])
         if c=='indice':
             if not g.has(up):return ['Vous n’avez pas cette carte.']
             if {'A2':'A11','A6':'A10','B2':'B5','A11':'C2' if all(map(g.has,('A12','B1','C1'))) else '','B6':'B8' if g.has('B7') else '','C5':'D1','D3':'E1','D4':'F1','E2':'F3' if 0 else '','A5':'A10','A10':'A11','B1':'B2','B3':'B5','B5':'B6','C3':'C4','C4':'C5','D5':'E3','E1':'E2','E3':'E4','F1':'F2','F2':'F3'}.get(up) in g.s or up in('B7','B8','C2') and up+'!' in g.ok or up in('A7','C1') and 'C2!' in g.ok or up=='A4' and 'A4!' in g.ok or up=='A9' and g.has('F1'):return ['C’est déjà fait.']
@@ -176,6 +175,7 @@ class Game:
             elif up=='B4' and 'B5!' in g.ok:h=sg[0][1]
             elif up=='D5' and g.has('E2'):h=sg[0][1]
             elif up=='F3' and 'F3a' in g.ok:h=sg[0][1]
+            elif up=='B5' and 'img' in g.blink:h=sg[0][1]
             k=(up,h[0]);n=g.hint.get(k,0);g.hint[k]=min(n+1,3);return [f'Indice {min(n,2)+1} sur 3 : '+strip(h[min(n,2)])]
         if c in('resoudre','résoudre'):
             m=re.match(r'(\w+)\s*:?\s*(.*)',a);i=m[1].upper() if m else '';r=m[2].strip().lower() if m else ''
@@ -198,7 +198,9 @@ class Game:
                 return ['Ce n’est pas encore ce que disent les petites lampes.'+(' Le début est juste.' if MSG.replace(' ','').startswith(u[:3]) and u else '')]
             if i=='B5':
                 if 'lent' in r:return ['Un petit trait de lumière passe, puis un autre, ailleurs, puis un autre. Cela ne ressemble à rien.']
-                if 'vit' in r:return ['Les traits se rejoignent, et quatre lampes apparaissent côte à côte, chacune avec un signe dessous.','Croix : huile aux deux tiers, éteinte, un filet de fumée, le verre noirci à mi-hauteur. Triangle : pleine d’huile, éteinte, le verre propre. Carré : presque vide, allumée, le verre très noir. Rond : huile aux deux tiers, allumée, le verre à peine noirci.']
+                if 'vit' in r:
+                    g.blink['img']=1
+                    return ['Les traits se rejoignent, et quatre lampes apparaissent côte à côte, chacune avec un signe dessous.','Croix : huile aux deux tiers, éteinte, un filet de fumée, le verre noirci à mi-hauteur. Triangle : pleine d’huile, éteinte, le verre propre. Carré : presque vide, allumée, la flamme bien trop haute, le verre très noir. Rond : huile aux deux tiers, allumée, petite flamme, le verre à peine noirci.']
                 k=[x for x in re.findall(r'triangle|rond|croix|carr',r)]
                 if k==['triangle','rond','croix','carr']:return win()
                 if len(k)==4:g.err+=1;return [ROW('B5','Mauvais ordre')]
@@ -213,7 +215,7 @@ class Game:
             if i=='F3':
                 w=r.upper().split()
                 if len(w)!=3:return ['Trois cartes : "resoudre F3 : A1 A2 A3"']
-                bad=[str(k+1) for k,(x,q) in enumerate(zip(w,({'D3','D4'},{'D2'},{'E2'}))) if x not in q]
+                bad=[str(k+1) for k,(x,q) in enumerate(zip(w,({'D3','D4'},{'E2'},{'D2','E2','A12'}))) if x not in q]
                 if bad:g.err+=1;return [ROW('F3','Erreur, une preuve')+' (ligne '+', '.join(bad)+')']
                 g.ok.add('F3a');return g.extra('F3')
             if i=='C3':
@@ -241,7 +243,7 @@ class Game:
                     while len(o)<8:
                         q=(4,6) if k==3 else (rd.randint(2,6),rd.randint(2,6))
                         if k!=3 and (q==(4,6) or q==prev):continue
-                        o+=[q]*4 if k==1 else [q];prev=q
+                        o+=[q]*3 if k!=3 else [q];prev=q
                     g.blink.setdefault('vu',set()).update(o[:8])
                     return [f'Fenêtre {n[0]} : '+' / '.join(f'{x} éclats, pause, {y} éclats' for x,y in o[:8])]
                 if 'envo' in r:
@@ -252,7 +254,7 @@ class Game:
                 if not g.has('D2'):return [ROW('D3','Sans le dessin')]
                 if 'pes' in r and num and 1<=num[0]<=8:return [f'La valve {num[0]} pèse {VAL[num[0]-1][4]} onces.']
                 if 'aucun' in r:return win()+[ROW('D3','Mlle Clearwell, ensuite')]
-                g.err+=1;return [ROW('D3','Erreur')]
+                g.err+=1;return [ROW('D3','Si on garde seulement des valves parfaites' if num and set(num)<={2,5,7} else 'Erreur')]
             if i=='E3':
                 n=[x.strip().replace(' ','-').replace('en-','') for x in re.split(r'[,;]',r)];Z=['haut','haut-droite','bas-droite','bas-gauche','haut-gauche'];n=[x.replace('haut-à','haut').replace('bas-à','bas').replace('-à-','-') for x in n]
                 if any(x not in Z for x in n) or len(n)!=5:return ['Cinq points, séparés par des virgules : '+', '.join(Z)]
