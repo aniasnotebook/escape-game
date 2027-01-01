@@ -63,7 +63,7 @@ msg('Les derniers',[('R19','Un entrepôt vide',K(74),'An empty warehouse at nigh
 ('R10','Trop fort',K(30),'Lamp number one on the window sill of the parlour, seen from close, with one tiny crack in its glass, and the crank lying next to it.','Le socle rouge, et une petite fêlure.'),
 ('C1','La vitre bleue',K(8),'The blue glass, large, lying on the green cloth. Remove the hook, the books and the small lamp.','Posée sur le tissu vert.')],['une','mani','bleue','salon','drap'],'3',2)
 # a correction: the received picture goes back alone, and only what breaks the story changes
-FIX={}   # the corrections of 01, 04, 08 and 11 were made by hand: see retouches.py
+FIX={}   # no correction to ask: the words of the story were fitted to the received pictures instead
 FM={'3':'One single image, aspect ratio 16:9, landscape, in 4K (highest resolution available). It contains three separate portrait panels side by side, all the same width and the full height of the image, separated only by a thin plain white vertical line, exactly like Image 1. Each panel is its own scene: nothing crosses from one panel to the next. Keep the order.',
 '1':'One single portrait image, aspect ratio 9:16, in 4K (highest resolution available). One scene only.','23':'One single portrait image, aspect ratio 2:3, in 4K (highest resolution available). One scene only.','W':'One single landscape image, aspect ratio 16:9, in 4K (highest resolution available). One scene only.'}
 def text(m):

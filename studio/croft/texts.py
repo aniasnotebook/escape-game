@@ -101,7 +101,7 @@ st('A10',26,'Les traces du voleur',[EN],
 st('A11',44,'Dans la lampe',[LI],
  new=('Dans la lampe','',['Au milieu de la vieille suie, vous trouvez quatre choses toutes neuves : une vitre bleue, une petite pièce brillante, une feuille pliée menu, et une longue bande de papier, frisée comme un copeau.','« Il m’a laissé tout cela ! dit Mlle Croft. Il veut donc que je le retrouve. »']),
  flow=['Bouton : « Fouiller la lampe ». On y trouve A12, B1, C1 et C2.','C1 va dans le sac.','Si on n’a pas encore regardé la lampe numéro 1 (A8), Mlle Croft vous la montre avant de partir.','Ensuite : deux pistes à la fois, la bande (chapitre B) et la feuille (chapitre C).'],
- rows=[('Si on touche les vis','','Mlle Croft a déjà rangé les cinq vis en ligne. Elle tient cela de son père.'),('Si on touche le socle','','Sous le socle, deux mots sont gravés : « Croft, Londres ».')],
+ rows=[('Si on touche les vis','','Mlle Croft a déjà rangé les petites vis en ligne. Elle tient cela de son père.'),('Si on touche le socle','','Sous le socle, deux mots sont gravés : « Croft, Londres ».')],
  hints=['Qu’est-ce que le voleur a laissé dans cette lampe ?','Prenez tout ce qui est neuf. Les deux papiers mènent à deux endroits différents : vous pouvez vous partager le travail.','Prenez la vitre bleue, la petite pièce, la feuille et la bande de papier.'],
  draw='Rien à changer : les quatre choses neuves, bien séparées sur le tissu vert.')
 
@@ -131,15 +131,15 @@ st('B2',31,'Le marchand de lanternes',[LI],
  draw='Enlever le papier sur le comptoir. Ajouter des traces de pas dans la poussière, jusqu’au mur du fond. Garder la manivelle au mur.')
 
 st('B3',28,'L’enseigne tournante',['on y essaie un outil'],
- new=('L’enseigne tournante','',['C’est une grande lanterne de bois, faite pour tourner et attirer les clients. Mais le marchand l’a installée contre le mur du fond, là où personne ne la voit de la rue. Il y a un trou carré dans son pied.']),
+ new=('L’enseigne tournante','',['C’est une grande lanterne de bois, faite pour tourner et attirer les clients. Mais le marchand l’a installée contre le mur du fond, là où personne ne la voit de la rue. Dans son pied, au milieu d’un cadre de laiton, on voit le bout d’une tige carrée.']),
  flow=['Trouvée au fond de la boutique.','Bouton : « Essayer un objet ».','Manivelle : ouvre B5. Tournevis : R2. Vitres : R7.'],
- hints=['À quoi sert une enseigne que personne ne voit de la rue ?','Quelque chose doit entrer dans le trou carré. Regardez les murs de la boutique.','Utilisez la manivelle sur l’enseigne.'],
+ hints=['À quoi sert une enseigne que personne ne voit de la rue ?','Quelque chose doit s’emboîter sur la tige carrée. Regardez les murs de la boutique.','Utilisez la manivelle sur l’enseigne.'],
  draw='Garder le trou carré. Ajouter au sol des rayures en arc de cercle : elles montrent dans quel sens l’enseigne tourne.')
 
 st('B4',9,'Une manivelle',[OB],
- new=('Une manivelle','',['Vous la décrochez du mur. Toute la boutique est couverte de poussière, sauf cette manivelle : elle est propre, bien graissée, et elle sert tous les jours.']),
+ new=('Une manivelle','',['Vous la décrochez du mur. Son bout est creux, et le creux est carré. Toute la boutique est couverte de poussière, sauf cette manivelle : elle est propre, bien graissée, et elle sert tous les jours.']),
  flow=['Trouvée au mur de la boutique. Elle va dans le sac.','Elle y reste jusqu’à la fin : on peut se tromper avec.'],
- hints=['Qu’est-ce que le marchand fait tourner tous les jours, dans cette boutique ?','Cherchez un trou carré, au pied d’un objet que personne ne voit de la rue.','Utilisez la manivelle sur l’enseigne.'],
+ hints=['Qu’est-ce que le marchand fait tourner tous les jours, dans cette boutique ?','Cherchez une tige carrée, au pied d’un objet que personne ne voit de la rue.','Utilisez la manivelle sur l’enseigne.'],
  stages=[('Une fois le mur ouvert',['Le mur est ouvert. La manivelle peut-elle encore servir ?','Elle n’était faite que pour l’enseigne.','Vous n’en avez plus besoin.'])],
  draw='Rien à changer : le bout carré va dans le trou de l’enseigne.')
 
@@ -162,7 +162,7 @@ st('B6',45,'La pièce derrière le mur',[LI],
   ('Si on touche la marmite','','Il reste un fond de soupe tiède. Sur l’étagère, deux ronds sans poussière marquent la place de deux bols.'),
   ('Si on touche les bottes','','Les semelles sont blanches de chaux. Entre les clous, de minuscules copeaux dorés sont restés plantés.'),
   ('Si on touche le seau','','Un reste de chaux. Sur l’étiquette : « Pour blanchir les murs des caves ».'),
-  ('Si on touche la lanterne','','Une lanterne à bougie. La cire a coulé partout sur la vitre, et la bougie est presque finie : il sort toutes les nuits.'),
+  ('Si on touche les clés','','Sur les étiquettes, on lit « porte », « réserve », « caisse »… Ce sont les clés de la boutique, et elles n’ouvrent rien d’autre.'),
   ('Si on touche l’échelle','','L’échelle monte à une lucarne, restée ouverte. C’est par là qu’il est parti.')],
  hints=['L’homme qui vit ici est parti très vite. Qu’a-t-il laissé ?','Touchez tout, et notez ce que chaque objet raconte. Il y a aussi une lettre sur la table. Vous pouvez vous partager le travail.','Regardez le lit, le marteau, la veste, la marmite, les bottes et le seau. Prenez la lettre, puis dites qui vit ici.'],
  draw='Enlever la vitre rouge sur le lit et l’établi aux tiges. Ajouter une veste pendue, des bottes, un seau de chaux, une marmite, une étagère vide et une petite lanterne à bougie. Montrer des copeaux de laiton sous une semelle. Montrer le marteau en entier, avec « N. W. ».')
@@ -352,7 +352,7 @@ st('F4',71,'La fin',['fin'],
 # ---------------------------------------------------------------- red cards: id, try, old card or None, picture, old text, new text
 R=[
 ('R1','Tournevis sur un papier (B1, B7, C2, A9)',22,'k22','Un trou dans le papier',None,'Un tournevis, sur du papier ? Maintenant, il y a un trou dedans. Ce n’est pas le bon outil.'),
-('R2','Tournevis sur l’enseigne (B3)',None,'k28','Pas une vis','Pas une vis sur l’enseigne : il a mis des chevilles. Et le trou carré ne veut pas d’une lame.','L’enseigne tient par des chevilles de bois : il n’y a pas une seule vis. Et le trou carré ne veut pas d’une lame.'),
+('R2','Tournevis sur l’enseigne (B3)',None,'k28','Pas une vis','Pas une vis sur l’enseigne : il a mis des chevilles. Et le trou carré ne veut pas d’une lame.','L’enseigne tient par des chevilles de bois : il n’y a pas une seule vis. Et ce n’est pas une lame qui fera tourner la tige carrée.'),
 ('R3','Tournevis sur la dernière porte (D5)',None,'k56','Des rivets','','La porte tient par des rivets, et il n’y a pas une seule vis. De l’autre côté, vous entendez une chaise qui recule un peu.'),
 ('R5','Vitre rouge sur la lampe réparée (A5)',None,'k21','Une lampe rouge','À travers la vitre rouge, la lampe 38 est une lampe rouge. Les barres de laiton ne bougent pas pour une couleur.','À travers la vitre rouge, la lampe 38 est une lampe rouge. Les vis, elles, n’ont pas bougé.'),
 ('R6','Vitre rouge sur la lampe numéro 1 (A8)',None,'k34','Regarder, seulement','« Regarder, vous pouvez », dit Mlle Croft, les yeux sur vos mains. Vous regardez. C’est une lampe, en rouge.','« Vous pouvez regarder, mais pas toucher », dit Mlle Croft. À travers la vitre, sa lampe devient toute rouge, et rien d’autre ne change.'),
