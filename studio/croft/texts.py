@@ -15,8 +15,8 @@ CH=[('A','Le salon','Le début. On ne peut ouvrir que la lampe 38.',''),
 
 # the two screens read before the first card, written like the manor's in src/affaires.js
 AFF=dict(n='Les lampes Croft',but='Trouver qui vole les lampes.',
- x='Londres, novembre 1895. Huit lampes ont été volées. Chacune est revenue le lendemain devant la porte de son propriétaire, réparée. L’homme qui les a fabriquées a disparu depuis dix ans.',
- m='Trouver le voleur, et comprendre pourquoi il répare.',d='Une heure, avant le prochain vol.')
+ x='Londres, novembre 1895. Huit lampes ont été volées. Chacune est revenue le lendemain devant la porte de son propriétaire, réparée. L’homme qui les a fabriquées, lui, est porté disparu depuis dix ans.',
+ m='Trouver ce voleur qui répare les lampes, et comprendre pourquoi il les rapporte.',d='Une heure, avant le prochain vol.')
 
 S=[]
 def st(id,card,name,tags,**k):S.append(dict(id=id,card=card,name=name,tags=tags,**k))
@@ -28,7 +28,7 @@ st('A1',1,'Les lampes Croft',['début'],
  draw='À refaire : la porte de Mlle Croft, entrouverte, et le salon éclairé derrière. Enlever le mot, et la lampe 38 : elle est déjà sur la table du salon.')
 
 st('A2',10,'Le salon de Mlle Croft',[LI],
- new=('Le salon de Mlle Croft','',['« Un voleur qui répare ! dit Mlle Croft. Et mon père, qui a fait toutes ces lampes, a disparu depuis dix ans. »',N('Sur la table, une des huit lampes, revenue ce matin. À côté, un tournevis, que le voleur a oublié en la rapportant. L’autre lampe, près de la fenêtre, est celle de Mlle Croft.'),M('Trouvez le voleur, et comprenez pourquoi il répare.')]),
+ new=('Le salon de Mlle Croft','',['« Un voleur qui répare ! dit Mlle Croft. Et mon père, qui a fait toutes ces lampes, a disparu depuis dix ans. »',N('Sur la table, une des huit lampes, revenue ce matin. À côté, un tournevis, que le voleur a oublié en la rapportant. L’autre lampe, près de la fenêtre, est celle de Mlle Croft.'),M('Trouvez ce voleur qui répare les lampes, et comprenez pourquoi il les rapporte.')]),
  flow=['Bouton 1 : « Prendre les deux papiers ». Mlle Croft donne A3 et A4.','Bouton 2 : « Fouiller le salon ». On y trouve A5 et A6 sur la table, A7 et A8 près de la fenêtre, A9 au mur.','A6 et A7 vont dans le sac.','Ensuite : essayer un outil du sac sur une lampe.'],
  rows=[('Si on touche le fauteuil','','Un bon fauteuil. Ce soir, personne n’a envie de s’asseoir.'),
   ('Si on touche les tiroirs','','Des factures de lampes, rangées par année. Les dernières ont dix ans.'),
@@ -50,7 +50,7 @@ st('A4',14,'Ce qu’ils ont vu',[PA],
  draw='Un simple papier, sans reliure ni coins dorés : c’est la liste de Mlle Croft, pas un registre.')
 
 st('A5',21,'La lampe réparée',['on y essaie un outil'],
- new=('La lampe réparée','',['Elle porte le numéro 38. Laide, il n’y a pas d’autre mot : un gros ventre de verre, et cinq barres de laiton tout autour, comme une cage. À l’intérieur, quelque chose est plus neuf que le reste.']),
+ new=('La lampe réparée','',['Une vieille lampe, qui porte le numéro 38 : un gros ventre de verre, et cinq barres de laiton tout autour, comme une cage. À l’intérieur, quelque chose est plus neuf que le reste.']),
  flow=['Trouvée sur la table du salon.','Bouton : « Essayer un objet ».','Tournevis : ouvre A10. Vitre rouge : carte rouge R5.'],
  hints=['Qu’est-ce que le voleur a bien pu changer là-dedans ?','Il faut la démonter. De quoi le faire traîne dans le salon.','Utilisez le tournevis sur la lampe réparée.'],
  draw='Enlever le papier sur la table. C’est le modèle de toutes les lampes Croft.')
@@ -153,9 +153,9 @@ st('B6',45,'La pièce derrière le mur',[LI],
 
 st('B7',19,'La lettre jamais postée',[EN],
  new=('La lettre jamais postée','',['Elle est pour Mlle Croft, et sans signature. Une lettre bien ennuyeuse. Mais on l’a pliée et dépliée si souvent que le papier en est tout doux.']),
- flow=['Trouvée en B6.','Le texte de la lettre ne change pas : l’énigme s’en sert.','Elle aide à choisir la bonne fenêtre, en C5.'],
+ flow=['Trouvée en B6.','Un seul mot de la lettre change, dans la partie que les plis cachent. Le message reste le même.','Elle aide à choisir la bonne fenêtre, en C5.'],
  rows=[('Bouton','Plier la lettre','Plier la lettre'),('Consigne','Trois vieux plis dans le papier. Touchez-en deux.','Trois vieux plis dans le papier. Touchez-en deux.'),('Valider','C’est bien le message','C’est bien le message'),
-  ('La lettre, à plat','Je n’ai jamais écrit : tu n’as jamais quitté Londres. Il pleut sur tout Londres. Je répare mes lainages et quelques lampes : elles ne se vendent pas, et elles ne sont pas si laides. Mes affaires sont sûres. Cherche moins loin : je soigne ma fièvre près de la fenêtre : elle ne ferme pas, et le froid ne change jamais.','Je n’ai jamais écrit : tu n’as jamais quitté Londres. Il pleut sur tout Londres. Je répare mes lainages et quelques lampes : elles ne se vendent pas, et elles ne sont pas si laides. Mes affaires sont sûres. Cherche moins loin : je soigne ma fièvre près de la fenêtre : elle ne ferme pas, et le froid ne change jamais.'),
+  ('La lettre, à plat','Je n’ai jamais écrit : tu n’as jamais quitté Londres. Il pleut sur tout Londres. Je répare mes lainages et quelques lampes : elles ne se vendent pas, et elles ne sont pas si laides. Mes affaires sont sûres. Cherche moins loin : je soigne ma fièvre près de la fenêtre : elle ne ferme pas, et le froid ne change jamais.','Je n’ai jamais écrit : tu n’as jamais quitté Londres. Il pleut sur tout Londres. Je répare mes lainages et quelques lampes : elles ne se vendent pas, et elles ne sont pas si vieilles. Mes affaires sont sûres. Cherche moins loin : je soigne ma fièvre près de la fenêtre : elle ne ferme pas, et le froid ne change jamais.'),
   ('La lettre, pliée','Je n’ai jamais quitté Londres. Je répare mes lampes : elles ne sont pas sûres. Cherche ma fenêtre : elle ne change jamais.','Je n’ai jamais quitté Londres. Je répare mes lampes : elles ne sont pas sûres. Cherche ma fenêtre : elle ne change jamais.'),
   ('Réussi','Mlle Croft la relit deux fois, pliée. « Mon père écrivait ainsi. Mais c’est lui qui a appris à écrire à Ned, lettre après lettre : je n’ai jamais su les distinguer. » Deux hommes ont quitté Londres, cet hiver-là. L’un des deux n’est donc jamais parti.','Mlle Croft la relit deux fois, pliée. « Mon père écrivait ainsi. Mais c’est lui qui a appris à écrire à Ned, son apprenti : je n’ai jamais su distinguer leurs deux écritures. » On les croyait partis de Londres tous les deux. L’un des deux n’est donc jamais parti.')],
  hints=['Pourquoi plier et déplier cent fois une lettre qui ne dit rien ?','Ne la lisez pas à plat. Deux des trois plis font disparaître tout ce qui est entre eux.','Pliez selon la première et la dernière ligne : « Je n’ai jamais quitté Londres. Je répare mes lampes : elles ne sont pas sûres. Cherche ma fenêtre : elle ne change jamais. »'],
@@ -332,7 +332,7 @@ st('F4',71,'La fin',['fin'],
   'La chaîne tombe. Il y a dix ans, un journal a fait d’Elias Croft l’homme qui avait brûlé une boutique. Il n’avait rien pour se défendre, et il a disparu, pour qu’on laisse sa fille tranquille. Au printemps, il a ouvert une de ses vieilles lampes, il a vu le zinc, gris et mince comme du papier, et il a compté les années sur ses doigts.',
   'Alors il est sorti, nuit après nuit, remettre sa pièce à lui dans chaque lampe, avant qu’il ne soit trop tard. Ned Webb, qui n’a jamais cessé de le croire, a loué la boutique, prêté ses outils, et apporté la soupe.',
   'Le journal imprime deux valves en première page, côte à côte, et M. Sterne quitte Londres en oubliant son chapeau.',
-  'Ce soir-là, près de la fenêtre du salon, quelqu’un allume la lampe numéro 1. Elle est vraiment très laide. Elle donne une lumière merveilleuse.'],
+  'Ce soir-là, près de la fenêtre du salon, quelqu’un allume la lampe numéro 1. C’est une bien vieille lampe. Elle donne une lumière merveilleuse.'],
  draw='La lampe numéro 1 doit être allumée, et on doit voir son socle rouge : c’est la dernière phrase de l’histoire.')
 
 # ---------------------------------------------------------------- red cards: id, try, old card or None, picture, old text, new text
