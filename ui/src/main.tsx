@@ -152,6 +152,7 @@ function Panels(){const{D,T,L}=E,s=E.at&&E.S();switch(D.k){
  case'proof':return D.va?null:<Moment key={D.err||'q'} n={D.u} objet={D.o} perd={D.perd} dit={D.err||E.say(E.L(E.sac.proof[D.o+','+D.u].ask))} foot={<Button className="main-" data-act="repond" data-focus>{D.err?F('Répondre autrement','Answer differently'):F('Lui répondre','Answer')}</Button>}/>;
  case'quiz':if(E.sac)return E.mode?null:<Rapport/>;break;
  case'sac':case'objets':return<Sac/>;
+ case'album':return<Album/>;
  case'conf':return<Conf/>;
  case'grp':return<GroupP/>;case'hint':return<HintP/>;
  case'pick':return<Panel title={T('machT')}>{D.ns.length?<Pick ns={D.ns}/>:<p className="say-">{T('noMach')}</p>}</Panel>;
@@ -195,6 +196,14 @@ const Print=({n}:{n:number})=><span className="ct-"><Thumb n={n} html={small(n)}
 /* the bag, emptied on the table; in a guest's room, only what can still be shown */
 function Sac(){const u=E.D.u,all:number[]=[...E.toShow(),...(u?[]:E.inBag().filter((n:number)=>E.used(n)))],ps=all.length?<div className="ps-">{all.map((n,i)=><button key={n} {...(u?{'data-prend':n,'data-u':u}:{'data-obj':n})} className={E.used(n)?'us-':''} aria-label={E.L(E.C(n).n)+(E.used(n)?', '+dit('deja',F('Déjà montré','Already shown')).toLowerCase():'')} style={{rotate:[-2.2,1.6,-1,2.4,-1.8][i%5]+'deg'}}><Print n={n}/>{E.used(n)&&<em className="tp-">{dit('deja',F('Déjà montré','Already shown'))}</em>}</button>)}</div>:<p className="vide-">{F('Votre sac est vide. Les cartes à fouiller portent une loupe.','Your bag is empty. A magnifying glass marks the cards you can search.')}</p>;
  return u?<Moment n={u} sac={<><h3>{E.sac.to?F(`Que montrez-vous ${E.W(E.sac.to[u])} ?`,`What do you show ${E.W(E.sac.to[u])}?`):E.W(E.sac.dit.que(u))}</h3>{ps}</>}/>:<Tab title={F('Votre sac','Your bag')}>{ps}</Tab>}
+/* after the end: every card that was found, in the order it came; one touched is looked at closely. Only the false leads stay out */
+let haut=0;
+function Album(){const{D,T}=E,ns:number[]=E.S().seen.filter((n:number)=>!['no','start'].includes(E.C(n).t)),n=D.n,el=React.useRef<HTMLDivElement>(null);
+ React.useLayoutEffect(()=>{if(n)document.querySelector<HTMLElement>('.alb1- .x')?.focus({preventScroll:true});else{const t=el.current?.closest<HTMLElement>('.tray-');if(t){t.scrollTop=haut;const f=()=>{haut=t.scrollTop};t.addEventListener('scroll',f);return()=>t.removeEventListener('scroll',f)}}},[!!n]);
+ const va=(d:number)=>{E.sfx.flip();D.n=ns[(ns.indexOf(n)+d+ns.length)%ns.length];D.dos=false;render()},tourne=()=>{E.sfx.flip();D.dos=!D.dos;render()};
+ React.useEffect(()=>{if(!n)return;const f=(e:KeyboardEvent)=>{if(e.key=='ArrowLeft')va(-1);if(e.key=='ArrowRight')va(1)};addEventListener('keydown',f);return()=>removeEventListener('keydown',f)});
+ if(!n)return<Tab title={T('toutes')} cls="alb-"><div ref={el} className="albg-">{ns.map(k=><button key={k} data-al={k} aria-label={E.nom(k)}><Thumb n={k} html={small(k)}/><b>{E.nom(k)}</b></button>)}</div></Tab>;
+ return<div className="view alb1-" role="dialog" aria-modal="true" data-v={n} aria-label={E.nom(n)} onClick={e=>{if((e.target as Element).matches('.view,.view>section,.under'))E.acts.closeD()}}><Croix onClick={()=>E.acts.closeD()}/><section><Big c={n} main back={D.dos} step={va} shut={()=>E.acts.closeD()}/><div className="under"><nav className="dock dk-"><div className="base- trois-"><It i={Prev} t={F('Précédente','Previous')} act="" onClick={()=>va(-1)}/><It i={Turn} t={T('turnS')} act="" onClick={tourne}/><It i={Next} t={F('Suivante','Next')} act="" onClick={()=>va(1)}/></div></nav></div></section></div>}
 /* a room to search: the picture fills the screen, a tap looks closer */
 function Scene(){const{V,L,T}=E,n=V.n,c=E.C(n),r=E.rooms[n],s=E.S(),cam=React.useRef<HTMLDivElement>(null),inn=React.useRef<HTMLDivElement>(null),busy=React.useRef(false),nth=React.useRef(0),drawn=React.useRef(false),drag=React.useRef<any>(null),
   [box,setBox]=React.useState([0,0]),[say,setSay]=React.useState(''),[lit,setLit]=React.useState(0),[idx,setIdx]=React.useState(false);
