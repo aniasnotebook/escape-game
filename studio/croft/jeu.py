@@ -34,7 +34,7 @@ def main():
         shutil.copy(W+'/pics/pn_valve.png',I+'lpvalve.png');shutil.copy(W+'/pics/traces.png',I+'ltraces.png')
         for f in os.listdir(W+'/pics'):
             m=re.match(r'nv_([A-Z]\d+)\.jpg$',f)
-            if m:shutil.copy(f'{W}/pics/{f}',f'{I}w{NUM[m[1]]}.jpg')
+            if m:shutil.copy(f'{W}/pics/{f}',f"{I}w{'back' if m[1]=='K3' else NUM[m[1]]}.jpg")
     im=lambda n,old:f'w{n}' if os.path.exists(f'{I}w{n}.jpg') else old
     two=lambda x:[x,x];C={}
     nid=lambda k:f'done{NUM[k[:-1]]}' if k.endswith('!') else NUM[k]
