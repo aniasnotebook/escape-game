@@ -144,7 +144,7 @@ def main():
     out=W+'/out/project';os.makedirs(out,exist_ok=True)
     for f in os.listdir(out):os.remove(out+'/'+f)
     boards={};pos={};notes={};order=[]
-    per={'go':1,'ch':3,'r':4,'z':1}
+    per={'go':1,'ch':4,'r':4,'z':1}
     for pid,_ in P:
         mine=[b for b in BO if b[1]==pid];y=0
         ttl={'go':f'Les lampes {T.NOM}, à relire','ch':'Le dos, le fond et les groupes : à choisir','r':'Les cartes rouges : tous les essais ratés','z':'Dessins d’énigmes'}.get(pid) or next(f'Chapitre {c[0]}. {c[1]}. {c[2]}' for c in T.CH if c[0].lower()==pid)
