@@ -64,6 +64,19 @@ From opening the app to the first card: two taps, less than ten seconds.
 - A card never leaves the screen by accident: let go outside, it comes back to the edge.
 - The language switch changes everything at once, cards included, and keeps the game where it is.
 
+### Rules of the board, the same in every story
+
+They live in the shared code (`src/app.js`, `src/sac.js`, `ui/src/`), never in one story. A story only gives its words and its lists. `tests/regles.js` checks them in every story that has a bag.
+
+- **A button says where it leads.** If something follows, it names it (*Read the note*, *Take the envelope*) and goes there. If nothing follows, it says *Back to the board* and goes there. *Go on* is only for going back to the step before.
+- **A button always changes something on the screen.** A message never closes onto the same card with nothing new to do.
+- **The cross** closes what is in front. On an object that has just been found, it puts it in the bag, and everybody sees it go.
+- **A failed attempt** goes back to the step before, never to the board: the object to choose, the card to choose, the report to correct.
+- **A used object** is marked as used at once, as soon as it has nothing left to give, and not before. It then offers to see again what it opened.
+- **The discard pile.** A card that has finished leaves by itself. If a later riddle needs it, it comes back by itself (`rend`).
+- **Compare, show, choose:** the board is shown whole, and the cards to choose from stand in the middle of it.
+- **Help** is the Hint button, and nothing else.
+
 ## 5. The five buttons
 
 Always in the same order: Machine, Hint, **Deck**, Notebook, Pause.
