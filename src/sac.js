@@ -94,7 +94,7 @@ const M_ROOMS={10:{crop:.68,fx:50,z:[[49.5,10.8,20,10,5,['The Star’s case. Sin
 
  aussi=n=>{const x=SC()?.aussi?.[n];return x&&!S().seen.includes(x[0])&&can(x[0])?[x[0],W(x[1])]:null},
  M_HX={10:['Lisez d’abord la règle du jeu, carte 14. Interrogez ensuite tout le monde.','Interrogez d’abord tout le monde. Ensuite, regardez la pièce.','Prenez les cartes 14, 16, 20, 30, 40, 60 et 80, et le menu, carte cachée 4.','Interrogez les convives, puis fouillez la pièce : le menu est par terre. Le plan de table se complète avec la note de Lucie.'],13:['la carte 7','l’enveloppe'],24:['Prenez les cartes 5 et 19','Réinterrogez tout le monde, puis prenez l’écrin dont chacun vous parle'],36:['Prenez les cartes 47 et 50','Parlez à la gouvernante : c’est elle qui garde les clés'],42:['Prenez la carte 13','Prenez la lettre que vous tend le major'],57:['Prenez la carte 8','Prenez les télégrammes qu’elle vous tend'],68:['Prenez la carte 29','Ramassez la dernière lettre d’André'],77:['prenez la carte 70','descendez dans l’entrée'],81:['Prenez la carte 2','Prenez la cuillère, devant l’oreiller'],89:['Prenez la carte 77','Fouillez de nouveau la salle à manger, et regardez le lustre de près']},
- aide=n=>{const q=SC(),h=q?.ailleurs?.(n)||L(C(n).h),r=q?.noms&&[...q.hx[n]||[],...q.noms];return r?h.map(t=>{for(let i=0;i<r.length;i+=2)t=t.replace(r[i],r[i+1]);return t}):h},
+ aide=n=>{const q=SC(),e=q?.etapes?.(n);if(e===0)return[];const h=e?e.slice(1).map(x=>typeof x=='string'?x:L(x)):q?.ailleurs?.(n)||L(C(n).h),r=q?.noms&&[...q.hx[n]||[],...q.noms];return r?h.map(t=>{for(let i=0;i<r.length;i+=2)t=t.replace(r[i],r[i+1]);return t}):h},
  /* what is still to be picked up in room n. A place that opens later in the story counts from that moment only */
  enig=n=>!!SC()&&(!!C(n).mach&&!S().done.includes(n)||G.at=='m'&&n==47&&!S().seen.includes(81)),
  reste=n=>(SC()?.rooms[n]?.z||[]).filter(z=>typeof z[4]=='number'&&(!z[5]||z[6]&&can(z[4]))&&!S().seen.includes(z[4])).length;
@@ -108,6 +108,67 @@ const plain=t=>t.replace(/<i class="nn">/g,'<i>').replace(/<p>/g,'').replace(/<\
 let HAND=0,HV=null,CMP=0;
 /* the seven people, in the order of the first question of the accusation, by their card */
 const M_QUI=[20,30,40,60,50,80,36];Object.assign(STORIES.m.sac,{rooms:M_ROOMS,suite:M_SUITE,aussi:M_AUSSI,ailleurs:M_AILLEURS,noms:M_NOMS,hx:M_HX,avec:M_AVEC,tard:M_TARD,qui:M_QUI});
+/* the hints follow the game. For card n: nothing = the hints written for the card still hold; 0 = the card has given all it can for now; else what it waits for, and the three hints that lead to it */
+{const v=k=>has(k),PLAN=['Complete the table plan first: it will tell you who sat on his right.','Complétez d’abord le plan de table : il vous dira qui était à sa droite.'],raw=n=>L(C(n).h);
+const ETAPES={m(n){const M={
+ 2:()=>v(42)?0:v(89)?[42,['Where does this spoon come from? And who, here, comes from the same country?','D’où vient cette cuillère ? Et qui, ici, vient du même pays ?'],['The Major is the only Englishman at the table.','Le major est le seul Anglais de la table.'],['Show the spoon to the Major.','Montrez la cuillère au major.']]:null,
+ 4:()=>v(24)?0:null,
+ 5:()=>v(65)?0:v(19)&&!v('done16')?['done16',raw(5)[0],raw(5)[1],PLAN]:null,
+ 7:()=>v(57)?0:null,
+ 8:()=>v(68)?0:v(77)?[68,raw(8)[0],raw(8)[1],['It is Monsieur Corbel. Show him the telegrams.','C’est maître Corbel. Montrez-lui les télégrammes.']]:null,
+ 10:()=>!v(20)?[20,['Who was at dinner tonight?','Qui a dîné ici ce soir ?'],['Everyone who was at the table has something to tell you.','Chaque personne qui était à table a quelque chose à vous raconter.'],['Question the guests.','Interrogez les convives.']]
+  :!v(4)?[4,['The theft took place during dinner. What is left of it in this room?','Le vol a eu lieu pendant le dîner. Qu’en reste-t-il dans cette pièce ?'],['Something is lying on the floor, near the table. Take a closer look.','Quelque chose traîne par terre, près de la table. Regardez de plus près.'],['Search the room: the menu is on the floor.','Fouillez la pièce : le menu est par terre.']]
+  :v(89)&&!v(77)?[77,raw(89)[0],['Glass drops. Look up.','Des pampilles de verre. Levez les yeux.'],['Search the room again, and look closely at the chandelier.','Fouillez de nouveau la pièce, et regardez le lustre de près.']]:0,
+ 13:()=>v(7)?0:v('done13')?[7,['The letter has spoken. What else does the Major have for you?','La lettre a parlé. Qu’est-ce que le major a encore pour vous ?'],['He did not leave only a letter.','Il n’a pas laissé qu’une lettre.'],['Take the envelope.','Prenez l’enveloppe.']]:null,
+ 16:()=>v(36)?0:v('done16')?[36,['Everyone at the table has told their story. Who has not been heard yet?','Toute la table a donné sa version. Qui n’a pas encore parlé ?'],['She is the one who laid the table.','C’est elle qui a mis la table.'],['Go and listen to Lucie.','Allez écouter Lucie.']]:null,
+ 17:()=>v('done16')?0:null,
+ 19:()=>v(65)?0:!v(5)?[5,['What do all these statements talk about?','De quoi parlent tous ces témoignages ?'],['Everybody mentions the case. Nobody has shown it to you yet.','Chacun parle de l’écrin. Personne ne vous l’a encore montré.'],['Take the case they all tell you about.','Prenez l’écrin dont chacun vous parle.']]:v('done16')?[65,...raw(19)]:['done16',raw(19)[0],raw(19)[1],PLAN],
+ 20:()=>v(24)?0:v(4)?[24,raw(20)[0],['Tonight’s menu is in your bag. Compare it with what he says he read.','Le menu du soir est dans votre sac. Comparez-le avec ce qu’il dit avoir lu.'],raw(20)[2]]:null,
+ 24:()=>v(19)?0:[19,raw(24)[0],['The doctor only repeated what he heard. The others may have done the same.','Le docteur a répété ce qu’il entendait. Les autres ont peut-être fait comme lui.'],['Question everyone again.','Réinterrogez tout le monde.']],
+ 29:()=>v('done29')?0:null,
+ 30:()=>v(93)?0:null,
+ 36:()=>!v(50)?null:v(98)?0:v(65)?[98,raw(36)[0],['Read again what Monsieur Corbel told you about the case, on the mantelpiece.','Relisez ce que maître Corbel vous a dit de l’écrin, sur la cheminée.'],['Confront sentences 66 and 32.','Confrontez les phrases 66 et 32.']]:0,
+ 40:()=>!v(89)?v(98)?[89,['The Major swears that he stayed in his armchair. Did he?','Le major jure qu’il est resté dans son fauteuil. Vraiment ?'],['Somebody bumped into a very polite person tonight, a long way from that armchair.','Ce soir, quelqu’un de très poli a bousculé une invitée, loin de ce fauteuil.'],['Confront sentences 33 and 56.','Confrontez les phrases 33 et 56.']]:0
+  :v(42)?0:[42,['The Major has confessed. But what does he know about Lucie?','Le major a avoué. Mais que sait-il de Lucie ?'],['A present from his own country will make him talk.','Un cadeau qui vient de son pays le fera parler.'],v(2)?['Show him the silver spoon.','Montrez-lui la cuillère d’argent.']:v(81)?['Search the attic: the spoon is in front of the pillow. Then show it to the Major.','Fouillez le grenier : la cuillère est devant l’oreiller. Montrez-la ensuite au major.']:['It is in Lucie’s room, in the attic. Find the right key, in the kitchen.','Il est dans la chambre de Lucie, au grenier. Trouvez la bonne clé, dans la cuisine.']],
+ 42:()=>v(13)?0:null,
+ 47:()=>v(81)?0:null,
+ 50:()=>!v(47)?[47,['How do you get into Lucie’s room?','Comment entrer dans la chambre de Lucie ?'],['Madame Rousseau keeps all the keys of the house.','Mme Rousseau garde toutes les clés de la maison.'],['Look at the keys, on the wall.','Regardez les clés, au mur.']]
+  :!v(96)?null:v(57)?0:v(7)?[57,raw(7)[0],['Madame Rousseau told you so herself. She also said something odd about her glasses.','Mme Rousseau vous l’a dit elle-même. Elle a aussi dit une chose étrange sur ses lunettes.'],['Show her the envelope.','Montrez-lui l’enveloppe.']]:0,
+ 57:()=>v(8)?0:null,
+ 60:()=>!v(96)&&v(50)?[96,raw(60)[0],raw(60)[1],['His sentence 58 and the housekeeper’s sentence 38 contradict each other: confront them.','Sa phrase 58 et la phrase 38 de la gouvernante se contredisent : confrontez-les.']]
+  :!v(65)&&can(65)?[65,['“The case is empty!” Who said it first?','« L’écrin est vide ! » Qui l’a dit le premier ?'],['The doctor repeated his right-hand neighbour. Who was that? Look at the table plan.','Le docteur a répété son voisin de droite. Qui était-ce ? Regardez le plan de table.'],['On the doctor’s right sat Monsieur Corbel. Show him the case.','À la droite du docteur, il y avait maître Corbel. Montrez-lui l’écrin.']]
+  :!v(68)&&can(68)?[68,['Remember the way Monsieur Corbel speaks. Have you not read it somewhere else?','Retenez la façon de parler de maître Corbel. Ne l’avez-vous pas lue ailleurs ?'],['Read the three telegrams again.','Relisez les trois télégrammes.'],['Show him the telegrams.','Montrez-lui les télégrammes.']]:0,
+ 65:()=>v(98)?0:v(36)?null:[36,raw(65)[0],['One person has not told you her side of the story yet.','Une personne ne vous a pas encore donné sa version.'],['Go and listen to Lucie.','Allez écouter Lucie.']],
+ 68:()=>v(29)?0:null,
+ 77:()=>{const a=M_AILLEURS(77),g=L(['You need four secrets, three lies, and the Star.','Il vous faut quatre secrets, trois mensonges, et l’Étoile.']);if(v(70))return 0;if(a)return['a'+a[2],...a];
+  return!v(68)?[68,g,['Three telegrams, and an odd way of speaking. Whose is it?','Trois télégrammes, et une drôle de façon de parler. À qui est-elle ?'],['Show Monsieur Corbel the telegrams, now that you have the Star.','Montrez les télégrammes à maître Corbel, maintenant que vous avez l’Étoile.']]
+  :!v(29)?[29,g,['A letter has fallen out of the notary’s briefcase.','Une lettre est tombée de la mallette du notaire.'],['Pick up André’s last letter.','Ramassez la dernière lettre d’André.']]
+  :!v('done29')?['done29',g,['André’s letter is full of mistakes. What if he made them on purpose?','La lettre d’André est pleine de fautes. Et s’il les avait faites exprès ?'],['Write down the wrong letters of André’s letter, in order.','Notez les lettres fausses de la lettre d’André, dans l’ordre.']]
+  :!v(96)?[96,g,['Some say a gust of wind put the lamps out. Is that what the housekeeper told you?','On vous a parlé d’un coup de vent pour les lampes. Est-ce ce que dit la gouvernante ?'],['Confront sentences 58 and 38.','Confrontez les phrases 58 et 38.']]
+  :!v(93)?[93,g,['When is the park open? Two people do not agree.','Quand le parc est-il ouvert ? Deux personnes ne sont pas d’accord.'],['Confront sentences 59 and 34.','Confrontez les phrases 59 et 34.']]
+  :[70,g,['You have gathered all your proof.','Vous avez rassemblé toutes vos preuves.'],['Go down to the hall.','Descendez dans l’entrée.']]},
+ 80:()=>v(93)?0:null,
+ 81:()=>v(2)?0:null,
+ 89:()=>v(77)?0:null,
+ 96:()=>v(93)?null:['x',raw(96)[0],raw(96)[1],['Turn the guest book over: the older pages will be useful later.','Retournez le livre d’or : les vieilles pages serviront plus tard.']],
+ 98:()=>v(89)?0:null};return M[n]?.()},
+p(n){const lu=!!S().m.filtre,M={
+ 3:()=>v(11)?0:null,
+ 4:()=>lu?0:null,
+ 8:()=>v(11)?0:v(3)?[11,raw(3)[0],['Look in your bag.','Regardez dans votre sac.'],['Use the key on the trunk.','Utilisez la clé sur la malle.']]:null,
+ 10:()=>v(3)&&v(8)?0:v(3)?[8,raw(3)[0],raw(3)[1],['Search the attic, and touch the trunk.','Fouillez le grenier, et touchez la malle.']]:v(8)?[3,raw(10)[0],raw(10)[1],['Search the attic, and pick up the key on the rug.','Fouillez le grenier, et ramassez la clé sur le tapis.']]:null,
+ 11:()=>{const r=[[15,'the letter','la lettre'],[20,'the small chest','le petit coffre'],[4,'the red filter','le filtre rouge']].filter(x=>!v(x[0]));if(!r.length)return 0;if(r.length>2)return null;const j=(i,e)=>r.map(x=>x[i]).join(e);return[r[0][0],raw(11)[0],['You have not taken everything yet.','Vous n’avez pas encore tout pris.'],[`Search the trunk again: take ${j(1,' and ')}.`,`Fouillez encore la malle : prenez ${j(2,' et ')}.`]]},
+ 15:()=>v('done20')?0:lu?['done20',['The number is there. But did your uncle read it the way everybody does?','Le numéro est là. Mais votre oncle le lisait-il comme tout le monde ?'],['The way to read it is on the back of the small chest.','La façon de le lire est au dos du petit coffre.'],['4 1 7 2 is read from right to left: the code is 2714.','4 1 7 2 se lit de droite à gauche : le code est 2714.']]:null,
+ 20:()=>v(70)?0:v('done20')?[70,['The small chest is open. What is inside?','Le petit coffre est ouvert. Qu’y a-t-il dedans ?'],['Your uncle left something for you.','Votre oncle a laissé quelque chose pour vous.'],['Take the badge.','Prenez l’insigne.']]:null};return M[n]?.()}};
+for(const k in ETAPES)STORIES[k].sac.etapes=ETAPES[k];
+/* where to look next: what can be reached now, in the order of the story, and the card that leads to it */
+STORIES.m.sac.ordre=[[20,10],[4,10],['done16',16],[36,16],[50,36],[47,50],[24,4],[19,24],[5,19],[81,47],[2,81],[96,50],[93,30],[65,19],[98,65],[89,98],[77,89],[42,2],[13,42],['done13',13],[7,13],[57,7],[8,57],[68,8],[29,68],['done29',29],[70,77]];
+STORIES.p.sac.ordre=[[3,10],[8,10],[11,3],[15,11],[20,11],[4,11],['done20',20],[70,20]]}
+/* what card n waits for: 'x' while its own hints hold, 0 when it has nothing more to give */
+const etape=n=>{const e=SC()?.etapes?.(n);return e===0?0:e?e[0]:'x'},
+ /* hints already read, as long as they still speak of the same thing */
+ lit=n=>{const h=S().hs?.[n];return h?h.e===etape(n)?h.l:0:SC()?.etapes?0:S().hints[n]||0},
+ ou=()=>{const s=S(),x=SC().ordre.find(([k,h])=>!has(k)&&has(h)&&(typeof k=='string'||can(k)));return x?x[1]:0};
 /* in the manor, every wrong witness turns over a red card. Where the deck has no drawing for it, the guest's own card answers, in the red frame */
 {const M=STORIES.m,c=M.cards,X=M.sac;X.faux={};for(const o in X.what)for(const u in X.to){const k=o+','+u;if(X.show[k])continue;if(c[+o + +u]?.t=='no'){X.faux[k]=+o + +u;continue}const r=X.more[k]||M.replies.find(r=>r[0]==o&&r[1]==u)[2],n=1000+o*100+ +u;X.faux[k]=n;c[n]={t:'no',img:c[u].img,n:['The wrong witness','Le mauvais témoin'],lay:r.map((t,i)=>`<p>${t.replace(/<i>/g,'<i class="nn">')}</p><p>${i?'Ce n’est pas le bon témoin.':'This is not the right witness.'}</p>`)}}}
 /* words of a story: one string, or [English, French] */
