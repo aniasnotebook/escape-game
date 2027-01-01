@@ -195,3 +195,4 @@ body[data-ton=malle] .puz-.dials .wheels{gap:min(2vw,10px);margin:6px auto 22px}
 body[data-ton=malle] .rim{width:52cqw;height:40.2cqw;box-shadow:none}body[data-ton=malle] .rim::before{content:"";position:absolute;width:107.8cqw;aspect-ratio:843/725;left:26cqw;top:20.1cqw;translate:-70.500% -29.800%;background:url(img/loupe-rouge.png) center/100% 100%;filter:drop-shadow(0 1.5cqw 2cqw #0007);cursor:grab}
 body[data-ton=malle] .rim:focus-visible{outline-offset:2cqw}
 body[data-ton=malle] .lens .tint{z-index:5}
+body[data-ton=malle] .scrawl{white-space:normal;text-wrap:balance;line-height:1.2;padding:2.6cqw 3cqw}
