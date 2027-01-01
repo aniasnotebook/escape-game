@@ -210,8 +210,8 @@ function Scene(){const{V,L,T}=E,n=V.n,c=E.C(n),r=E.rooms[n],s=E.S(),cam=React.us
  React.useLayoutEffect(()=>{const e=cam.current!,f=()=>setBox([e.clientWidth,e.clientHeight]);f();const o=new ResizeObserver(f);o.observe(e);return()=>o.disconnect()},[]);
  /* tall screens: the picture covers everything and slides; wide screens: the whole room at once */
  const K=1842/1100,W=Math.ceil(box[0]>box[1]?box[1]/(K*r.crop):Math.max(box[0],box[1]/(K*r.crop))),H=Math.ceil(W*K*r.crop);
- React.useLayoutEffect(()=>{const e=cam.current!;if(!box[0])return;const far=W*r.fx/100-box[0]/2;e.scrollLeft=far;
-  if(!drawn.current){drawn.current=true;if(calm())return;inn.current!.animate([{transform:'scale(.94)',opacity:.2},{transform:'none',opacity:1}],{duration:480,easing:'ease-out'});if(W-box[0]>60){const a=setTimeout(()=>e.scrollTo({left:W,behavior:'smooth'}),700),b=setTimeout(()=>e.scrollTo({left:far,behavior:'smooth'}),1500),no=()=>{clearTimeout(a);clearTimeout(b)};e.addEventListener('pointerdown',no,{once:true})}}},[W,H,box[0],box[1]]);
+ React.useLayoutEffect(()=>{const e=cam.current!;if(!box[0])return;/* with the guide, the picture stays still and shows the whole of what is pointed at */const but=E.vise(),vu=but&&r.z.find((z:any)=>z[4]===but),far=W*(vu?vu[0]:r.fx)/100-box[0]/2;e.scrollLeft=far;
+  if(!drawn.current){drawn.current=true;if(calm())return;inn.current!.animate([{transform:'scale(.94)',opacity:.2},{transform:'none',opacity:1}],{duration:480,easing:'ease-out'});if(!vu&&W-box[0]>60){const a=setTimeout(()=>e.scrollTo({left:W,behavior:'smooth'}),700),b=setTimeout(()=>e.scrollTo({left:far,behavior:'smooth'}),1500),no=()=>{clearTimeout(a);clearTimeout(b)};e.addEventListener('pointerdown',no,{once:true})}}},[W,H,box[0],box[1]]);
  React.useEffect(()=>{const t=setTimeout(()=>setLit(x=>x+1),20000);return()=>clearTimeout(t)},[say]);React.useEffect(()=>{if(!say)return;const t=setTimeout(()=>setSay(''),4200);return()=>clearTimeout(t)},[say]);
  React.useEffect(()=>{if(!lit)return;const t=setTimeout(()=>setLit(0),2600);return()=>clearTimeout(t)},[lit]);
  /* looking closer: what was touched comes to the middle, and the view holds still until it is back */
