@@ -30,4 +30,19 @@ def street():
             q=(min(w),sum(w)+a+b)
             if not best or q>best[0]:best=(q,h,c,w,a,b)
     return best
+# 4. the eight nights: nights 1 to 7, the last one is 7, at least one theft each
+W=(15,23,38,49,51,67,76,94)
+RULE={'15':lambda n,p:n[15]==p-1,'23':lambda n,p:n[23]==4,'38':lambda n,p:n[38]==7,'49':lambda n,p:n[49]==6,'51':lambda n,p:n[51]==p+1,'67':lambda n,p:n[67]==1 and all(n[w]>1 for w in W if w!=67),'76':lambda n,p:n[76]==n[49]-1,'94':lambda n,p:n[94]==p}
+def nights(rules):
+    o=set()
+    for v in I.product(range(1,8),repeat=8):
+        if len(set(v))!=7:continue
+        n=dict(zip(W,v))
+        if any(all(RULE[r](n,p) for r in rules) for p in range(2,7)):o.add(v)
+    return o
+# 5. the door is the lamp seen from behind: 1 top, 2 upper right, 3 lower right, 4 lower left, 5 upper left
+MIR={1:1,2:5,5:2,3:4,4:3};print('door',[MIR[x] for x in (2,4,1,5,3)])
+# 6. the letter: five folds, only one pair makes sense
+if __name__=='__main__':
+    a=nights(RULE);print('nights',[dict(zip(W,v)) for v in a])
 if __name__=='__main__':print('street of houses',who([3,3,2,3,4,4,5],[4,3,2,1,2,4,1],CL))
