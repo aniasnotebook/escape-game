@@ -34,7 +34,7 @@ function sorties(g){const o=[];for(const i of g.table){const c=C[i];if(c.apres)f
 const prends=(g,i)=>{if(!g.seen.includes(i)){g.seen.push(i);if(!bag(i))g.table.push(i)}return texte(g,i)+(C[i].avec||[]).filter(x=>!g.seen.includes(x)).map(x=>'\n\nAvec cette carte :\n'+prends(g,x)).join('')};
 function agir(g,i){const c=C[i],o=[];if(c.fouille){const l=Object.entries(c.fouille).filter(([,v])=>v[0]=='-'||!g.seen.includes(v)).map(x=>x[0]);if(l.length)o.push('fouiller : '+l.join(' ; '))}
  if(c.bouton&&!g.done.includes(i))o.push(`énigme « ${c.bouton} » : `+comment(i)(g));return o}
-function etat(g){return['AU TABLEAU : '+g.table.map(nom).join(' | '),'DANS LE SAC : '+(g.seen.filter(bag).map(nom).join(' | ')||'rien'),'À FAIRE :',...g.table.flatMap(i=>agir(g,i).map(x=>'- '+nom(i)+' > '+x)),...sorties(g).map(([t])=>'- aller '+t)].join('\n')}
+function etat(g){return['AU TABLEAU : '+g.table.map(nom).join(' | '),'DANS LE SAC : '+(g.seen.filter(i=>bag(i)&&!(['manteau','poincon'].includes(i)&&g.done.includes('aiguilleur'))).map(nom).join(' | ')||'rien'),'À FAIRE :',...g.table.flatMap(i=>agir(g,i).map(x=>'- '+nom(i)+' > '+x)),...sorties(g).map(([t])=>'- aller '+t)].join('\n')}
 function rouge(g,r){g.err++;return`CARTE ROUGE : ${R[r][0]}\n${R[r][1]}\n(Vous revenez à l'étape précédente.)`}
 function juge(g,i,a){const c=C[i],p=c.pres,L='abcdefghijk';const s=a.split('/').map(x=>x.trim()).filter(Boolean);let r;const mal=t=>{throw Error(t)};
  const ix=(l,q,t)=>{const k=find(l,q);if(k<0)mal('Je ne comprends pas « '+q+' ». Choix : '+l.join(' ; '));return k},let_=(x,n)=>{const k=L.indexOf(x.toLowerCase());if(k<0||k>=n||x.length>1)mal('Lettre inconnue : '+x);return k};
