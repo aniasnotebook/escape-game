@@ -63,7 +63,18 @@ msg('Les derniers',[('R19','Un entrepôt vide',K(74),'An empty warehouse at nigh
 ('R10','Trop fort',K(30),'Lamp number one on the window sill of the parlour, seen from close, with one tiny crack in its glass, and the crank lying next to it.','Le socle rouge, et une petite fêlure.'),
 ('C1','La vitre bleue',K(8),'The blue glass, large, lying on the green cloth. Remove the hook, the books and the small lamp.','Posée sur le tissu vert.')],['une','mani','bleue','salon','drap'],'3',2)
 # a correction: the received picture goes back alone, and only what breaks the story changes
-FIX={'04':dict(img='recus/04-B6.webp',fr='Les clés ressemblent trop à l’énigme du manoir. Une petite lanterne les remplace, et les bottes portent un nouvel indice : des copeaux de laiton.',c='''IMAGE ATTACHED
+FIX={'08':dict(img='recus/08-A6-A7-A11.webp',fr='Deux détails contredisent l’énigme des vis : la pointe du tournevis doit être ébréchée, et il faut cinq vis, pas six.',c='''IMAGE ATTACHED
+One finished illustration, made of three separate portrait panels side by side.
+
+TASK
+Give back exactly the same picture: same drawing, same colors, same light, same objects in the same places, same ink and watercolor technique. Change only these two things:
+1. Left panel: the flat tip of the screwdriver blade is chipped. One small, clearly visible triangular notch is missing from the middle of its straight end, outlined in the same dark ink, and the wood of the table shows through it.
+2. Right panel: in the row of small screws on the green cloth there are exactly five screws. Remove the one at the far right, and show the plain green cloth there.
+Everything else stays the same, in all three panels: the handle of the screwdriver, the red glass and its blank papers, the lamp, its glass, the blue glass, the brass valve, the folded paper and the curled strip.
+
+FORMAT
+One single image, aspect ratio 16:9, landscape, in 4K (highest resolution available), with the same three panels separated by the same thin plain white vertical lines. No border, no frame, no writing, no people, no animals.'''),
+'04':dict(img='recus/04-B6.webp',fr='Les clés ressemblent trop à l’énigme du manoir. Une petite lanterne les remplace, et les bottes portent un nouvel indice : des copeaux de laiton.',c='''IMAGE ATTACHED
 One finished illustration.
 
 TASK
