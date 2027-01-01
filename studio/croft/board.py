@@ -1,4 +1,4 @@
-"""Builds the review board of Les lampes Croft: one file per step (.dc.html) and the index of the canvas.
+"""Builds the review board of the London story: one file per step (.dc.html) and the index of the canvas.
 python3 board.py <work folder>   the folder holds old.json (today's texts) and pics/ ; assets.json (picture -> address) gives the final addresses."""
 import json,os,re,sys,html
 import texts as T
@@ -48,7 +48,7 @@ def newdoc(d,extra=''):
         gap={'(Ici, les':252,'(Ici, le d':330}
         for x in b:
             g=next((v for q,v in gap.items() if x.startswith(q)),0)
-            h+=f'<div style="height:{g}px"></div>' if g else f'<p class="{"hand" if x.startswith(("Du rouge","E. Croft")) else ""}">{amp(x)}</p>'
+            h+=f'<div style="height:{g}px"></div>' if g else f'<p class="{"hand" if x.startswith(("Du rouge","E. ")) else ""}">{amp(x)}</p>'
     return f'<div class="nd">{h}</div>'
 def card(img,inner,cls=''):return f'<div class="c {cls}"><img src="{pic(img+".jpg")}" alt="">{inner}</div>'
 def oldcard(n,t=None,red=False):
@@ -147,7 +147,7 @@ def main():
     per={'go':1,'ch':3,'r':4,'z':1}
     for pid,_ in P:
         mine=[b for b in BO if b[1]==pid];y=0
-        ttl={'go':'Les lampes Croft, à relire','ch':'Trois choix à faire','r':'Les cartes rouges : tous les essais ratés','z':'Dessins d’énigmes'}.get(pid) or next(f'Chapitre {c[0]}. {c[1]}. {c[2]}' for c in T.CH if c[0].lower()==pid)
+        ttl={'go':f'Les lampes {T.NOM}, à relire','ch':'Trois choix à faire','r':'Les cartes rouges : tous les essais ratés','z':'Dessins d’énigmes'}.get(pid) or next(f'Chapitre {c[0]}. {c[1]}. {c[2]}' for c in T.CH if c[0].lower()==pid)
         k=per.get(pid,3);rows=[mine[i:i+k] for i in range(0,len(mine),k)];wmax=max(sum(b[4]+80 for b in r)-80 for r in rows)
         notes['t-'+pid]=dict(kind='title1',x=0,y=-240,w=240,maxW=max(wmax,1500),text=ttl,page=pid)
         for r in rows:
@@ -155,6 +155,6 @@ def main():
             for p,_,t,b,w in r:
                 h=H.get(p,0);f=p+'.dc.html';boards[f]=dict(x=x,y=y,w=w,h=h or 800,title=t,page=pid);order.append(f);open(f'{out}/{f}','w').write(page_html(t,w,h,b));x+=w+80
             y+=max(H.get(b[0],800) for b in r)+130
-    json.dump(dict(v=3,createdOnFiles=dict(v=1,at='2027-01-01T12:00:00Z'),title='Les lampes Croft : cartes et textes',launch=dict(view='canvas',page='go'),pages=[dict(id=i,name=n) for i,n in P],boards=boards,order=order,notes=notes,designSystems=[]),open(out+'/canvas.json','w'),ensure_ascii=False)
+    json.dump(dict(v=3,createdOnFiles=dict(v=1,at='2027-01-01T12:00:00Z'),title=f'Les lampes {T.NOM} : cartes et textes',launch=dict(view='canvas',page='go'),pages=[dict(id=i,name=n) for i,n in P],boards=boards,order=order,notes=notes,designSystems=[]),open(out+'/canvas.json','w'),ensure_ascii=False)
     print(len(BO),'boards')
 if __name__=='__main__':main()

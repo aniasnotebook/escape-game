@@ -157,7 +157,7 @@ st('B7',19,'La lettre jamais postée',[EN],
   ('La lettre, pliée','Je n’ai jamais quitté Londres. Je répare mes lampes : elles ne sont pas sûres. Cherche ma fenêtre : elle ne change jamais.','Je n’ai jamais quitté Londres. Je répare mes lampes : elles ne sont pas sûres. Cherche ma fenêtre : elle ne change jamais.'),
   ('Réussi','Mlle Croft la relit deux fois, pliée. « Mon père écrivait ainsi. Mais c’est lui qui a appris à écrire à Ned, lettre après lettre : je n’ai jamais su les distinguer. » Deux hommes ont quitté Londres, cet hiver-là. L’un des deux n’est donc jamais parti.','Mlle Croft la relit deux fois, pliée. « Mon père écrivait ainsi. Mais c’est lui qui a appris à écrire à Ned, son apprenti : je n’ai jamais su distinguer leurs deux écritures. » On les croyait partis de Londres tous les deux. L’un des deux n’est donc jamais parti.')],
  hints=['Pourquoi plier et déplier cent fois une lettre qui ne dit rien ?','Ne la lisez pas à plat. Deux des trois plis font disparaître tout ce qui est entre eux.','Pliez selon la première et la dernière ligne : « Je n’ai jamais quitté Londres. Je répare mes lampes : elles ne sont pas sûres. Cherche ma fenêtre : elle ne change jamais. »'],
- draw='Enlever la vis, à gauche. Garder l’enveloppe « Miss A. Croft ».')
+ draw='Enlever la vis, à gauche. Sur l’enveloppe, écrire « Miss A. Croft ».')
 
 st('B8',64,'L’établi',[EN],
  new=('L’établi','',['Des tiges tordues, comme la cage d’une lampe après la tempête, et une petite lampe sur un rail. Un homme qui range ses vis par taille ne laisse pas de désordre par hasard.']),
@@ -361,3 +361,15 @@ R=[
 RDRAW={'R1':'Montrer la bande frisée de B1, trouée, sur la table du salon.','R9':'La lampe doit être près de la fenêtre, comme en A8, pas sur la table.','R10':'La plaque doit dire 1, et le socle être rouge : c’est la lampe de A8.','R15':'Le numéro de la porte ne doit plus se lire : cette carte sert pour plusieurs maisons. Enlever la petite lampe et le tissu bleu.',
 'R20':'Nouveau dessin : une petite cave pleine de charbon.','R2':'Reprendre le dessin de B3.','R3':'Reprendre le dessin de D5.','R4':'Reprendre le dessin de F1.','R5':'Reprendre le dessin de A5.','R6':'Reprendre le dessin de A8.','R7':'Reprendre le dessin de B3.','R8':'Reprendre le dessin du papier essayé.','R11':'Reprendre le dessin du papier essayé.','R12':'Reprendre le dessin de D5.','R13':'Reprendre le dessin de F1.','R14':'Exactement la valve et la table de E2.','R21':'Reprendre le dessin de R15.','R22':'Reprendre le dessin de la carte essayée.'}
 PARTS=[('A10','Cinq barres et leurs vis','b0 à b4, s0 et s1, plamp'),('B1','Quatre pièces de laiton, et la bande','rod0 à rod3'),('B5','La plaque, cinq roues, la manivelle','pplate, g18 à g42, gc, go'),('B7','La lettre à plier','dessinée par le jeu'),('B8','Les tiges, la petite lampe, le mur','glim, bgshade'),('C2','Les traits de trois encres, les deux vitres','dessinés par le jeu'),('C3','Le plan : maisons, pont, tours, horloge','mhouse, mblock, mtower, mbridge, mchimney, mclock, mgas'),('C5','Les fenêtres allumées','dessinées par le jeu sur la carte'),('D3','Huit valves, et la valve au trait','v0 à v7, vplan'),('E1','La bague et l’ergot','pdrum'),('E3','Le disque de la serrure','disc, plock')]
+
+# ---------------------------------------------------------------- the family name: change it here only. The texts above are written with "Croft", today's name; old texts keep it.
+NOM='Clearwell'
+def nom(x):
+    if isinstance(x,str):return x.replace('Croft',NOM)
+    if isinstance(x,(list,tuple)):return type(x)(nom(y) for y in x)
+    return x
+for s in S:
+    for k in s:
+        if k=='rows':s[k]=[(nom(a),o,nom(n)) for a,o,n in s[k]]
+        elif k!='id':s[k]=nom(s[k])
+R=[(i,nom(t),n,im,nom(a),o,nom(x)) for i,t,n,im,a,o,x in R];RDRAW={k:nom(v) for k,v in RDRAW.items()};CH=nom(CH);PARTS=nom(PARTS)
