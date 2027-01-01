@@ -77,7 +77,7 @@ def step(s):
         h+=f'<div><p class="cap n">Dernière image</p>{card("k71","")}</div>';w+=468
     else:
         h+=f'<div><p class="cap">Avant</p>{oldcard(n)}</div><div><p class="cap n">Après</p>{newcard(s)}</div>';w+=936
-        if 'back' in s:h+=f'<div><p class="cap n">Le dos, après</p>{card("nback1",plate(("","",[s["back"]]),1,"bk"))}</div>';w+=468
+        if 'back' in s:h+=f'<div><p class="cap n">Le dos, après</p>{card("nback3b",plate(("","",[s["back"]]),1,"bk"))}</div>';w+=468
         m={17:17,19:19,26:26,35:35,37:37,39:39,48:48,52:52,61:61,64:64,67:67}.get(n)
         if m and 'énigme' in s['tags']:
             from PIL import Image
@@ -144,7 +144,7 @@ def main():
     out=W+'/out/project';os.makedirs(out,exist_ok=True)
     for f in os.listdir(out):os.remove(out+'/'+f)
     boards={};pos={};notes={};order=[]
-    per={'go':1,'ch':4,'r':4,'z':1}
+    per={'go':1,'ch':3,'r':4,'z':1}
     for pid,_ in P:
         mine=[b for b in BO if b[1]==pid];y=0
         ttl={'go':f'Les lampes {T.NOM}, à relire','ch':'Le dos, le fond et les groupes : à choisir','r':'Les cartes rouges : tous les essais ratés','z':'Dessins d’énigmes'}.get(pid) or next(f'Chapitre {c[0]}. {c[1]}. {c[2]}' for c in T.CH if c[0].lower()==pid)
