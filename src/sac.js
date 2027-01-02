@@ -169,7 +169,7 @@ p(n){const lu=!!S().m.filtre,FIN=[70,['You have a room, a name and a city. What 
  28:()=>v(29)?0:[29,...raw(28)],
  29:()=>v('done29')?fin():null,
  32:()=>v('done32')?fin():null,
- 33:()=>v(35)?0:v(24)?null:[24,raw(33)[0],['The parcel your uncle speaks of has a label too. Have you found it?','Le paquet dont parle votre oncle a une étiquette, lui aussi. L’avez-vous trouvé ?'],['Search the trunk again: the parcel is behind the yellow silk.','Fouillez encore la malle : le paquet est derrière la soie jaune.']],
+ 33:()=>v(35)?0:v(24)?null:[24,raw(33)[0],['The parcel your uncle speaks of has a label too. Have you found it?','Le paquet dont parle votre oncle a une étiquette, lui aussi. L’avez-vous trouvé ?'],['Search the trunk again: the parcel is behind the yellow silk of the lid.','Fouillez encore la malle : le paquet est derrière la soie jaune du couvercle.']],
  35:()=>v('done35')?fin():null};return M[n]?.()}};
 for(const k in ETAPES)STORIES[k].sac.etapes=ETAPES[k];
 /* where to look next: what can be reached now, in the order of the story, and the card that leads to it */
