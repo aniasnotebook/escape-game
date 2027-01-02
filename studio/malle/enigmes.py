@@ -1,6 +1,6 @@
 # the riddles of the trunk, put together from the drawn cards only: books, shelf, rivet
 from PIL import Image,ImageDraw,ImageFilter,ImageChops
-import numpy as np
+import numpy as np,cv2
 R='img/'  # run from the root of the project
 i=Image.open(R+'p25.jpg').convert('RGB')
 sh=lambda x:x.filter(ImageFilter.UnsharpMask(2.2,110,2))
@@ -23,3 +23,16 @@ up=i.crop((x0,420,120,560)).resize((42,462),Image.LANCZOS);F.paste(up,(0,147));u
 sh(F.resize((1424,914),Image.LANCZOS)).save(R+'rayon.jpg',quality=86)
 # a brass nail: one rivet of the small chest
 j=Image.open(R+'p20.jpg').convert('RGB').crop((325,698,351,724)).resize((96,96),Image.LANCZOS);m=Image.new('L',(384,384),0);ImageDraw.Draw(m).ellipse((14,14,370,370),fill=255);j.putalpha(m.resize((96,96),Image.LANCZOS));j.save(R+'clou.png')
+# the wheels of the chest and of the drawer, without their painted signs: the game writes its own on the drawn wheels
+def wheels(src,crop,at,rx,ry,out,ink=150,paper=165,p=2.4,gr=24):
+    im=Image.open(R+src+'.jpg').convert('RGB');a=np.asarray(im).astype(float).copy();g=a.mean(2);H,W=g.shape;yy,xx=np.mgrid[:H,:W];rng=np.random.default_rng(3)
+    bl=lambda q,k:cv2.GaussianBlur(q.astype('float64'),(0,0),k)
+    for cx,cy in at:
+        E=abs((xx-cx)/rx)**p+abs((yy-cy)/ry)**p<=1;box=(abs(xx-cx)<rx+9)&(abs(yy-cy)<ry+8)
+        dark=cv2.dilate((g<ink).astype('uint8'),np.ones((5,5)))>0
+        ok=(box&~E&~dark&(g>paper)).astype(float);den=bl(ok,7)+1e-4;m=np.clip(bl(E.astype(float),2.4),0,1);grain=bl(rng.normal(0,gr,(H,W)),.8)
+        for c in range(3):
+            fill=bl(a[...,c]*ok,7)/den;fill=np.where(den>2e-3,fill,a[...,c]);a[...,c]=a[...,c]*(1-m)+(fill+grain)*m
+    c=Image.fromarray(a.clip(0,255).astype('uint8')).crop(crop).resize((1200,1200),Image.LANCZOS);sh(c).save(R+out+'.jpg',quality=86)
+wheels('p20',(430,690,1070,1330),[(585,1088),(674,1063),(758,1039),(843,1015)],19,29,'coffre')
+wheels('p26',(270,690,830,1250),[(403,1022),(475,1022),(549,1022),(622,1022),(696,1022)],18,27,'tiroir',118,128,5,11)
