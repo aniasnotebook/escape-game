@@ -173,6 +173,9 @@ body[data-ton=malle] .pap.p29{left:5cqw;right:5cqw;top:44cqw}
 .etq-{position:relative;display:grid;place-items:center;width:var(--e,26cqw);aspect-ratio:276/517;padding-top:calc(var(--e,26cqw)*.3);filter:drop-shadow(0 .6cqw .8cqw #0008);color:#2b2018}
 .etq-::before{content:"";position:absolute;inset:0;background:url(img/etq.jpg) center/100% 100%;clip-path:polygon(17.5% 0,82.500% 0,99.500% 10.800%,99.500% 97%,98% 99%,94% 100%,6% 100%,2% 99%,.5% 97%,.5% 10.800%)}
 .etq- b{position:relative;font:400 calc(var(--e,26cqw)*.9)/1 'Playfair Display',Georgia,serif;font-variant-numeric:lining-nums}
+/* the name of the boarding house runs up the edge of every label: the two labels are seen to belong together, and nothing says which way up they go */
+.etq-::after,.sept-::after{content:"Bellavista · Gênes";position:absolute;writing-mode:vertical-rl;rotate:180deg;white-space:nowrap;font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1;letter-spacing:.06em;color:#3c5630}:lang(en) .etq-::after,:lang(en) .sept-::after{content:"Bellavista · Genoa"}
+.etq-::after{left:calc(var(--e,26cqw)*.05);bottom:calc(var(--e,26cqw)*.12);font-size:calc(var(--e,26cqw)*.145)}.sept-::after{font-size:6.6cqw;left:-16cqw;top:-10cqw}
 .colis-{position:absolute;left:58cqw;top:72cqw;--e:19cqw}.colis- .etq-{rotate:163deg}
 .paire-{position:absolute;inset:26cqw 10cqw auto;display:flex;justify-content:space-between;--e:36cqw}
 .clous-{display:flex;justify-content:center;gap:11cqw;--e:34cqw}.clous->div{position:relative}.clous- i{position:absolute;left:50%;top:calc(var(--e)*.19);width:calc(var(--e)*.15);aspect-ratio:1;translate:-50% -50%;background:url(img/clou.png) center/100%;z-index:1;filter:drop-shadow(0 3px 2px #0008)}
