@@ -55,7 +55,7 @@ From opening the app to the first card: two taps, less than ten seconds.
 - **Side by side** until somebody moves one. From then on every card keeps its place, also when the screen turns and when the game is reopened. A new card takes the nearest free place, on the screen if there is one.
 - **An open floor** (asked for by the family after their first game, 29 December 2026: they felt cramped). It has no edges. *See all* comes back to everything; *Tidy up* lines everything up and keeps the groups together. A card held near the edge makes the floor slide.
 - **Cards out of sight.** An arrow on that edge says how many cards are there, or names the group. A tap goes there.
-- **The practice game with or without its guide.** The case page asks. Without it, nothing is pointed at; after a quiet minute, or two refusals in a row, a small purple button offers a nudge: one push in the right direction, never the answer, and it does not count as a hint. The guide can be switched on or off in Pause.
+- **The practice game starts with its guide, and ends without it.** There is one way to play it. The guide points at what to touch through the first, easy part, says so when it leaves, and never comes back. It shows the bag, the filter, the notebook, the groups, Compare and the hints. From then on, the hints are the only help, as in every other story.
 - **The practice game** teaches all this just before the chest: slide, zoom, an arrow, *See all*, then group the letter and the chest, name the group and open it.
 - **Groups** belong to the players: the app never makes one, never suggests one and never says whether it is right. A group has a frame, a colour and a name of their choice; opened, it shows its cards side by side, and the arrows of a large card stay inside the group.
 - **A full floor.** As long as nobody has touched it, cards get smaller to stay side by side; below 96 px wide they overlap instead, in rows, with every number still showing.
@@ -63,6 +63,19 @@ From opening the app to the first card: two taps, less than ten seconds.
 - **Two cards at once.** On tablets on their side and on computers, a second card opens beside the first, to compare.
 - A card never leaves the screen by accident: let go outside, it comes back to the edge.
 - The language switch changes everything at once, cards included, and keeps the game where it is.
+
+### Rules of the board, the same in every story
+
+They live in the shared code (`src/app.js`, `src/sac.js`, `ui/src/`), never in one story. A story only gives its words and its lists. `tests/regles.js` checks them in every story that has a bag.
+
+- **A button says where it leads.** If something follows, it names it (*Read the note*, *Take the envelope*) and goes there. If nothing follows, it says *Back to the board* and goes there. *Go on* is only for going back to the step before.
+- **A button always changes something on the screen.** A message never closes onto the same card with nothing new to do.
+- **The cross** closes what is in front. On an object that has just been found, it puts it in the bag, and everybody sees it go.
+- **A failed attempt** goes back to the step before, never to the board: the object to choose, the card to choose, the report to correct.
+- **A used object** is marked as used at once, as soon as it has nothing left to give, and not before. It then offers to see again what it opened.
+- **The discard pile.** A card that has finished leaves by itself. If a later riddle needs it, it comes back by itself (`rend`).
+- **Compare, show, choose:** the board is shown whole, and the cards to choose from stand in the middle of it.
+- **Help** is the Hint button, and nothing else.
 
 ## 5. The five buttons
 

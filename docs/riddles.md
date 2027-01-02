@@ -46,3 +46,15 @@ If you want to play, stop reading here.
 | 19 | fold a dull letter until the words that touch make sense | folding |
 | 56, 67 | seven turns, left or right, as the first lamp was undone | remember your own hands |
 | 70 | which two things pass through the gap | objects as proof |
+
+## Attic trunk (the practice case)
+| Cards | What the player does | Kind |
+|---|---|---|
+| 3, 8 | the key on the rug opens the trunk | use an object |
+| 4, 15, 20 | a number under red ink, read from right to left | red filter, reading direction |
+| 25 | the one book that is not a detective novel | odd one out |
+| 32 | a page in six strips | put back in order |
+| 23, 26 | five cities on the trunk's labels, their first letters | word lock |
+| 29 | an address under a red stamp | red filter again |
+| 33, 24, 35 | the label was read upside down: the hole goes at the top | compare, turn |
+| 70 | whose parcel, why the mistake, where to send it | report |
