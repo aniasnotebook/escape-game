@@ -1,51 +1,36 @@
-"""The first pages of the board: how to read it, the three choices, the list of puzzle drawings."""
+"""The first pages of the board: how to read it, the mission, the back and the bench, the puzzles, the buttons."""
 import texts as T
 N={s['id']:s['name'] for s in T.S}
 def start(b):
     def chips(L):return ''.join(f'<div style="display:flex;gap:12px;align-items:baseline;padding:7px 0;border-top:1px solid #DCDCE4"><b style="width:56px;flex:none">{i}</b><span>{b.amp(N[i])}</span></div>' for i in N if i[0]==L)
-    def box(c,note=''):return f'<div style="background:#fff;border-radius:12px;padding:20px 24px;width:330px;box-sizing:border-box"><h2 style="margin:0;font-size:30px;line-height:38px">{c[0]}. {b.amp(c[1])}</h2><p style="color:#55555F;margin:4px 0 12px">{b.amp(c[2])}</p>{chips(c[0])}</div>'
+    def box(c):return f'<div style="background:#fff;border-radius:12px;padding:20px 24px;width:330px;box-sizing:border-box"><h2 style="margin:0;font-size:30px;line-height:38px">{c[0]}. {b.amp(c[1])}</h2><p style="color:#55555F;margin:4px 0 12px">{b.amp(c[2])}</p>{chips(c[0])}</div>'
     C={c[0]:c for c in T.CH};ar='<div style="margin-top:60px;font-size:44px" aria-hidden="true">→</div>'
-    h='<div class="hd"><h1>Les lampes '+T.NOM+', carte par carte</h1></div><div style="display:flex;gap:60px;margin:0 0 36px"><div style="width:900px"><p>Les cartes sont dans l’ordre où on les joue. Pour chaque étape : la carte d’avant, la nouvelle, puis les indices et les petits textes affichés pendant le jeu. Le dessin est encore l’ancien.</p><p style="margin-top:12px">Chaque étape a un nom court, comme <b>B5</b>. Il suffit de le citer pour me faire une remarque.</p><p style="margin-top:12px">Fond bleu clair : ce que je propose de changer dans le dessin. Fond orange clair : une question pour toi.</p></div>'
-    h+='<div style="flex:1"><h2 style="margin:0 0 8px;font-size:26px">Ce qui change dans le jeu</h2><p>L’histoire change de nom : « Croft » devient « '+T.NOM+' ». Les anciennes cartes gardent l’ancien nom, pour comparer.</p><p style="margin-top:8px">Plus aucun numéro à additionner. On fouille, on range dans le sac, on essaie.</p><p style="margin-top:8px">On ne donne plus que trois adresses : 31, 47 et 63. La porte 72 a disparu : on cherche la bonne cave grâce à des copeaux de laiton.</p><p style="margin-top:8px">Mlle '+T.NOM+' demande elle-même d’ouvrir sa lampe, en D3. L’essayer avant n’est plus une faute.</p><p style="margin-top:8px">Chaque essai raté retourne une carte rouge. Six sont nouvelles ou sans ancien texte : R3, R8, R11, R13, R21 et R22.</p></div></div>'
+    h='<div class="hd"><h1>Les lampes '+T.NOM+', carte par carte</h1></div><div style="width:1500px;margin:0 0 36px"><p>Tous les textes du jeu, dans l’ordre où on les lit. Pour chaque carte : la carte elle-même, l’énigme s’il y en a une, toutes les phrases qui s’affichent, puis les indices.</p><p style="margin-top:12px">Chaque carte a un nom court, comme <b>B5</b>. Il suffit de le citer pour me faire une remarque. Attention, toutes les réponses sont écrites.</p></div>'
     h+=f'<div style="display:flex;gap:22px;align-items:flex-start">{box(C["A"])}{ar}<div style="display:flex;flex-direction:column;gap:20px">{box(C["B"])}<p style="text-align:center;font-weight:600;background:#FFE2B0;color:#5C3A00;border-radius:18px;padding:4px 0">en même temps</p>{box(C["C"])}</div>{ar}{box(C["D"])}{ar}{box(C["E"])}{ar}{box(C["F"])}</div>'
     return h,2080
-SE="font-family:'Special Elite',monospace;color:#1c1b1a"
-DOTS='<i style="position:absolute;left:18px;top:-9px;width:18px;height:18px;border-radius:50%;background:#33383b"></i><i style="position:absolute;right:18px;top:-9px;width:18px;height:18px;border-radius:50%;background:#33383b"></i>'
-def btn(t,main=0):return f'<button type="button" style="{SE};flex:1;font-size:20px;line-height:26px;padding:13px 8px 11px;border:2px solid #1c1b1a;border-radius:0;{"background:#1c1b1a;color:#fbfaf6" if main else "background:#fbfaf6"}">{t}</button>'
-def form(b,css,txt,bt):return f'<div style="position:absolute;{css};background:#fbfaf6;box-shadow:0 5px 14px #0007;padding:24px 20px 18px;box-sizing:border-box">{DOTS}<p style="{SE};font-size:20px;line-height:27px;margin:0 0 15px;text-align:center">{b.amp(txt)}</p><div style="display:flex;gap:14px">{bt}</div></div>'
+im=lambda n,w,h,r=12:f'<img src="@{n}.jpg@" alt="" style="width:{w}px;height:{h}px;display:block;border-radius:{r}px">'
 def choices(b):
-    out=[];S={s['id']:s for s in T.S}
-    im=lambda n,w,h,r=12:f'<img src="@{n}.jpg@" alt="" style="width:{w}px;height:{h}px;display:block;border-radius:{r}px">'
-    out.append(('K3','ch','K3 · Dos et étiquette',f'<div class="hd"><span class="id">K3</span><h1>Le dos et l’étiquette</h1><span class="tg">choisi</span></div><div class="cards"><div><p class="cap n">Dos : la lampe sur le seuil</p>{b.card("nback3a","")}</div><div><p class="cap n">L’étiquette des cartes</p>{b.card("k10",b.plate(S["A2"]["new"],1))}</div></div>',988))
-    h=f'<div class="hd"><span class="id">T3</span><h1>Le tableau de l’atelier</h1></div><div style="display:flex;gap:28px"><div><p class="cap n">La pièce, quand on ouvre l’enquête</p>{im("scene3",1400,788)}</div><div><p class="cap n">Sur téléphone</p>{im("scenet3",525,788)}</div></div><div style="display:flex;gap:28px;margin-top:28px"><div><p class="cap n">Pendant le jeu, avec deux groupes à la craie</p>{im("mk_pc4",1400,875)}</div><div><p class="cap n">Sur téléphone</p>{im("mk_tel4",419,875,24)}</div></div><p style="margin-top:22px">Le bord est celui du dos des cartes : une plaque bleue, un filet clair, quatre vis de laiton. Le quadrillage reste. Aucune lampe n’est dessinée sur le plan.</p><p style="margin-top:8px"><b>Règle du jeu :</b> pas de carte de règles prévue ici. À revoir après les essais. S’il en faut une, elle ira en haut à gauche du tableau, comme au manoir.</p>'
-    out.append(('T3','ch','T3 · Le tableau de l’atelier',h,2034))
-    def ph(cap,n,ti,tx,bt):return f'<div><p class="cap n">{cap}</p><div style="position:relative;width:520px;height:1010px;border-radius:26px;overflow:hidden">{im(f"be{n}-tel",520,1010,0)}<div style="position:absolute;left:40px;top:26px;font-family:\'Special Elite\',monospace;color:#fbfaf6;font-size:26px;line-height:34px;text-shadow:0 2px 4px #000a">{ti}</div>{form(b,"left:20px;right:20px;bottom:20px",tx,bt)}</div></div>'
-    g=btn('↺ À gauche')+btn('À droite ↻');q=b.amp('Touchez une barre, puis tournez sa vis.')
-    h='<div class="hd"><span class="id">X1</span><h1>Bricoler sur l’établi : la lampe 38 (énigme A10)</h1></div><div class="dr q" style="margin:0 0 18px"><b>Note.</b> Ces images montrent encore l’ancienne énigme des cinq barres. L’établi, les outils et la fiche blanche restent ; les cinq vis remplacent les barres.</div><p style="margin:0 0 22px;width:1500px">On quitte le tableau, et la vue descend sur l’établi en bois. La lampe est posée devant nous, et les outils du sac à côté. Ce qu’on démonte reste sur le bois.</p><div class="cards" style="gap:40px">'
-    h+=ph('1. On choisit un outil du sac',0,'La lampe réparée','Quel objet essayez-vous ?',btn('Reposer')+btn('Essayer',1))+ph('2. On démonte, barre après barre',1,'Les cinq barres',q,g)+ph('3. Le verre se soulève',2,'Les cinq barres','Le verre se soulève. Dedans, il y a bien plus qu’une mèche.',btn('Regarder dans la lampe',1))+'</div>'
-    h+=f'<p class="cap n" style="margin-top:30px">Sur ordinateur</p><div style="position:relative;width:1640px;height:1025px;border-radius:12px;overflow:hidden">{im("be1-pc",1640,1025,0)}<div style="position:absolute;left:300px;top:20px;font-family:\'Special Elite\',monospace;color:#fbfaf6;font-size:30px;line-height:36px;text-shadow:0 2px 4px #000a">Les cinq barres</div>{form(b,"left:540px;width:560px;bottom:22px",q,g)}</div><p style="margin-top:22px">Toutes les énigmes qu’on fait avec les mains se joueraient là : la bande à enrouler, les roues, la lettre à plier, les valves, la bague.</p>'
-    out.append(('X1','ch','X1 · Bricoler sur l’établi',h,1720));return out
+    return [('K3','ch','K3 · Le dos des cartes',f'<div class="hd"><span class="id">K3</span><h1>Le dos</h1></div>{b.card("c2_K3","")}',520),
+    ('T3','ch','T3 · Le tableau et l’établi',f'<div class="hd"><span class="id">T3</span><h1>Le tableau et l’établi</h1></div><div style="display:flex;gap:28px"><div><p class="cap n">La pièce, sur ordinateur</p>{im("t_large",1400,788)}</div><div><p class="cap n">Sur téléphone</p>{im("t_haut",525,788)}</div></div><div style="display:flex;gap:28px;margin-top:28px"><div><p class="cap n">Pendant le jeu</p>{im("j_pc",1400,875)}</div><div><p class="cap n">Sur téléphone</p>{im("j_tel",404,875,24)}</div></div>',2034)]
 def order(b):
-    im=lambda n,w,h:f'<img src="@{n}.jpg@" alt="" style="width:{w}px;height:{h}px;display:block;border-radius:12px">'
-    return f'<div class="hd"><span class="id">A0</span><h1>L’ordre de mission</h1><span class="tg">avant la première carte</span></div><div style="display:flex;gap:28px"><div><p class="cap n">Nouveau</p>{im("om_l1",1100,700)}</div><div><p class="cap">Le manoir, pour comparer</p>{im("om_m",1100,700)}</div></div><div style="display:flex;gap:28px;margin-top:28px"><div><p class="cap n">Sur la page d’accueil</p>{im("om_h",600,1000)}</div><div><p class="cap">L’ancien ordre de mission</p>{im("om_l0",1100,700)}</div></div>',2308
-def parts(b):
-    return '<div class="hd"><span class="id">Z1</span><h1>Dessins d’énigmes à refaire avec Gemini</h1></div><p style="margin-bottom:20px">Ce sont encore mes anciens dessins. Ils doivent être refaits dans le même style que les cartes.</p>'+b.table(['Étape','Ce qu’on y voit','Fichiers'],T.PARTS,[14,52,34]),1560
-
+    A=T.AFF
+    return f'<div class="hd"><span class="id">A0</span><h1>L’ordre de mission</h1><span class="tg">avant la première carte</span></div><div style="display:flex;gap:28px"><div><p class="cap n">Sur ordinateur</p>{im("mi_pc",1180,738)}</div><div><p class="cap n">Sur téléphone</p>{im("mi_tel",341,738,22)}</div></div><div class="sec">Les textes</div>'+b.table(['Où','Texte'],[('Titre',T.nom(A['n'])),('Sur la page d’accueil',T.nom(A['but'])),('L’affaire',T.nom(A['x'])),('Mission',T.nom(A['m'])),('Délai',T.nom(A['d'])),('Boutons','Accepter la mission. Sans chrono.')],[26,74]),1630
+def words(b):
+    g=[('Fouiller une pièce','Fouiller. Regarder encore, quand il reste un détail sans importance. « Touchez ce qui vous intrigue. »'),('Essayer un objet','Essayer un objet. « Quel objet essayez-vous ? » L’essayer sur… Mettre dans le sac. Revoir la carte. A servi.'),
+    ('Chaque objet du sac','Sur quoi essayer le tournevis ? … la vitre rouge ? … la vitre bleue ? … la manivelle ? … la première valve ? … la dernière valve ?'),('Le cocher','Au cocher. « Et à quel numéro ? » demande le cocher.'),('Sous la carte','Défausser. Indice. Sac. Carnet. Retourner. Comparer.'),('Sous le tableau','Défausse. Indice. Sac. Carnet. Pause. Ranger. Tout voir. Grouper.'),('Carte rouge','D’accord')]
+    return '<div class="hd"><span class="id">M1</span><h1>Les boutons et les petits mots</h1></div><p style="margin-bottom:20px">Ceux qui reviennent dans tout le jeu. Les autres sont sur la page de leur carte.</p>'+b.table(['Où','Texte'],g,[26,74]),1480
 def puzzles(b):
-    """What happens to each puzzle, in the order of play."""
-    Q=[('A4','La liste des victimes','Nouvelle','<b>Les huit vols.</b> Ranger huit témoignages sur sept nuits. Deux vols à la même heure, une main gauche et une main droite : ils sont deux.','Déduire'),
-('A10','Les cinq barres','Remplacée','<b>Les traces du voleur.</b> Retrouver l’ordre de ses gestes grâce à la suie, à la cire et au tournevis ébréché. Cet ordre sert encore en E1, puis en E3.','Observer'),
-('B1','La bande frisée','Remplacée','<b>Les petites lampes.</b> Un message chiffré. On part du prénom Ada, puis d’un nom de rue du plan.','Déchiffrer'),
-('B5','Les roues','Remplacée','<b>La lanterne du marchand.</b> Tourner assez vite pour voir l’image, puis remettre quatre moments d’une nuit dans l’ordre.','Lumière et mécanique'),
-('B7','La lettre pliée','Gardée','Cinq plis au lieu de trois, pour ne plus trouver par hasard.','Lire autrement'),
-('B8','L’ombre des tiges','Remplacée','<b>Qui vit ici ?</b> Fouiller une pièce vide, et faire le portrait de celui qui l’habite.','Enquêter'),
-('C2 et C3','Les trois encres, puis le plan','Remplacées','<b>La feuille à deux encres.</b> Deux textes l’un sur l’autre, une vitre pour chacun, et une seule maison qui convient.','Lumière et logique'),
-('C5','Les fenêtres','Gardée, plus dure','Chaque fenêtre se répète un moment, puis change. Une seule ne change jamais, comme le dit la lettre.','Signal'),
-('D3','Le tri des valves','Plus dure','À l’œil, trois valves sont parfaites. Il faut penser à les peser.','Science'),
-('D4','Le plan et la maison 63','Gardée','La seule fois où l’on se sert du plan pour tracer une ligne.','Géométrie'),
-('E3','La serrure','Plus dure','L’ordre des vis, vu de l’autre côté de la porte.','Espace'),
-('F3','Les trois questions','Remplacée','<b>Le papier qui l’a condamné.</b> Démonter un faux, ligne par ligne, avec les cartes trouvées, puis dire qui écoute derrière la porte.','Prouver')]
-    col={'R':'#F6D9D5','G':'#DCEBDD','P':'#FFE9C4','N':'#F6D9D5'}
-    h='<div class="hd"><span class="id">P1</span><h1>Les énigmes, une par une</h1><span class="tg par">proposition</span></div><table class="t"><thead><tr><th>Carte</th><th>Aujourd’hui</th><th>Décision</th><th>Ensuite</th><th>Ce qu’on fait</th></tr></thead><tbody>'
-    for a,c,d,e,f in Q:h+=f'<tr><th style="width:10%">{a}</th><td style="width:20%">{b.amp(c)}</td><td style="width:15%"><span style="background:{col[d[0]]};border-radius:8px;padding:3px 10px">{d}</span></td><td style="width:40%">{b.amp(e)}</td><td style="width:15%">{f}</td></tr>'
-    return h+'</tbody></table><p style="margin-top:24px">Les sept énigmes en gras se jouent déjà, en croquis, dans une page à part.</p>',1560
+    """every puzzle, in the order of play"""
+    Q=[('A4','Ranger huit témoignages sur sept nuits. Deux vols à la même heure, une main gauche et une main droite : ils sont deux.','Déduire'),
+('A10','Retrouver l’ordre des gestes du voleur grâce à la suie, à la cire et au tournevis ébréché. Cet ordre sert encore en E1, puis en E3.','Observer'),
+('B1','Un message chiffré. On part du prénom Ada, puis d’un nom de rue du plan.','Déchiffrer'),
+('B5','Tourner assez vite pour voir l’image, puis remettre quatre moments d’une nuit dans l’ordre.','Lumière et mécanique'),
+('B7','Plier la lettre pour en faire apparaître une autre.','Lire autrement'),
+('B8','Fouiller une pièce vide, et faire le portrait de celui qui l’habite.','Enquêter'),
+('C2','Deux textes l’un sur l’autre, et une vitre de couleur pour chacun.','Lumière'),('C3','Trouver la seule maison qui convient aux quatre renseignements.','Logique'),
+('C5','Chaque fenêtre se répète un moment, puis change. Une seule ne change jamais. Il faut lui répondre.','Signal'),
+('D3','À l’œil, trois valves sont parfaites. Il faut penser à les peser.','Science'),
+('D4','Tendre un fil sur le plan pour trouver une maison.','Géométrie'),
+('E3','L’ordre des vis, vu de l’autre côté de la porte.','Espace'),
+('F3','Démonter un faux, ligne par ligne, avec les cartes trouvées, puis dire qui écoute derrière la porte.','Prouver')]
+    return '<div class="hd"><span class="id">P1</span><h1>Les énigmes, une par une</h1></div>'+b.table(['Carte','Nom','Ce qu’on fait','Genre'],[(a,N[a],e,f) for a,e,f in Q],[9,26,47,18]).replace('class="a"',''),1480

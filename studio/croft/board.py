@@ -89,49 +89,44 @@ def paper(s):
     if i=='A9':
         return sh('sheet',f'<div class="ps" style="top:80px"><h3>{amp(s["new"][0])}</h3></div><img src="{pic("pn_map.jpg")}" alt="" style="inset:auto;left:32px;top:132px;width:376px;height:374px"><div class="pb">'+''.join(para(x) for x in s['new'][2])+'</div>')
 def newcard(s,o=1):
-    p=paper(s)
-    if p:return p
-    c=OC.get(str(s['card']),{});im='nv_'+s['id'] if s['id'] in('A5','A8','A10','B2') else 'sk_B8b' if s['id']=='B8' else f'sk_{s["id"]}' if s['id'] in('E1','B5','C3') else c.get('img','k71')
-    return card(im,newdoc(s['doc']) if 'doc' in s else plate(s['new'],o))
+    return paper(s) or card('c2_'+s['id'],plate(s['new'],o))
 def table(head,rows,ws):
     g=''.join(f'<th scope="col" style="width:{w}%">{h}</th>' for h,w in zip(head,ws));b=''
     for r in rows:
         b+='<tr>'+f'<th scope="row">{amp(r[0])}</th>'+''.join(f'<td class="{"a" if i==0 and len(r)>2 else ""}">{amp(x) if x else "Rien"}</td>' for i,x in enumerate(r[1:]))+'</tr>'
     return f'<table class="t"><thead><tr>{g}</tr></thead><tbody>{b}</tbody></table>'
 LV=['1. La question','2. La piste','3. La réponse']
+ENI={'A4','A10','B1','B5','B7','B8','C2','C3','C5','D3','D4','E1','E3','F3'}
+def phone(n,t):return f'<div><p class="cap n">{t}</p><img src="{pic(n+".jpg")}" alt="" style="width:340px;height:736px;display:block;border-radius:22px"></div>'
 def step(s):
-    par=next(c[3] for c in T.CH if c[0]==s['id'][0]);n=s['card'];c=OC.get(str(n))
-    h=f'<div class="hd"><span class="id">{s["id"]}</span><h1>{amp(s["name"])}</h1>'+''.join(f'<span class="tg">{t}</span>' for t in s['tags'])+(f'<span class="tg par">{par}</span>' if par else '')+'</div><div class="cards">'
-    w=80
-    if s['id']=='F4':
-        h+=f'<div><p class="cap n">Dernière image</p>{card("k71","")}</div>';w+=468
-    else:
-        h+=f'<div><p class="cap">Avant</p>{oldcard(n)}</div><div><p class="cap n">Après</p>{newcard(s)}</div>';w+=936
-        if s['id']=='F3':h+=f'<div><p class="cap n">Le faux papier</p>{paper({**s,"id":"F3b"})}</div>';w+=468
-        if 'back' in s:h+=f'<div><p class="cap n">Le dos, après</p>{card("nback3a",plate(("","",[s["back"]]),1,"bk"))}</div>';w+=468
-        m={17:17,19:19,26:26,35:35,37:37,39:39,48:48,52:52,61:61,64:64,67:67}.get(n)
-        if m and 'énigme' in s['tags']:
-            from PIL import Image
-            iw,ih=Image.open(f'{W}/pics/m{m}.jpg').size;h+=f'<div><p class="cap">L’ancienne énigme</p><img src="{pic(f"m{m}.jpg")}" alt="" style="width:400px;height:{round(400*ih/iw)}px;display:block;border-radius:22px"></div>';w+=428
-    h+='<div class="info"><h2>Ce qui se passe</h2>'+''.join(f'<p>{amp(x)}</p>' for x in s['flow'])+'</div></div>';w+=520
-    if 'note' in s:h+=f'<div class="dr q"><b>{"Question" if s["note"][0]=="À" else "Note"}.</b> {amp(re.sub(r"^À décider : ","",s["note"]))}</div>'
-    rows=list(s.get('rows',[]))
-    if 'back' in s:rows.insert(0,('Le dos de la carte',c['back'],s['back']))
-    if 'end' in s:
-        o=OC['70']['end'].split('<br>');rows=[('La fin, '+str(i+1),o[i],x) for i,x in enumerate(s['end'])]
-    if rows:h+='<div class="sec">Petits textes affichés pendant le jeu</div>'+table(['','Avant','Après'],rows,[18,41,41])
-    oh=(c or {}).get('h') or ['','','']
-    if 'hints' in s:h+='<div class="sec">Indices</div>'+table(['','Avant','Après'],[(LV[i],oh[i],x) for i,x in enumerate(s['hints'])],[18,41,41])
-    for k,(when,hs) in enumerate(s.get('stages',[])):
-        h+=f'<div class="sec">Indices. {amp(when)}</div>'+table(['','Avant','Après'],[(LV[i],oh[i] if k==0 and 'hints' not in s else '',x) for i,x in enumerate(hs)],[18,41,41])
-    h+=f'<div class="dr"><b>Dessin.</b> {amp(s["draw"])}</div>'
-    return h,max(w,1560)
+    """one card: what is seen, what happens, and every sentence of the game about it"""
+    i=s['id'];par=next(c[3] for c in T.CH if c[0]==i[0])
+    h=f'<div class="hd"><span class="id">{i}</span><h1>{amp(s["name"])}</h1>'+''.join(f'<span class="tg">{t}</span>' for t in s['tags'])+(f'<span class="tg par">{par}</span>' if par else '')+'</div><div class="cards">';w=80
+    if i=='F4':h+=f'<div><p class="cap n">La dernière image</p>{card("c2_F4","")}</div>'
+    else:h+=f'<div><p class="cap n">La carte</p>{newcard(s)}</div>'
+    w+=468
+    if 'back' in s:h+=f'<div><p class="cap n">Au dos</p>{card("c2_K3",plate(("","",[s["back"]]),1,"bk"))}</div>';w+=468
+    if i in ENI:h+=phone('en_'+i,'L’énigme, sur téléphone');w+=368
+    if i=='F3':h+=phone('en_F3b','Puis le rapport');w+=368
+    h+='<div class="info"><h2>Ce qui se passe</h2>'+''.join(f'<p>{amp(x)}</p>' for x in s['flow'])+'</div></div>';w+=560
+    rows=[(r[0],r[2]) for r in s.get('rows',[]) if r[2] and not r[2].startswith('Supprimé')]
+    if i=='A10':rows.insert(0,('Au-dessus de la carte','Un outil retrouvé. La lame entre juste dans les vis.'))
+    if 'end' in s:rows=[('La fin, '+str(k+1),x) for k,x in enumerate(s['end'])]
+    for k,t in PLUS.get(i,[]):rows.append((k,t))
+    if rows:h+='<div class="sec">Les phrases qui s’affichent pendant le jeu</div>'+table(['Quand','Texte'],rows,[26,74])
+    if 'hints' in s:h+='<div class="sec">Les indices</div>'+table(['','Texte'],[(LV[k],x) for k,x in enumerate(s['hints'])],[26,74])
+    for when,hs in s.get('stages',[]):h+=f'<div class="sec">Les indices. {amp(when)}</div>'+table(['','Texte'],[(LV[k],x) for k,x in enumerate(hs)],[26,74])
+    return h,max(w,1480)
+# sentences written in src/lampes.js, next to the riddles
+PLUS={'A3':[('Bouton qui y mène','Lire la coupure')],'A11':[('Bouton qui y mène','Regarder dans la lampe')],'B5':[('Au-dessus de la carte','La tige carrée. La manivelle s’emboîte dans le pied de la lanterne.'),('Consigne','Tournez la manivelle, puis appuyez sur les quatre boutons, du soir au matin.'),('Sous la manivelle','Tourner (gardez le doigt appuyé)')],
+'B6':[('Boutons','Fouiller. Dire qui vit ici.'),('Bouton qui y mène','Passer derrière le mur')],'B7':[('Si on la plie mal','Pliée ainsi, la lettre ne veut rien dire.')],'B8':[('Bouton','Faire son portrait'),('Consigne','Touchez un blanc du rapport, puis une réponse.'),('Pour valider','C’est notre réponse')],
+'B1':[('Bouton, ensuite','Donner une adresse'),('Si on dit 47','« Le 47 de quelle rue ? » demande le cocher.')],'C2':[('Bouton','Poser une vitre'),('Sous la feuille','Vitre rouge. Vitre bleue. Nous avons tout lu.'),('Bouton, ensuite','Aller dans Tanner Street')],'C3':[('Consigne','Choisissez une maison.')],'C4':[('Bouton','Observer les fenêtres'),('Bouton qui y mène','Monter sur le toit')],
+'C5':[('Bouton','Suivre les lumières'),('Bouton, ensuite','Chercher les copeaux de laiton (ou « Ouvrir une porte », sans le rapport)')],'D3':[('Sous la balance','Peser. Mettre de côté. La remettre.'),('Bouton, ensuite','Rentrer au salon')],'D4':[('Boutons','Tendre un fil sur le plan. Donner une adresse.'),('Consigne','Touchez deux repères : le fil part du premier, passe par le second, et continue tout droit.')],
+'E2':[('Bouton qui y mène','Prendre la valve')],'E3':[('Au-dessus de la carte','Neuf encoches. La valve entre dans la porte.')],'E4':[('Bouton qui y mène','Prendre le chiffon')],'F2':[('Au-dessus de la carte','La dernière valve. La valve a trouvé sa lampe.')],'F3':[('Bouton','Lui répondre'),('Consigne','Touchez une ligne du papier, puis la carte qui prouve le mensonge.'),('Pour valider','Poser cette preuve'),('Bouton qui y mène','Lui parler')]}
+RP=dict(R1='R1',R2='B3',R7='B3',R3='D5',R12='D5',R5='A5',R6='A8',R9='A8',R8='B1',R11='B1',R13='F1',R14='E2',R15='R15',R21='R15',R22='A6')
 def red(r):
-    i,tr,n,im,t,o,new=r;h=f'<div class="hd"><span class="id">{i}</span><h1 style="font-size:32px;line-height:40px;flex:1">{amp(tr)}</h1></div><div class="cards">'
-    h+='<div><p class="cap">Avant</p>'+(oldcard(n,red=True) if n else f'<div class="none">{("<b>Une simple réponse, sans carte</b><br>"+amp(o)) if o else "Rien n’était prévu. Texte nouveau."}</div>')+'</div>'
-    h+=f'<div><p class="cap n">Après, carte rouge</p>{card(im,plate((t,"",[new])),"red")}</div></div>'
-    if n and o:h+=f'<p style="margin-top:20px"><b>Avant, les deux textes réunis :</b> {amp(o)}</p>'
-    h+=f'<div class="dr"><b>Dessin.</b> {amp(T.RDRAW.get(i,"Rien à changer."))}</div>';return h,988
+    i,tr,_,_,t,_,new=r
+    return f'<div class="hd"><span class="id">{i}</span><h1 style="font-size:28px;line-height:36px;flex:1">{amp(tr)}</h1></div>'+card('c2_'+RP.get(i,i),plate((t,"",[new])),"red"),520
 def page_html(title,w,h,body):
     css=CSS;n=[0]
     def bg(m):n[0]+=1;nonlocal css;css+='\n.u%d{background:url(%s)%s}'%(n[0],m[2],m[3]);return f'<{m[1]} class="u{n[0]}" style="{m[4]}{m[5]}"'
@@ -166,20 +161,20 @@ renderVals() {{ return {{}}; }}
 '''
 def main():
     import extra
-    P=[('go','Commencer ici'),('ch','Dos, tableau, établi')]+[(c[0].lower(),f'{c[0]}. {c[1]}') for c in T.CH]+[('r','Cartes rouges'),('z','Énigmes')]
+    P=[('go','Commencer ici'),('ch','Le dos et l’établi')]+[(c[0].lower(),f'{c[0]}. {c[1]}') for c in T.CH]+[('r','Cartes rouges'),('z','Énigmes et boutons')]
     BO=[]   # path, page, title, w, body
     BO.append(('Main','go','Commencer ici',*extra.start(sys.modules[__name__])));BO+=extra.choices(sys.modules[__name__])
     BO.append(('A0','a','A0 · L’ordre de mission',*extra.order(sys.modules[__name__])))
     for s in T.S:b,w=step(s);BO.append((s['id'],s['id'][0].lower(),f'{s["id"]} · {s["name"]}',b,w))
     for r in T.R:b,w=red(r);BO.append((r[0],'r',f'{r[0]} · {r[4]}',b,w))
-    BO.append(('P1','z','P1 · Les énigmes, une par une',*extra.puzzles(sys.modules[__name__])));BO.append(('Z1','z','Z1 · Dessins d’énigmes à refaire',*extra.parts(sys.modules[__name__])))
+    BO.append(('P1','z','P1 · Les énigmes, une par une',*extra.puzzles(sys.modules[__name__])));BO.append(('M1','z','M1 · Les boutons et les petits mots',*extra.words(sys.modules[__name__])))
     out=W+'/out/project';os.makedirs(out,exist_ok=True)
     for f in os.listdir(out):os.remove(out+'/'+f)
     boards={};pos={};notes={};order=[]
-    per={'go':1,'ch':3,'r':4,'z':1}
+    per={'go':1,'ch':2,'r':6,'z':2}
     for pid,_ in P:
         mine=[b for b in BO if b[1]==pid];y=0
-        ttl={'go':f'Les lampes {T.NOM}, à relire','ch':'Le dos, le tableau et l’établi','r':'Les cartes rouges : tous les essais ratés','z':'Les énigmes'}.get(pid) or next(f'Chapitre {c[0]}. {c[1]}. {c[2]}' for c in T.CH if c[0].lower()==pid)
+        ttl={'go':f'Les lampes {T.NOM}, carte par carte','ch':'Le dos des cartes et l’établi','r':'Les cartes rouges : tous les essais ratés','z':'Les énigmes et les boutons'}.get(pid) or next(f'Chapitre {c[0]}. {c[1]}. {c[2]}' for c in T.CH if c[0].lower()==pid)
         k=per.get(pid,3);rows=[mine[i:i+k] for i in range(0,len(mine),k)];wmax=max(sum(b[4]+80 for b in r)-80 for r in rows)
         notes['t-'+pid]=dict(kind='title1',x=0,y=-240,w=240,maxW=max(wmax,1500),text=ttl,page=pid)
         for r in rows:
