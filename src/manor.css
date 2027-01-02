@@ -202,3 +202,5 @@ body[data-ton=malle] .rim:focus-visible{outline-offset:2cqw}
 body[data-ton=malle] .lens .tint{z-index:5}
 body[data-ton=malle] .scrawl{white-space:normal;text-wrap:balance;line-height:1.2;padding:2.6cqw 3cqw}
 #coach.fin- p button{display:block;pointer-events:auto;margin:10px 0 2px auto;min-height:40px;padding:0 18px;border:0;border-radius:2px;background:#1c1b1a;color:#fbfaf6;font:400 16px/1 var(--type);cursor:pointer}
+
+/* the note on the back of a card, set straight */body[data-ton=malle] .scrawl.scrawl{transform:none;rotate:none}
