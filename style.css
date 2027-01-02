@@ -752,7 +752,7 @@ body[data-ton=malle] .pap.p29{left:5cqw;right:5cqw;top:44cqw}
 .etq-::after,.sept-::after{content:"Bellavista · Gênes";position:absolute;writing-mode:vertical-rl;rotate:180deg;white-space:nowrap;font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1;letter-spacing:.06em;color:#3c5630}:lang(en) .etq-::after,:lang(en) .sept-::after{content:"Bellavista · Genoa"}
 .etq-::after{left:calc(var(--e,26cqw)*.05);bottom:calc(var(--e,26cqw)*.12);font-size:calc(var(--e,26cqw)*.145)}.sept-::after{font-size:6.6cqw;left:-16cqw;top:-10cqw}
 /* the ink of the figures is rubbed away in places */
-.etq- b,.sept-{background:url(img/encre.png) center/100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.etq- b,.sept-{background:url(img/chiffre.png) center/100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .colis-{position:absolute;left:58cqw;top:72cqw;--e:19cqw}.colis- .etq-{rotate:163deg}
 .paire-{position:absolute;inset:26cqw 10cqw auto;display:flex;justify-content:space-between;--e:36cqw}
 .clous-{display:flex;justify-content:center;gap:11cqw;--e:34cqw}.clous->div{position:relative}.clous- i{position:absolute;left:50%;top:calc(var(--e)*.19);width:calc(var(--e)*.15);aspect-ratio:1;translate:-50% -50%;background:url(img/clou.png) center/100%;z-index:1;filter:drop-shadow(0 3px 2px #0008)}
