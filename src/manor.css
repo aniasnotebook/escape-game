@@ -204,3 +204,4 @@ body[data-ton=malle] .scrawl{white-space:normal;text-wrap:balance;line-height:1.
 #coach.fin- p button{display:block;pointer-events:auto;margin:10px 0 2px auto;min-height:40px;padding:0 18px;border:0;border-radius:2px;background:#1c1b1a;color:#fbfaf6;font:400 16px/1 var(--type);cursor:pointer}
 
 /* the note on the back of a card, set straight */body[data-ton=malle] .scrawl.scrawl{transform:none;rotate:none}
+/* a letter above a tall plate: it starts higher on the paper */body[data-ton=malle] .pap.p21.p21h{top:18.5cqw}body[data-ton=malle] .pap.p21.p21h p{margin-bottom:2.2cqw}
