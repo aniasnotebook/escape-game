@@ -34,7 +34,7 @@ def main():
         shutil.copy(W+'/pics/pn_valve.png',I+'lpvalve.png');shutil.copy(W+'/pics/traces.png',I+'ltraces.png')
         for f in os.listdir(W+'/pics'):
             m=re.match(r'nv_([A-Z]\d+)\.jpg$',f)
-            if m:shutil.copy(f'{W}/pics/{f}',f"{I}w{'back' if m[1]=='K3' else NUM[m[1]]}.jpg")
+            if m:shutil.copy(f'{W}/pics/{f}',f"{I}w{'back' if m[1]=='K3' else {**NUM,**RED}[m[1]]}.jpg")
     im=lambda n,old:f'w{n}' if os.path.exists(f'{I}w{n}.jpg') else old
     two=lambda x:[x,x];C={}
     nid=lambda k:f'done{NUM[k[:-1]]}' if k.endswith('!') else NUM[k]
@@ -61,7 +61,9 @@ def main():
         C[n]=c
     C[NUM['A9']]['mach']['after']=[NUM['D4']];C[NUM['D3']]['mach']['after']=[NUM['D2']]
     f=C[70];f['endpic']=im(71,'k71');f['q']=[];f['end']=two('<br>'.join(nom(x) for x in S['F4']['end']))
-    for i,tr,_,pic,t,_,tx in T.R:C[RED[i]]=dict(t='no',img=im(RED[i],pic),n=two(nom(t)),lay=two(f'<p>{nom(tx)}</p>'))
+    # a wrong try shows the new picture of the card it was made on
+    AS=dict(R2=28,R7=28,R3=56,R12=56,R5=21,R6=34,R9=34,R8=17,R11=17,R13=63,R14=11,R21=115,R22=5)
+    for i,tr,_,pic,t,_,tx in T.R:C[RED[i]]=dict(t='no',img=im(RED[i],im(AS.get(i,0),pic)),n=two(nom(t)),lay=two(f'<p>{nom(tx)}</p>'))
     J=lambda x:json.dumps(x,ensure_ascii=False)
     A=T.AFF;o='/* SPOILERS. Written by studio/croft/jeu.py from studio/croft/texts.py: change the words there, never here. */\nSTORIES.l={\n'
     o+=f" poster:{{bg:'#2c4a74',ink:'#fff',at:'50% 30%'}},look:'manor',ton:'lampe',tagline:{J(two(nom(A['but'])))},name:{J(two(nom(A['n'])))},when:['London, 1895','Londres, 1895'],pitch:{J(two(nom(A['x'])))},\n"
