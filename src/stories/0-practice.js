@@ -64,7 +64,7 @@ STORIES.p={
   show:{'3,8':11,'33,24':35},fini:{3:11,/* the filter goes back to the last paper it was read through */get 4(){return S().done.includes(29)?29:15},33:35},/* the filter is needed twice: it has served once the second letter is read */servi:{4:()=>S().done.includes(29)},deja:{4:()=>!!S().m.filtre},
   /* seen again from the filter, the paper comes with the filter on it */revu:{15:[50,47],29:[50,51]},
   /* in a game begun before the trunk stayed on the board, it comes back with the notebook */rend:{23:[8]},
-  juste:{11:[['The trunk opens','You turn the key, and the lid slowly rises.'],['La malle s’ouvre','Vous tournez la clé, et le couvercle se lève doucement.']],35:[['Two labels, one boarding house','Side by side, something is not right.'],['Deux étiquettes, une pension','Côte à côte, quelque chose ne va pas.']]},
+  juste:{11:[['The right key','Once the key has turned, the lid slowly rises.'],['La bonne clé','Une fois la clé tournée, le couvercle se lève doucement.']],35:[['Two labels, one boarding house','Side by side, something is not right.'],['Deux étiquettes, une pension','Côte à côte, quelque chose ne va pas.']]},
   /* the filter on the letter: the players move it themselves */
   fait:{'4,15'(){S().m.filtre=1;V={n:15,lens:{x:50,y:24}};sfx.lay();save();overlay()},'4,29'(){S().m.filtre=1;V={n:29,lens:{x:50,y:14}};sfx.lay();save();overlay()}},
   /* what the filter must pass over to count as read: [x, y, how near] */lire:{29:[50,51,17]},
