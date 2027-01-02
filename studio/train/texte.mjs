@@ -1,0 +1,6 @@
+// SPOILERS. Every text in the order of play, for a reader.  node texte.mjs > file
+import {C,R,H} from './histoire.mjs';
+for(const i in C){const c=C[i];console.log(`\n### ${c.nom}${c.sous?' – '+c.sous:''}`);if(c.doc)console.log(c.doc.flat().filter(Boolean).join('\n'));(c.txt||[]).forEach(t=>console.log(t));if(c.mission)console.log('Votre mission : '+c.mission);if(c.dos)console.log('[dos] '+[c.dos].flat().join('\n'));
+ for(const[k,v]of Object.entries(c.fouille||{}))if(v[0]=='-')console.log(`[si on touche : ${k}] ${v.slice(1)}`);for(const k of['q','reussi','tot','bouton'])if(c[k])console.log(`[${k}] ${c[k]}`);if(c.pres)console.log('[paroles] '+[c.pres.q,...(c.pres.dits||[])].join(' | '));(c.qs||[]).forEach(q=>console.log(q[0],q[1].join(' | ')));(c.trous||[]).forEach(t=>console.log(t[0],(t[1]||[]).join(' | ')));(c.val||[]).forEach((v,k)=>console.log(`valise ${k+1} : ${v.join(' ')}`));(c.fin||[]).forEach(t=>console.log('[fin] '+t));if(typeof c.juge=='function')for(const m of c.juge.toString().matchAll(/'([^']{25,})'/g))console.log('[erreur] '+m[1]);
+ (H[i]||[]).forEach(h=>console.log('[indices] '+h[1].join(' / ')))}
+console.log('\n### CARTES ROUGES');for(const i in R)console.log(`${R[i][0]} : ${R[i][1]}`);

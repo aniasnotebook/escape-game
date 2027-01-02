@@ -27,13 +27,13 @@ def story_files():
     """the stories; with DRAFT=1, a story in src/drafts takes the place of the one with the same first number"""
     at = {os.path.basename(f)[0]: f for f in glob.glob(f'{D}/src/stories/*.js')}
     if os.environ.get('DRAFT'): at |= {os.path.basename(f)[0]: f for f in glob.glob(f'{D}/src/drafts/*.js')}
-    return [at[k] for k in sorted(at) if '--page' not in sys.argv or k in '01']  # the trial page carries the practice case and the manor
+    return [at[k] for k in sorted(at) if '--page' not in sys.argv or k in '012']  # the trial page carries the practice case and the manor
 
 def script():
     stories = '\n'.join(open(f, encoding='utf8').read() for f in story_files())
     pos = json.dumps(json.loads(read('src/positions.json')), separators=(',', ':'))
     hi = json.dumps([os.path.basename(f)[:-6] for f in sorted(glob.glob(f'{D}/img/*_x.jpg'))])
-    return read('src/ui.js') + f"\n{{\nconst POS={pos},HI={hi};\n{read('src/helpers.js')}\n{stories}\n{read('src/affaires.js')}\n{read('src/patrol.js')}\n{read('src/app.js').replace('//MOVES',read('src/sac.js')+read('src/moves.js')+read('src/lamps.js'))}}}\n"
+    return read('src/ui.js') + f"\n{{\nconst POS={pos},HI={hi};\n{read('src/helpers.js')}\n{stories}\n{read('src/affaires.js')}\n{read('src/patrol.js')}\n{read('src/app.js').replace('//MOVES',read('src/sac.js')+read('src/moves.js')+read('src/lamps.js')+read('src/train.js'))}}}\n"
 
 def used(js, css):
     """every picture the stories and the style ask for"""
@@ -56,7 +56,7 @@ def small(names):
 
 DESC = "Escape games for the family, in English and French: a deck of cards, small machines and hints, all on one screen."
 def main():
-    js, css = script(), '@layer theme,base,game,components,utilities;\n@layer game{\n' + read('src/style.css') + '\n' + read('src/manor.css') + '}\n' + read('src/ui.css')
+    js, css = script(), '@layer theme,base,game,components,utilities;\n@layer game{\n' + read('src/style.css') + '\n' + read('src/manor.css') + '\n' + read('src/train.css') + '}\n' + read('src/ui.css')
     need = used(js, css); have = {os.path.basename(f)[:-4] for f in glob.glob(f'{D}/img/*.jpg')}; mini = sorted(n for n in need & have if not n.endswith('_x')); small(mini)
     if '--page' in sys.argv:
         out = sys.argv[sys.argv.index('--page') + 1]; os.makedirs(f'{out}/img', exist_ok=True)

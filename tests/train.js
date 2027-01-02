@@ -1,0 +1,16 @@
+/* SPOILERS. Plays Monsieur Demain from the first card to the last in the real app. node tests/train.js [phone|laptop] [shots] */
+const {chromium}=require('playwright'),L=require('./lib');const[,,k='phone',sh]=process.argv;
+(async()=>{const s=await L.serve(),b=await chromium.launch(),V=k=='phone'?{width:390,height:844}:{width:1440,height:900};
+const c=await b.newContext({viewport:V,hasTouch:k=='phone',reducedMotion:'reduce',locale:'fr-FR'}),p=await c.newPage(),err=[];p.on('pageerror',e=>err.push(e.message));p.on('console',m=>m.type()=='error'&&err.push(m.text()));
+const X=L.load().t,N=X.nb;let n=0;const w=(t=375)=>p.waitForTimeout(t),shot=async t=>{if(sh)await p.screenshot({path:`${L.shots}t-${k}-${String(++n).padStart(2,'0')}-${t}.png`})};
+const clic=async(q,t=375)=>{const e=p.locator(q).last();try{await e.click({timeout:4000})}catch(x){await p.screenshot({path:L.shots+'t-fail.png'});throw Error('cannot touch '+q+' | '+x.message.split('\n')[0])}await w(t)};
+const ferme=async()=>{for(let i=0;i<4&&await p.locator('.view').count();i++){await p.keyboard.press('Escape');await w(250)}},
+ ouvre=async i=>{if(await p.locator(`.view[data-v="${N[i]}"]:not(.scn-)`).count())return;await ferme();await p.evaluate(n=>{const e=document.querySelector(`.slot[data-card="${n}"],.slot [data-card="${n}"],[data-card="${n}"]`);if(!e)throw Error('not on the board: '+n);e.click()},N[i]);await w()},
+ fouille=async(i,l)=>{for(const x of l){if(!await p.locator(`.scn-[data-v="${N[i]}"]`).count()){await ouvre(i);await clic('.view [data-act=fouille]',420)}if(x==l[0])await shot('room-'+i);const q=await zone(i,x);await q.click({force:true});await w(420);await shot('find-'+x);const put=p.locator('.view .main-').first();if(await put.count())await put.click().catch(()=>{});await w(375);await p.keyboard.press('Escape');await w(300)}},
+ zone=async(i,x)=>{const j=X.zones[i],k=Object.entries(X.jeu[i].fouille).findIndex(([,v])=>v==x);return p.locator(`.scn- [data-tag2="${N[x]}"]`)},
+ enigme=async(i,f,ok='.tr [data-x=tok]')=>{await ouvre(i);await clic(`.view [data-act=openM][data-n="${N[i]}"]`);await f();await shot('riddle-'+i);await clic(ok,600);await shot('after-'+i)},
+ dit=x=>clic(`.tr [data-x][data-a="${x}"]`,380),suite=async(i,x)=>{await ouvre(i);await clic(`.view [data-x=tva][data-a="${x}"]`,700);await shot('card-'+x)};
+await p.goto(`http://localhost:${s.address().port}/`);await w(900);await p.evaluate(()=>{});await clic('[data-pg=t]');await shot('case');await clic('.go2- .main-');await w(420);await shot('start');await clic('[data-act=begin]',600);await shot('card-c67');
+if(process.env.PROBE){await ouvre('c67');await clic('.view [data-act=fouille]',700);console.log(await p.evaluate(()=>document.querySelector('.view,.scn-')?.outerHTML.slice(0,3500)));await shot('probe');await b.close();s.close();return}
+try{await require('./train-steps')({N,X,fouille,enigme,dit,suite,ouvre,clic,shot,p,w})}catch(e){await p.screenshot({path:L.shots+'t-fail.png'});console.log(await p.evaluate(()=>[...document.querySelectorAll('[data-card],.view,.pop,.tray-')].map(e=>e.className+' '+(e.dataset.card||e.dataset.v||'')).join(' ; ')));throw e}
+console.log(err.length?'errors: '+[...new Set(err)].join(' | '):'no error');await b.close();s.close();if(err.length)process.exit(1)})().catch(async e=>{console.error(e.message.split('\n')[0]);process.exit(1)});
