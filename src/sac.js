@@ -68,7 +68,7 @@
  c[14].h[1][1]='Montrez un objet à un invité, ou confrontez deux phrases qui se contredisent.';c[19].h[1][0]='Personne ne dit avoir vu l’écrin vide. Alors, qui répète qui ?';c[20].h[1][1]=c[20].h[1][1].replace('sous la table','par terre, près de la table');c[10].h[1][1]='Quelque chose traîne par terre, près de la table. Regardez de plus près.';
  c[70].early=[c[70].early[0],c[70].early[1].replace('Il vous faut l’Étoile, la raison du vol, de quoi prouver l’heure, et la vérité sur Lucie.','Vous avez l’Étoile. Il vous manque encore la raison du vol, de quoi prouver l’heure, ou la vérité sur Lucie.')];
  TXT.over=['The hour is up. Keep going: the case still needs you.','L’heure est passée. Continuez : l’enquête a encore besoin de vous.'];
- for(const k in STORIES)if(!'pm'.includes(k))delete STORIES[k]}
+ for(const k in STORIES)if(!'pml'.includes(k))delete STORIES[k]}
 /* too early for the hall: says what is still missing without naming it */
 const tot=()=>{const t=L(C(70).early),f=L(['Show what you have in hand once more: things have changed.','Montrez de nouveau ce que vous avez en main : la situation a changé.']);return has(8)?t:t.replace(f,L(['There is still one place to search, and some people to question.','Il reste un endroit à fouiller, et des gens à faire parler.']))};
 const SC=()=>G.at&&st().sac,onFloor=(s=S())=>SC()?s.table.filter(n=>C(n).t!='obj'):s.table,inBag=(s=S())=>SC()?s.seen.filter(n=>C(n).t=='obj'):[];
@@ -96,7 +96,7 @@ const M_ROOMS={10:{crop:.68,fx:50,z:[[49.5,10.8,20,10,5,['The Star’s case. Sin
  M_HX={10:['Lisez d’abord la règle du jeu, carte 14. Interrogez ensuite tout le monde.','Interrogez d’abord tout le monde. Ensuite, regardez la pièce.','Prenez les cartes 14, 16, 20, 30, 40, 60 et 80, et le menu, carte cachée 4.','Interrogez les convives, puis fouillez la pièce : le menu est par terre. Le plan de table se complète avec la note de Lucie.'],13:['la carte 7','l’enveloppe'],24:['Prenez les cartes 5 et 19','Réinterrogez tout le monde, puis prenez l’écrin dont chacun vous parle'],36:['Prenez les cartes 47 et 50','Parlez à la gouvernante : c’est elle qui garde les clés'],42:['Prenez la carte 13','Prenez la lettre que vous tend le major'],57:['Prenez la carte 8','Prenez les télégrammes qu’elle vous tend'],68:['Prenez la carte 29','Ramassez la dernière lettre d’André'],77:['prenez la carte 70','descendez dans l’entrée'],81:['Prenez la carte 2','Prenez la cuillère, devant l’oreiller'],89:['Prenez la carte 77','Fouillez de nouveau la salle à manger, et regardez le lustre de près']},
  aide=n=>{const q=SC(),e=q?.etapes?.(n);if(e===0)return[];const h=e?e.slice(1).map(x=>typeof x=='string'?x:L(x)):q?.ailleurs?.(n)||L(C(n).h),r=q?.noms&&[...q.hx[n]||[],...q.noms];return r?h.map(t=>{for(let i=0;i<r.length;i+=2)t=t.replace(r[i],r[i+1]);return t}):h},
  /* what is still to be picked up in room n. A place that opens later in the story counts from that moment only */
- enig=n=>!!SC()&&(!!C(n).mach&&!S().done.includes(n)||G.at=='m'&&n==47&&!S().seen.includes(81)),
+ enig=n=>!!SC()&&(!!C(n).mach&&(C(n).mach.after||[]).every(has)&&!S().done.includes(n)||G.at=='m'&&n==47&&!S().seen.includes(81)),
  reste=n=>(SC()?.rooms[n]?.z||[]).filter(z=>typeof z[4]=='number'&&(!z[5]||z[6]&&can(z[4]))&&!S().seen.includes(z[4])).length;
 /* cards laid on the floor together, without opening each one; POSE: the last ones laid, so that the floor can show them arrive */
 let POSE=[];
