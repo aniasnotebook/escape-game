@@ -1,5 +1,6 @@
 // node numero.js <picture.jpg> <out.jpg> <text,x,y,size,angle> …: engraves numbers on the plates left blank in a received picture (the page on localhost:8790 gives the font)
 // the text "poincons" strikes the two marks of the first valve instead (card E2)
+// R10: 1,382,1092,58,2
 // R16: 33,562,769,38,0   R17: 41,911,881,38,0
 // F1: 63,579,959,50,3   F2: 63,740,766,50,-13
 // A1: 38,561,100,54,-2   A11: 38,394,622,52,2   E2: 1,170,577,50,-9 poincons,351,785,1,0
