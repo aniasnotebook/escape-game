@@ -3,7 +3,7 @@
 const {chromium}=require('playwright'),{serve}=require('./lib');
 (async()=>{const s=await serve(),b=await chromium.launch(),c=await b.newContext({serviceWorkers:'block'}),p=await c.newPage();await p.route('**/game.js*',async r=>{const x=await r.fetch();r.fulfill({response:x,body:(await x.text()).trimEnd().slice(0,-1)+'\nwindow.__e=x=>eval(x);}'})});await p.goto(`http://localhost:${s.address().port}/`);
 const bad=await p.evaluate(()=>__e(`(()=>{const bad={},no=(k,x)=>{bad[k]=bad[k]||x||1};let etats=0;
-for(const g of ['m','p'])for(let i=0;i<150;i++){if(g=='m')essai(1,0,0);else{G.at='p';G.s.p=fresh()}G.lang=i%2;const s=S(),X=SC(),pas=[...X.ordre],give=k=>{if(typeof k=='string')s.done.push(+k.slice(4));else for(const n of g=='m'&&k==20?X.tous[10]:k==16?[16,17]:[k])if(!s.seen.includes(n)){s.seen.push(n);s.table.push(n)}};
+for(const g of ['m','p'])for(let i=0;i<150;i++){if(g=='m')essai(1,0,0);else{G.at='p';G.s.p=fresh()}G.lang=i%2;const s=S(),X=SC(),pas=[...X.ordre],give=k=>{if(typeof k=='string')s.done.push(+k.slice(4));else for(const n of g=='m'&&k==20?X.tous[10]:k==16?[16,17]:/* the two pages of the notebook come together, as in the game */X.page?.[k]?[k,X.page[k]]:[k])if(!s.seen.includes(n)){s.seen.push(n);s.table.push(n)}};
  s.seen=[1,10];s.table=[10];
  for(let t=0;t<80;t++){etats++;const reste=pas.filter(([k,h])=>!has(k)),libre=reste.filter(([k,h])=>has(h)&&(typeof k=='string'||can(k)));const w=where(),tt=g+' '+s.seen.join()+' '+s.done;
   if(!reste.length)break;if(!w){no(g+' nowhere, left '+reste.join(' / '),tt);break}
