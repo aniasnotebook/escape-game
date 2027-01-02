@@ -2,9 +2,9 @@
    "guide" watches what the players do and says what to touch next: it returns [what to point at (CSS), text], or nothing.
    g holds what has been tried already. Pictures: drawn with Gemini from the family's own cards; the words are laid on them here. */
 STORIES.p={
- poster:{bg:'#e9a23b',ink:'#1c130a',at:'35% 42%'},look:'manor',ton:'malle',tagline:['He left you a trunk. Now open it!','Il vous a légué une malle. À vous de l’ouvrir !'],
+ poster:{bg:'#e9a23b',ink:'#1c130a',at:'35% 42%'},look:'manor',ton:'malle',tagline:['Thirty years ago, somebody knocked.','Il y a trente ans, on a frappé à la porte.'],
  name:['The attic trunk','La malle du grenier'],when:['First time? Start here','Première fois ? Par ici'],
- pitch:['Your uncle, an old detective, has left you his trunk. Open it, and learn to play along the way.','Votre oncle, un vieux détective, vous a légué sa malle. Ouvrez-la, et apprenez à jouer en chemin.'],
+ pitch:['Genoa, thirty years ago. During a storm, somebody knocked at the door of your uncle, a detective, and left him a parcel. Nobody ever came back for it. Detectives, it is up to you to find out who it belongs to.','Gênes, il y a trente ans. Pendant un orage, on a frappé chez votre oncle, un détective, pour lui confier un paquet. Personne n’est jamais revenu le chercher. Détectives, à vous de découvrir à qui il appartient.'],
  theme:{e:'#4f6b3f',d:'#3b2619',d2:'#573a26'},back:'bp',table:'zm',cover:'p1',ink:'#e0a63a',glass:['Red filter','Filtre rouge'],lens:'red',/* the glass of the drawn magnifier, seen at an angle */verre:'ellipse(26.400cqw 20.500cqw',bag:{items:[]},
  cards:{
  1:{t:'start',img:'p1',n:['The attic trunk','La malle du grenier'],lay:['<h4>The attic trunk</h4><p><i class="nn">Your uncle, an old detective, has left you his trunk. There is a note on the lid.</i></p><p>“Take my lamp, and look in every corner. This trunk is yours… if you can open it!”</p><h5>Your mission</h5><p>Open the trunk, and learn to play along the way.</p>','<h4>La malle du grenier</h4><p><i class="nn">Votre oncle, un vieux détective, vous a légué sa malle. Il a laissé un mot sur le couvercle.</i></p><p>« Prenez ma lampe, et inspectez tous les recoins. Cette malle est à vous… si vous savez l’ouvrir ! »</p><h5>Votre mission</h5><p>Ouvrez la malle, et apprenez à jouer en chemin.</p>']},
